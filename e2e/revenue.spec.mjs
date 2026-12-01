@@ -132,7 +132,7 @@ test('記事内の購入先は本文リンクの色に上書きされず44px以�
   const link = page.locator('.article-books [data-rt-buy="amazon"]').first();
   await expect(link).toBeVisible();
   const style = await link.evaluate(el => ({ color: getComputedStyle(el).color, height: el.getBoundingClientRect().height }));
-  // Amazon のボタンは黄色地に濃い文字（build/theme.css の .buy a.az。2026-11-11）。本文リンクの青になっていないことを見る
-  expect(style.color).toBe('rgb(17, 24, 39)');
+  // Amazon のボタンは紺地に白い文字（build/theme.css の .buy a.az。2026-12〜）。本文リンクの色になっていないことを見る
+  expect(style.color).toBe('rgb(255, 255, 255)');
   expect(style.height).toBeGreaterThanOrEqual(44);
 });
