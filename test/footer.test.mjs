@@ -34,7 +34,7 @@ test('手書き HTML 9 枚のフッターは FOOTER_LINKS と一致している'
 test('トップの使い方節から学習の記録へ辿れる', () => {
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const how = html.slice(html.indexOf('id="howto"'), html.indexOf('</section>', html.indexOf('id="howto"')));
-  assert.match(how, /<a href="\/progress\/">学習の記録<\/a>に残せます（この端末の中だけ・登録不要）/);
+  assert.match(how, /<a href="\/progress\/">学習の記録<\/a>に残せます。/);
 });
 
 test('/progress/ は noindex のまま', () => {
