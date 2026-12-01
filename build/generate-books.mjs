@@ -494,13 +494,6 @@ ${spec}
       <p class="spec__note">書誌情報・構成の確認元: ${publisherSources.map(v => `<a href="${esc(v.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(sourceLabel(v, book.pub))}</a>（${esc(v.checkedAt)} 確認）`).join('・')}。</p>` : ''}
     </section>
 
-${/* 学習の記録は基本情報の直後に置く（購入ボタンの後ろだと、ページの下まで読まないと見つからない。仕様書 2.5） */ ''}    <section class="block">
-      <h2 class="sec">この参考書の状態を記録する</h2>
-      <p>この端末だけに保存します（<a href="/progress/">学習の記録</a>）。</p>
-      <div data-rt-progress data-subject-id="${esc(sub.dir)}" data-book-id="${esc(book.id)}" data-book-name="${esc(bn)}"></div>
-      <noscript><p class="buy__note">JavaScript が必要です。</p></noscript>
-    </section>
-
     ${prov ? `<section class="block prose">
       <h2 class="sec">この本の評価について</h2>
       <p>${esc(bn)}は${esc(st.label)}に位置づけられる${esc(fieldName)}の参考書です。${book.year ? `${book.year} 年の刊行で、` : ''}掲載したばかりのため、難易度・到達目安・強み・注意点・向いている人はまだ書いていません。</p>
@@ -567,6 +560,13 @@ ${bookCards(next.list, sub, stages, '', b => cardNote(book, b))}
             以前の 150 字がそのまま 1,390 ページに並び、本文の 6.9% を占めていた。
             **「広告リンクです」は 1 つの文字列のまま残す**（開示の検査が
             test/affiliate-disclosure.test.mjs にあり、タグで分断すると通らない） */ ''}<p class="buy__note">${aff ? `${affStores}へのリンクは広告リンクです（<a href="/ads/">広告について</a>）。` : ''}</p>
+    </section>
+
+${/* 学習の記録は本の紹介を読み終えたあとに置く（2026-12〜。ページの主役は本の紹介なので、
+      以前の「基本情報の直後」から購入の後ろへ下げた）。目次の札から 1 回で飛べる */ ''}    <section class="block">
+      <h2 class="sec">この参考書の状態を記録する</h2>
+      <div data-rt-progress data-subject-id="${esc(sub.dir)}" data-book-id="${esc(book.id)}" data-book-name="${esc(bn)}"></div>
+      <noscript><p class="buy__note">JavaScript が必要です。</p></noscript>
     </section>
 
     <div class="cta">

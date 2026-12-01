@@ -290,10 +290,6 @@
 
     if (!pace && !prog) return null;   // 聞けることが何も無いなら出さない
 
-    body.appendChild(el('p', 'rt-refine__note',
-      'ここで答えた内容と学習の記録は、この端末の中だけに残ります。'
-      + '共有リンクにも解析にも入りません。'));
-
     details.appendChild(body);
     wrap.appendChild(details);
     return wrap;
