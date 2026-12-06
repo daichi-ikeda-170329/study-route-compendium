@@ -497,3 +497,25 @@ test('どの幅でもページ全体が横スクロールしない', async ({ pa
     expect(r.sw, `${url} で横スクロールが出る（幅 ${r.cw}px）`).toBeLessThanOrEqual(r.cw + 1);
   }
 });
+
+test('パソコンの幅ではヘッダーと本文の幅がそろい、参考書ページの目次が右の列に固定で出る', async ({ page }) => {
+  const vp = page.viewportSize();
+  test.skip(vp.width < 1240, '2 列にするのは 1240px 以上');
+  await page.goto('/english/books/target1200/', { waitUntil: 'domcontentloaded' });
+  const head = await page.locator('.app-header__in').boundingBox();
+  const main = await page.locator('main').boundingBox();
+  expect(Math.abs(head.x - main.x)).toBeLessThanOrEqual(1);
+  expect(Math.abs(head.width - main.width)).toBeLessThanOrEqual(1);
+  expect(main.width).toBeGreaterThanOrEqual(1150);
+
+  const nav = page.locator('.bk-secnav');
+  const body = await page.locator('article section.block').first().boundingBox();
+  const nb = await nav.boundingBox();
+  expect(nb.x).toBeGreaterThan(body.x + body.width);
+  /* 下まで読み進めても、目次は画面の中に残る */
+  await page.mouse.wheel(0, 2400);
+  await page.waitForTimeout(200);
+  const after = await nav.boundingBox();
+  expect(after.y).toBeGreaterThanOrEqual(0);
+  expect(after.y).toBeLessThan(vp.height);
+});

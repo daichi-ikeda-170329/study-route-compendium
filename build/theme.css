@@ -557,3 +557,26 @@ h4,h5,dt,th,button,label,summary,figcaption,.btn,.tag,.chip,.rpick b,.rpick span
    88vh だと iPhone のアドレスバーの分だけ下がはみ出すので、表示中の高さ（dvh）で測る */
 .modal{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;max-height:calc(100dvh - 40px)}
 @media(max-width:639px){.modal-overlay{padding:16px 10px}.modal{max-height:calc(100dvh - 32px)}}
+
+/* ---------- パソコンの版面（2026-12-06〜） ----------
+   幅の広い画面で左右の余白ばかりが目立っていた（本文 620〜1000px・ヘッダー 1140px と幅もばらばら）。
+   1240px 以上では、ヘッダー・本文・フッターを同じ 1200px にそろえる。
+   読み物のページ（参考書・解説記事・運営情報）は本文と右の目次の 2 列にし、
+   本文の 1 行は 48 字前後に保つ（広げすぎると行を追いにくい）。
+   目次は右の列で画面に固定し、長いページでもどこを読んでいるか分かるようにする */
+@media(min-width:1240px){
+  :root .xbar__in,:root .app-header__in,:root .site-foot__in,:root .foot-subjects,:root .app-main,:root .wrap,:root .wrap--read,body>main{max-width:1248px}
+  :root .xbar__in,:root .app-header__in,:root .app-main,:root .wrap,body>main{padding-left:24px;padding-right:24px}
+  .page-2col{display:grid;grid-template-columns:minmax(0,1fr) 272px;column-gap:56px;align-items:start}
+  .page-2col>*{grid-column:1;min-width:0}
+  .page-2col>.bk-hero,.page-2col>.art-head{grid-column:1/-1}
+  .page-2col>.bk-secnav,.page-2col>.toc{grid-column:2;grid-row:2/span 99;position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow-y:auto;margin-top:40px}
+  .page-2col .prose p,.page-2col .prose ul,.page-2col .prose ol,.page-2col .bk-desc,.page-2col .art-lead{max-width:48em}
+  .page-2col>.bk-secnav{flex-direction:column;flex-wrap:nowrap;gap:0;padding:4px 0 4px 18px;border-left:2px solid var(--line)}
+  .page-2col>.bk-secnav::before{content:"このページの目次";display:block;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--muted);padding:2px 0 8px}
+  .page-2col>.bk-secnav a{min-height:36px;padding:6px 0;border:0;border-radius:0;background:none;white-space:normal;font-size:13.5px}
+  .page-2col>.bk-secnav a:hover{background:none;color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+}
+/* 目次の見出しが 2 行になると、番号（07 など）まで縮んで「0／7」と割れていた */
+.toc li::before{flex:none}
+.toc li{align-items:baseline}

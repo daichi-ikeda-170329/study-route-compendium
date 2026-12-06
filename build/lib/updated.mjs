@@ -235,6 +235,8 @@ export function mainText(html) {
   return stripManaged(main)
     // ページ内の目次（build/lib/book-toc.mjs）は見出しの写しなので数えない
     .replace(/<nav class="bk-secnav"[\s\S]*?<\/nav>/g, '')
+    // 法務・信頼性ページの目次（build/generate-legal.mjs）も見出しの写し
+    .replace(/<nav class="toc toc--auto"[\s\S]*?<\/nav>/g, '')
     .replace(/<script[\s\S]*?<\/script>/g, '')
     .replace(/<style[\s\S]*?<\/style>/g, '')
     .replace(/<[^>]+>/g, ' ')

@@ -125,7 +125,16 @@ ${s.body.map(renderBlock).join('\n')}
 <html lang="ja">
 <head>
 ${head({ title, desc, url, ogImage: `${ORIGIN}/assets/ogp.png` })}
-<style>:root{--sc:#24427C}</style>
+<style>:root{--sc:#24427C}
+/* ページ内の目次。解説記事（build/generate-articles.mjs）の .toc と同じ見た目 */
+.toc{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--sc);padding:19px 22px;margin-top:26px;box-shadow:var(--sh-s)}
+.toc h2{font-family:var(--serif);font-weight:800;font-size:14px;letter-spacing:.05em;margin-bottom:11px}
+.toc ol{list-style:none;counter-reset:t;display:flex;flex-direction:column;gap:2px}
+.toc li{counter-increment:t;font-size:13px;line-height:1.6;display:flex;gap:10px;align-items:center}
+.toc li::before{content:counter(t,decimal-leading-zero);font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-weight:600}
+.toc a{color:var(--ink-2);font-weight:700;display:inline-flex;align-items:center;min-height:26px}
+.toc a:hover{color:var(--accent-deep)}
+</style>
 </head>
 <body>
 
@@ -136,14 +145,22 @@ ${portalHeader()}
 <main class="wrap wrap--read">
   ${crumbs(crumbItems)}
 
-  <article>
+  <article class="page-2col">
     <div class="art-head">
       <div class="eyebrow">${esc(page.nav)}</div>
       <h1 class="art-h1">${esc(page.title)}</h1>
       <p class="page-updated">最終更新: <time datetime="${ctx.updated}">${ctx.updated}</time></p>
       <p class="art-lead">${inline(page.lead)}</p>
     </div>
-
+${page.sections.length >= 3 ? `
+    ${/* 見出しの写し。パソコンでは右の列に固定で出す（build/theme.css の .page-2col）。
+          更新日の材料には入れない（build/lib/updated.mjs の mainText が外す） */ ''}<nav class="toc toc--auto" aria-label="このページの目次">
+      <h2>このページの内容</h2>
+      <ol>
+${page.sections.map((s, i) => `        <li><a href="#s${i + 1}">${esc(s.h2)}</a></li>`).join('\n')}
+      </ol>
+    </nav>
+` : ''}
 ${body}
 
     <div class="note">

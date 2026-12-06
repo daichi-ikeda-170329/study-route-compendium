@@ -689,7 +689,7 @@ ${sub ? header(sub) : portalHeader()}
 <main class="wrap wrap--read">
   ${crumbs(crumbItems)}
 
-  <article>
+  <article class="page-2col">
     <div class="art-head">
       <div class="eyebrow">${esc(cat.en)}</div>
       <h1 class="art-h1">${esc(a.h1 || a.title)}</h1>
