@@ -82,6 +82,8 @@ ${iconLinks()}
      defer にすると、この 1 本だけで描画のブロックが約 300ms 減る（Lighthouse 実測）。 -->
 <script src="/assets/js/analytics.js" defer></script>
 <script src="/assets/js/search.js" defer></script>
+<!-- 右下の「ルート相談」。中身（chat-engine.js と相談データ）は開いたときに読む -->
+<script src="/assets/js/chat.js" defer></script>
 ${analytics()}${adsenseLoader() ? '\n' + adsenseLoader() : ''}`;
 }
 

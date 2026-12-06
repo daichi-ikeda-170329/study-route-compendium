@@ -29,8 +29,12 @@ build と、呼び出した検査のユニットテスト・サイト検査・E2
 
 | ファイル | 見ているもの | 流すべきとき |
 |---|---|---|
-| `test/share.test.mjs` | 診断結果の共有 URL の往復・不正な URL・保存データ・ルート共有の `encode`/`apply`・X の投稿画面に渡す `text=` の書式 | `QUIZ` を変えた / 科目トップのルート画面を触った / 共有の文面を変えた |
+| `test/share.test.mjs` | 診断結果の共有 URL の往復・不正な URL・ルート共有の `encode`/`apply`・X の投稿画面に渡す `text=` の書式 | `QUIZ` を変えた / 科目トップのルート画面を触った / 共有の文面を変えた |
 | `test/search.test.mjs` | 索引の中身・正規化・あだ名で引けること・`aliases.json` の実在確認 | `BOOKS` を変えた / `aliases.json` を触った（先に `generate-search.mjs` を流す） |
+| `test/no-device-storage.test.mjs` | `assets/js/*.js` が localStorage・Cookie へ書き込まないこと（sessionStorage は対象外）と、廃止した保存機能の残骸が無いこと | `assets/js/` に手を入れた |
+| `test/chat.test.mjs` | ルート相談の受け答え: 診断と同じルートを出すか・全志望レベルでルートが出るか・本や大学や比較の引き当て・分からない入力で作り話をしないか・全ページが `chat.js` を読むか | `chat-engine.js`・相談データ・ルートの形を変えた |
+| `test/icons.test.mjs` | `/favicon.ico` があり、アイコンの URL に版（`ICON_VERSION`）が付き、手書き HTML・manifest とそろっていること | アイコンや `<head>` を触った |
+| `test/css-syntax.test.mjs` | 共通 CSS に本体の抜けたセレクタが無いこと（次の規則とつながって意図しない指定が掛かる） | `build/theme.css` や CSS を触った |
 | `test/pace.test.mjs` | 日程の計算（分野の等分・仕上げの後置・端数の切り上げ） | `pace.js` を触った |
 | `test/mobile-layout.test.mjs` | 科目トップが狭い画面で崩れる書き方に戻っていないか（タブバー・デスクトップナビが `button` と `a` を同じ規則で整えているか・`.tabbar` が列数を決め打ちしていないか・`a` と `img` の既定値を打ち消しているか・`.opt-fields` の子に `min-width:0` があるか） | 科目トップの CSS・タブバー・ナビの項目を触った |
 | `test/style-guide.test.mjs` | `docs/style-guide.md` 2 節の禁止語と `build/lib/words.mjs` が一致していること・機械で見ない語に条文の理由があること・`BANNED_ALLOW` が書名で代替できるものを持たないこと | スタイルガイドの語を増減した / `build/lib/words.mjs` を触った |

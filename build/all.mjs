@@ -56,6 +56,7 @@ const STEPS = [
   { name: '2 冊比較ページ',        script: 'generate-compare.mjs',         checkArgs: null },
   { name: '新刊・評価準備中の一覧', script: 'generate-new.mjs',             checkArgs: null },
   { name: '検索インデックス',      script: 'generate-search.mjs',   checkArgs: null },
+  { name: '相談チャットのデータ',  script: 'generate-chat-kb.mjs',  checkArgs: ['--check'] },
   { name: '科目トップの事前描画',  script: 'prerender-tops.mjs',    checkArgs: ['--check'] },
   { name: '収録冊数',              script: 'apply-count.mjs',       checkArgs: ['--check'] },
   { name: 'sitemap',               script: 'generate-sitemap.mjs',  checkArgs: null },

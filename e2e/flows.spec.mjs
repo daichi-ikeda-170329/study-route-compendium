@@ -498,6 +498,49 @@ test('どの幅でもページ全体が横スクロールしない', async ({ pa
   }
 });
 
+test('右下の「ルート相談」で、選択式でルートを出し、自由入力で本を引き、ページを移っても会話が続く', async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const fab = page.locator('.rc-fab');
+  await expect(fab).toBeVisible();
+  /* 画面の右下に収まり、はみ出さない */
+  const box = await fab.boundingBox();
+  const vp = page.viewportSize();
+  expect(box.x + box.width).toBeLessThanOrEqual(vp.width);
+  expect(box.y + box.height).toBeLessThanOrEqual(vp.height);
+
+  await fab.click();
+  const panel = page.locator('#rcPanel');
+  await expect(panel).toBeVisible();
+  for (const v of ['s:english', 'tier:march', 'trk:ri', 'lv:1', 'tm:mid']) {
+    await panel.locator(`.rc-c[data-v="${v}"]`).click();
+  }
+  await expect(panel.locator('.rc-route')).toBeVisible();
+  await expect(panel.locator('.rc-card__lead').last()).toContainText('最初の 1 冊');
+
+  await page.locator('#rcIn').fill('ネクステ');
+  await page.locator('#rcIn').press('Enter');
+  await expect(panel.locator('.rc-m--bot').last()).toContainText('Next Stage');
+
+  await panel.locator('[data-rc="summary"]').click();
+  const line = panel.locator('.rc-act--line').last();
+  await expect(line).toHaveAttribute('href', /^https:\/\/line\.me\/R\/share\?text=/);
+
+  /* 会話はタブの中（sessionStorage）だけに残り、localStorage には何も入らない */
+  expect(await page.evaluate(() => Object.keys(localStorage))).toEqual([]);
+  expect(await page.evaluate(() => !!sessionStorage.getItem('rt-chat:v1'))).toBe(true);
+
+  await page.goto('/english/', { waitUntil: 'domcontentloaded' });
+  await page.locator('.rc-fab, #rcPanel:not([hidden])').first().waitFor();
+  if (await page.locator('.rc-fab').isVisible()) await page.locator('.rc-fab').click();
+  await expect(page.locator('#rcPanel .rc-route')).toHaveCount(1);
+
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#rcPanel')).toBeHidden();
+  await expect(page.locator('.rc-fab')).toBeFocused();
+  expect(errors).toEqual([]);
+});
+
 test('パソコンの幅ではヘッダーと本文の幅がそろい、参考書ページの目次が右の列に固定で出る', async ({ page }) => {
   const vp = page.viewportSize();
   test.skip(vp.width < 1240, '2 列にするのは 1240px 以上');
