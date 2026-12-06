@@ -86,10 +86,25 @@
     '.rc__in{flex:1;min-width:0;min-height:44px;padding:0 12px;border:1px solid #c9d1e0;border-radius:10px;font:16px/1.4 inherit;color:#1d2433;background:#fff}',
     '.rc__send{min-width:64px;min-height:44px;border:0;border-radius:10px;background:#1C2E55;color:#fff;font:700 14px/1 inherit;cursor:pointer}',
     '.rc__send:disabled{opacity:.5;cursor:default}',
-    '.rc__busy{align-self:flex-start;font-size:12.5px;color:#5b6475;padding:2px 4px}',
+    '.rc__busy{align-self:flex-start;display:inline-flex;gap:5px;padding:12px 14px;border-radius:14px;border-bottom-left-radius:4px;background:#fff;border:1px solid #e3e6ee}',
+    '.rc__busy i{width:7px;height:7px;border-radius:50%;background:#9aa3b5;animation:rcDot 1s infinite ease-in-out}',
+    '.rc__busy i:nth-child(2){animation-delay:.15s}.rc__busy i:nth-child(3){animation-delay:.3s}',
+    '@keyframes rcDot{0%,80%,100%{opacity:.35;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}',
+    '.rc-route__h{font-size:11.5px;color:#5b6475;margin-left:6px;white-space:nowrap}',
+    '.rc__sugg{flex:none;margin:0;padding:4px 0;list-style:none;max-height:min(232px,34%);overflow-y:auto;border-top:1px solid #e3e6ee;background:#fff}',
+    '.rc__sugg[hidden]{display:none}',
+    '.rc-s{min-height:44px;display:flex;flex-direction:column;justify-content:center;padding:6px 14px;cursor:pointer;font-size:14px;line-height:1.35;color:#1d2433}',
+    '.rc-s small{font-size:11.5px;color:#5b6475}',
+    '.rc-s[aria-selected="true"],.rc-s:hover{background:#eef2fa}',
+    '.rc-spacer{height:0}',
+    '@media(max-width:639px){.rc-spacer{height:84px}}',
+    '@media(max-width:419px){.rc__title span{display:none}}',
+    '@media(max-width:359px){.rc__hbtn{padding:0 7px}}',
+    '@media(max-width:639px){.rc__choices{max-height:32%}}',
+    '.rc--typing .rc__choices{display:none}',
     '.rc__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}',
     '@media print{.rc,.rc-fab{display:none!important}}',
-    '@media(prefers-reduced-motion:reduce){.rc-fab{transition:none}}',
+    '@media(prefers-reduced-motion:reduce){.rc-fab{transition:none}.rc__busy i{animation:none}}',
   ].join('\n');
 
   var ICON = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>';
@@ -142,7 +157,8 @@
 
   /* ---------- 画面 ---------- */
 
-  var fab, panel, log, choicesEl, form, input, send, live, lastFocus = null, busy = false;
+  var fab, panel, log, choicesEl, form, input, send, live, sugg, lastFocus = null, busy = false;
+  var suggItems = [], suggIdx = -1, suggTimer = 0;
 
   function build() {
     var st = document.createElement('style');
@@ -166,14 +182,15 @@
     panel.setAttribute('role', 'dialog');
     panel.setAttribute('aria-labelledby', 'rcTitle');
     panel.innerHTML =
-      '<div class="rc__head"><div class="rc__title"><b id="rcTitle">ルート相談</b><span>サイトのデータだけで答えます（AI ではありません）</span></div>' +
+      '<div class="rc__head"><div class="rc__title"><b id="rcTitle">ルート相談</b><span>サイトのデータで回答（AI ではありません）</span></div>' +
       '<button type="button" class="rc__hbtn" data-rc="summary">まとめ</button>' +
       '<button type="button" class="rc__hbtn" data-rc="restart">最初から</button>' +
       '<button type="button" class="rc__hbtn" data-rc="close" aria-label="相談を閉じる"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>' +
       '<div class="rc__log" role="log" aria-live="polite" aria-relevant="additions" tabindex="0" aria-label="相談の会話"></div>' +
       '<div class="rc__choices" role="group" aria-label="選択肢"></div>' +
+      '<ul class="rc__sugg" id="rcSugg" role="listbox" aria-label="入力の候補" hidden></ul>' +
       '<form class="rc__form" autocomplete="off"><label class="rc__sr" for="rcIn">相談したいことを入力</label>' +
-      '<input class="rc__in" id="rcIn" type="text" enterkeyhint="send" maxlength="200" placeholder="例: ネクステとスクランブルどっち？">' +
+      '<input class="rc__in" id="rcIn" type="text" enterkeyhint="send" maxlength="200" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="rcSugg" placeholder="例: 明治の英語、偏差値50">' +
       '<button class="rc__send" type="submit">送信</button></form>' +
       '<div class="rc__sr" aria-live="assertive"></div>';
     log = panel.querySelector('.rc__log');
@@ -182,6 +199,7 @@
     input = panel.querySelector('.rc__in');
     send = panel.querySelector('.rc__send');
     live = panel.querySelector('.rc__sr[aria-live]');
+    sugg = panel.querySelector('.rc__sugg');
 
     panel.addEventListener('click', onPanelClick);
     form.addEventListener('submit', function (e) {
@@ -189,7 +207,17 @@
       var t = input.value.trim();
       if (!t || busy) return;
       input.value = '';
+      hideSugg();
       ask({ text: t }, t);
+    });
+    input.addEventListener('input', function () { clearTimeout(suggTimer); suggTimer = setTimeout(updateSugg, 90); });
+    input.addEventListener('keydown', onInputKey);
+    input.addEventListener('blur', function () { setTimeout(hideSugg, 150); });
+    /* 候補は押した瞬間にフォーカスを入力欄から奪わない（blur で消えないように） */
+    sugg.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    sugg.addEventListener('click', function (e) {
+      var li = e.target.closest('[data-i]');
+      if (li) chooseSugg(+li.getAttribute('data-i'));
     });
     /* Escape で閉じる。前のページから開いたまま来たときは、フォーカスがまだ本文側（body）にあるので
        文書全体で受ける。ほかのダイアログや入力欄にフォーカスがあるときは、そちらに任せる */
@@ -199,14 +227,32 @@
       if (panel.contains(a) || !a || a === document.body) { e.preventDefault(); close(); }
     });
 
+    /* スマホでは右下のボタンがページの最後の行に重ならないよう、ページの下に余白を足す */
+    var spacer = document.createElement('div');
+    spacer.className = 'rc-spacer';
+    spacer.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(spacer);
     document.body.appendChild(panel);
     document.body.appendChild(fab);
+    /* スマホのキーボードが開いたら、見えている高さにパネルを合わせる（入力欄が隠れないように） */
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', fitViewport);
+      window.visualViewport.addEventListener('scroll', fitViewport);
+    }
     placeAboveBars();
     /* 書籍ページの購入バーはスクロールしてから出るので、スクロールでも測り直す */
     var queued = false;
     var later = function () { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; placeAboveBars(); }); };
     window.addEventListener('resize', later);
     window.addEventListener('scroll', later, { passive: true });
+    /* 購入バーの出し入れはスクロールの後（IntersectionObserver の通知）に起きる。
+       スクロール時に測るだけだと、次にスクロールするまでボタンがバーに重なるので、バー自体の変化でも測り直す */
+    if ('MutationObserver' in window) {
+      var mo = new MutationObserver(later);
+      var bars = document.querySelectorAll('.tabbar,.buybar,[data-rc-avoid]');
+      for (var b = 0; b < bars.length; b++) mo.observe(bars[b], { attributes: true, attributeFilter: ['hidden', 'class', 'style'] });
+      mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    }
     setTimeout(placeAboveBars, 1200);
   }
 
@@ -224,6 +270,74 @@
   }
 
   function isMobile() { return window.matchMedia && window.matchMedia(MOBILE).matches; }
+
+  function fitViewport() {
+    if (!panel) return;
+    var vv = window.visualViewport;
+    if (!vv || panel.hidden || !isMobile()) { panel.style.height = ''; panel.style.top = ''; panel.style.bottom = ''; return; }
+    panel.style.top = vv.offsetTop + 'px';
+    panel.style.bottom = 'auto';
+    panel.style.height = vv.height + 'px';
+    log.scrollTop = log.scrollHeight;
+  }
+
+  /* ---------- 入力の候補（書名・大学名） ---------- */
+
+  function updateSugg() {
+    var v = input.value.trim();
+    if (!kb || !window.RTChatEngine || !window.RTChatEngine.suggest || v.length < 2 || v.length > 24 || busy) return hideSugg();
+    suggItems = window.RTChatEngine.suggest(kb, v, 5);
+    /* 入力と同じ 1 件だけなら出さない */
+    if (!suggItems.length || (suggItems.length === 1 && suggItems[0].label === v)) return hideSugg();
+    suggIdx = -1;
+    sugg.innerHTML = '';
+    suggItems.forEach(function (x, i) {
+      var li = document.createElement('li');
+      li.className = 'rc-s';
+      li.id = 'rcS' + i;
+      li.setAttribute('role', 'option');
+      li.setAttribute('aria-selected', 'false');
+      li.setAttribute('data-i', i);
+      li.textContent = x.label;
+      if (x.sub) { var sm = document.createElement('small'); sm.textContent = x.sub; li.appendChild(sm); }
+      sugg.appendChild(li);
+    });
+    sugg.hidden = false;
+    panel.classList.add('rc--typing');
+    input.setAttribute('aria-expanded', 'true');
+    input.removeAttribute('aria-activedescendant');
+  }
+  function hideSugg() {
+    if (!sugg) return;
+    sugg.hidden = true;
+    sugg.innerHTML = '';
+    panel.classList.remove('rc--typing');
+    suggItems = []; suggIdx = -1;
+    input.setAttribute('aria-expanded', 'false');
+    input.removeAttribute('aria-activedescendant');
+  }
+  function moveSugg(d) {
+    if (!suggItems.length) return;
+    suggIdx = (suggIdx + d + suggItems.length) % suggItems.length;
+    var items = sugg.querySelectorAll('.rc-s');
+    for (var i = 0; i < items.length; i++) items[i].setAttribute('aria-selected', i === suggIdx ? 'true' : 'false');
+    input.setAttribute('aria-activedescendant', 'rcS' + suggIdx);
+    items[suggIdx].scrollIntoView({ block: 'nearest' });
+  }
+  function chooseSugg(i) {
+    var x = suggItems[i];
+    if (!x || busy) return;
+    input.value = '';
+    hideSugg();
+    ask({ text: x.label }, x.label);
+  }
+  function onInputKey(e) {
+    if (sugg.hidden) return;
+    if (e.key === 'ArrowDown') { e.preventDefault(); moveSugg(1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); moveSugg(-1); }
+    else if (e.key === 'Enter' && suggIdx >= 0 && !e.isComposing) { e.preventDefault(); chooseSugg(suggIdx); }
+    else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); hideSugg(); }
+  }
 
   function onPanelClick(e) {
     var t = e.target.closest('[data-rc],[data-v],a');
@@ -303,11 +417,13 @@
     busy = on;
     send.disabled = on;
     var b = log.querySelector('.rc__busy');
-    if (on && !b) { b = document.createElement('div'); b.className = 'rc__busy'; b.textContent = '考えています…'; log.appendChild(b); log.scrollTop = log.scrollHeight; }
+    if (on && !b) { b = document.createElement('div'); b.className = 'rc__busy'; b.setAttribute('role', 'status'); b.innerHTML = '<i></i><i></i><i></i><span class="rc__sr">答えを用意しています</span>'; log.appendChild(b); log.scrollTop = log.scrollHeight; }
     if (!on && b) b.remove();
   }
 
   function ask(input, label) {
+    /* ボタンで答えたら、次の選択肢の先頭へフォーカスを移す（キーボードで続けられるように） */
+    var fromChoice = document.activeElement && choicesEl.contains(document.activeElement);
     if (label) push({ me: true, text: label });
     store.choices = [];
     renderChoices();
@@ -325,6 +441,7 @@
       store.choices = r.choices || [];
       renderChoices();
       save();
+      if (fromChoice) { var fc = choicesEl.querySelector('.rc-c'); (fc || input).focus({ preventScroll: true }); }
       /* 長い答えは頭から読めるように、答えの先頭までだけ送る */
       if (first) log.scrollTop = Math.max(0, first.offsetTop - log.offsetTop - 8);
       if (live) live.textContent = '';
@@ -359,7 +476,7 @@
     fab.setAttribute('aria-expanded', 'true');
     store.open = true;
     save();
-    if (isMobile()) { document.documentElement.style.overflow = 'hidden'; }
+    if (isMobile()) { document.documentElement.style.overflow = 'hidden'; fitViewport(); }
     renderLog();
     renderChoices();
     if (!store.log.length) ask(null, null);
@@ -372,6 +489,8 @@
     fab.hidden = false;
     fab.setAttribute('aria-expanded', 'false');
     document.documentElement.style.overflow = '';
+    hideSugg();
+    fitViewport();
     store.open = false;
     save();
     (lastFocus && document.contains(lastFocus) ? lastFocus : fab).focus();

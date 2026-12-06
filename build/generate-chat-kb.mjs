@@ -16,7 +16,8 @@
  *   unis      大学ごとの、科目別の志望レベルと URL（universities.json と build/data/university-slugs.json）
  *   articles  解説記事の題名と URL（build/content/articles.mjs）
  *   faq       ポータルの「よくある質問」（index.html の <details>）
- *   stages    段階の名前
+ *   stages    段階の名前（科目ごと。おすすめページに段階の見出しがあれば osusume に段階 ID を並べる）
+ *   sl        分野キー → 分野名（books の 12 番目は分野名で入っている）
  *
  * 本の説明文・強み・注意点と、大学ごとの出題の特徴は大きいので入れない。
  * チャットは要るときだけ assets/generated/subjects/<科目>.{books,unis}.json を読む。
@@ -108,8 +109,11 @@ const subjects = SUBJECTS.map((s, si) => {
   const routePages = fs.existsSync(path.join(ROOT, s.dir, 'routes'))
     ? fs.readdirSync(path.join(ROOT, s.dir, 'routes')).filter(n => fs.existsSync(path.join(ROOT, s.dir, 'routes', n, 'index.html')))
     : [];
+  /* 科目のおすすめページ（<科目>/osusume/）の段階ごとの見出し。チャットの「〇〇のおすすめ」から飛ばす */
+  const osu = path.join(ROOT, s.dir, 'osusume', 'index.html');
+  const osusume = fs.existsSync(osu) ? [...fs.readFileSync(osu, 'utf8').matchAll(/id="stage-([a-z]+)"/g)].map(m => m[1]) : [];
   return {
-    id: s.dir, ja: s.ja, en: s.en, color: s.color, count: d.books.length,
+    id: s.dir, ja: s.ja, en: s.en, color: s.color, count: d.books.length, osusume,
     stages: Object.fromEntries(Object.entries(d.stages).map(([k, v]) => [k, v.label])),
     tiers: tiers.filter(t => routes[t.id]),
     labels, routes, routePages,
@@ -144,7 +148,7 @@ for (const m of portal.matchAll(/<details[^>]*>\s*<summary[^>]*>([\s\S]*?)<\/sum
 }
 if (faq.length < 5) throw new Error(`ポータルのよくある質問を読み取れない（${faq.length} 件）。index.html の <details> の形が変わったら直す`);
 
-const kb = { v: 1, subjects, books, unis, articles, faq };
+const kb = { v: 1, subjects, books, unis, articles, faq, sl: SUB_LABELS };
 const json = JSON.stringify(kb);
 
 const cur = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
