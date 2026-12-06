@@ -29,6 +29,8 @@
 | `404.html` | 404 ページ | 手で編集 |
 | `assets/site.css` | 生成ページ共通のスタイル | 手で編集 |
 | `assets/js/share.js` | 3分診断の結果共有・保存と、ルート画面の共有。診断を持つ 5 科目の科目トップから読み込む | 手で編集 |
+| `assets/js/share-text.js` | X・LINE に送る本文（ルートの本の並び入り）を組み立てる。`share.js` と `build/lib/parts.mjs` の両方が使う | 手で編集 |
+| `assets/js/route-image.js` | ルートを PNG に描き、画像の確認画面（スマホは写真アプリへ保存）を開く | 手で編集 |
 | `assets/js/search.js` | 全ページ共通の参考書検索。ヘッダーの検索ボックスを動かす | 手で編集 |
 | `assets/js/book-index.js` | 検索が引く 1,390 冊の索引 | 生成 |
 | `assets/js/pace.js` | ルート画面の進めるペース（いつまでに何を終えるか） | 手で編集 |
@@ -118,20 +120,19 @@ npm run build -- --no-ogp  # OGP 画像を飛ばす（依存パッケージが�
 | 12 | 解説記事 | `build/generate-articles.mjs` |
 | 13 | 学習ガイドの静的ページ | `build/generate-guides-static.mjs` |
 | 14 | 法務・信頼性ページ | `build/generate-legal.mjs` |
-| 15 | 学習の記録ページ | `build/generate-progress.mjs` |
-| 16 | 科目の配信アセット | `build/generate-subject-assets.mjs` |
-| 17 | 書影の出所台帳 | `build/generate-cover-ledger.mjs` |
-| 18 | 検索の絞り込み索引 | `build/generate-search-facets.mjs` |
-| 19 | 詳細検索ページ | `build/generate-search-page.mjs` |
-| 20 | 2 冊比較ページ | `build/generate-compare.mjs` |
-| 21 | 新刊・評価準備中の一覧 | `build/generate-new.mjs` |
-| 22 | 検索インデックス | `build/generate-search.mjs` |
-| 23 | 科目トップの事前描画 | `build/prerender-tops.mjs` |
-| 24 | 収録冊数 | `build/apply-count.mjs` |
-| 25 | sitemap | `build/generate-sitemap.mjs` |
-| 26 | データ品質レポート | `build/report-data-quality.mjs` |
-| 27 | OGP 画像 | `build/gen-ogp.mjs` |
-| 28 | 公開用 dist/ | `build/build-public.mjs` |
+| 15 | 科目の配信アセット | `build/generate-subject-assets.mjs` |
+| 16 | 書影の出所台帳 | `build/generate-cover-ledger.mjs` |
+| 17 | 検索の絞り込み索引 | `build/generate-search-facets.mjs` |
+| 18 | 詳細検索ページ | `build/generate-search-page.mjs` |
+| 19 | 2 冊比較ページ | `build/generate-compare.mjs` |
+| 20 | 新刊・評価準備中の一覧 | `build/generate-new.mjs` |
+| 21 | 検索インデックス | `build/generate-search.mjs` |
+| 22 | 科目トップの事前描画 | `build/prerender-tops.mjs` |
+| 23 | 収録冊数 | `build/apply-count.mjs` |
+| 24 | sitemap | `build/generate-sitemap.mjs` |
+| 25 | データ品質レポート | `build/report-data-quality.mjs` |
+| 26 | OGP 画像 | `build/gen-ogp.mjs` |
+| 27 | 公開用 dist/ | `build/build-public.mjs` |
 
 **`generate-sitemap.mjs` は生成のあと**。lastmod を各ページの `<time datetime>` から拾うので、
 先に流すと 1 世代古い日付が入る。**`prerender-tops.mjs` は `generate-*` のあと**で、

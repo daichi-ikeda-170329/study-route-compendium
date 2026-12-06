@@ -562,13 +562,6 @@ ${bookCards(next.list, sub, stages, '', b => cardNote(book, b))}
             test/affiliate-disclosure.test.mjs にあり、タグで分断すると通らない） */ ''}<p class="buy__note">${aff ? `${affStores}へのリンクは広告リンクです（<a href="/ads/">広告について</a>）。` : ''}</p>
     </section>
 
-${/* 学習の記録は本の紹介を読み終えたあとに置く（2026-12〜。ページの主役は本の紹介なので、
-      以前の「基本情報の直後」から購入の後ろへ下げた）。目次の札から 1 回で飛べる */ ''}    <section class="block">
-      <h2 class="sec">この参考書の状態を記録する</h2>
-      <div data-rt-progress data-subject-id="${esc(sub.dir)}" data-book-id="${esc(book.id)}" data-book-name="${esc(bn)}"></div>
-      <noscript><p class="buy__note">JavaScript が必要です。</p></noscript>
-    </section>
-
     <div class="cta">
       <h2>${esc(bn)}は、あなたのルートの何冊目か</h2>
       <div class="cta__btns">
@@ -580,7 +573,8 @@ ${/* 学習の記録は本の紹介を読み終えたあとに置く（2026-12�
 </main>
 ${/* 共有の帯は <main> の外に置く（更新日は <main> の文字で決めるので、帯の文言を直しても全冊の日付が動かない） */ ''}
 <aside class="wrap wrap--read bk-share" aria-label="このページを共有">
-    ${shareBar({ url: `${ORIGIN}/${sub.dir}/books/${book.id}/`, head: 'この参考書を共有する', text: `【ルート大全】${bn}のレベルと使い方` })}
+    ${shareBar({ url: `${ORIGIN}/${sub.dir}/books/${book.id}/`, head: 'この参考書を共有する', text: `【ルート大全】${bn}のレベルと使い方`,
+      meta: prov ? `${fieldName}の${st.label}` : [`${fieldName}の${st.label}`, `難易度 ${book.diff}/10`, hensachiPlain(book) ? `到達目安 ${hensachiPlain(book)}` : ''].filter(Boolean).join('・') })}
 </aside>
 ${placeholder ? '' : `
 <div class="buybar" data-rt-placement="book_sticky" hidden>
@@ -594,8 +588,6 @@ ${footer(sub.dir, counts)}
 
 ${jsonLd(ld)}
 
-<script src="/assets/js/progress.js" defer></` + `script>
-<script src="/assets/js/progress-control.js" defer></` + `script>
 <script src="/assets/js/book-page.js" defer></` + `script>
 
 </body>

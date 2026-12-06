@@ -56,11 +56,15 @@
    *   （空行）
    *   ハッシュタグ  ← この後ろに X が " via @<X_HANDLE>" を足す
    */
-  /** LINE の「LINEで送る」（公式の共有 URL。https://developers.line.biz/ja/docs/line-social-plugins/install-guide/using-line-share-buttons/）。
-      ロゴは使わず文字のボタンにする */
+  /**
+   * LINE の「送信先を選択」画面（公式の URL スキーム。
+   * https://developers.line.biz/ja/docs/messaging-api/using-line-url-scheme/ ）。
+   * 2026-12-06 まで使っていた social-plugins.line.me/lineit/share は、スマホのブラウザで
+   * LINE へのログインを求められることがあった。line.me/R/share は LINE アプリが入っていれば
+   * そのままトークの送信先選びが開く。押したときは本文をクリップボードにも入れる（shareLine）。
+   */
   function lineURL(body, url) {
-    return "https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(String(url))
-      + "&text=" + encodeURIComponent(String(body));
+    return "https://line.me/R/share?text=" + encodeURIComponent(String(body) + "\n\n" + String(url));
   }
 
   function intentURL(body, url) {
@@ -364,8 +368,13 @@
   var STYLE = [
     ".rt-share{margin-top:22px;padding:18px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--surface-2)}",
     ".rt-share__head{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--muted);margin-bottom:12px}",
-    ".rt-share__btns{display:flex;flex-wrap:wrap;gap:10px}",
-    ".rt-share__btns .btn{flex:1 1 160px;justify-content:center;padding:12px 16px;font-size:13.5px}",
+    /* スマホでは 2 列。ボタンの文字は折り返さない（1 字だけ次の行に落ちると読みにくい） */
+    ".rt-share__btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}",
+    "@media(min-width:640px){.rt-share__btns{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}}",
+    "@media(max-width:339px){.rt-share__btns{grid-template-columns:minmax(0,1fr)}}",
+    ".rt-share__btns .btn{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:10px 8px;font-size:13.5px;white-space:nowrap;min-width:0}",
+    ".rt-share__btns .btn svg{flex:none}",
+    ".rt-share__msg:empty{display:none}",
     ".rt-share__note{margin-top:12px;font-size:11.5px;line-height:1.6;color:var(--muted-2)}",
     ".rt-share__box{margin-top:12px;width:100%;padding:10px;font-family:var(--mono);font-size:12px;border:1px solid var(--line-d);border-radius:var(--r-s);background:var(--surface)}",
     ".rt-notice{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:16px;padding:12px 14px;border:1px solid var(--line);border-left:3px solid var(--indigo);border-radius:var(--r-s);background:var(--indigo-soft);font-size:12.5px;line-height:1.6;color:var(--ink-2)}",
@@ -455,12 +464,8 @@
       tweet: "【ルート大全で診断】\n" + label + "のルートが出ました",
       save: true,
       image: true,
-      /* **何が共有され、何が共有されないかを明示する。**
-         診断のあとの追加質問（assets/js/refine.js）と学習の記録
-         （assets/js/progress.js）はこの端末の中だけに残る。
-         共有リンクに載るのは基礎診断の回答だけである。 */
-      note: "共有リンクに含まれるのは基礎診断の回答だけです。"
-        + "診断のあとに答えた追加の質問と、学習の記録は含まれません。"
+      /* 何が共有されるかを明示する。共有リンクに載るのは診断の回答だけ */
+      note: "LINE と X には、ルートの本の並びとリンクを送ります。リンクに含まれるのは診断の回答だけです。"
     });
   }
 
@@ -482,24 +487,27 @@
     var canNative = false;
     try { canNative = typeof global.navigator.share === "function"; } catch (e) { canNative = false; }
 
-    var btns = '<button type="button" class="btn btn-ghost" onclick="RTShare.copyLink(this)">'
-      + '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 9h10v10H9zM5 15H4V4h11v1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-      + 'リンクをコピー</button>';
-    btns += '<a class="btn btn-ghost" href="' + esc(xURL) + '" target="_blank" rel="noopener noreferrer" onclick="RTShare.trackShareX()">'
+    /* 並びは「よく使う順」。LINE と X は押した時点の画面からルートの中身を本文に入れる（shareLine / shareX）。
+       href は中身を読めなかったときの控え */
+    var btns = '<a class="btn btn-ghost" href="' + esc(lineURL(opts.tweet, opts.url)) + '" target="_blank" rel="noopener noreferrer" onclick="return RTShare.shareLine(this)">'
+      + '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 6-3.5 8.2-6 1.5-1.6 2.2-3.3 2.2-4.9C22.4 6.6 17.5 3 12 3Zm-5.6 10.6H4.5a.5.5 0 0 1-.5-.5V9.3a.5.5 0 0 1 1 0v3.3h1.4a.5.5 0 0 1 0 1Zm2-.5a.5.5 0 0 1-1 0V9.3a.5.5 0 0 1 1 0v3.8Zm4.6 0a.5.5 0 0 1-.9.3L10.2 11v2.1a.5.5 0 0 1-1 0V9.3a.5.5 0 0 1 .9-.3l1.9 2.6V9.3a.5.5 0 0 1 1 0v3.8Zm3.1-2.4a.5.5 0 0 1 0 1h-1.4v.9h1.4a.5.5 0 0 1 0 1h-1.9a.5.5 0 0 1-.5-.5V9.3c0-.3.2-.5.5-.5h1.9a.5.5 0 0 1 0 1h-1.4v.9h1.4Z"/></svg>'
+      + 'LINEで送る</a>';
+    btns += '<a class="btn btn-ghost" href="' + esc(xURL) + '" target="_blank" rel="noopener noreferrer" onclick="return RTShare.shareX(this)">'
       + '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-7 8 8.2 12h-6.4l-5-7.3L5.9 22H2.8l7.5-8.6L2.4 2h6.6l4.5 6.6L18.9 2Zm-1.1 18h1.7L7.3 3.8H5.5L17.8 20Z"/></svg>'
-      + 'Xで共有</a>';
-    btns += '<a class="btn btn-ghost" href="' + esc(lineURL(opts.tweet, opts.url)) + '" target="_blank" rel="noopener noreferrer">LINEで送る</a>';
-    if (canNative) {
-      btns += '<button type="button" class="btn btn-ghost" onclick="RTShare.shareNative(this)">'
-        + '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v13M8 7l4-4 4 4M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-        + '共有</button>';
-    }
-    /* ルート・診断結果の画像書き出し（assets/js/route-image.js。仕様書 4.3）。
-       スクリプトが読めていないページでは出さない */
+      + 'Xに投稿</a>';
+    /* ルート・診断結果の画像（assets/js/route-image.js）。スクリプトが読めていないページでは出さない */
     if (opts.image && global.RTRouteImage) {
       btns += '<button type="button" class="btn btn-ghost" onclick="RTRouteImage.save(this)">'
         + '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>'
         + '画像で保存</button>';
+    }
+    btns += '<button type="button" class="btn btn-ghost" onclick="RTShare.copyLink(this)">'
+      + '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 9h10v10H9zM5 15H4V4h11v1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+      + 'リンクをコピー</button>';
+    if (canNative) {
+      btns += '<button type="button" class="btn btn-ghost" onclick="RTShare.shareNative(this)">'
+        + '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v13M8 7l4-4 4 4M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        + 'ほかのアプリ</button>';
     }
     if (opts.save && storageOK()) {
       btns += '<button type="button" class="btn btn-ghost" onclick="RTShare.saveRoute(this)">'
@@ -510,7 +518,7 @@
     return '<div class="rt-share" data-rt-url="' + esc(opts.url) + '" data-rt-label="' + esc(opts.label) + '">'
       + '<div class="rt-share__head">' + opts.head + '</div>'
       + '<div class="rt-share__btns">' + btns + '</div>'
-      + '<div class="rt-share__msg"></div>'
+      + '<div class="rt-share__msg" role="status"></div>'
       + '<p class="rt-share__note">' + esc(opts.note) + '</p></div>';
   }
 
@@ -556,7 +564,7 @@
       tweet: "【ルート大全】\n" + label + "のルートで進めます",
       save: false,
       image: true,
-      note: "共有リンクに含まれるのは志望レベル・型・方針・現在地だけです。学部名・模試の偏差値・既習の参考書は含まれません。"
+      note: "LINE と X には、ルートの本の並びとリンクを送ります。リンクに含まれるのは志望レベル・型・方針・現在地だけで、学部名・模試の偏差値・既習の参考書は含まれません。"
     });
   }
 
@@ -646,13 +654,71 @@
     track("share_x", { subject_id: CFG.subject });
   }
 
+  /**
+   * 押した時点の画面から、LINE・X に載せる本文を作る（assets/js/share-text.js）。
+   * ルートの本の並びと、残りの冊数・目安時間などの数字を入れる。読めなければ null
+   */
+  function contentOf(btn) {
+    var t = targetOf(btn);
+    var T = global.RTShareText, RI = global.RTRouteImage;
+    if (!t || !T) return null;
+    var data = null;
+    try {
+      var box = RI && RI.findBox ? RI.findBox(btn) : null;
+      data = box ? RI.collect(box) : null;
+    } catch (e) { data = null; }
+    var items = data ? data.items.filter(function (x) { return !x.para; }).map(function (x) { return x.name; }) : [];
+    var meta = "";
+    if (data && data.stats && data.stats.length) {
+      /* 見出しは短く言い換える（X は 280 の枠に本の名前をできるだけ多く入れたい） */
+      var SHORT = { "残りの教材": "残り", "残り目安時間": "目安", "目安期間": "期間" };
+      meta = data.stats.slice(0, 3).map(function (s) {
+        return (SHORT[s.label] || s.label) + " " + s.value.replace(/\s+/g, "");
+      }).join("・");
+    } else if (items.length) {
+      meta = "メインの参考書 " + items.length + " 冊";
+    }
+    return T.compose({ head: "【ルート大全】" + t.label, items: items, meta: meta, url: t.url, via: xHandle() });
+  }
+
+  /** テキストをクリップボードへ。失敗しても先へ進む（LINE の画面は開く） */
+  function quietCopy(text) {
+    try {
+      if (global.navigator.clipboard && global.navigator.clipboard.writeText) {
+        global.navigator.clipboard.writeText(text).then(null, function () {});
+      }
+    } catch (e) { /* 使えない環境では何もしない */ }
+  }
+
+  /** LINE で送る。本文をコピーしてから LINE の送信先選びを開く（a の既定の動作で開く） */
+  function shareLine(a) {
+    var c = contentOf(a);
+    if (c && global.RTShareText) {
+      a.href = global.RTShareText.lineURL(c.line);
+      quietCopy(c.line);
+      var t = targetOf(a);
+      if (t) msg(t.box, "本文をコピーしました。LINE が開かないときは、トークに貼り付けて送れます");
+    }
+    return true;
+  }
+
+  /** X に投稿する。本文にルートの本の並びを入れる */
+  function shareX(a) {
+    var c = contentOf(a);
+    if (c && global.RTShareText) a.href = global.RTShareText.xURL(c.x, xHandle());
+    trackShareX();
+    return true;
+  }
+
   function shareNative(btn) {
     var t = targetOf(btn);
     if (!t) return;
+    var c = contentOf(btn);
     try {
       global.navigator.share({
         title: "ルート大全 — " + t.label,
-        text: t.label + "のルートが出ました",
+        /* 本文には URL を入れない（url と二重になる） */
+        text: c ? c.line.replace(/\n\n[^\n]*$/, "") : t.label + "のルートが出ました",
         url: t.url
       }).then(function () {
         track("share_native", { subject_id: CFG.subject });
@@ -916,6 +982,8 @@
     routeBlock: routeBlock,
     copyLink: copyLink,
     trackShareX: trackShareX,
+    shareX: shareX,
+    shareLine: shareLine,
     shareNative: shareNative,
     saveRoute: saveRoute,
     openSaved: openSaved,

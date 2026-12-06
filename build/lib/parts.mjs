@@ -6,12 +6,15 @@ import { fileURLToPath } from 'url';
 import { SUBJECTS, ORIGIN, X_HANDLE, esc } from './extract.mjs';
 import { affiliateEnabled, amazonEnabled } from './load-subject-data.mjs';
 import { ADSENSE, adsenseLoader } from './ads.mjs';
+import { createRequire } from 'module';
 
 /**
  * アフィリエイト ID が設定されているか。未設定のうちは広告表記を出さない
  * （未参加の状態で参加者の表記を出さないため）。ID を入れて再生成すれば戻る。
  */
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+/** 共有の本文（X・LINE）。科目トップと同じ関数を使う */
+const shareText = createRequire(import.meta.url)('../../assets/js/share-text.js');
 const AFF = affiliateEnabled(ROOT);
 /** Amazon アソシエイトの ID が入っているか。必須表記の出し分けに使う */
 const AFF_AZ = amazonEnabled(ROOT);
@@ -196,56 +199,60 @@ export function portalHeader() {
 }
 
 /**
- * ページをそのまま共有する帯。X への投稿とリンクのコピーだけを置く。
+ * ページをそのまま共有する帯。LINE・X・リンクのコピー（ルートのページは画像も）を置く。
  *
  * 生成ページは静的なので、共有するものは「今見ている URL」で決まりきっている。
- * 科目トップの共有（assets/js/share.js）が回答や設定を URL に載せるのとは別物なので、
- * ここでは共通スクリプトを読まず、この帯ぶんの短い処理をページに直接置く。
+ * 本文は assets/js/share-text.js の compose() で組む（科目トップの共有と同じ関数）。
+ * **受け取った側がリンクを開かなくても中身が分かるように**、ルートのページは本の並びを、
+ * 書籍ページは役割と難易度を本文に入れる。
  *
- * 押した人がそのまま投稿できる状態にしたいので、本文・共有 URL・ハッシュタグは
- * すべて text= に入れて改行の位置まで固定する。intent の url= は本文の末尾に
- * 半角スペースで連結されるため、ハッシュタグとリンクが同じ行に並んでしまう。
- * 宛先も twitter.com/intent/tweet ではなく現行の x.com/intent/post を直接叩く。
- * 転送を 1 回挟むと、スマホで X アプリが開くときに text= が落ちることがある。
- * ここは assets/js/share.js の intentURL() と同じ組み立てにしてある。
+ * - X: x.com/intent/post に本文・URL・ハッシュタグをすべて text= で渡す（改行位置を固定するため）
+ * - LINE: 公式の URL スキーム line.me/R/share?text=（ログイン画面を挟まない）。押したときに本文もコピーする
  *
- * @param {object} o url: 共有する URL / text: X に載せる本文（URL とタグは足さない） / head: 帯の見出し
+ * @param {object} o url: 共有する URL / text: 1 行目 / head: 帯の見出し /
+ *                   items: 本文に並べる本の名前（任意） / meta: 本の後ろの 1 行（任意） / image: 画像の保存を出すか
  */
 export function shareBar(o) {
-  const text = `${o.text}\n\n${o.url}\n\n#ルート大全 #大学受験`;
-  const x = `https://x.com/intent/post?text=${encodeURIComponent(text)}&via=${X_HANDLE}`;
-  // LINE の公式の共有 URL（assets/js/share.js の lineURL() と同じ組み立て）
-  const line = `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(o.url)}&text=${encodeURIComponent(o.text)}`;
+  const c = shareText.compose({ head: o.text, items: o.items || [], meta: o.meta || '', url: o.url, via: X_HANDLE });
+  const x = shareText.xURL(c.x, X_HANDLE);
+  const line = shareText.lineURL(c.line);
   return `<div class="sharebar">
     <span class="sharebar__t">${esc(o.head)}</span>
+    <div class="sharebar__btns">
+    <a class="sharebar__b" href="${esc(line)}" target="_blank" rel="noopener noreferrer" data-rt-line="${esc(c.line)}">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 6-3.5 8.2-6 1.5-1.6 2.2-3.3 2.2-4.9C22.4 6.6 17.5 3 12 3Z"/></svg>
+      LINEで送る</a>
     <a class="sharebar__b" href="${esc(x)}" target="_blank" rel="noopener noreferrer">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-7 8 8.2 12h-6.4l-5-7.3L5.9 22H2.8l7.5-8.6L2.4 2h6.6l4.5 6.6L18.9 2Zm-1.1 18h1.7L7.3 3.8H5.5L17.8 20Z"/></svg>
-      Xで共有</a>
-    <a class="sharebar__b" href="${esc(line)}" target="_blank" rel="noopener noreferrer">LINEで送る</a>
-    <button class="sharebar__b" type="button" data-rt-copy="${esc(o.url)}">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 9h10v10H9zM5 15H4V4h11v1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      リンクをコピー</button>${o.image ? `
+      Xに投稿</a>${o.image ? `
     <button class="sharebar__b" type="button" onclick="window.RTRouteImage &amp;&amp; RTRouteImage.save(this)">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       画像で保存</button>` : ''}
+    <button class="sharebar__b" type="button" data-rt-copy="${esc(o.url)}">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 9h10v10H9zM5 15H4V4h11v1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      リンクをコピー</button>
+    </div>
     <span class="sharebar__msg" role="status"></span>
   </div>
   <script>
   document.addEventListener("click", function (e) {
-    var b = e.target.closest ? e.target.closest("[data-rt-copy]") : null;
+    var b = e.target.closest ? e.target.closest("[data-rt-copy],[data-rt-line]") : null;
     if (!b) return;
-    var msg = b.parentNode.querySelector(".sharebar__msg");
+    var bar = b.closest(".sharebar");
+    var msg = bar && bar.querySelector(".sharebar__msg");
     var show = function (t) {
       if (!msg) return;
       msg.textContent = t;
-      setTimeout(function () { msg.textContent = ""; }, 2000);
+      setTimeout(function () { msg.textContent = ""; }, 4000);
     };
+    var line = b.getAttribute("data-rt-line");
+    var text = line || b.getAttribute("data-rt-copy");
     try {
-      navigator.clipboard.writeText(b.dataset.rtCopy).then(
-        function () { show("コピーしました"); },
-        function () { show("コピーできませんでした"); }
+      navigator.clipboard.writeText(text).then(
+        function () { show(line ? "本文をコピーしました。LINE が開かないときは、トークに貼り付けて送れます" : "コピーしました"); },
+        function () { if (!line) show("コピーできませんでした"); }
       );
-    } catch (err) { show("コピーできませんでした"); }
+    } catch (err) { if (!line) show("コピーできませんでした"); }
   });
   </` + `script>`;
 }
@@ -277,7 +284,7 @@ export const LEGAL_PAGES = [
 /**
  * フッターのサイト内リンク。**生成ページ（footer()）と手書き HTML（build/apply-footer.mjs）の
  * 両方がここから組む。** 2026-09-10 まで手書きのポータル・科目トップ・404 には「詳細検索」
- * 「学習の記録」が無く、/progress/ にはトップから辿れなかった（仕様書 2.4）。
+ * が無かった（仕様書 2.4）。学習の記録（/progress/）は 2026-12-06 に廃止した。
  *
  *   site  … サイトの機能・導線（どのページからも出す）
  *   legal … 信頼性ページ（LEGAL_PAGES と同じ並び）
@@ -286,7 +293,6 @@ export const FOOTER_LINKS = {
   site: [
     { href: '/univ/', label: '志望校から探す' },
     { href: '/search/', label: '詳細検索' },
-    { href: '/progress/', label: '学習の記録' },
     { href: '/new/', label: '新刊・評価準備中' },
     { href: '/#faq', label: 'よくある質問' },
     { href: `https://x.com/${X_HANDLE}`, label: `X @${X_HANDLE}`, external: true },

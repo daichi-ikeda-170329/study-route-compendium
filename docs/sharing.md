@@ -14,29 +14,65 @@
 
 診断とルートの処理は `assets/js/share.js` の 1 ファイルにまとまっていて、診断を持つ 5 科目の科目トップから `<script src>` で読み込む。診断側は科目ごとの分岐を持たず、その科目の `QUIZ` 配列を入力に動く。
 
-### X の投稿画面に渡すもの
+### 共有ボタンの並び（2026-12-06〜）
 
-「Xで共有」は `https://x.com/intent/post` を開く。押した人が投稿ボタンを押すだけで済むように、**本文・共有 URL・ハッシュタグをすべて `text=` に入れて改行の位置まで固定する**。
+ルート画面・診断結果・生成ページで、ボタンは **LINEで送る → Xに投稿 → 画像で保存 → リンクをコピー**（科目トップには「ほかのアプリ」「この結果を保存」が続く）の順に並ぶ。スマホでは 2 列で、ボタンの文字は折り返さない。
+
+### 本文に中身を入れる（`assets/js/share-text.js`）
+
+以前は X も LINE も「見出し 1 行 + リンク」だけを送っていて、受け取った側はリンクを開くまで中身が分からなかった。**本文だけでルートの並びが読めるように、本の名前を番号付きで入れる。** 組み立ては `assets/js/share-text.js` の `compose({ head, items, meta, url, via })` 1 か所で、ブラウザ（`share.js`）と生成（`build/lib/parts.mjs` の `shareBar()`）の両方から使う。
 
 ```
-【ルート大全】
-英語：MARCH・関関同立 / 国公立二次型 / 王道網羅型のルートで進めます
+【ルート大全】英語：地方国公立 / 国公立二次型 / 王道網羅型
+①システム英単語
+②Next Stage 英文法・語法問題
+③入門英文解釈の技術70
+…ほか 5 冊
+残り8冊・目安380時間・期間4か月〜
 
-https://route-taizen.com/english/?rv=1&r=t.march.bun.omni.0
+https://route-taizen.com/english/?rv=1&r=t.chikoku.kokuritsu.omni.0
 
 #ルート大全 #大学受験
 ```
 
+- **X**: 重み付き 280 字（日本語などは 1 字 2、英数字は 1、URL は長さによらず 23）から、X が末尾に足す ` via @route_taizen` の分を先に引く。収まらなければ後ろの本から「…ほか N 冊」に畳み（3 冊は残す）、それでも収まらなければ書名を詰め、最後に見出しを詰める
+- **LINE**: 本は 20 冊まで全部入れ、最後に URL を置く。ハッシュタグは付けない
+
+### X の投稿画面に渡すもの
+
+「Xに投稿」は `https://x.com/intent/post` を開く。押した人が投稿ボタンを押すだけで済むように、**本文・共有 URL・ハッシュタグをすべて `text=` に入れて改行の位置まで固定する**。
+
 intent の `url=` は使わない。`url=` を渡すと本文の末尾に半角スペースで連結されるため、ハッシュタグとリンクが同じ行に並ぶ。宛先も `twitter.com/intent/tweet` ではなく `x.com/intent/post` を直接指す（前者は 301 で後者に転送されるだけで、スマホで X アプリが開くときに転送を挟むと `text=` が落ちることがある）。
 
-組み立ては 2 か所にある。**片方だけ変えないこと**（`test/share.test.mjs` が両方の書式を突き合わせている）。
+### LINE で送る
+
+`https://line.me/R/share?text=<本文と URL>` を開く。LINE 公式の URL スキームで、LINE アプリの「送信先を選択」画面が直接開く（[LINE Developers: LINE URL スキームを使う](https://developers.line.biz/ja/docs/messaging-api/using-line-url-scheme/)）。以前使っていた `social-plugins.line.me/lineit/share` は、スマホのブラウザで LINE へのログインを求められることがあったのでやめた。
+
+押したときに本文をクリップボードにも写す。LINE が入っていない端末や PC でも、トークに貼り付ければ同じ本文を送れる。
+
+### 画像で保存（`assets/js/route-image.js`）
+
+ルートを縦長の PNG（幅 1080、高さは冊数に合わせて 1350〜2600）に描き、**ファイルとして落とすのではなく、画像の確認画面を開く。**
+
+| 端末 | 確認画面のボタン | 保存先 |
+|---|---|---|
+| iPhone・iPad | 「画像を保存する」→ 共有シートの「画像を保存」（画像の長押し →「"写真"に保存」でも可） | 写真アプリ |
+| Android | 「画像を保存する」（ダウンロード）／「LINE・X などに画像を送る」（共有シート） | フォトの「Download」 |
+| PC | 「画像をダウンロード」 | ダウンロードフォルダ |
+
+以前の `<a download>` だけだと、iPhone では「ファイル」アプリに入り、アルバムから見つけられなかった。iOS の共有シートにファイル（`navigator.share({ files })`）を渡すと「画像を保存」が出て写真アプリに入る。
+
+### 組み立ての場所
+
+**片方だけ変えないこと**（`test/share.test.mjs` が両方の書式を突き合わせている）。
 
 | 場所 | 対象 |
 |---|---|
-| `assets/js/share.js` の `intentURL()` | 診断結果・科目トップのルート画面 |
-| `build/lib/parts.mjs` の `shareBar()` | 志望校別ルートの生成ページ |
+| `assets/js/share-text.js` | X・LINE の本文（両方から使う） |
+| `assets/js/share.js` の `intentURL()`・`lineURL()`・`contentOf()` | 診断結果・科目トップのルート画面 |
+| `build/lib/parts.mjs` の `shareBar()` | 志望校別ルート・参考書の生成ページ |
 
-`shareBar()` を変えたら `node build/generate-routes.mjs` で 42 ページを作り直す。
+`shareBar()` を変えたら `npm run build` で生成ページを作り直す。
 
 ### 診断結果の共有 URL のスキーマ
 

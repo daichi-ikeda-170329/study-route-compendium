@@ -376,6 +376,32 @@ test('2 冊比較: 無効な指定なら空の状態になり、選ぶと表に�
 
 /* ---------- ルート・診断結果の画像書き出し（仕様書 4.3） ---------- */
 
+/**
+ * 「画像で保存」を押すと、画像の確認画面（.ri-sheet）が開く（2026-12-06〜）。
+ * スマホでは写真アプリへ保存する案内を出し、PC ではそこから PNG をダウンロードする。
+ * Playwright の既定 UA は PC なので「画像をダウンロード」を押す。
+ */
+async function saveImage(page, button) {
+  await button.click();
+  const sheet = page.locator('.ri-sheet');
+  await expect(sheet).toBeVisible();
+  await expect(sheet.locator('.ri-sheet__img')).toHaveAttribute('src', /^data:image\/png/);
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    sheet.locator('.ri-sheet__btn--p').click(),
+  ]);
+  await sheet.locator('[data-ri-close]').click();
+  await expect(sheet).toHaveCount(0);
+  return download;
+}
+
+/** 画像は幅 1080。高さは本の冊数に合わせて 1350〜2600 で伸びる */
+function expectRouteImage(size) {
+  expect(size.w).toBe(1080);
+  expect(size.h).toBeGreaterThanOrEqual(1350);
+  expect(size.h).toBeLessThanOrEqual(2600);
+}
+
 /** ダウンロードした PNG の幅と高さ（IHDR を読む） */
 async function pngSize(download) {
   const fs = await import('node:fs');
@@ -384,15 +410,12 @@ async function pngSize(download) {
   return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) };
 }
 
-test('静的ルートページの「画像で保存」で 1080×1350 の PNG が保存される', async ({ page }) => {
+test('静的ルートページの「画像で保存」で確認画面が開き、幅 1080 の PNG を保存できる', async ({ page }) => {
   const errors = collectErrors(page);
   await page.goto('/english/routes/sokei/', { waitUntil: 'domcontentloaded' });
-  const [download] = await Promise.all([
-    page.waitForEvent('download'),
-    page.locator('.sharebar button', { hasText: '画像で保存' }).click(),
-  ]);
+  const download = await saveImage(page, page.locator('.sharebar button', { hasText: '画像で保存' }));
   expect(download.suggestedFilename()).toBe('route-taizen-english-sokei.png');
-  expect(await pngSize(download)).toEqual({ w: 1080, h: 1350 });
+  expectRouteImage(await pngSize(download));
   expect(errors).toEqual([]);
 });
 
@@ -402,13 +425,10 @@ test('科目トップのルート画面でも「画像で保存」で PNG が保
   await waitForApp(page);
   await page.locator('#routePicker .rpick').first().click();
   await expect(page.locator('#routeOutput .climb')).toBeVisible();
-  const [download] = await Promise.all([
-    page.waitForEvent('download'),
-    // ルート画面の共有ブロックは #routeOutput の外（同じ画面の中）に描かれる
-    page.locator('#view-route .rt-share button', { hasText: '画像で保存' }).click(),
-  ]);
+  // ルート画面の共有ブロックは #routeOutput の外（同じ画面の中）に描かれる
+  const download = await saveImage(page, page.locator('#view-route .rt-share button', { hasText: '画像で保存' }));
   expect(download.suggestedFilename()).toMatch(/^route-taizen-math-[a-z]+\.png$/);
-  expect(await pngSize(download)).toEqual({ w: 1080, h: 1350 });
+  expectRouteImage(await pngSize(download));
   expect(errors).toEqual([]);
 });
 
@@ -417,11 +437,8 @@ test('診断結果の「画像で保存」でも PNG が保存される', async 
   await waitForApp(page);
   await finishQuiz(page);
   await expect(page.locator('#quizShell .result-hero')).toBeVisible();
-  const [download] = await Promise.all([
-    page.waitForEvent('download'),
-    page.locator('#quizShell .rt-share button', { hasText: '画像で保存' }).click(),
-  ]);
-  expect(await pngSize(download)).toEqual({ w: 1080, h: 1350 });
+  const download = await saveImage(page, page.locator('#quizShell .rt-share button', { hasText: '画像で保存' }));
+  expectRouteImage(await pngSize(download));
 });
 
 /* ============================================================
@@ -442,7 +459,7 @@ test('診断結果の「画像で保存」でも PNG が保存される', async 
  */
 test('どの幅でもページ全体が横スクロールしない', async ({ page }) => {
   for (const url of ['/', '/math/', '/math/books/', '/science/books/', '/english/books/',
-    '/math/books/ao/', '/math/routes/top/', '/univ/todai/', '/guides/', '/search/', '/progress/']) {
+    '/math/books/ao/', '/math/routes/top/', '/univ/todai/', '/guides/', '/search/']) {
     await page.goto(url, { waitUntil: 'domcontentloaded' });
     await waitForApp(page);
     const r = await page.evaluate(() => ({

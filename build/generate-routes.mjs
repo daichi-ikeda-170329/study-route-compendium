@@ -368,7 +368,12 @@ ${groups.map(g => g.keys.length > 1
       url,
       image: true,
       head: 'このルートを共有する',
-      text: `【ルート大全】${tier.name}の${sub.ja}参考書ルート（${used.size}冊）`,
+      text: `【ルート大全】${tier.name}の${sub.ja}参考書ルート（王道網羅型）`,
+      items: (firstGroup.seq.omni || []).map(s => bookById.get(s.id)).filter(Boolean).map(b => displayName(b, sub.dir)),
+      meta: (() => {
+        const t = routeTotal(d, tier.id, firstGroup.keys[0], 'omni');
+        return t ? `並行の本を含め ${t.books} 冊・想定 ${t.hours} 時間（1 周の目安）` : '';
+      })(),
     })}
   </div>
 

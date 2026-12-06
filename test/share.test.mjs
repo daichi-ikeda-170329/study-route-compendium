@@ -510,7 +510,7 @@ test('科目トップの共有は x.com/intent/post に本文・URL・タグを�
 test('生成ページの共有帯も同じ組み立てになっている', () => {
   const url = 'https://route-taizen.com/japanese/routes/top/';
   const html = shareBar({ url, head: 'SHARE — このルートを共有する', text: '【ルート大全】東大・京大の国語参考書ルート（38冊）' });
-  const { base, params } = parseIntent(html.match(/href="(https:\/\/[^"]+)"/)[1]);
+  const { base, params } = parseIntent(html.match(/href="(https:\/\/x\.com\/[^"]+)"/)[1]);
 
   assert.equal(base, 'https://x.com/intent/post');
   assert.equal(params.get('via'), X_HANDLE);
@@ -529,12 +529,67 @@ test('共有される URL は診断・ルートの状態をそのまま含む', 
   assert.equal(new URL(params.get('text').split('\n').find(l => l.startsWith('http'))).search, '?v=1&a=2.1.0.1.1');
 });
 
-test('LINE で送る: 公式の共有 URL に、ページの URL と本文をそれぞれ符号化して渡す（科目トップと生成ページで同じ形）', () => {
+test('LINE で送る: 公式の URL スキーム（line.me/R/share）に本文と URL を 1 つの text で渡す（科目トップと生成ページで同じ形）', () => {
+  /* social-plugins.line.me/lineit/share はスマホのブラウザで LINE のログインを求めることがあった。
+     line.me/R/share?text= は LINE アプリの「送信先を選択」画面を直接開く（2026-12-06〜） */
   const url = 'https://route-taizen.com/english/routes/march/';
   const body = '【ルート大全】MARCH・関関同立の英語参考書ルート（16冊）';
-  const want = 'https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(body);
+  const want = 'https://line.me/R/share?text=' + encodeURIComponent(body + '\n\n' + url);
   assert.equal(RTShare.__test.lineURL(body, url), want);
   const html = shareBar({ url, head: 'このルートを共有する', text: body });
   assert.ok(html.includes(want.replace(/&/g, '&amp;')), '生成ページの共有バーに LINE の URL が無い');
-  assert.match(html, />LINEで送る<\/a>/);
+  assert.ok(!html.includes('social-plugins.line.me'), 'ログインを求める旧 URL が残っている');
+  assert.match(html, /LINEで送る<\/a>/);
+  assert.match(html, /data-rt-line="/, 'LINE が開かないときに貼り付けられるよう、本文をコピーする');
+});
+
+/* ---------- 共有の本文（assets/js/share-text.js） ---------- */
+
+import { createRequire } from 'node:module';
+const ShareText = createRequire(import.meta.url)('../assets/js/share-text.js');
+const BOOKS = ['システム英単語', 'Next Stage 英文法・語法問題', '入門英文解釈の技術70', '基礎英文解釈の技術100',
+  'やっておきたい英語長文300', '英作文ハイパートレーニング 和文英訳編', '国公立標準問題集 CanPass 英語', '志望校の大学別過去問題集'];
+
+test('X の本文: ルートの本を番号付きで入れ、重み付き 280 字（via の分を除く）に収める', () => {
+  const url = 'https://route-taizen.com/english/?rv=1&r=t.chikoku.kokuritsu.omni.0';
+  const { x } = ShareText.compose({ head: '【ルート大全】英語：地方国公立 / 国公立二次型', items: BOOKS, meta: '残り8冊・目安380時間・期間4か月〜', url, via: X_HANDLE });
+  assert.ok(ShareText.xWeight(x) <= ShareText.X_LIMIT - (' via @' + X_HANDLE).length, `重み ${ShareText.xWeight(x)}`);
+  assert.ok(x.startsWith('【ルート大全】英語：地方国公立'));
+  assert.ok(x.includes('①システム英単語'), '本の並びが本文に無い');
+  assert.ok(x.includes(url));
+  assert.ok(x.endsWith('#ルート大全 #大学受験'));
+  /* 入りきらなければ「…ほか N 冊」に畳む。少なくとも 3 冊は入る */
+  const shown = x.split('\n').filter(l => /^[①-⑳]/.test(l)).length;
+  assert.ok(shown >= 3, `入った冊数 ${shown}`);
+  if (shown < BOOKS.length) assert.ok(x.includes(`…ほか ${BOOKS.length - shown} 冊`));
+});
+
+test('X の本文: 本が多く書名が長くても 280 字を超えない', () => {
+  const many = Array.from({ length: 30 }, (_, i) => `とても長い書名の参考書シリーズ 第${i + 1}巻 改訂新版`);
+  const { x } = ShareText.compose({ head: '【ルート大全】'.repeat(3) + '東大・京大・一橋・科学大の英語参考書ルート', items: many, meta: '残り30冊・目安1200時間・期間18か月〜', url: 'https://route-taizen.com/english/', via: X_HANDLE });
+  assert.ok(ShareText.xWeight(x) <= ShareText.X_LIMIT - (' via @' + X_HANDLE).length);
+  assert.ok(x.includes('https://route-taizen.com/english/'));
+});
+
+test('X の重み: 日本語は 2、英数字は 1、URL は 23', () => {
+  assert.equal(ShareText.xWeight('あいう'), 6);
+  assert.equal(ShareText.xWeight('abc'), 3);
+  assert.equal(ShareText.xWeight('https://route-taizen.com/english/routes/march/?a=1'), 23);
+});
+
+test('LINE の本文: 本を全部（20 冊まで）入れ、最後に URL を置く', () => {
+  const url = 'https://route-taizen.com/english/routes/chikoku/';
+  const { line } = ShareText.compose({ head: '【ルート大全】地方国公立の英語参考書ルート', items: BOOKS, meta: '全8冊', url });
+  BOOKS.forEach(b => assert.ok(line.includes(b), `${b} が LINE の本文に無い`));
+  assert.ok(line.endsWith('\n\n' + url));
+  assert.equal(ShareText.lineURL(line), 'https://line.me/R/share?text=' + encodeURIComponent(line));
+});
+
+test('生成ページの共有バー: 本の並びを渡すと X と LINE の本文に入る', () => {
+  const url = 'https://route-taizen.com/english/routes/chikoku/';
+  const html = shareBar({ url, head: 'このルートを共有する', text: '【ルート大全】地方国公立の英語参考書ルート', items: BOOKS.slice(0, 3), meta: '全3冊' });
+  const { params } = parseIntent(html.match(/href="(https:\/\/x\.com\/[^"]+)"/)[1]);
+  assert.ok(params.get('text').includes('①システム英単語\n②Next Stage 英文法・語法問題'));
+  const line = decodeURIComponent(html.match(/href="https:\/\/line\.me\/R\/share\?text=([^"]+)"/)[1].replace(/&amp;/g, '&'));
+  assert.ok(line.includes('③入門英文解釈の技術70'));
 });
