@@ -176,7 +176,9 @@
     function showCur(i) {
       var el = document.getElementById('cmpCur' + i);
       el.textContent = chosen[i] ? '選んだ本: ' + chosen[i].label : '';
-      document.getElementById('cmpGo').disabled = !(chosen[0] && chosen[1]);
+      var same = chosen[0] && chosen[1] && chosen[0].key === chosen[1].key;
+      if (same && i === 1) el.textContent += '（1 冊目と同じ本です。別の本を選んでください）';
+      document.getElementById('cmpGo').disabled = !(chosen[0] && chosen[1]) || same;
     }
     showCur(0); showCur(1);
 
@@ -187,12 +189,26 @@
         var input = document.getElementById('cmpQ' + i);
         var hits = document.getElementById('cmpHits' + i);
         input.addEventListener('input', function () {
-          var q = input.value.trim().toLowerCase();
+          /* ヘッダー検索と同じ正規化・並び（カタカナ・ひらがな、全角・半角、あだ名「ネクステ」を吸収） */
+          var S = window.RTSearch || {};
+          var nz = S.normalize || function (x) { return String(x).toLowerCase().replace(/\s+/g, ''); };
+          var q = nz(input.value.trim());
           hits.innerHTML = '';
           if (!q) return;
-          var found = books.filter(function (r) {
-            return String(r[2]).toLowerCase().indexOf(q) >= 0 || String(r[5] || '').toLowerCase().indexOf(q) >= 0;
-          }).slice(0, 8);
+          var ranked = [[], [], [], []];
+          books.forEach(function (r) {
+            var name = nz(r[2]);
+            if ((name + ' ' + nz(r[3]) + ' ' + (r[5] || '')).indexOf(q) < 0) return;
+            ranked[S._rankOf ? S._rankOf(name, r[5] || '', q) : (name.indexOf(q) >= 0 ? 1 : 3)].push(r);
+          });
+          var found = ranked[0].concat(ranked[1], ranked[2], ranked[3]).slice(0, 8);
+          if (!found.length) {
+            var none = document.createElement('p');
+            none.className = 'cmp-slot__none';
+            none.textContent = '「' + input.value.trim() + '」に当てはまる本が見つかりません。書名の一部で探してください。';
+            hits.appendChild(none);
+            return;
+          }
           found.forEach(function (r) {
             var sub = subs[r[0]] || [];
             var btn = document.createElement('button');
@@ -229,7 +245,12 @@
 
   Promise.all([resolve(ka), resolve(kb)]).then(function (r) {
     var xa = r[0], xb = r[1];
-    if (xa && xa.book && xb && xb.book) { renderTable(xa, xb); return; }
+    var same = ka && kb && ka.dir === kb.dir && ka.id === kb.id;
+    if (xa && xa.book && xb && xb.book && !same) { renderTable(xa, xb); return; }
+    if (same && xa && xa.book) {
+      renderPicker([{ key: ka.dir + ':' + ka.id, label: bookName(xa.book) }, null], '同じ本が 2 冊とも指定されています。比べるもう 1 冊を選んでください。');
+      return;
+    }
     var init = [xa && xa.book ? { key: ka.dir + ':' + ka.id, label: bookName(xa.book) } : null,
       xb && xb.book ? { key: kb.dir + ':' + kb.id, label: bookName(xb.book) } : null];
     var msg = (rawA || rawB) ? '指定された本が見つかりませんでした。比べる 2 冊を選んでください。' : '';

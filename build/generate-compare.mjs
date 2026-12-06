@@ -113,6 +113,7 @@ table.cmpx td+td{border-left:1px solid var(--line-2)}
 .cmp-slot__hits{display:flex;flex-direction:column;gap:2px;margin-top:8px}
 .cmp-slot__hits button{min-height:44px;text-align:left;padding:8px 10px;border:1px solid var(--line-2);background:var(--surface-2);font:inherit;font-size:13px;cursor:pointer;color:inherit}
 .cmp-slot__hits button:hover{border-color:var(--line-d)}
+.cmp-slot__none{font-size:13px;color:var(--muted);margin:4px 0 0}
 .cmp-go{margin-top:16px;min-height:44px;padding:10px 18px;border:1px solid var(--ink);background:var(--ink);color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .cmp-go[disabled]{opacity:.4;cursor:not-allowed}
 .cmp-msg{margin-top:14px;font-size:13px;color:var(--accent-deep)}
