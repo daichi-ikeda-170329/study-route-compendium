@@ -278,6 +278,34 @@ test('全科目で、いまの画面のナビに aria-current が付く', async 
   }
 });
 
+test('書籍モーダルは中身が長いと枠の中でスクロールでき、画面からはみ出さない（7 科目）', async ({ page }) => {
+  /* 2026-12-06 に共通のデザインの書き損じで .modal に overflow:hidden が掛かり、
+     1,618 冊すべての詳細がスクロールできなくなっていた（test/css-syntax.test.mjs も参照） */
+  for (const sub of ['english', 'japanese', 'math', 'science', 'social', 'joho', 'shoron']) {
+    await page.goto(`/${sub}/#catalog`, { waitUntil: 'domcontentloaded' });
+    await waitForApp(page);
+    await page.locator('#view-catalog [role="button"][onclick^="openModal"]').first().click();
+    const modal = page.locator('#bookModal .modal');
+    await expect(modal).toBeVisible();
+    /* 開くときの slideUp が終わってから測る */
+    await modal.evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)));
+    const m = await modal.evaluate(el => {
+      const r = el.getBoundingClientRect();
+      return { ov: getComputedStyle(el).overflowY, sh: el.scrollHeight, ch: el.clientHeight, bottom: r.bottom, ih: innerHeight };
+    });
+    expect(m.ov, `${sub}: モーダルの overflow-y`).toBe('auto');
+    expect(m.bottom, `${sub}: モーダルの下端が画面の外`).toBeLessThanOrEqual(m.ih + 1);
+    if (m.sh > m.ch + 2) {
+      const box = await modal.boundingBox();
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+      await page.mouse.wheel(0, 400);
+      await expect.poll(() => modal.evaluate(el => el.scrollTop), { message: `${sub}: ホイールでスクロールしない` }).toBeGreaterThanOrEqual(Math.min(50, m.sh - m.ch - 1));
+    }
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#bookModal')).not.toHaveClass(/\bopen\b/);
+  }
+});
+
 test('書籍モーダルは Tab を中に閉じ込め、Escape で閉じると開いたカードへ戻る', async ({ page }) => {
   /* モーダルのフォーカス管理は assets/js/subject-common.js にある（仕様書 5.5） */
   const errors = collectErrors(page);

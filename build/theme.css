@@ -92,7 +92,7 @@ h2.sec{font-weight:700;letter-spacing:.01em;line-height:1.4}
 .sharebar__b:hover{transform:none;background:var(--surface-2)}
 
 /* ---------- カード類: 角丸・細い枠・浮かせない ---------- */
-.subj,.bcard,.book-card,.g-card,.gportal a,.idx-grid a,.guide-card,.rp-card,.uni-card,.cn-card,.step,.note,.opt-panel,.status-panel,.cat-index,.cat-more,.rpos__tier,.faq,.spec,.pc-box,.connect-item,.cg-card,.note-card,.disclaimer,.rpick,.verdict,.cn-step,.sug,.modal,.feat-grid,.pc-grid,.bk-prev,.bk-ed,.foot-subjects a,.foot-subjects__list a,.detail-btn
+.subj,.bcard,.book-card,.g-card,.gportal a,.idx-grid a,.guide-card,.rp-card,.uni-card,.cn-card,.step,.note,.opt-panel,.status-panel,.cat-index,.cat-more,.rpos__tier,.faq,.spec,.pc-box,.connect-item,.cg-card,.note-card,.disclaimer,.rpick,.verdict,.cn-step,.sug,.modal,.feat-grid,.pc-grid,.bk-prev,.bk-ed,.foot-subjects a,.foot-subjects__list a,.detail-btn{border-radius:12px}
 .subj,.bcard,.book-card,.g-card,.gportal a,.idx-grid a,.guide-card,.rp-card,.uni-card,.cn-card,.step,.note,.cat-index,.cat-more,.rpos__tier,.faq,.spec,.feat-grid,.pc-grid,.bk-prev,.bk-ed{box-shadow:none;overflow:hidden}
 .subj,.gportal a,.idx-grid a,.rp-card,.uni-card,.note,.cat-index,.cat-more,.rpos__tier,.detail-btn{border:1px solid var(--line)}
 .subj:hover,.bcard:hover,.book-card:hover,.g-card:hover,.gportal a:hover,.idx-grid a:hover,.guide-card:hover,.rp-card:hover,.uni-card:hover,.cn-card:hover,.cat-index:hover,.foot-subjects a:hover,.foot-subjects__list a:hover{transform:none;box-shadow:var(--sh-m);border-color:var(--line-d)}
@@ -552,3 +552,8 @@ h4,h5,dt,th,button,label,summary,figcaption,.btn,.tag,.chip,.rpick b,.rpick span
 /* 320px 幅で「プライバシーポリシー」が「…ポリシ／ー」と 1 字だけ次の行に落ちていた。
    10 字の見出しが 1 行に収まる大きさにする */
 @media(max-width:359px){:root .art-h1{font-size:25px;letter-spacing:0}}
+
+/* 参考書図鑑の詳細（.modal）。中身が長い本は枠の中でスクロールさせる。
+   88vh だと iPhone のアドレスバーの分だけ下がはみ出すので、表示中の高さ（dvh）で測る */
+.modal{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;max-height:calc(100dvh - 40px)}
+@media(max-width:639px){.modal-overlay{padding:16px 10px}.modal{max-height:calc(100dvh - 32px)}}
