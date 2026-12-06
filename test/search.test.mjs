@@ -34,13 +34,12 @@ const HAY = INDEX.books.map((b) => `${normalize(b[2])} ${normalize(b[3])} ${b[5]
 function find(q) {
   const terms = String(q).split(/[\s　]+/).map(normalize).filter(Boolean);
   if (!terms.length) return [];
-  const head = [];
-  const rest = [];
+  const ranks = [[], [], [], []];
   INDEX.books.forEach((b, i) => {
     if (!terms.every((t) => HAY[i].includes(t))) return;
-    (normalize(b[2]).indexOf(terms[0]) === 0 ? head : rest).push(b);
+    ranks[RTSearch._rankOf(normalize(b[2]), b[5], terms[0])].push(b);
   });
-  return head.concat(rest);
+  return ranks.flat();
 }
 const names = (q) => find(q).map((b) => `${INDEX.subjects[b[0]][0]}:${b[1]}`);
 
@@ -133,6 +132,16 @@ test('空白区切りは絞り込みになる（すべての語を含む本だ�
   const both = names('ターゲット 1900');
   assert.ok(both.includes('english:target1900'));
   assert.ok(!both.includes('english:target1200'), '絞り込めていない');
+});
+
+test('並び: あだ名そのもの → 書名の頭（分類語のあとを含む） → 書名の途中 → 書名以外', () => {
+  /* 「ターゲット」で、社会の「ターゲット1400」より英単語のターゲットを先に出す（科目順） */
+  const t = names('ターゲット');
+  assert.equal(t[0].split(':')[0], 'english');
+  assert.ok(t.indexOf('english:target1900') < t.indexOf('social:target1400-kokyoseikei'));
+  /* あだ名と同じ入力は、その本を先頭に */
+  assert.equal(names('ネクステ')[0], 'english:nextstage');
+  assert.equal(names('シス単')[0], 'english:sistan');
 });
 
 test('該当しない入力では何も返さない', () => {

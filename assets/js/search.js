@@ -178,26 +178,50 @@
   }
 
   /**
-   * 空白区切りの語をすべて含む本を探す。
-   * 書名が入力で始まる本を先に出す（「ターゲット」で ターゲット1900 を上に出すため）。
+   * 空白区切りの語をすべて含む本を探す。並べ方（同じ順位の中は索引の並び＝科目順）:
+   *   0 書名かあだ名が入力そのもの（「ネクステ」）
+   *   1 書名が入力で始まる。分類語のあとに入力が続く（「英単語ターゲット」の「ターゲット」）
+   *   2 書名のどこかに入力がある
+   *   3 出版社・分野など書名以外で当たった
+   * 2026-12-06 までは「書名が入力で始まる本」だけを先にしていたため、「ターゲット」で
+   * 社会の「ターゲット1400」が英単語のターゲットより上に出ていた。
    */
+  var HEAD_WORDS = /^(英単語|英熟語|英文法|英文解釈|英語長文|英作文|英語|古文単語|古文|漢文|現代文|数学|物理|化学|生物|地学|日本史|世界史|地理|政治経済|政経|公共倫理|倫理|公共|情報)の?/;
+  function rankOf(name, extra, term) {
+    if (name === term || (" " + extra + " ").indexOf(" " + term + " ") >= 0) return 0;
+    if (name.indexOf(term) === 0) return 1;
+    var m = HEAD_WORDS.exec(name);
+    if (m && name.indexOf(term) === m[0].length) return 1;
+    return name.indexOf(term) >= 0 ? 2 : 3;
+  }
   function search(q) {
     if (indexState !== "ready") return [];
     var terms = String(q).split(/[\s　]+/).map(normalize).filter(Boolean);
     if (!terms.length) return [];
     var books = global.RT_BOOK_INDEX.books;
     var hay = haystacks();
-    var head = [], rest = [];
+    /* 科目のページ（/math/...）では、その科目の本を書名で当たった本の先頭に出す（数学のページの「チャート」は青チャート） */
+    var here = pageSubject();
+    var buckets = [[], [], [], [], [], []];
     for (var i = 0; i < books.length; i++) {
       var ok = true;
       for (var j = 0; j < terms.length; j++) {
         if (hay[i].indexOf(terms[j]) < 0) { ok = false; break; }
       }
       if (!ok) continue;
-      (normalize(books[i][2]).indexOf(terms[0]) === 0 ? head : rest).push(books[i]);
-      if (head.length >= MAX_HITS) break;
+      var r = rankOf(normalize(books[i][2]), books[i][5], terms[0]);
+      var same = here != null && books[i][0] === here;
+      buckets[r === 0 ? 0 : r === 3 ? 5 : same ? r : r + 2].push(books[i]);
     }
-    return head.concat(rest).slice(0, MAX_HITS);
+    return [].concat.apply([], buckets).slice(0, MAX_HITS);
+  }
+  function pageSubject() {
+    try {
+      var seg = (global.location.pathname.split('/')[1] || '');
+      var subs = global.RT_BOOK_INDEX.subjects;
+      for (var k = 0; k < subs.length; k++) if (subs[k][0] === seg) return k;
+    } catch (e) { /* location の無い環境 */ }
+    return null;
   }
 
   function bookURL(b) {
@@ -239,7 +263,7 @@
        ヘッダー検索は書名の候補出しに徹して軽いままにし、出版社・著者・難易度帯・
        刊行年・確認状態での絞り込みは /search/ が別の索引で受け持つ。 */
     pop.insertAdjacentHTML("beforeend",
-      '<a class="rt-search__more" href="/search/">詳細検索で絞り込む'
+      '<a class="rt-search__more" href="/search/#q=' + encodeURIComponent(lastQuery) + '">詳細検索で絞り込む'
       + '<span>出版社・著者・難易度帯・刊行年・確認状態</span></a>');
     open();
   }
@@ -333,6 +357,7 @@
     style: STYLE,
     /* テストと手動確認のために内部を出す。画面側からは使わない */
     _search: search,
+    _rankOf: rankOf,
     _state: function () { return indexState; }
   };
   global.RTSearch = RTSearch;

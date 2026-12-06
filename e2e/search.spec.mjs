@@ -161,5 +161,26 @@ test('ヘッダー検索から詳細検索へ行ける', async ({ page }) => {
   await input.fill('チャート');
   const more = page.locator('.rt-search__more');
   await expect(more).toBeVisible({ timeout: 10000 });
-  await expect(more).toHaveAttribute('href', '/search/');
+  /* 候補は画面の中に出る（1099px 以下で画面の外へ出ていた不具合の再発防止） */
+  const hit = await page.locator('.rt-search__hit').first().boundingBox();
+  const vp = page.viewportSize();
+  expect(hit.y).toBeGreaterThanOrEqual(0);
+  expect(hit.y + hit.height).toBeLessThanOrEqual(vp.height);
+  /* 数学のページでは数学の本が先頭 */
+  await expect(page.locator('.rt-search__hit').first()).toContainText('チャート');
+  await expect(page.locator('.rt-search__hit').first().locator('.rt-search__txt span')).toContainText('数学');
+  /* 入力した語を # の後ろに付けて渡し、詳細検索はそれを入れた状態で開く */
+  await expect(more).toHaveAttribute('href', '/search/#q=' + encodeURIComponent('チャート'));
+  await more.click();
+  await expect(page.locator('#sfQuery')).toHaveValue('チャート', { timeout: 10000 });
+  await expect(page.locator('#sfResults')).toContainText('チャート', { timeout: 10000 });
+  expect(page.url()).not.toContain('#q=');
+});
+
+test('あだ名・ひらがなでも引ける（「ネクステ」「ぽらりす」）', async ({ page }) => {
+  await open(page);
+  await page.locator('#sfQuery').fill('ネクステ');
+  await expect(page.locator('#sfResults')).toContainText('Next Stage', { timeout: 10000 });
+  await page.locator('#sfQuery').fill('ぽらりす');
+  await expect(page.locator('#sfResults')).toContainText('ポラリス', { timeout: 10000 });
 });

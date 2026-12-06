@@ -262,7 +262,11 @@ span.xbar__brand{display:none}
   .rt-search{flex:1 1 0;order:0}
   .logo{flex:none;max-width:46%}
   .logo__txt b{font-size:15.5px;white-space:nowrap}
-  .rt-search__pop{position:fixed;left:10px;right:10px;width:auto}
+  /* 候補はヘッダーの幅いっぱいに、ヘッダーのすぐ下へ出す。2026-12-06 まで position:fixed に
+     top:calc(100% + 6px) が効いて画面の高さ＝画面の外へ出ており、1099px 以下では候補が見えなかった */
+  .app-header__in{position:relative}
+  .rt-search{position:static}
+  .rt-search__pop{position:absolute;left:10px;right:10px;width:auto;top:calc(100% + 2px)}
 }
 @media(max-width:899px){.hdr-cta,.app-header .nav-desktop{display:none}}
 

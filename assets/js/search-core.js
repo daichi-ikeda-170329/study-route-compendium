@@ -21,6 +21,9 @@
   /** 欠損を選ぶときの値。実在の出版社名や著者名と衝突しない形にする */
   var UNKNOWN = '__unknown__';
 
+  /** 本ごとの突き合わせ用の文字列（入力のたびに作り直さない）。索引の本には書き足さない */
+  var HAY = typeof WeakMap === 'function' ? new WeakMap() : null;
+
   /** 絞り込みの初期値。空配列＝その項目では絞らない */
   function emptyQuery() {
     return {
@@ -30,12 +33,16 @@
     };
   }
 
-  /** 検索語の正規化。全角・半角と大文字・小文字の違いを吸収する */
+  /**
+   * 検索語の正規化。全角・半角、大文字・小文字、カタカナ・ひらがな、長音の有無の違いを吸収する
+   * （「ぽらりす」「ポラリス」、「ターゲット」「たーげっと」が同じ形になる）
+   */
   function norm(s) {
     return String(s || '')
       .toLowerCase()
       .replace(/[Ａ-Ｚａ-ｚ０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
-      .replace(/[\s　・･,，、.。！!？?（）()［］\[\]「」『』【】〜~\-—―_/／]/g, '');
+      .replace(/[ァ-ヶ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x60); })
+      .replace(/[\s　・･,，、.。！!？?（）()［］\[\]「」『』【】〜~\-—―_/／ーｰ－‐]/g, '');
   }
 
   /**
@@ -71,7 +78,12 @@
       var b = index.books[i];
 
       if (needle) {
-        var hay = norm(b.n) + norm(b.pub) + norm((b.au || []).join('')) + norm(b.id);
+        /* al はあだ名（「ネクステ」「シス単」。build/data/aliases.json） */
+        var hay = HAY && HAY.get(b);
+        if (hay == null) {
+          hay = norm(b.n) + '|' + norm(b.pub) + '|' + norm((b.au || []).join('')) + '|' + norm(b.id) + '|' + norm(b.al || '');
+          if (HAY) HAY.set(b, hay);
+        }
         if (hay.indexOf(needle) < 0) continue;
       }
       if (!matchOne(q.subjects, subjectIds[b.s])) continue;

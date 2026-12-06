@@ -44,6 +44,7 @@ import { hensachiRange } from './lib/rank.mjs';
 import { recordType } from './lib/record-type.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const ALIASES = JSON.parse(fs.readFileSync(path.join(ROOT, 'build/data/aliases.json'), 'utf8')).aliases || {};
 const CHECK = process.argv.includes('--check');
 const OUT = path.join(ROOT, 'assets', 'generated', 'search-facets.json');
 
@@ -132,14 +133,17 @@ function build() {
       const [lo, hi] = hensachiRange(b);
 
       authors.forEach(a => authorSet.add(a));
-      if (b.pub) publishers.add(b.pub);
+      /* 出版社の絞り込みで「ナガセ(東進ブックス)」と「ナガセ（東進ブックス）」が別の選択肢に分かれないよう、
+         括弧だけ全角にそろえる（書き方の違いであって別の出版社ではない）。データそのものは直さない */
+      const pub = b.pub ? b.pub.replace(/\(/g, '（').replace(/\)/g, '）') : null;
+      if (pub) publishers.add(pub);
 
       books.push({
         s: subjectIndex[s.dir],
         id: b.id,
         n: searchName(b, s.dir),
         // 分からないものは null のまま。0 や空文字で埋めない
-        pub: b.pub || null,
+        pub: pub,
         au: authors,
         // 分野（現代文・物理 など）。持たない科目もある
         sub: b.sub ? (SUB_LABELS[b.sub] || b.sub) : null,
@@ -157,6 +161,8 @@ function build() {
         serKind: series ? series.kind : null,
         // ルート上の枠（実在の 1 冊ではないもの）を区別する
         rt: recordType(b),
+        // あだ名（「ネクステ」「シス単」）。書名に無い呼び名でも検索で引けるように。無ければ持たない
+        ...(ALIASES[`${s.dir}:${b.id}`] ? { al: ALIASES[`${s.dir}:${b.id}`].join(' ') } : {}),
       });
     }
   }

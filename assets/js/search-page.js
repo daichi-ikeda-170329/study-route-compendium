@@ -83,6 +83,14 @@
     return fs;
   }
 
+  /** その項目が分からない本が 1 冊でもあるか。無ければ「不明」の選択肢は出さない（選んでも 0 件になるため） */
+  function hasMissing(field) {
+    return index.books.some(function (b) {
+      var v = b[field];
+      return v === null || v === undefined || v === '' || (Array.isArray(v) && !v.length);
+    });
+  }
+
   function renderFacets() {
     var box = el('sfFacets');
     empty(box);
@@ -91,22 +99,22 @@
       index.subjects.map(function (s) { return { value: s.id, label: s.label }; }), null));
 
     box.appendChild(facet('stages', '役割・段階',
-      stageOptions(), '役割が未設定'));
+      stageOptions(), hasMissing('stage') ? '役割が未設定' : null));
 
     box.appendChild(facet('diffBands', '難易度帯',
       index.diffBands.map(function (b) { return { value: b.id, label: b.label }; }),
-      '難易度が不明・確認中'));
+      hasMissing('db') ? '難易度が不明・確認中' : null));
 
     box.appendChild(facet('yearBands', '刊行年',
       index.yearBands.map(function (b) { return { value: b.id, label: b.label }; }),
-      '刊行年が不明'));
+      hasMissing('yb') ? '刊行年が不明' : null));
 
     box.appendChild(facet('publishers', '出版社',
-      index.publishers.map(function (p) { return { value: p, label: p }; }), '出版社が不明'));
+      index.publishers.map(function (p) { return { value: p, label: p }; }), hasMissing('pub') ? '出版社が不明' : null));
 
     box.appendChild(facet('authors', '著者',
       index.authors.map(function (a) { return { value: a, label: a }; }),
-      '著者が分かっていない'));
+      hasMissing('au') ? '著者が分かっていない' : null));
   }
 
   /** 索引に実際に出てくる役割コードだけを選択肢にする。表示名は索引の stages（無ければコード） */
@@ -290,7 +298,26 @@
     if (form) form.addEventListener('submit', function (e) { e.preventDefault(); });
   }
 
-  function init() { wire(); load(); }
+  /**
+   * ヘッダー検索とチャットからは /search/#q=検索語 で来る。検索語を入れた状態で開く。
+   * **# の後ろに置く**のは、検索語をサーバーへ送らないため（? の後ろはリクエストに乗る）。
+   * 古いリンクの ?q= も読む。読んだあとは URL から消す（共有・再読み込みで残さない）。
+   */
+  function fromURL() {
+    var v = '';
+    try {
+      var h = /(?:^#|&)q=([^&]*)/.exec(global.location.hash || '');
+      var s = /(?:^\?|&)q=([^&]*)/.exec(global.location.search || '');
+      v = decodeURIComponent(((h || s || [])[1] || '').replace(/\+/g, ' ')).slice(0, 100);
+      if (h || s) global.history.replaceState(null, '', global.location.pathname);
+    } catch (e) { v = ''; }
+    var box = el('sfQuery');
+    if (!v || !box) return;
+    box.value = v;
+    query.q = v;
+  }
+
+  function init() { wire(); fromURL(); load(); }
 
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init);
   else init();

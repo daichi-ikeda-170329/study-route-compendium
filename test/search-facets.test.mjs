@@ -195,7 +195,8 @@ test('検索語は書名・出版社・著者に当たり、全角と大小の�
   assert.deepEqual(C.filterBooks(idx, { q: '関正生' }).books.map(b => b.id), ['full']);
   assert.deepEqual(C.filterBooks(idx, { q: '難易度' }).books.map(b => b.id), ['nodiff']);
   assert.equal(C.norm('ＡＢＣ'), 'abc');
-  assert.equal(C.norm('英文法 ポラリス・1'), '英文法ポラリス1');
+  assert.equal(C.norm('英文法 ポラリス・1'), '英文法ぽらりす1');
+  assert.equal(C.norm('ターゲット'), C.norm('たーげっと'));
 });
 
 test('欠損の件数を結果と一緒に返す（「無い」と「分からない」を分ける）', () => {
