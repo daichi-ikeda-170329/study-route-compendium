@@ -541,6 +541,64 @@ test('右下の「ルート相談」で、選択式でルートを出し、自�
   expect(errors).toEqual([]);
 });
 
+test('3 分診断の「戻る」で 1 つ前の質問へ戻れる（5 科目）', async ({ page }) => {
+  const errors = collectErrors(page);
+  for (const s of ['english', 'japanese', 'math', 'science', 'social']) {
+    await page.goto(`/${s}/#quiz`, { waitUntil: 'domcontentloaded' });
+    await waitForApp(page);
+    const title = page.locator('#quizShell .quiz-title');
+    const first = await title.textContent();
+    await page.locator('#quizShell .opt').first().click();
+    await page.locator('#quizNext').click();
+    await expect(title).not.toHaveText(first);
+    await page.locator('#quizShell .btn-back').click();
+    await expect(title, `${s}: 戻るで最初の質問に戻らない`).toHaveText(first);
+    /* 選んだ答えは残っている */
+    await expect(page.locator('#quizShell .opt.sel')).toHaveCount(1);
+  }
+  expect(errors).toEqual([]);
+});
+
+test('模試偏差値に範囲外（550）を入れると注意を出し、判定に使わない', async ({ page }) => {
+  await page.goto('/english/#route', { waitUntil: 'domcontentloaded' });
+  await waitForApp(page);
+  const input = page.locator('#henInput');
+  if (!(await input.isVisible())) {
+    const opener = page.locator('summary:has-text("学習状況"), button:has-text("学習状況")').first();
+    if (await opener.count()) await opener.click();
+  }
+  test.skip(!(await input.isVisible()), '学習状況の入力欄が畳まれている');
+  await input.fill('550');
+  await input.blur();
+  await expect(page.locator('#henMsg')).toContainText('25〜85');
+  await expect(input).toHaveAttribute('aria-invalid', 'true');
+  await input.fill('55');
+  await expect(page.locator('#henMsg')).toHaveText('');
+});
+
+test('チャット: 入力の候補をキーで選べ、「A と B」で 2 冊を並べる', async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await page.locator('.rc-fab').click();
+  const input = page.locator('#rcIn');
+  await input.fill('めいじ');
+  const sugg = page.locator('#rcSugg');
+  await expect(sugg).toBeVisible();
+  await expect(input).toHaveAttribute('aria-expanded', 'true');
+  await input.press('ArrowDown');
+  await expect(sugg.locator('.rc-s[aria-selected="true"]')).toHaveCount(1);
+  await input.press('Escape');
+  await expect(sugg).toBeHidden();
+  await expect(page.locator('#rcPanel')).toBeVisible();
+
+  await input.fill('ターゲット1900とシス単');
+  await input.press('Enter');
+  const last = page.locator('#rcPanel .rc-m--bot').last();
+  await expect(last.locator('table')).toBeVisible();
+  await expect(last).toContainText('システム英単語');
+  expect(errors).toEqual([]);
+});
+
 test('パソコンの幅ではヘッダーと本文の幅がそろい、参考書ページの目次が右の列に固定で出る', async ({ page }) => {
   const vp = page.viewportSize();
   test.skip(vp.width < 1240, '2 列にするのは 1240px 以上');
