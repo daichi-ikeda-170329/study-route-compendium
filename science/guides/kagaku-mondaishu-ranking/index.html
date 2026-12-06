@@ -95,6 +95,9 @@ table.cmp tbody th{font-weight:700;color:var(--ink);white-space:nowrap}
 table.cmp tbody th a{color:var(--indigo);text-decoration:underline;text-underline-offset:2px}
 table.cmp tbody tr:last-child th,table.cmp tbody tr:last-child td{border-bottom:none}
 table.cmp td{color:var(--ink-2)}
+/* 列が 1〜2 字幅まで潰れて「国/語」のような縦書きにならないよう、セルに最小幅を持たせる（2026-12-06） */
+table.cmp td,table.cmp tbody th{min-width:4.2em;word-break:auto-phrase}
+@media(max-width:639px){:root table.cmp{min-width:560px}:root table.cmp td.rk__name{white-space:normal;min-width:11em}}
 .art-cat{margin-top:12px;font-size:12px}
 .art-cat a{color:var(--indigo);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 /* 順位表。順位の数字はモノスペースで、桁がそろって見えるようにする */
@@ -397,7 +400,6 @@ table.cmp td.rk__why{min-width:230px;color:var(--ink-2)}
       <a href="/science/guides/">参考書の選び方</a>
       <a href="/univ/">志望校から探す</a>
       <a href="/search/">詳細検索</a>
-      <a href="/progress/">学習の記録</a>
       <a href="/new/">新刊・評価準備中</a>
       <a href="/#faq">よくある質問</a>
       <a href="https://x.com/route_taizen" target="_blank" rel="noopener noreferrer me">X @route_taizen</a>

@@ -124,6 +124,18 @@ gtag('config', 'G-DQ5WFXEFMX', {
 .ufac tbody th{font-weight:700;color:var(--ink);white-space:nowrap}
 .ufac tr:last-child th,.ufac tr:last-child td{border-bottom:none}
 .ufac-go{margin-top:10px;font-size:13px;line-height:1.9}
+/* スマホでは表をやめ、学部ごとのカードにする（2026-12-06）。横に流す表では学部名が 1 列を占め、
+   方式・科目の列が 2〜3 字幅に潰れて縦長になっていた */
+@media(max-width:639px){
+  .ufac{min-width:0;font-size:13px}
+  .ufac thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .ufac tbody tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line-2)}
+  .ufac tbody tr:last-child{border-bottom:0}
+  .ufac tbody th,.ufac tbody td{display:block;position:relative;padding:2px 0 2px calc(3.2em + 10px);border:0;white-space:normal}
+  .ufac tbody th{padding-left:0;font-size:14.5px;line-height:1.5;margin-bottom:6px;word-break:auto-phrase}
+  .ufac tbody td::before{content:attr(data-label);position:absolute;left:0;top:4px;font-size:11.5px;font-weight:700;color:var(--muted)}
+  .ufac tbody td:empty{display:none}
+}
 .ufac-go a{color:var(--indigo);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .usec__more{margin-top:18px;font-size:13px;line-height:1.8}
 .usec__more a{font-weight:700;color:var(--indigo);text-decoration:underline;text-underline-offset:3px;padding:4px 0;display:inline-block}
@@ -211,31 +223,40 @@ gtag('config', 'G-DQ5WFXEFMX', {
     </div>
     <div class="sharebar">
     <span class="sharebar__t">このページを共有する</span>
+    <div class="sharebar__btns">
+    <a class="sharebar__b" href="https://line.me/R/share?text=%E3%80%90%E3%83%AB%E3%83%BC%E3%83%88%E5%A4%A7%E5%85%A8%E3%80%91%E6%9D%B1%E4%BA%AC%E9%83%BD%E7%AB%8B%E5%A4%A7%E5%AD%A6%E3%81%AE%E5%8F%82%E8%80%83%E6%9B%B8%E3%83%AB%E3%83%BC%E3%83%88%EF%BC%88%E5%85%A8%E7%A7%91%E7%9B%AE%E3%81%AE%E5%87%BA%E9%A1%8C%E5%82%BE%E5%90%91%E3%81%A8%E4%BD%BF%E3%81%86%E5%8F%82%E8%80%83%E6%9B%B8%EF%BC%89%0A%0Ahttps%3A%2F%2Froute-taizen.com%2Funiv%2Ftmu%2F" target="_blank" rel="noopener noreferrer" data-rt-line="【ルート大全】東京都立大学の参考書ルート（全科目の出題傾向と使う参考書）
+
+https://route-taizen.com/univ/tmu/">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 6-3.5 8.2-6 1.5-1.6 2.2-3.3 2.2-4.9C22.4 6.6 17.5 3 12 3Z"/></svg>
+      LINEで送る</a>
     <a class="sharebar__b" href="https://x.com/intent/post?text=%E3%80%90%E3%83%AB%E3%83%BC%E3%83%88%E5%A4%A7%E5%85%A8%E3%80%91%E6%9D%B1%E4%BA%AC%E9%83%BD%E7%AB%8B%E5%A4%A7%E5%AD%A6%E3%81%AE%E5%8F%82%E8%80%83%E6%9B%B8%E3%83%AB%E3%83%BC%E3%83%88%EF%BC%88%E5%85%A8%E7%A7%91%E7%9B%AE%E3%81%AE%E5%87%BA%E9%A1%8C%E5%82%BE%E5%90%91%E3%81%A8%E4%BD%BF%E3%81%86%E5%8F%82%E8%80%83%E6%9B%B8%EF%BC%89%0A%0Ahttps%3A%2F%2Froute-taizen.com%2Funiv%2Ftmu%2F%0A%0A%23%E3%83%AB%E3%83%BC%E3%83%88%E5%A4%A7%E5%85%A8%20%23%E5%A4%A7%E5%AD%A6%E5%8F%97%E9%A8%93&amp;via=route_taizen" target="_blank" rel="noopener noreferrer">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-7 8 8.2 12h-6.4l-5-7.3L5.9 22H2.8l7.5-8.6L2.4 2h6.6l4.5 6.6L18.9 2Zm-1.1 18h1.7L7.3 3.8H5.5L17.8 20Z"/></svg>
-      Xで共有</a>
-    <a class="sharebar__b" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Froute-taizen.com%2Funiv%2Ftmu%2F&amp;text=%E3%80%90%E3%83%AB%E3%83%BC%E3%83%88%E5%A4%A7%E5%85%A8%E3%80%91%E6%9D%B1%E4%BA%AC%E9%83%BD%E7%AB%8B%E5%A4%A7%E5%AD%A6%E3%81%AE%E5%8F%82%E8%80%83%E6%9B%B8%E3%83%AB%E3%83%BC%E3%83%88%EF%BC%88%E5%85%A8%E7%A7%91%E7%9B%AE%E3%81%AE%E5%87%BA%E9%A1%8C%E5%82%BE%E5%90%91%E3%81%A8%E4%BD%BF%E3%81%86%E5%8F%82%E8%80%83%E6%9B%B8%EF%BC%89" target="_blank" rel="noopener noreferrer">LINEで送る</a>
+      Xに投稿</a>
     <button class="sharebar__b" type="button" data-rt-copy="https://route-taizen.com/univ/tmu/">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 9h10v10H9zM5 15H4V4h11v1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       リンクをコピー</button>
+    </div>
     <span class="sharebar__msg" role="status"></span>
   </div>
   <script>
   document.addEventListener("click", function (e) {
-    var b = e.target.closest ? e.target.closest("[data-rt-copy]") : null;
+    var b = e.target.closest ? e.target.closest("[data-rt-copy],[data-rt-line]") : null;
     if (!b) return;
-    var msg = b.parentNode.querySelector(".sharebar__msg");
+    var bar = b.closest(".sharebar");
+    var msg = bar && bar.querySelector(".sharebar__msg");
     var show = function (t) {
       if (!msg) return;
       msg.textContent = t;
-      setTimeout(function () { msg.textContent = ""; }, 2000);
+      setTimeout(function () { msg.textContent = ""; }, 4000);
     };
+    var line = b.getAttribute("data-rt-line");
+    var text = line || b.getAttribute("data-rt-copy");
     try {
-      navigator.clipboard.writeText(b.dataset.rtCopy).then(
-        function () { show("コピーしました"); },
-        function () { show("コピーできませんでした"); }
+      navigator.clipboard.writeText(text).then(
+        function () { show(line ? "本文をコピーしました。LINE が開かないときは、トークに貼り付けて送れます" : "コピーしました"); },
+        function () { if (!line) show("コピーできませんでした"); }
       );
-    } catch (err) { show("コピーできませんでした"); }
+    } catch (err) { if (!line) show("コピーできませんでした"); }
   });
   </script>
   </div>
@@ -248,12 +269,12 @@ gtag('config', 'G-DQ5WFXEFMX', {
           <caption>東京都立大学の学部と入試方式（2027年度。大学公式の公表資料から、確かめられた学部・方式だけを載せています。2026-11-20 確認）</caption>
           <thead><tr><th scope="col">学部</th><th scope="col">方式</th><th scope="col">科目</th><th scope="col">備考</th></tr></thead>
           <tbody>
-            <tr><th scope="row">人文社会学部（人間社会学科）</th><td>一般選抜 前期日程</td><td>共通テスト（国語・地歴公民・数学・理科・外国語・情報）／個別（国語・地歴または数学・小論文）</td><td>計1300点：共通テスト850点＋個別450点（国語150・地歴または数学200・小論文100）。 <a rel="nofollow noopener noreferrer" target="_blank" href="https://www.tmu.ac.jp/assets/files/download/entrance/guide/2026/2027_is_sennbatsuyoukou.pdf">要項</a></td></tr>
-            <tr><th scope="row">法学部（法学科）</th><td>一般選抜 前期日程</td><td>共通テスト（国語・地歴または公民・数学・外国語など）／個別（英語・国語・地歴または数学）</td><td>計1050点：共通テスト600点＋個別450点（英語150・国語150・地歴または数学150）。 <a rel="nofollow noopener noreferrer" target="_blank" href="https://www.tmu.ac.jp/assets/files/download/entrance/guide/2026/2027_is_sennbatsuyoukou.pdf">要項</a></td></tr>
-            <tr><th scope="row">経済経営学部（経済経営学科・一般区分）</th><td>一般選抜 前期日程</td><td>共通テスト（国語・地歴公民2・数学・理科・外国語・情報）／個別（英語・国語・地歴または数学）</td><td>計900点：共通テスト500点＋個別400点（英語100・国語150・地歴または数学150）。数理区分は計950点。 <a rel="nofollow noopener noreferrer" target="_blank" href="https://www.tmu.ac.jp/assets/files/download/entrance/guide/2026/2027_is_sennbatsuyoukou.pdf">要項</a></td></tr>
-            <tr><th scope="row">理学部（数理科学科）</th><td>一般選抜 前期日程</td><td>共通テスト（国語・地歴公民・数学・理科2・外国語・情報）／個別（数学（数Ⅲまで）・理科・英語など）</td><td>計1100点：共通テスト500点＋個別600点（数学200・理科1科目200ほか）。物理学科は計1200点、化学・生命科学科は計1300点（個別800点）。 <a rel="nofollow noopener noreferrer" target="_blank" href="https://www.tmu.ac.jp/assets/files/download/entrance/guide/2026/2027_is_sennbatsuyoukou.pdf">要項</a></td></tr>
-            <tr><th scope="row">都市環境学部（都市基盤環境学科）</th><td>一般選抜 前期日程</td><td>共通テスト（国語・数学・理科（物理・化学）・外国語・情報）／個別（英語・数学・理科）</td><td>計1600点：共通テスト1000点＋個別500点（英語100・数学200・理科200）。外部英語検定との併用方式あり（100点）。 <a rel="nofollow noopener noreferrer" target="_blank" href="https://www.tmu.ac.jp/assets/files/download/entrance/guide/2026/2027_is_sennbatsuyoukou.pdf">要項</a></td></tr>
-            <tr><th scope="row">都市環境学部（建築学科）</th><td>一般選抜 前期日程</td><td>共通テスト／個別学力検査（第2次学力試験）</td><td>計1050点：個別500点。科目の詳細は読んでいない。 <a rel="nofollow noopener noreferrer" target="_blank" href="https://www.tmu.ac.jp/assets/files/download/entrance/guide/2026/2027_is_sennbatsuyoukou.pdf">要項</a></td></tr>
+            <tr><th scope="row">人文社会学部（人間社会学科）</th><td data-label="方式">一般選抜 前期日程</td><td data-label="科目">共通テスト（国語・地歴公民・数学・理科・外国語・情報）／個別（国語・地歴または数学・小論文）</td><td data-label="備考">計1300点：共通テスト850点＋個別450点（国語150・地歴または数学200・小論文100）。 <a rel="nofollow noopener noreferrer" target="_blank" href="https://www.tmu.ac.jp/assets/files/download/entrance/guide/2026/2027_is_sennbatsuyoukou.pdf">要項</a></td></tr>
+            <tr><th scope="row">法学部（法学科）</th><td data-label="方式">一般選抜 前期日程</td><td data-label="科目">共通テスト（国語・地歴または公民・数学・外国語など）／個別（英語・国語・地歴または数学）</td><td data-label="備考">計1050点：共通テスト600点＋個別450点（英語150・国語150・地歴または数学150）。 <a rel="nofollow noopener noreferrer" target="_blank" href="https://www.tmu.ac.jp/assets/files/download/entrance/guide/2026/2027_is_sennbatsuyoukou.pdf">要項</a></td></tr>
+            <tr><th scope="row">経済経営学部（経済経営学科・一般区分）</th><td data-label="方式">一般選抜 前期日程</td><td data-label="科目">共通テスト（国語・地歴公民2・数学・理科・外国語・情報）／個別（英語・国語・地歴または数学）</td><td data-label="備考">計900点：共通テスト500点＋個別400点（英語100・国語150・地歴または数学150）。数理区分は計950点。 <a rel="nofollow noopener noreferrer" target="_blank" href="https://www.tmu.ac.jp/assets/files/download/entrance/guide/2026/2027_is_sennbatsuyoukou.pdf">要項</a></td></tr>
+            <tr><th scope="row">理学部（数理科学科）</th><td data-label="方式">一般選抜 前期日程</td><td data-label="科目">共通テスト（国語・地歴公民・数学・理科2・外国語・情報）／個別（数学（数Ⅲまで）・理科・英語など）</td><td data-label="備考">計1100点：共通テスト500点＋個別600点（数学200・理科1科目200ほか）。物理学科は計1200点、化学・生命科学科は計1300点（個別800点）。 <a rel="nofollow noopener noreferrer" target="_blank" href="https://www.tmu.ac.jp/assets/files/download/entrance/guide/2026/2027_is_sennbatsuyoukou.pdf">要項</a></td></tr>
+            <tr><th scope="row">都市環境学部（都市基盤環境学科）</th><td data-label="方式">一般選抜 前期日程</td><td data-label="科目">共通テスト（国語・数学・理科（物理・化学）・外国語・情報）／個別（英語・数学・理科）</td><td data-label="備考">計1600点：共通テスト1000点＋個別500点（英語100・数学200・理科200）。外部英語検定との併用方式あり（100点）。 <a rel="nofollow noopener noreferrer" target="_blank" href="https://www.tmu.ac.jp/assets/files/download/entrance/guide/2026/2027_is_sennbatsuyoukou.pdf">要項</a></td></tr>
+            <tr><th scope="row">都市環境学部（建築学科）</th><td data-label="方式">一般選抜 前期日程</td><td data-label="科目">共通テスト／個別学力検査（第2次学力試験）</td><td data-label="備考">計1050点：個別500点。科目の詳細は読んでいない。 <a rel="nofollow noopener noreferrer" target="_blank" href="https://www.tmu.ac.jp/assets/files/download/entrance/guide/2026/2027_is_sennbatsuyoukou.pdf">要項</a></td></tr>
           </tbody>
         </table>
       </div>
@@ -1167,7 +1188,6 @@ gtag('config', 'G-DQ5WFXEFMX', {
       <a href="/guides/">参考書の選び方</a>
       <a href="/univ/">志望校から探す</a>
       <a href="/search/">詳細検索</a>
-      <a href="/progress/">学習の記録</a>
       <a href="/new/">新刊・評価準備中</a>
       <a href="/#faq">よくある質問</a>
       <a href="https://x.com/route_taizen" target="_blank" rel="noopener noreferrer me">X @route_taizen</a>

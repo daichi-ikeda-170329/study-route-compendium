@@ -95,6 +95,9 @@ table.cmp tbody th{font-weight:700;color:var(--ink);white-space:nowrap}
 table.cmp tbody th a{color:var(--indigo);text-decoration:underline;text-underline-offset:2px}
 table.cmp tbody tr:last-child th,table.cmp tbody tr:last-child td{border-bottom:none}
 table.cmp td{color:var(--ink-2)}
+/* 列が 1〜2 字幅まで潰れて「国/語」のような縦書きにならないよう、セルに最小幅を持たせる（2026-12-06） */
+table.cmp td,table.cmp tbody th{min-width:4.2em;word-break:auto-phrase}
+@media(max-width:639px){:root table.cmp{min-width:560px}:root table.cmp td.rk__name{white-space:normal;min-width:11em}}
 .art-cat{margin-top:12px;font-size:12px}
 .art-cat a{color:var(--indigo);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 /* 順位表。順位の数字はモノスペースで、桁がそろって見えるようにする */
@@ -205,7 +208,7 @@ table.cmp td.rk__why{min-width:230px;color:var(--ink-2)}
       <p class="art-cat"><a href="/guides/basics/">進め方の基本</a> の記事</p>
       <div class="art-meta">
         <span>公開 2026-09-08</span>
-        <span>更新 <time datetime="2026-09-09">2026-09-09</time></span>
+        <span>更新 <time datetime="2026-12-06">2026-12-06</time></span>
         <span>ルート大全 編集部</span>
       </div>
       <p class="art-lead">参考書を 1 周した。そこそこ理解できた気がする。次の本に進もう。——この流れで進めた人が、模試で「解いたことがあるはずの問題」を落とします。<b>1 周目は、その本の内容を知る作業であって、使える状態にする作業ではありません。</b>この記事では、2 周目以降をどう設計するかを、時間の配分の観点から整理します。</p>
@@ -275,7 +278,7 @@ table.cmp td.rk__why{min-width:230px;color:var(--ink-2)}
         <li><b>周回は短時間で回せる形にする。</b> 絞り込んだあとの周回は、1 回 30 分程度で回せる分量になります。その日の最初か最後に固定で入れてください。</li>
         <li><b>暗記もの（単語帳・用語集）は別枠。</b> これは常に周回している状態が正常で、終わりがありません。他の本の周回と同じ枠で数えないでください。</li>
       </ul>
-      <p>どの本がどの状態かを覚えておくのは負担になるので、<b>記録を外に出すことをおすすめします。</b>ルート大全には<a href="/progress/">学習の記録</a>があり、読んでいる本の状態（未着手・学習中・完了・保留）をその端末の中だけに残せます。サーバーには送りません。</p>
+      <p>どの本がどの状態かを覚えておくのは負担になるので、<b>記録を外に出すことをおすすめします。</b>ノートやカレンダーに、本ごとの状態（未着手・学習中・完了・保留）を書き出しておくと、次に何を回すかで迷いません。</p>
       <p><b>周回は、やる気ではなく仕組みで続けます。</b>「気が向いたら戻る」では戻りません。何曜日に何を回すかまで決めてしまうほうが確実です。</p>
     </section>
 
@@ -330,7 +333,6 @@ table.cmp td.rk__why{min-width:230px;color:var(--ink-2)}
       <a href="/guides/">参考書の選び方</a>
       <a href="/univ/">志望校から探す</a>
       <a href="/search/">詳細検索</a>
-      <a href="/progress/">学習の記録</a>
       <a href="/new/">新刊・評価準備中</a>
       <a href="/#faq">よくある質問</a>
       <a href="https://x.com/route_taizen" target="_blank" rel="noopener noreferrer me">X @route_taizen</a>
@@ -388,7 +390,7 @@ table.cmp td.rk__why{min-width:230px;color:var(--ink-2)}
    "description": "参考書の周回の設計方法。1周目と2周目で何を変えるか、印の付け方、間隔の空け方、何周で終わりにするかの判断基準を、学習時間の配分から整理します。",
    "inLanguage": "ja",
    "datePublished": "2026-09-08",
-   "dateModified": "2026-09-09",
+   "dateModified": "2026-12-06",
    "author": {
     "@type": "Organization",
     "name": "ルート大全 編集部",

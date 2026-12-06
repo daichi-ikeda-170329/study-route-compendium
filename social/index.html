@@ -34,7 +34,7 @@
      defer にするとその時点でまだ読めておらず、記録が落ちる -->
 <script src="/assets/js/analytics.js" defer></script>
 <script src="/assets/js/search.js" defer></script>
-<link rel="stylesheet" href="/assets/css/subject-social.css?v=b4f4d53be6">
+<link rel="stylesheet" href="/assets/css/subject-social.css?v=13517c00b9">
 <!-- consent-default:start — build/apply-consent.mjs が build/lib/parts.mjs の CONSENT_DEFAULT から書き込む。手で編集しない -->
 <script>
 /* 本番以外（localhost・CI の E2E・プレビュー）から GA4 へ送らない。
@@ -427,8 +427,8 @@ gtag('config', 'G-DQ5WFXEFMX', {
     </a>
 
       <div class="mode-tabs">
-        <button class="mtab on" data-m="tier" onclick="setMode('tier')">志望レベルから選ぶ</button>
-        <button class="mtab" data-m="uni" onclick="setMode('uni')">志望校を入力する</button>
+        <button class="mtab on" data-m="tier" onclick="setMode('tier')">レベルで選ぶ</button>
+        <button class="mtab" data-m="uni" onclick="setMode('uni')">志望校で選ぶ</button>
       </div>
 
       <div class="route-picker" id="modeTier">
@@ -716,7 +716,6 @@ gtag('config', 'G-DQ5WFXEFMX', {
       <!-- foot-links:start -->
       <a href="/univ/">志望校から探す</a>
       <a href="/search/">詳細検索</a>
-      <a href="/progress/">学習の記録</a>
       <a href="/new/">新刊・評価準備中</a>
       <a href="/#faq">よくある質問</a>
       <a href="https://x.com/route_taizen" target="_blank" rel="noopener noreferrer me">X @route_taizen</a>
@@ -768,6 +767,7 @@ gtag('config', 'G-DQ5WFXEFMX', {
 </nav>
 
 <script src="/assets/js/bunri.js" defer></script>
+<script src="/assets/js/share-text.js" defer></script>
 <script src="/assets/js/share.js" defer></script>
 <script src="/assets/js/pace.js" defer></script>
 <div id="rtLoadStatus" class="rt-load-status" role="status" aria-live="polite" hidden></div>
@@ -775,11 +775,8 @@ gtag('config', 'G-DQ5WFXEFMX', {
 <script src="/assets/js/cover-policies.js" defer></script>
 <script src="/assets/js/cover-resolver.js" defer></script>
 <script src="/assets/js/route-image.js" defer></script>
-<script src="/assets/js/progress.js" defer></script>
-<script src="/assets/js/progress-control.js" defer></script>
-<script src="/assets/js/refine.js" defer></script>
 <script src="/assets/js/subject-common.js?v=14b28d898c" defer></script>
-<script src="/assets/js/subject-social.js?v=971d261a5d" defer></script>
+<script src="/assets/js/subject-social.js?v=795966c525" defer></script>
 <script src="/assets/js/subject-loader.js" defer></script>
 <script type="application/ld+json">
 {
