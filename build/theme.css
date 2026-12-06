@@ -243,6 +243,16 @@ h2.sec{font-size:22px;padding-top:18px;border-top:1px solid var(--ink);line-heig
 .xbar a.xl[aria-current="page"]::after{background:var(--navy);height:2px;bottom:0;left:8px;right:8px}
 .xbar__brand{font-weight:700}
 span.xbar__brand{display:none}
+/* スマホでも押しやすい高さ（44px）にする */
+.xbar a.xl{display:inline-flex;align-items:center;min-height:44px}
+a.xbar__brand{min-height:44px}
+/* 科目の帯は横にスクロールする。右端を薄くして、続きがあると分かるようにする */
+@media(max-width:699px){.xbar__in{padding-right:30px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent)}}
+@media(max-width:699px){.foot-legal-links a{min-height:44px}.rt-search__in{min-height:44px}}
+/* 2 行になる見出しの行間を詰める（1.7 のままだと行が離れて見える） */
+h1.sec{line-height:1.42}
+/* 横にスクロールする絞り込みの帯も、右端を薄くして続きがあると分かるようにする */
+.filter-scroll{padding-right:32px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent)}
 .app-header{background:#fff;backdrop-filter:none;border-bottom:1px solid var(--line)}
 .logo__txt b{font-weight:700;font-size:18px;letter-spacing:.06em;color:var(--navy);background:none;padding:0}
 .nav-desktop a,.nav-desktop button{font-weight:700;color:var(--ink-2)}

@@ -465,7 +465,7 @@ function bookCardHTML(b){
       <div class="bc-pub">${b.pub}</div>
       <div class="bc-diff"><span class="diff-dots">${dots}</span></div>
       <div class="bc-hensachi">${isProv(b) ? `<span class="bc-prov">${PROV_LABEL}</span>` : `目安 <b>${b.hensachi}</b>`}</div>
-      <div class="bc-tags"><span class="tag tag-stage" style="background:${st.color}">${st.short}</span>${b.subjects ? `<span class="tag" style="background:${sc}1A;color:${sc}">${b.subjects}</span>` : ""}</div>
+      <div class="bc-tags"><span class="tag tag-stage" style="background:${st.color}">${st.short}</span>${b.subjects ? `<span class="tag" style="background:${sc}1A;color:${sc};color:color-mix(in srgb,${sc} 72%,#000)">${b.subjects}</span>` : ""}</div>
     </div>
   </div>`;
 }
@@ -573,7 +573,7 @@ function openModal(id){
       <div class="modal__cover">${coverHTML(b)}</div>
       <div class="modal__titles">
         <span class="tag tag-stage modal__stage" style="background:${st.color}">${st.label}</span>
-        <span class="tag modal__stage" style="background:${sc}1A;color:${sc};margin-left:4px">${b.subjects}</span>
+        <span class="tag modal__stage" style="background:${sc}1A;color:${sc};color:color-mix(in srgb,${sc} 72%,#000);margin-left:4px">${b.subjects}</span>
         <h3>${bookName(b)}</h3>
         <div class="modal__pub">${b.pub} ・ ${b.year}${b.isbn13?` ・ ISBN ${b.isbn13}`:""}</div>
         <div class="modal__official">${b.official}</div>
