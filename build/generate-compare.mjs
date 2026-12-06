@@ -84,6 +84,26 @@ table.cmpx li{padding-left:13px;position:relative}
 table.cmpx li::before{content:"";position:absolute;left:0;top:10px;width:5px;height:5px;border-radius:50%;background:var(--muted-2)}
 .cmpx__buy{display:flex;flex-wrap:wrap;gap:8px}
 .cmpx__buy a{font-size:12px;font-weight:700;padding:8px 12px;border:1px solid var(--line-d);background:var(--surface);color:var(--ink)}
+/* スマホ: 3 列の表を横スクロールさせると 2 冊目が画面の外に出て、比べられない。
+   項目名を 1 行の見出しにして、その下に 2 冊を左右半分ずつ並べる（2026-12-06） */
+@media(max-width:639px){
+.cmp-wrap{overflow:visible}
+table.cmpx{min-width:0;display:block}
+table.cmpx thead,table.cmpx tbody{display:block}
+table.cmpx tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid var(--line-2)}
+table.cmpx tr:last-child{border-bottom:none}
+table.cmpx th,table.cmpx td{width:auto;border-bottom:none;padding:10px 12px;min-width:0;overflow-wrap:anywhere}
+table.cmpx thead th{white-space:normal;word-break:auto-phrase}
+table.cmpx thead th:first-child{display:none}
+table.cmpx thead th+th{border-left:1px solid var(--line-2)}
+table.cmpx tbody th{grid-column:1/-1;width:auto;padding:8px 12px 0;background:none}
+table.cmpx td+td{border-left:1px solid var(--line-2)}
+.cmpx__name a{font-size:14px}
+.cmpx__cov{width:72px}
+.cmpx__bar i{width:6px;height:10px}
+.cmpx__buy{flex-direction:column}
+.cmpx__buy a{text-align:center;padding:8px 6px;word-break:auto-phrase}
+}
 .cmp-pick{display:grid;grid-template-columns:1fr;gap:14px;margin-top:20px}
 @media(min-width:760px){.cmp-pick{grid-template-columns:1fr 1fr}}
 .cmp-slot{background:var(--surface);border:1px solid var(--line);padding:16px 18px;box-shadow:var(--sh-s)}

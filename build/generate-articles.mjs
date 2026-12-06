@@ -615,6 +615,9 @@ table.cmp tbody th{font-weight:700;color:var(--ink);white-space:nowrap}
 table.cmp tbody th a{color:var(--indigo);text-decoration:underline;text-underline-offset:2px}
 table.cmp tbody tr:last-child th,table.cmp tbody tr:last-child td{border-bottom:none}
 table.cmp td{color:var(--ink-2)}
+/* 列が 1〜2 字幅まで潰れて「国/語」のような縦書きにならないよう、セルに最小幅を持たせる（2026-12-06） */
+table.cmp td,table.cmp tbody th{min-width:4.2em;word-break:auto-phrase}
+@media(max-width:639px){:root table.cmp{min-width:560px}:root table.cmp td.rk__name{white-space:normal;min-width:11em}}
 .art-cat{margin-top:12px;font-size:12px}
 .art-cat a{color:var(--indigo);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 /* 順位表。順位の数字はモノスペースで、桁がそろって見えるようにする */

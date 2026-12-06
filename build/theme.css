@@ -92,7 +92,7 @@ h2.sec{font-weight:700;letter-spacing:.01em;line-height:1.4}
 .sharebar__b:hover{transform:none;background:var(--surface-2)}
 
 /* ---------- カード類: 角丸・細い枠・浮かせない ---------- */
-.subj,.bcard,.book-card,.g-card,.gportal a,.idx-grid a,.guide-card,.rp-card,.uni-card,.cn-card,.step,.note,.opt-panel,.status-panel,.cat-index,.cat-more,.rpos__tier,.faq,.spec,.pc-box,.connect-item,.cg-card,.note-card,.disclaimer,.rpick,.verdict,.cn-step,.sug,.modal,.feat-grid,.pc-grid,.bk-prev,.bk-ed,.foot-subjects a,.foot-subjects__list a,.detail-btn,.rt-refine{border-radius:12px}
+.subj,.bcard,.book-card,.g-card,.gportal a,.idx-grid a,.guide-card,.rp-card,.uni-card,.cn-card,.step,.note,.opt-panel,.status-panel,.cat-index,.cat-more,.rpos__tier,.faq,.spec,.pc-box,.connect-item,.cg-card,.note-card,.disclaimer,.rpick,.verdict,.cn-step,.sug,.modal,.feat-grid,.pc-grid,.bk-prev,.bk-ed,.foot-subjects a,.foot-subjects__list a,.detail-btn
 .subj,.bcard,.book-card,.g-card,.gportal a,.idx-grid a,.guide-card,.rp-card,.uni-card,.cn-card,.step,.note,.cat-index,.cat-more,.rpos__tier,.faq,.spec,.feat-grid,.pc-grid,.bk-prev,.bk-ed{box-shadow:none;overflow:hidden}
 .subj,.gportal a,.idx-grid a,.rp-card,.uni-card,.note,.cat-index,.cat-more,.rpos__tier,.detail-btn{border:1px solid var(--line)}
 .subj:hover,.bcard:hover,.book-card:hover,.g-card:hover,.gportal a:hover,.idx-grid a:hover,.guide-card:hover,.rp-card:hover,.uni-card:hover,.cn-card:hover,.cat-index:hover,.foot-subjects a:hover,.foot-subjects__list a:hover{transform:none;box-shadow:var(--sh-m);border-color:var(--line-d)}
@@ -137,7 +137,7 @@ h2.sec{font-weight:700;letter-spacing:.01em;line-height:1.4}
 .bk-meter__bar i{border-radius:3px;height:6px}
 .bk-meter__t b{font-weight:700}
 .diffbar,.diffbar i{border-radius:999px}
-#book-search,.sort-sel,.uni-wrap input,.done-picker input,.hen-row select,.hen-row input,.rt-prog__sel,.rt-prog__num,.rt-refine__row select,.rt-refine__row input{border-radius:10px}
+#book-search,.sort-sel,.uni-wrap input,.done-picker input,.hen-row select,.hen-row input{border-radius:10px}
 .seg-ctrl{border-radius:10px}
 .seg-ctrl button{border-radius:8px}
 .opt,.opt__ic,.sbtn{border-radius:10px}
@@ -412,7 +412,7 @@ span.xbar__brand{display:none}
 
 /* ---------- 部品 ---------- */
 .tag,.chip,.uni-tag,.node-badge,.skip-badge,.cn-info__role,.sh-basic,.spec-prov,.bk-prov,.bcard__prov,.bc-prov{border-radius:2px}
-#book-search,.sort-sel,.uni-wrap input,.done-picker input,.hen-row select,.hen-row input,.rt-prog__sel,.rt-prog__num,.rt-refine__row select,.rt-refine__row input,.seg-ctrl,.seg-ctrl button,.opt,.sbtn,.amz-link,.aff-btn{border-radius:4px}
+#book-search,.sort-sel,.uni-wrap input,.done-picker input,.hen-row select,.hen-row input,.seg-ctrl,.seg-ctrl button,.opt,.sbtn,.amz-link,.aff-btn{border-radius:4px}
 .diffbar,.diffbar i{border-radius:0}
 .modal{border-radius:6px}
 .modal-close{border-radius:3px}
@@ -441,4 +441,114 @@ span.xbar__brand{display:none}
 .scale[open]>summary::after{top:50%;margin-top:-2px}
 .scale[open]>summary{color:var(--navy)}
 /* 選択欄: 端末ごとに位置のずれる標準の矢印をやめ、右端の縦中央に揃えた細い矢印にする */
-.rt-prog__sel,.sort-sel,.hen-row select,.rt-refine__row select{-webkit-appearance:none;appearance:none;padding-right:36px;border:1px solid var(--line-d);border-radius:6px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%231C2E55' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 13px center/10px 6px;color:var(--ink)}
+/* 選択ボックスの ▼ は、ブラウザ既定だと右端の枠線ぎりぎりに付く（とくに iPhone・Android）。
+   全部の select で既定の矢印を消し、右から 16px の位置に同じ矢印を描く。
+   文字が矢印に重ならないよう右に 44px あける（2026-12-06） */
+select,.sort-sel,.hen-row select{-webkit-appearance:none;appearance:none;padding-right:44px;background-color:var(--surface,#fff);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5l4.5 4.5 4.5-4.5' fill='none' stroke='%231C2E55' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:12px 8px;color:var(--ink);text-overflow:ellipsis}
+select::-ms-expand{display:none}
+.sort-sel,.hen-row select{border:1px solid var(--line-d);border-radius:6px}
+
+/* =====================================================================
+   スマホの見え方（2026-12-06）
+   - 語の途中で折り返さない・1 字だけの行を作らない（word-break:auto-phrase と text-wrap）
+     auto-phrase は Chrome 系だけが効く。Safari は text-wrap:pretty（iOS 26〜）で行末の 1 字を防ぐ
+   - 横に並べていた部品を、狭い幅で 1 字ずつの縦書きのように潰さない
+   ===================================================================== */
+body{text-wrap:pretty}
+h4,h5,dt,th,button,label,summary,figcaption,.btn,.tag,.chip,.rpick b,.rpick span,.rp-card h3,.rp-card p,.bc-name,.bcard__name,.pcard b,.cn-info h3,.cn-info h4,.opt__txt b,.rstep__name,.ubook__name,.rside__name,.bref b,.subj__name,.gportal b,.idx-txt b,.sharebar__b,.cg-card h4,.uni-card b,.univ-grid a,.unav a,.stnav a,.tnav a,.bk-secnav a,.foot-subjects a,.crumbs,.rs-goal__v{word-break:auto-phrase;text-wrap:balance}
+/* 1〜2 行の短い説明だけ。長い段落に当てると行末ががたつくので、.sec-lead などには当てない */
+.opt-panel__sub,.quiz-sub,.cn-info__note,.rstep__note,.ubook__why,.rside li span{word-break:auto-phrase}
+/* フッター・本文中の短い導線は、語の途中で 2 行に割らない */
+.foot-links a,.foot-legal-links a,.foot-col li a,.xbar a,.tabbar>*,.mtab,.seg-ctrl button,.rpick__no,.rp-card__no,.stat span,.rs-item dt,.rs-goal__k,.bk-unis span{white-space:nowrap}
+
+/* ---------- 科目トップのルート画面 ---------- */
+/* 志望レベル・志望校・講師の切り替え。3 つを同じ幅に割り、文字は折り返さない */
+.mode-tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.mtab{padding:12px 6px;text-align:center;font-size:14px}
+@media(max-width:359px){.mtab{font-size:12.5px;padding:12px 2px}}
+
+/* 残りの教材・目安時間・期間・到達目安。スマホでは 2 列 × 2 段に組む */
+.route-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 16px;padding:18px 20px}
+.rs-item{min-width:0}
+.rs-item dt{font-size:11px;letter-spacing:.04em}
+.rs-item dd{font-size:22px;line-height:1.15;margin-top:6px}
+.rs-item dd small{font-size:12px}
+.rs-goal{grid-column:1/-1;display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:baseline;column-gap:8px;margin-top:2px;font-size:13px;line-height:1.6}
+.rs-goal svg{align-self:center}
+.rs-goal__k{font-size:11px;font-weight:700;color:rgba(255,255,255,.7);letter-spacing:.04em}
+.rs-goal__v{min-width:0}
+.rs-goal__v b{font-size:15px;margin-right:8px}
+.rs-goal__sub{display:inline-block;color:rgba(255,255,255,.82);font-size:12.5px}
+@media(max-width:559px){
+  .route-summary{grid-template-columns:repeat(2,minmax(0,1fr));padding:16px 16px 14px}
+  .rs-item dd{font-size:21px}
+  .rs-goal__sub{display:block}
+}
+
+/* 志望レベルのカード */
+.rpick{min-width:0;padding:12px 12px 13px}
+.rpick b{font-size:14px;line-height:1.4}
+.rpick span{font-size:11px;line-height:1.5}
+@media(max-width:359px){.rpick-grid{grid-template-columns:1fr}}
+
+/* 受験タイプ・学習方針・今の学力の切り替え。4 択は狭い幅で 2 × 2 にする */
+.seg-ctrl button{min-height:44px;font-size:12.5px}
+@media(max-width:419px){
+  .seg-ctrl.compact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .seg-ctrl.compact button{font-size:12.5px;padding:9px 4px}
+}
+@media(max-width:359px){.seg-ctrl:not(.compact) button{font-size:11.5px;padding:9px 2px}}
+.hen-row select{min-width:0}
+
+/* ルートの段。スマホでは左の番号の列を細くして、本の名前に幅を回す */
+@media(max-width:639px){
+  .climb-node,.para-head,.climb-goal{gap:10px}
+  .cn-marker,.para-head__spacer,.cg-marker{width:44px}
+  .climb__rail,.climb__fill{left:21px}
+  .cn-step{width:34px;height:34px;font-size:13px}
+  .cn-lvl{font-size:9px;white-space:nowrap}
+  .cn-card{padding:12px;gap:11px}
+  .cn-card__cover .bcov{width:46px}
+  .cn-info h3,.cn-info h4{font-size:14.5px;line-height:1.4}
+  .cn-info__note{font-size:12px}
+  .cn-info__meta{gap:4px 12px}
+  .cn-info__meta span{font-size:11px}
+  .cn-due{font-size:11px;line-height:1.5}
+  .cg-card{padding:14px 15px}
+}
+@media(max-width:359px){.cn-card__cover{display:none}}
+
+/* ---------- ヒーローの数字（科目トップ・ポータル） ----------
+   狭い 3 列に「収録大学 — 医学部・国際系は別扱い」を押し込むと 1 語ずつの縦長になるので、
+   スマホでは 1 行に 1 つ（数字と説明を横に並べる） */
+@media(max-width:559px){
+  .stat-row{grid-template-columns:1fr}
+  .stat{display:flex;align-items:baseline;gap:14px;padding:11px 0;border-left:0;border-top:1px solid var(--line)}
+  .stat:first-child{border-top:0}
+  .stat b{font-size:24px;flex:none;min-width:64px}
+  .stat span{margin-top:0;font-size:12.5px;white-space:normal}
+}
+
+/* ---------- 表: 狭い幅で列が 2〜3 字幅に潰れないようにする ---------- */
+@media(max-width:559px){
+  th{white-space:nowrap}
+  .prose table,.ufacts table,.ufac-wrap table,.methodology table{font-size:13px}
+}
+
+/* ---------- 志望校別ルートのページ（/<科目>/routes/<段階>/） ---------- */
+.buy--inline a{white-space:nowrap}
+@media(max-width:419px){
+  .rstep{gap:10px}
+  .rstep__no{width:18px}
+  .rstep__cov{--cw:44px}
+  .buy--inline a{font-size:12.5px;padding:10px 10px}
+}
+
+/* ---------- 3 分診断 ---------- */
+.result-hero .rh-label{word-break:auto-phrase;text-wrap:balance;letter-spacing:.06em}
+.quiz-nav .btn{white-space:nowrap;min-width:0;padding-left:12px;padding-right:12px;gap:6px}
+@media(max-width:359px){.quiz-nav{flex-direction:column-reverse}.quiz-nav .btn{flex:none;width:100%}}
+
+/* 320px 幅で「プライバシーポリシー」が「…ポリシ／ー」と 1 字だけ次の行に落ちていた。
+   10 字の見出しが 1 行に収まる大きさにする */
+@media(max-width:359px){:root .art-h1{font-size:25px;letter-spacing:0}}

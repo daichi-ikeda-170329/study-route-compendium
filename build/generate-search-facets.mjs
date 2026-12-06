@@ -81,6 +81,41 @@ export const YEAR_BANDS = [
   { id: 'yold', label: '2014年以前' },
 ];
 
+/**
+ * 役割コードの表示名（2026-12-06〜）。以前は画面に `adv`・`bunpo` のようなコードが
+ * そのまま出ていた。並びは各科目の stages.json の順（ルートの順）。
+ * 同じコードでも科目で呼び名が違う（adv は国語「応用・記述」、数学「応用・難関」など）
+ * ので、科目をまたぐコードは SHARED_STAGE_LABELS の総称で出す。載っていなければ「／」でつなぐ。
+ */
+const SHARED_STAGE_LABELS = {
+  kyotest: '共通テスト',
+  kako: '過去問',
+  intro: '導入・講義',
+  know: '知識・暗記',
+  core: '基礎演習・網羅',
+  std: '入試標準',
+  adv: '応用・難関・論述',
+  enshu: '演習・添削',
+};
+
+function stageLabels() {
+  const map = new Map();
+  for (const s of SUBJECTS) {
+    const p = path.join(ROOT, 'data', 'subjects', s.dir, 'stages.json');
+    if (!fs.existsSync(p)) continue;
+    const st = JSON.parse(fs.readFileSync(p, 'utf8')).stages || {};
+    for (const [id, v] of Object.entries(st)) {
+      if (!v || !v.label) continue;
+      if (!map.has(id)) map.set(id, []);
+      if (!map.get(id).includes(v.label)) map.get(id).push(v.label);
+    }
+  }
+  return [...map].map(([id, labels]) => ({
+    id,
+    label: labels.length === 1 ? labels[0] : (SHARED_STAGE_LABELS[id] || labels.join('／')),
+  }));
+}
+
 function build() {
   const subjects = SUBJECTS.map(s => ({ id: s.dir, label: s.ja, mark: s.mark, color: s.color }));
   const subjectIndex = Object.fromEntries(SUBJECTS.map((s, i) => [s.dir, i]));
@@ -129,6 +164,7 @@ function build() {
   return {
     schemaVersion: 3,
     subjects,
+    stages: stageLabels(),
     diffBands: DIFF_BANDS,
     yearBands: YEAR_BANDS,
     publishers: [...publishers].sort((a, b) => a.localeCompare(b, 'ja')),

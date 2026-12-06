@@ -401,7 +401,7 @@ function renderUniversity(uni, all, config) {
           <caption>${esc(name)}の学部と入試方式（${src.year}年度。大学公式の公表資料から、確かめられた学部・方式だけを載せています。${esc(src.checked)} 確認）</caption>
           <thead><tr><th scope="col">学部</th><th scope="col">方式</th><th scope="col">科目</th><th scope="col">備考</th></tr></thead>
           <tbody>
-${faculties.map(f => `            <tr><th scope="row">${esc(f.name)}</th><td>${esc(f.method)}</td><td>${esc(f.subjects)}</td><td>${esc(f.note || '')}${f.source && f.source !== src.url ? `${f.note ? ' ' : ''}<a rel="nofollow noopener noreferrer" target="_blank" href="${esc(f.source)}">要項</a>` : ''}</td></tr>`).join('\n')}
+${faculties.map(f => `            <tr><th scope="row">${esc(f.name)}</th><td data-label="方式">${esc(f.method)}</td><td data-label="科目">${esc(f.subjects)}</td><td data-label="備考">${esc(f.note || '')}${f.source && f.source !== src.url ? `${f.note ? ' ' : ''}<a rel="nofollow noopener noreferrer" target="_blank" href="${esc(f.source)}">要項</a>` : ''}</td></tr>`).join('\n')}
           </tbody>
         </table>
       </div>` : '';
@@ -629,6 +629,18 @@ ${head({ title, desc, url, ogImage: `${ORIGIN}/assets/ogp/univ/${slug}.png` })}
 .ufac tbody th{font-weight:700;color:var(--ink);white-space:nowrap}
 .ufac tr:last-child th,.ufac tr:last-child td{border-bottom:none}
 .ufac-go{margin-top:10px;font-size:13px;line-height:1.9}
+/* スマホでは表をやめ、学部ごとのカードにする（2026-12-06）。横に流す表では学部名が 1 列を占め、
+   方式・科目の列が 2〜3 字幅に潰れて縦長になっていた */
+@media(max-width:639px){
+  .ufac{min-width:0;font-size:13px}
+  .ufac thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .ufac tbody tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line-2)}
+  .ufac tbody tr:last-child{border-bottom:0}
+  .ufac tbody th,.ufac tbody td{display:block;position:relative;padding:2px 0 2px calc(3.2em + 10px);border:0;white-space:normal}
+  .ufac tbody th{padding-left:0;font-size:14.5px;line-height:1.5;margin-bottom:6px;word-break:auto-phrase}
+  .ufac tbody td::before{content:attr(data-label);position:absolute;left:0;top:4px;font-size:11.5px;font-weight:700;color:var(--muted)}
+  .ufac tbody td:empty{display:none}
+}
 .ufac-go a{color:var(--indigo);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .usec__more{margin-top:18px;font-size:13px;line-height:1.8}
 .usec__more a{font-weight:700;color:var(--indigo);text-decoration:underline;text-underline-offset:3px;padding:4px 0;display:inline-block}

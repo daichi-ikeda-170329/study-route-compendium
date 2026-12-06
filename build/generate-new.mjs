@@ -67,7 +67,7 @@ ${books.map(b => {
     const st = data[s.dir].stages[b.stage] || {};
     const field = b.sub ? SUB_LABELS[b.sub] : '';
     return `      <li><a href="/${s.dir}/books/${b.id}/">${esc(displayName(b, s.dir))}</a>
-        <span>${esc(b.pub || '—')}${b.year ? `／${b.year} 年` : ''}${b.isbn13 ? `／ISBN ${esc(b.isbn13)}` : ''}</span>
+        <span>${esc(b.pub || '—')}${b.year ? `／<span class="nw">${b.year} 年</span>` : ''}${b.isbn13 ? `／<span class="nw">ISBN ${esc(b.isbn13)}</span>` : ''}</span>
         <span>${esc([field, st.label].filter(Boolean).join('・') || '—')}　<b>${esc(PROVISIONAL_LABEL)}</b></span></li>`;
   }).join('\n')}
     </ul>
@@ -116,6 +116,7 @@ ${head({ title, desc, url, ogImage: `${ORIGIN}/assets/ogp.png` })}
 .nlist li{background:var(--surface);padding:13px 16px}
 .nlist a{font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-d);text-underline-offset:3px;padding:3px 0;display:inline-block}
 .nlist span{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+.nlist span .nw{display:inline;margin:0;white-space:nowrap}
 .nlist b{color:var(--accent-deep);font-weight:700}
 .nempty{font-size:14px;color:var(--ink-2);padding:18px 0}
 </style>

@@ -309,10 +309,16 @@
 
   var STYLE = [
     ".pace{margin:10px 0 4px;padding:14px 16px;border:1px solid var(--line);border-left:3px solid var(--indigo);border-radius:var(--r-s,6px);background:var(--surface)}",
-    ".pace__head{display:flex;flex-wrap:wrap;align-items:center;gap:10px}",
-    ".pace__t{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.08em;color:var(--muted)}",
-    ".pace__f{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-2);font-weight:700}",
-    ".pace__f select,.pace__f input[type=date]{font-family:inherit;font-size:12.5px;font-weight:700;color:var(--ink);padding:7px 9px;min-height:44px;border:1px solid var(--line-d);border-radius:5px;background:var(--surface)}",
+    /* 見出しの下に「項目名 + 選択欄」を並べる。スマホでは 1 行 1 項目、広い画面では横に流す
+       （2026-12-06。以前は flex の折り返し任せで、行ごとに項目の数がばらばらになっていた） */
+    ".pace__head{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}",
+    "@media(min-width:560px){.pace__head{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}}",
+    "@media(min-width:900px){.pace__head{grid-template-columns:repeat(4,minmax(0,1fr))}}",
+    ".pace__t{grid-column:1/-1;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--muted)}",
+    ".pace__f{display:grid;grid-template-columns:3em minmax(0,1fr);align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2);font-weight:700;white-space:nowrap;min-width:0}",
+    ".pace__f--check{grid-column:1/-1;display:flex;gap:8px;white-space:normal}",
+    ".pace__f select,.pace__f input[type=date]{width:100%;min-width:0;font-family:inherit;font-size:13.5px;font-weight:700;color:var(--ink);padding:7px 12px;min-height:44px;border:1px solid var(--line-d);border-radius:5px;background-color:var(--surface)}"
+    + ".pace__f select{padding-right:44px}",
     ".pace__f input[type=checkbox]{width:20px;height:20px;accent-color:var(--indigo,#24427C)}",
     ".pace__verdict{margin-top:11px;font-size:13px;line-height:1.75;color:var(--ink-2)}",
     ".pace__verdict b{font-weight:800;color:var(--ink)}",
@@ -326,7 +332,9 @@
     ".pace__range dd{margin:2px 0 0;font-size:13px;font-weight:800;color:var(--ink)}",
     ".pace__note{margin-top:8px;font-size:11.5px;line-height:1.7;color:var(--muted-2)}",
     ".pace__warn{margin-top:8px;font-size:11.5px;line-height:1.7;color:var(--ink-2);border-left:3px solid var(--line-2);padding-left:9px}",
-    ".cn-due{display:inline-flex;align-items:center;gap:5px;margin-top:8px;padding:2px 8px;border-radius:3px;background:var(--surface-3);font-family:var(--mono);font-size:10px;font-weight:600;color:var(--ink-2);letter-spacing:.03em}",
+    /* 日付は「2027年1月中旬」を 1 かたまりで折り返す（年月の途中で割らない） */
+    ".cn-due{display:inline-block;margin-top:8px;padding:3px 8px;border-radius:3px;background:var(--surface-3);font-family:var(--mono);font-size:11px;line-height:1.6;font-weight:600;color:var(--ink-2);letter-spacing:.02em}",
+    ".cn-due span{white-space:nowrap}",
     ".climb-node.start .cn-due{background:var(--accent,#B5432A);color:#fff}",
     "@media(prefers-reduced-motion:reduce){.pace *{transition:none!important;animation:none!important}}"
   ].join("\n");
@@ -356,30 +364,6 @@
    * .subj-head が分野の区切り。区切りが 1 つも無い科目（英語・数学）は全体で 1 つの分野。
    * 並行教材（.climb-node.para）と、済み・スキップの段は日程に数えない。
    */
-  /**
-   * この端末に残っている進捗を、その段の想定時間へ反映する。
-   *
-   * **幅を壊さない。** 下限・標準・上限の 3 本すべてに**同じ係数**を掛ける。
-   * 片方だけに掛けると、幅そのものが嘘になる。
-   *
-   * 係数は assets/js/progress.js が決める（完了 0 / 学習中は 1−p/100 /
-   * 進捗率が不明・保留・未着手は 1）。progress.js を読み込んでいない画面では
-   * 何もしない（係数 1 と同じ）。
-   */
-  function applyProgress(el, band) {
-    var P = global.RTProgress;
-    if (!P || typeof P.factorFor !== "function") return band;
-    var bookId = el.getAttribute("data-book-id");
-    var subjectId = el.getAttribute("data-subject-id");
-    if (!bookId || !subjectId) return band;
-    var f = P.factorFor(subjectId, bookId);
-    if (f === 1) return band;
-    return {
-      min: band.min * f, mid: band.mid * f, max: band.max * f,
-      unverified: band.unverified, done: f === 0
-    };
-  }
-
   function readTracks(climb) {
     var tracks = [{ final: false, nodes: [] }];
     var kids = climb.children;
@@ -395,19 +379,11 @@
       var band = parseBand(el.getAttribute("data-hours"), h);
       if (band.unverified) {
         /* 想定時間が数値で書かれていない。日程には入れないが、件数は数える。
-           **進捗を付けてもここの扱いは変えない。**「合計は下限」の断りが要る点は同じ */
+           「合計は下限」の断りが要る */
         tracks[tracks.length - 1].nodes.push({ el: el, band: band, skip: true });
         continue;
       }
       if (!(h > 0)) continue;
-      band = applyProgress(el, band);
-      if (band.done) {
-        /* この端末で「完了」にした本。残り時間は 0 なので日程から外す。
-           画面上は .active のままなので、二重に控除することはない
-           （pace が数えるのは .active だけで、S.done の本は最初から入らない） */
-        tracks[tracks.length - 1].nodes.push({ el: el, band: band, skip: false, finished: true });
-        continue;
-      }
       tracks[tracks.length - 1].nodes.push({ el: el, band: band, skip: false });
     }
     return tracks.filter(function (t) { return t.nodes.length; });
@@ -452,7 +428,7 @@
         : "")
       + '<label class="pace__f">平日<select onchange="RTPace.setWeekday(this.value)">' + hourOpts(state.weekday) + "</select></label>"
       + '<label class="pace__f">休日<select onchange="RTPace.setWeekend(this.value)">' + hourOpts(state.weekend) + "</select></label>"
-      + '<label class="pace__f"><input type="checkbox"' + (state.rest ? " checked" : "")
+      + '<label class="pace__f pace__f--check"><input type="checkbox"' + (state.rest ? " checked" : "")
       + ' onchange="RTPace.setRest(this.checked)">週1日は予備日</label>'
       + "</div>";
   }
@@ -563,21 +539,20 @@
       counted.forEach(function (n, ni) {
         var info = n.el.querySelector(".cn-info");
         if (!info) return;
-        if (n.finished) {
-          var doneSpan = doc.createElement("span");
-          doneSpan.className = "cn-due";
-          doneSpan.textContent = "この端末で完了にしています";
-          info.appendChild(doneSpan);
-          return;
-        }
         var lo = p.min.byTrack[ti] && p.min.byTrack[ti][ni];
         var hi = p.max.byTrack[ti] && p.max.byTrack[ti][ni];
         var txt = rangeLabel(lo, hi);
         if (!txt) return;
         var span = doc.createElement("span");
         span.className = "cn-due";
-        /* 一点断定を避けるため「目安」と幅の両方を出す */
-        span.textContent = "完了の目安 " + txt;
+        /* 一点断定を避けるため「目安」と幅の両方を出す。日付は 1 つずつ折り返さない塊にする */
+        var parts = ["完了の目安"].concat(txt.split(" 〜 "));
+        parts.forEach(function (t, k) {
+          if (k) span.appendChild(doc.createTextNode(k === 1 ? " " : " 〜 "));
+          var piece = doc.createElement("span");
+          piece.textContent = t;
+          span.appendChild(piece);
+        });
         info.appendChild(span);
       });
       t.nodes.forEach(function (n) {

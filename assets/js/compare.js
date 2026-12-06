@@ -137,7 +137,7 @@
   function renderTable(xa, xb) {
     var ca = cells(xa), cb = cells(xb);
     document.title = bookName(xa.book) + ' と ' + bookName(xb.book) + ' を比べる - ルート大全';
-    root.innerHTML = '<div class="cmp-wrap" tabindex="0" role="region" aria-label="2 冊の比較（横にスクロールできます）">'
+    root.innerHTML = '<div class="cmp-wrap" tabindex="0" role="region" aria-label="2 冊の比較">'
       + '<table class="cmpx"><thead><tr><th scope="col">項目</th><th scope="col">' + ca.name + '</th><th scope="col">' + cb.name + '</th></tr></thead><tbody>'
       + ROWS.map(function (r) { return '<tr><th scope="row">' + r[1] + '</th><td>' + ca[r[0]] + '</td><td>' + cb[r[0]] + '</td></tr>'; }).join('')
       + '</tbody></table></div>'

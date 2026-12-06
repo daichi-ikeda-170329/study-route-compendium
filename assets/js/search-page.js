@@ -50,7 +50,8 @@
    * @param {string|null} unknownLabel 欠損を選ぶ項目の表示。null なら出さない
    */
   function facet(key, legend, options, unknownLabel) {
-    var fs = make('fieldset', 'sf-group');
+    /* 出版社・著者のように選択肢の多い項目は、枠の中だけでスクロールさせる */
+    var fs = make('fieldset', 'sf-group' + (options.length > 20 ? ' sf-group--long' : ''));
     fs.appendChild(make('legend', null, legend));
     var box = make('div', 'sf-opts');
 
@@ -108,16 +109,18 @@
       '著者が分かっていない'));
   }
 
-  /** 索引に実際に出てくる役割コードだけを選択肢にする */
+  /** 索引に実際に出てくる役割コードだけを選択肢にする。表示名は索引の stages（無ければコード） */
   function stageOptions() {
     var seen = {};
+    index.books.forEach(function (b) { if (b.stage) seen[b.stage] = true; });
     var out = [];
-    index.books.forEach(function (b) {
-      if (!b.stage || seen[b.stage]) return;
-      seen[b.stage] = true;
-      out.push({ value: b.stage, label: b.stage });
+    (index.stages || []).forEach(function (st) {
+      if (!seen[st.id]) return;
+      out.push({ value: st.id, label: st.label });
+      delete seen[st.id];
     });
-    return out.sort(function (a, b) { return a.label.localeCompare(b.label, 'ja'); });
+    Object.keys(seen).sort().forEach(function (id) { out.push({ value: id, label: id }); });
+    return out;
   }
 
   /* ============================================================

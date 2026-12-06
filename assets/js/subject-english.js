@@ -963,7 +963,7 @@ function renderRouteBody(){
         <div class="rs-item"><dt>目安期間</dt><dd>${months}<small> か月〜</small></dd></div>
         <div class="rs-item"><dt>到達目安</dt><dd style="font-size:13px;line-height:1.4;padding-top:3px">${reachLabel}</dd></div>
       </dl>
-      <div class="rs-goal"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M6 21V4m0 0h11l-2.5 4L17 12H6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>目標:<b>${goalLabel}</b> — ${subLabel}</div>
+      <div class="rs-goal"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M6 21V4m0 0h11l-2.5 4L17 12H6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="rs-goal__k">目標</span><span class="rs-goal__v"><b>${goalLabel}</b><span class="rs-goal__sub">${subLabel}</span></span></div>
     </div>
     ${uniNote}
     ${senseiNote}

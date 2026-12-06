@@ -1020,7 +1020,7 @@ function renderRouteBody(){
         <div class="rs-item"><dt>目安期間</dt><dd>${months}<small> か月〜</small></dd></div>
         <div class="rs-item"><dt>到達目安</dt><dd style="font-size:13px;line-height:1.4;padding-top:3px">${uniR?"偏差値 "+uniR.hen:tier.hensachi}</dd></div>
       </dl>
-      <div class="rs-goal"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M6 21V4m0 0h11l-2.5 4L17 12H6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>目標:<b>${uniR?uniR.label+" 合格":tier.goal}</b> — ${subjLabel} / ${S.policy==="omni"?"王道じっくり型":"時短・精選型"}</div>
+      <div class="rs-goal"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M6 21V4m0 0h11l-2.5 4L17 12H6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="rs-goal__k">目標</span><span class="rs-goal__v"><b>${uniR?uniR.label+" 合格":tier.goal}</b><span class="rs-goal__sub">${subjLabel} / ${S.policy==="omni"?"王道じっくり型":"時短・精選型"}</span></span></div>
     </div>
     ${uniNote}
     ${shown.length>2?`<div class="note-card"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 9v4M12 16h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>${shown.length}科目分を並べて表示しています。</b>実際の入試で使う理科は<b>1〜2科目</b>です(国公立の二次・早慶理工などは2科目、私大の多くは1科目)。上の「使う科目で絞り込む」で自分が使う科目だけにすると、残りの冊数・時間の見積もりが正確になります。</p></div>`:""}
