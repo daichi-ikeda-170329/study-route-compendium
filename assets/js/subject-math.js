@@ -781,7 +781,8 @@ function renderRouteBody(){
   if(!group){
     const tier2 = TIERS.find(t=>t.id===S.tier);
     out.innerHTML = `<div class="note-card"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 9v4M12 16h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <p><b>${tier2.name}ルートは理系(数III・C)専用です。</b>上の「文系 / 理系」を理系に切り替えてください。</p></div>`;
+      <p><b>${tier2.name}ルートは理系(数III・C)専用です。</b>上の「文系 / 理系」を理系に切り替えてください。
+      <button type="button" style="display:inline-flex;align-items:center;margin-top:10px;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink);font-size:13px;font-weight:700" onclick="const b=document.querySelector('#segBunri button[data-v=ri]');if(b){b.click();b.focus();}">理系に切り替える</button></p></div>`;
     return;
   }
   const seq = group[S.policy];
@@ -1079,10 +1080,25 @@ uniInput.addEventListener("keydown",e=>{
 document.getElementById("facInput").addEventListener("input",e=>{ S.fac=e.target.value; if(S.uni) applyUni(); });
 /* 学習状況 */
 document.getElementById("moshiSel").addEventListener("change",e=>{ S.moshi=e.target.value; recalcStatus(); });
+/* 模試偏差値。入力欄の min〜max（25〜85）の外は使わない（打ち間違いの 550 などで判定を出さない）。
+   打っている途中（「5」→「55」）で注意を出さないよう、注意は入力を終えたとき（change）に出す */
+function henCheck(el){
+  const v = parseFloat(el.value), lo = +el.min || 25, hi = +el.max || 85;
+  return { v, ok: el.value!=="" && !isNaN(v) && v>=lo && v<=hi, lo, hi };
+}
 document.getElementById("henInput").addEventListener("input",e=>{
-  const v = parseFloat(e.target.value);
-  S.hen = (e.target.value==="" || isNaN(v)) ? null : v;
+  const c = henCheck(e.target);
+  S.hen = c.ok ? c.v : null;
+  if(c.ok || e.target.value===""){ e.target.removeAttribute("aria-invalid"); const m=document.getElementById("henMsg"); if(m) m.textContent=""; }
   recalcStatus();
+});
+document.getElementById("henInput").addEventListener("change",e=>{
+  const c = henCheck(e.target), el = e.target;
+  let m = document.getElementById("henMsg");
+  if(!m){ m = document.createElement("span"); m.id = "henMsg"; m.setAttribute("role","status"); m.style.cssText = "display:block;font-size:12px;color:#B42318;margin-top:4px"; el.parentElement.insertAdjacentElement("afterend", m); el.setAttribute("aria-describedby","henMsg"); }
+  const bad = el.value!=="" && !c.ok;
+  if(bad) el.setAttribute("aria-invalid","true"); else el.removeAttribute("aria-invalid");
+  m.textContent = bad ? `偏差値は ${c.lo}〜${c.hi} の数字で入力してください。` : "";
 });
 const doneInput = document.getElementById("doneInput");
 doneInput.addEventListener("input",e=>renderDoneSug(e.target.value));
