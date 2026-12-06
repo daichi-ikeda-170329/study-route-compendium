@@ -78,7 +78,6 @@ test('許可していないパラメータは落ちる', () => {
 test('値の形が違えばそのパラメータは落ちる', () => {
   assert.deepEqual(A.sanitize('book_open', { subject_id: 'unknown', book_id: 'ao' }).params, { book_id: 'ao' });
   assert.deepEqual(A.sanitize('affiliate_click', { subject_id: 'math', store: 'mercari' }).params, { subject_id: 'math' });
-  assert.deepEqual(A.sanitize('route_save', { subject_id: 'math', storage: 'cloud' }).params, { subject_id: 'math' });
   // 自由入力を book_id へ入れても通らない
   assert.deepEqual(A.sanitize('book_open', { subject_id: 'math', book_id: '東京大学 医学部' }).params, { subject_id: 'math' });
   assert.deepEqual(A.sanitize('affiliate_click', { placement: '東京大学 医学部' }).params, {});
@@ -91,7 +90,7 @@ test('大学名・偏差値・回答を送る名前のパラメータが、そ�
   const banned = /univ|uni_|faculty|gakubu|hensachi|score|moshi|answer|ans_|done|query|hash|storage_value/i;
   const bad = [];
   for (const [ev, params] of Object.entries(A.EVENTS)) {
-    for (const p of params) if (banned.test(p) && p !== 'storage') bad.push(`${ev}.${p}`);
+    for (const p of params) if (banned.test(p)) bad.push(`${ev}.${p}`);
   }
   assert.deepEqual(bad, [], bad.join(', '));
 });

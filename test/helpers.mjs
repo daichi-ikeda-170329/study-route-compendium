@@ -16,26 +16,10 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 const { loadSubjectData } = await import('../build/lib/load-subject-data.mjs');
 const { clientBooks, clientLegal: buildLegal } = await import('../build/lib/subject-assets.mjs');
 
-/** localStorage を差し替えたうえで share.js を新しく読み込む */
-export function loadShare({ localStorage } = {}) {
-  if (localStorage === undefined) delete globalThis.localStorage;
-  else Object.defineProperty(globalThis, 'localStorage', { value: localStorage, configurable: true, writable: true });
+/** share.js を新しく読み込む */
+export function loadShare() {
   delete require.cache[require.resolve(path.join(ROOT, 'assets/js/share.js'))];
-  const RTShare = require(path.join(ROOT, 'assets/js/share.js'));
-  RTShare.__test.resetStorageProbe();
-  return RTShare;
-}
-
-/** 最小限の localStorage スタブ。throwOn を指定すると、その操作で例外を投げる */
-export function fakeStorage(initial = {}, throwOn = null) {
-  const data = { ...initial };
-  const guard = (op) => { if (throwOn === op || throwOn === 'all') throw new Error('storage unavailable'); };
-  return {
-    getItem(k) { guard('getItem'); return Object.prototype.hasOwnProperty.call(data, k) ? data[k] : null; },
-    setItem(k, v) { guard('setItem'); data[k] = String(v); },
-    removeItem(k) { guard('removeItem'); delete data[k]; },
-    _data: data,
-  };
+  return require(path.join(ROOT, 'assets/js/share.js'));
 }
 
 const stub = () => new Proxy(function () {}, {
@@ -126,8 +110,7 @@ export function loadPage(dir) {
   const fakeShare = {
     setup(cfg) { captured.cfg = cfg; },
     beforeQuiz: noop, beforeResult: noop, afterResult: noop, routeBlock: noop,
-    restart() {}, copyLink() {}, shareNative() {}, saveRoute() {},
-    openSaved() {}, removeSaved() {}, requestRemove() {}, trackShareX() {},
+    restart() {}, copyLink() {}, shareNative() {}, trackShareX() {},
   };
 
   /**

@@ -92,7 +92,7 @@ console.log(bad.length ? bad : '孤児ページなし');"
 
 消したあとに `generate-sitemap.mjs` を流し直す。
 
-診断の質問（`QUIZ`）を変えたときは、あわせて `assets/js/share.js` の `SCHEMA_VERSION` を上げるか判断する。判断の基準は「[共有・保存](sharing.md#共有保存)」の節に書いた。
+診断の質問（`QUIZ`）を変えたときは、あわせて `assets/js/share.js` の `SCHEMA_VERSION` を上げるか判断する。判断の基準は「[共有](sharing.md#共有)」の節に書いた。
 
 push の前にテストを流す。何をどのタイミングで流すかは「[テスト](testing.md#テスト)」の表を見る。
 

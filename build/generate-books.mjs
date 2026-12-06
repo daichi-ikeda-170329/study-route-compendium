@@ -452,7 +452,7 @@ ${header(sub)}
 <main class="wrap wrap--read">
   ${crumbs(crumbItems)}
 
-  <article data-rt-recent="${esc(JSON.stringify({ id: book.id, sub: sub.dir, sj: sub.ja, n: bn }))}">
+  <article class="page-2col">
     <div class="bk-hero">
       <div class="bk-cover">
         <div class="ph"><b>${esc(bn)}</b><span>${esc(book.pub)}</span></div>

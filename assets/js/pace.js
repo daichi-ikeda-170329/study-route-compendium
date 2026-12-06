@@ -19,7 +19,8 @@
  *    「合計は下限」であることを明示する。
  *  - 平日と休日は別に受け取り、週 1 日の予備日を既定で確保する。
  *    毎日同じ時間を続けられる前提の計算は、外れたときに取り返しがつかない。
- *  - 保存はこの端末の localStorage だけ。旧形式（v1）は読み込み時に移行する。
+ *  - 設定（平日・休日の時間・受験年・締切など）はこのページを開いている間だけメモリに持つ。
+ *    端末には保存しないので、ページを読み込み直すと既定値に戻る。
  */
 (function (global) {
   "use strict";
@@ -35,8 +36,6 @@
   var EXAM_DAY = 15;
   /** 受験年の選択肢を今年から何年先まで出すか（高 1 の 3 年後まで） */
   var YEARS_AHEAD = 3;
-  var STORE_KEY = "rt_pace";
-  var STORE_VERSION = 2;
 
   /**
    * 締切の種類。**日付は例年の目安であって、その年の確定日ではない。**
@@ -259,48 +258,6 @@
       max: schedule(pick("max"), cap, today),
       unverified: unverified
     };
-  }
-
-  /* ============================================================
-     保存（この端末の中だけ）
-     ============================================================ */
-
-  /** 旧形式 {year, hours} を現行へ移す。読めない値は既定のままにする */
-  function migrate(v) {
-    if (!v || typeof v !== "object") return null;
-    if (v.v === STORE_VERSION) return v;
-    if (typeof v.hours === "number") {
-      /* v1: 平日・休日を分けていなかった。同じ時間を両方に入れ、予備日は付けない
-         （既存の利用者の見え方を勝手に変えないため） */
-      return { v: STORE_VERSION, year: v.year, weekday: v.hours, weekend: v.hours,
-               rest: false, deadline: "kyotsu", customDate: null };
-    }
-    return null;
-  }
-
-  function load() {
-    var raw;
-    try { raw = global.localStorage.getItem(STORE_KEY); } catch (e) { return; }
-    if (!raw) return;
-    var v;
-    try { v = JSON.parse(raw); } catch (e) { return; }   /* 壊れていたら既定値で始める */
-    v = migrate(v);
-    if (!v) return;
-    if (typeof v.year === "number" && v.year >= 2000 && v.year <= 2100) state.year = v.year;
-    if (HOURS.indexOf(v.weekday) >= 0) state.weekday = v.weekday;
-    if (HOURS.indexOf(v.weekend) >= 0) state.weekend = v.weekend;
-    if (typeof v.rest === "boolean") state.rest = v.rest;
-    if (Object.prototype.hasOwnProperty.call(DEADLINES, v.deadline)) state.deadline = v.deadline;
-    if (typeof v.customDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v.customDate)) state.customDate = v.customDate;
-  }
-
-  function save() {
-    try {
-      global.localStorage.setItem(STORE_KEY, JSON.stringify({
-        v: STORE_VERSION, year: state.year, weekday: state.weekday, weekend: state.weekend,
-        rest: state.rest, deadline: state.deadline, customDate: state.customDate
-      }));
-    } catch (e) { /* 保存できなくても表示は変わらない */ }
   }
 
   /* ============================================================
@@ -579,38 +536,38 @@
   function setYear(v) {
     var y = parseInt(v, 10);
     if (!(y >= 2000 && y <= 2100)) return;
-    state.year = y; save(); apply();
+    state.year = y; apply();
   }
 
   function setWeekday(v) {
     var h = parseFloat(v);
     if (HOURS.indexOf(h) < 0) return;
-    state.weekday = h; save(); apply();
+    state.weekday = h; apply();
   }
 
   function setWeekend(v) {
     var h = parseFloat(v);
     if (HOURS.indexOf(h) < 0) return;
-    state.weekend = h; save(); apply();
+    state.weekend = h; apply();
   }
 
-  function setRest(v) { state.rest = !!v; save(); apply(); }
+  function setRest(v) { state.rest = !!v; apply(); }
 
   function setDeadline(v) {
     if (!Object.prototype.hasOwnProperty.call(DEADLINES, v)) return;
-    state.deadline = v; save(); apply();
+    state.deadline = v; apply();
   }
 
   function setCustomDate(v) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(String(v))) return;
-    state.customDate = String(v); save(); apply();
+    state.customDate = String(v); apply();
   }
 
   /** 旧 API。平日・休日をまとめて設定する（旧ページから呼ばれても壊れないように残す） */
   function setHours(v) {
     var h = parseFloat(v);
     if (HOURS.indexOf(h) < 0) return;
-    state.weekday = h; state.weekend = h; save(); apply();
+    state.weekday = h; state.weekend = h; apply();
   }
 
   /**
@@ -620,7 +577,6 @@
   function setup(cfg) {
     CFG = cfg || {};
     if (typeof CFG.today !== "function") CFG.today = function () { return new Date(); };
-    load();
     if (!state.year) state.year = defaultYear(CFG.today());
     injectStyle();
   }
@@ -643,7 +599,6 @@
       capacityOn: capacityOn,
       weeklyHours: weeklyHours,
       deadlineDate: deadlineDate,
-      migrate: migrate,
       examDate: examDate,
       defaultYear: defaultYear,
       label: label,

@@ -92,7 +92,7 @@ npm run test:e2e           # E2E とアクセシビリティ（320/375/768/1366p
 | `docs/architecture.md` | ディレクトリ・ビルドの手順と順序・生成スクリプト・記事の記法・大学別ページ・検索・科目トップの静的化 |
 | `docs/data-model.md` | データファイルの項目と型・難易度の並びとスケール・シリーズ・書影・書名と著者名 |
 | `docs/operations.md` | 更新手順・冊数の整合・新刊・アフィリエイト・AdSense・X・OGP・IndexNow・DNS・外部サービス |
-| `docs/sharing.md` | 共有 URL のスキーマ・`v` の運用・保存データ・進めるペース |
+| `docs/sharing.md` | 共有 URL のスキーマ・`v` の運用・進めるペース |
 | `docs/testing.md` | テストの一覧と流すべきタイミング・`check-site.mjs` の検査項目 |
 | `docs/deployment-runbook.md` | 配信の反映・切り分け・切り戻し・Search Console へのサイトマップ送信 |
 | `docs/style-guide.md` | 文章のスタイルガイド（`check-site.mjs` が一部を機械で検査する） |
@@ -144,7 +144,7 @@ npm run test:e2e           # E2E とアクセシビリティ（320/375/768/1366p
 
 ### Google AdSense
 
-- [ ] **自動広告の除外設定。** 3 分診断の質問画面・重要な注意書き・保存の操作・
+- [ ] **自動広告の除外設定。** 3 分診断の質問画面・重要な注意書き・共有の操作・
       結果の最重要部分に広告を入れない。管理画面の「広告」→「サイトごと」から
       除外する領域を指定する。コードからは指定できない
 - [ ] RPM と viewability を確認し、CLS・診断完了率と突き合わせる

@@ -33,7 +33,6 @@
 | イベント | 許可するパラメータ | いつ | 呼ぶ場所 |
 |---|---|---|---|
 | `book_search_open` | `subject_id`, `book_id` | 全体検索から書籍へ抜けた | `assets/js/search.js` |
-| `route_save` | `subject_id`, `storage`（`"local"` 固定） | ルートを保存した | `assets/js/share.js` |
 | `share_copy` / `share_native` / `share_x` | `subject_id` | 共有した | `assets/js/share.js` |
 | `shared_link_open` / `shared_route_open` | `subject_id` | 共有リンクから開かれた | `assets/js/share.js` |
 | `shared_link_invalid` / `shared_route_invalid` | `subject_id`, `reason` | 共有リンクを復元できなかった | `assets/js/share.js` |
@@ -86,8 +85,8 @@ allowlist と契約だけが先に書かれ、呼び出しは 2026-09-19 時点�
 - localStorage の値
 - 検索語をそのまま（許可済みの固定 id へ変換していないもの）
 
-サイト内で入力した志望校・学部・偏差値・既習教材は、この端末の localStorage の
-中だけで扱う。解析にも広告にも外部画像の取得先にも渡さない。
+サイト内で入力した志望校・学部・偏差値・既習教材は、開いているページの中（メモリ）だけで扱い、
+この端末にも保存しない。解析にも広告にも外部画像の取得先にも渡さない。
 
 ## 保持
 

@@ -1,7 +1,7 @@
 /**
  * 主要導線の E2E。
  *
- * 「マウス無しで最後まで使えるか」「共有・保存・旧 URL が壊れていないか」
+ * 「マウス無しで最後まで使えるか」「共有・旧 URL が壊れていないか」
  * 「受験情報が外へ出ていないか」を実ブラウザで確かめる。
  */
 import { test } from '@playwright/test';
@@ -136,19 +136,33 @@ test('ペースの見込みが幅で出る', async ({ page }) => {
   await expect(pace).not.toContainText('間に合う</span>');
 });
 
-test('保存・復元・削除がこの端末の中だけで動く', async ({ page }) => {
-  await page.goto('/math/#route', { waitUntil: 'domcontentloaded' });
+test('ルートを選んで本を開いても、端末（localStorage）には何も保存されない', async ({ page }) => {
+  // このサイトは閲覧履歴・診断結果・ペース設定を端末に残さない（2026-12-06〜）。
+  // sessionStorage（ルート相談チャットの会話。タブを閉じると消える）は対象外
+  const rtKeys = () => page.evaluate(() => Object.keys(window.localStorage).filter(k => k.startsWith('rt')));
+  await page.goto('/english/#route', { waitUntil: 'domcontentloaded' });
   await waitForApp(page);
   await page.locator('#routePicker .rpick').first().click();
   await expect(page.locator('#routeOutput .climb')).toBeVisible();
+  // ペースの設定を変えても残らない
+  const paceSelect = page.locator('.pace select').first();
+  if (await paceSelect.count()) await paceSelect.selectOption({ index: 1 });
+  expect(await rtKeys(), 'ルート画面で localStorage に書いている').toEqual([]);
 
-  // 「画像で保存」（ルートの画像書き出し。仕様書 4.3）は localStorage の保存ではないので除く
-  const saveBtn = page.locator('button', { hasText: '保存' }).filter({ hasNotText: '画像' }).first();
-  if (await saveBtn.count()) {
-    await saveBtn.click();
-    const keys = await page.evaluate(() => Object.keys(window.localStorage));
-    expect(keys.some(k => k.startsWith('rt_')), '保存が localStorage に入っていない').toBe(true);
+  // ルートから書籍ページへ進む。リンクが無い画面構成なら URL で直接開く
+  const book = page.locator('#routeOutput a[href*="/books/"]').first();
+  if (await book.count()) {
+    await book.click();
+    await page.waitForURL(/\/books\//);
+  } else {
+    await page.goto('/english/books/nextstage/', { waitUntil: 'domcontentloaded' });
   }
+  await page.waitForLoadState('domcontentloaded');
+  expect(await rtKeys(), '書籍ページで localStorage に書いている').toEqual([]);
+
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#recent')).toHaveCount(0);
+  expect(await rtKeys(), 'ポータルで localStorage に書いている').toEqual([]);
 });
 
 test('旧い共有 URL を開いても同じルートが出る', async ({ page }) => {
@@ -167,20 +181,6 @@ test('壊れた共有 URL でも例外を出さず、素の状態で開く', asy
     await expect(page.locator('#view-home, #view-route')).not.toHaveCount(0);
   }
   expect(errors).toEqual([]);
-});
-
-test('旧い形式の保存データを読み込める', async ({ page }) => {
-  await page.goto('/math/', { waitUntil: 'domcontentloaded' });
-  await waitForApp(page);
-  await page.evaluate(() => {
-    // v1 のペース設定（year と hours だけを持つ形）
-    window.localStorage.setItem('rt_pace', JSON.stringify({ year: 2027, hours: 3 }));
-  });
-  await page.reload({ waitUntil: 'domcontentloaded' });
-  await page.locator('button[data-view="route"]:visible').first().click();
-  await page.locator('#routePicker .rpick').first().click();
-  await expect(page.locator('.pace')).toBeVisible();
-  await expect(page.locator('.pace')).toContainText('平日 3 時間');
 });
 
 test('JavaScript が無くても書籍ページの説明とリンクが読める', async ({ browser }) => {

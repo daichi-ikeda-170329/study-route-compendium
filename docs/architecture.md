@@ -74,7 +74,7 @@
 | `build/data/publishers.json` | 新刊を調べに行く出版社と URL。`name` は `BOOKS[].pub` と一致させる | 手で編集 |
 | `build/data/count-state.json` | 前回書き込んだ冊数。置換対象を一意に決めるために持つ | 生成（`apply-count.mjs`） |
 | `build/data/count-ignore.json` | 冊数ではないと確認した「◯◯◯冊」。`apply-count.mjs` の走査を黙らせる | 手で編集 |
-| `test/` | 共有・保存・検索・ペース・新刊・スタイルガイドのテスト。`node --test` で実行する | 手で編集 |
+| `test/` | 共有・検索・ペース・新刊・スタイルガイドのテスト。`node --test` で実行する | 手で編集 |
 | `docs/x-posts/` | X の投稿文。`YYYY-MM.md` に前月の実測・方針・全日分の本文が入る。池田さんの月末の依頼で Claude が書く（`.claude/skills/x-monthly-posts/`） | 手で編集 |
 | `docs/` | 機能ごとの実装計画と調査記録 | 手で編集 |
 | `.github/workflows/test.yml` | push のたびにテストと `check-site.mjs`・`prerender-tops.mjs --check` を流す | 手で編集 |

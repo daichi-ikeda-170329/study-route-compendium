@@ -8,7 +8,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
-import { loadShare, loadQuiz, loadPage, allAnswerCombos, fakeStorage, SUBJECTS } from './helpers.mjs';
+import { loadShare, loadQuiz, loadPage, allAnswerCombos, SUBJECTS } from './helpers.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT } from './helpers.mjs';
@@ -305,125 +305,6 @@ test('共有 URL が 2,000 文字を大きく下回る', () => {
     }
   }
   assert.ok(longest < 200, `最長の共有 URL が ${longest} 文字`);
-});
-
-/* ============================================================
-   localStorage
-   ============================================================ */
-
-test('localStorage が使えない環境では例外を投げず、保存機能を無効と判定する', () => {
-  for (const storage of [undefined, fakeStorage({}, 'setItem'), fakeStorage({}, 'all')]) {
-    const S = loadShare({ localStorage: storage });
-    assert.equal(S.__test.storageOK(), false);
-    assert.deepEqual(S.__test.loadStore(), { schemaVersion: 1, items: [] });
-  }
-});
-
-test('壊れた保存データを読んでも空として扱う', () => {
-  const broken = [
-    'not json',
-    '',
-    '{',
-    'null',
-    '[]',
-    '123',
-    '"文字列"',
-    '{"items":[]}',                                   /* schemaVersion がない */
-    '{"schemaVersion":2,"items":[]}',                 /* スキーマ不一致 */
-    '{"schemaVersion":1}',                            /* items がない */
-    '{"schemaVersion":1,"items":{}}',                 /* items が配列でない */
-    '{"schemaVersion":"1","items":[]}',               /* schemaVersion が文字列 */
-  ];
-  for (const raw of broken) {
-    const S = loadShare({ localStorage: fakeStorage({ rt_saved_routes: raw }) });
-    const store = S.__test.loadStore();
-    assert.equal(store.schemaVersion, 1);
-    assert.deepEqual(store.items, [], `${raw} が空にならなかった`);
-  }
-});
-
-test('型の合わない保存項目だけが捨てられ、正しい項目は残る', () => {
-  const good = { id: 'r1', savedAt: '2026-08-26T00:00:00.000Z', subjectId: 'english', answers: '1.2.0.2.2', label: '英語：MARCH' };
-  const bads = [
-    { ...good, id: 123 },
-    { ...good, id: '' },
-    { ...good, savedAt: 0 },
-    { ...good, subjectId: 'unknown' },
-    { ...good, subjectId: 42 },
-    { ...good, answers: [1, 2] },
-    { ...good, answers: 'abc' },
-    { ...good, answers: '01.2' },
-    { ...good, label: { t: 1 } },
-    { ...good, label: 'x'.repeat(121) },
-    null,
-    'string',
-    42,
-    [],
-  ];
-  const S = loadShare({ localStorage: fakeStorage({ rt_saved_routes: JSON.stringify({ schemaVersion: 1, items: [...bads, good] }) }) });
-  const store = S.__test.loadStore();
-  assert.equal(store.items.length, 1);
-  assert.deepEqual(store.items[0], good);
-});
-
-test('HTML 属性やスクリプトの文脈を抜け出せる id を持つ項目は読み込まない', () => {
-  const base = { savedAt: '2026-08-26T00:00:00.000Z', subjectId: 'english', answers: '1.3.0.2.2', label: 'ラベル' };
-  const S = loadShare({ localStorage: fakeStorage() });
-  const badIds = [
-    "a');window.x=1;//",      /* onclick の文字列を閉じる細工 */
-    'a"><img src=x onerror=alert(1)>',
-    "a'",
-    'a"',
-    'a>',
-    'a<',
-    'a&',
-    'a b',
-    'a\n',
-    '../../etc/passwd',
-    'a'.repeat(41),
-    '',
-  ];
-  for (const id of badIds) {
-    assert.equal(S.__test.validItem({ ...base, id }), false, `id=${JSON.stringify(id)} が通ってしまった`);
-  }
-  for (const id of ['r1', 'rmt8xd96os36l5n', 'A-b_9', 'x'.repeat(40)]) {
-    assert.equal(S.__test.validItem({ ...base, id }), true, `id=${id} が弾かれた`);
-  }
-});
-
-test('保存一覧の HTML は id を onclick に埋め込まない', () => {
-  const S = loadShare({ localStorage: fakeStorage() });
-  const item = { id: 'r1abc', savedAt: '2026-08-26T00:00:00.000Z', subjectId: 'english', answers: '1.3.0.2.2', label: 'ラベル' };
-  S.__test.saveStore({ schemaVersion: 1, items: [item] });
-  /* setup を通さないと CFG が無く一覧を作れないので、最小の QUIZ で用意する */
-  S.setup({
-    quiz: [{ key: 'a', opts: [{ v: 'x' }, { v: 'y' }] }],
-    subject: 'english', subjectLabel: '英語',
-    state: { ans: { a: 'x' } },
-    showResult() {}, renderQuiz() {}, restart() {},
-  });
-  const html = S.beforeQuiz(0);
-  assert.ok(html.includes('data-rt-id="r1abc"'), 'data 属性に id が入っていない');
-  assert.ok(!/onclick=/.test(html), '保存一覧に onclick が残っている');
-});
-
-test('保存項目の answers は共有 URL と同じ検証を通る', () => {
-  const S = loadShare({ localStorage: fakeStorage() });
-  const quiz = QUIZZES.english;
-  const ans = { bunri: 'bun', tier: 'top', tier2: 'sokei', level: '2', time: 'long' };
-  const tokens = S.encodeTokens(quiz, ans);
-  assert.ok(S.__test.validItem({ id: 'r1', savedAt: '2026-08-26T00:00:00.000Z', subjectId: 'english', answers: tokens, label: 'x' }));
-  const res = S.decodeAnswers(quiz, `v=${S.SCHEMA_VERSION}&a=${tokens}`);
-  assert.equal(res.ok, true);
-  assert.deepEqual(res.ans, ans);
-});
-
-test('保存できたデータは同じ内容で読み戻せる', () => {
-  const storage = fakeStorage();
-  const S = loadShare({ localStorage: storage });
-  const item = { id: 'r1', savedAt: '2026-08-26T00:00:00.000Z', subjectId: 'math', answers: '2.1.0.1.3', label: '数学：共通テスト対策' };
-  assert.equal(S.__test.saveStore({ schemaVersion: 1, items: [item] }), true);
-  assert.deepEqual(S.__test.loadStore().items, [item]);
 });
 
 /* ============================================================

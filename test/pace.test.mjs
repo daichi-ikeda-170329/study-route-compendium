@@ -125,7 +125,7 @@ test('月をまたいでも日付が壊れない', () => {
    代表値だけを使って 1 つの日付を出すと、データが持っていない精度になる。
    ============================================================ */
 
-const { parseBand, plan3, capacityOn, weeklyHours, deadlineDate, migrate, DEADLINES } = RTPace.__test;
+const { parseBand, plan3, capacityOn, weeklyHours, deadlineDate, DEADLINES } = RTPace.__test;
 
 test('想定学習時間の幅を、代表値と食い違わないように割り振る', () => {
   const b = parseBand('60〜100h', 80);
@@ -225,31 +225,6 @@ test('壊れた任意日は既定の締切へ落ちる', () => {
   for (const bad of ['', 'abc', '2027-13-99x', null]) {
     const d = deadlineDate(2027, 'custom', bad);
     assert.equal(d.getMonth(), 0, `${JSON.stringify(bad)} で日付が壊れている`);
-  }
-});
-
-/* ============================================================
-   保存データの移行
-   ============================================================ */
-
-test('旧形式の保存データ（v1）を読み込める', () => {
-  const v = migrate({ year: 2027, hours: 3 });
-  assert.equal(v.v, 2);
-  assert.equal(v.year, 2027);
-  assert.equal(v.weekday, 3);
-  assert.equal(v.weekend, 3, '旧形式は平日・休日を分けていないので同じ値を入れる');
-  assert.equal(v.rest, false, '既存の利用者の見え方を勝手に変えない');
-  assert.equal(v.deadline, 'kyotsu');
-});
-
-test('現行形式はそのまま通す', () => {
-  const cur = { v: 2, year: 2027, weekday: 1, weekend: 4, rest: true, deadline: 'shidai', customDate: null };
-  assert.equal(migrate(cur), cur);
-});
-
-test('読めない保存データは null にして既定値で始める', () => {
-  for (const bad of [null, undefined, 'x', 42, {}, { v: 99 }]) {
-    assert.equal(migrate(bad), null, `${JSON.stringify(bad)} を通してしまっている`);
   }
 });
 

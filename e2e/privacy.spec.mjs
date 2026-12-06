@@ -89,26 +89,6 @@ test('診断の回答列も復元後にアドレスバーから消える', async
   expect(page.url(), '回答列が残っている').not.toContain('a=2.5.4.2.2');
 });
 
-test('保存したルートは localStorage の中だけに残る', async ({ page }) => {
-  const reqs = watchRequests(page);
-  await page.goto('/math/#route', { waitUntil: 'domcontentloaded' });
-  await waitForApp(page);
-  await page.locator('#routePicker .rpick').first().click();
-  await expect(page.locator('#routeOutput .climb')).toBeVisible();
-  const save = page.locator('button', { hasText: '保存' }).first();
-  if (await save.count()) await save.click();
-  await page.waitForTimeout(400);
-
-  const stored = await page.evaluate(() => {
-    const o = {};
-    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); o[k] = localStorage.getItem(k); }
-    return o;
-  });
-  const values = Object.values(stored).join(' ');
-  const leaked = reqs.filter(r => values && values.length > 8 && r.url.includes(encodeURIComponent(values.slice(0, 20))));
-  expect(leaked, '保存内容が外部へ送られている').toEqual([]);
-});
-
 test('解析イベントは allowlist を通ったものだけになる', async ({ page }) => {
   await page.goto('/math/', { waitUntil: 'domcontentloaded' });
   await waitForApp(page);
@@ -121,7 +101,7 @@ test('解析イベントは allowlist を通ったものだけになる', async 
   expect(r.dropped).toContain('param:hensachi');
 });
 
-test('広告を読み込めなくても、ルートの作成と保存が最後まで動く', async ({ page }) => {
+test('広告を読み込めなくても、ルートの作成が最後まで動く', async ({ page }) => {
   await page.route('**/*', route => {
     const u = route.request().url();
     if (/googlesyndication|doubleclick|pagead|adsbygoogle/.test(u)) return route.abort();

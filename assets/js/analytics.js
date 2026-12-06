@@ -16,7 +16,7 @@
  *   - 大学名・学部名・偏差値・得点・模試名
  *   - 完了済み教材の id の配列・回答内容・自由入力
  *   - 共有 URL の query / hash 全体
- *   - localStorage の値
+ *   - 端末に保存した値（このサイトは端末に何も保存しない）
  *   - 検索語をそのまま（許可済みの固定 id へ変換していないもの）
  */
 (function (global) {
@@ -40,8 +40,6 @@
     /* 共有の経路 */
     channel: function (v) { return ['copy', 'native', 'x'].indexOf(v) >= 0; },
     kind: function (v) { return ['quiz', 'route'].indexOf(v) >= 0; },
-    /* 保存先。この端末の中だけであることを記録する */
-    storage: function (v) { return v === 'local'; },
     /* 復元に失敗した理由。share.js が返す固定の識別子だけを通す */
     reason: function (v) { return typeof v === 'string' && /^[a-z][a-z0-9-]{0,39}$/.test(v); }
   };
@@ -61,7 +59,6 @@
     /* ルート・診断 */
     route_start:    ['subject_id', 'mode'],
     route_complete: ['subject_id', 'mode'],
-    route_save:     ['subject_id', 'storage'],
     /* ペース */
     pace_start:     ['subject_id'],
     pace_complete:  ['subject_id'],

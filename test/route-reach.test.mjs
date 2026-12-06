@@ -11,7 +11,7 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { loadQuiz, loadPage, loadShare, fakeStorage, SUBJECTS } from './helpers.mjs';
+import { loadQuiz, loadPage, loadShare, SUBJECTS } from './helpers.mjs';
 import { loadSubjectData } from '../build/lib/load-subject-data.mjs';
 import { ROOT } from './helpers.mjs';
 
@@ -21,7 +21,7 @@ import { ROOT } from './helpers.mjs';
  */
 const plain = (a) => [...a];
 
-const RTShare = loadShare({ localStorage: fakeStorage() });
+const RTShare = loadShare();
 
 /** 診断の全回答パターンから、実際に出しうる tier の集合を作る */
 function reachableFromQuiz(quiz) {

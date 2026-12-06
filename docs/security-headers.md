@@ -23,8 +23,8 @@
   アフィリエイトのリンクには `sponsored` も付ける。
 - 外部の書影は `referrerpolicy="no-referrer"`。ページの URL を画像の取得先へ渡さない。
 - `javascript:` の URL を持たない。
-- 利用者の入力を `innerHTML` へ直接入れない。保存項目の id は形を検証してから使い、
-  `onclick` へ埋め込まない（`test/share.test.mjs`）。
+- 利用者の入力を `innerHTML` へ直接入れない。共有 URL 由来の値は検証を通した
+  選択肢 ID から引いた内部定義のラベルだけを表示する（`test/share.test.mjs`）。
 - 解析へ送る項目は `assets/js/analytics.js` の allowlist を通ったものだけ。
   GA4 へ渡すページ URL からはクエリと `#` 以降を落としている。
 - 公開するのは `dist/` だけで、生成の仕組み・検証中のデータ・開発設定は含めない。
