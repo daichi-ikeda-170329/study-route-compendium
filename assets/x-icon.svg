@@ -1,17 +1,11 @@
 <!--
-  X のプロフィール画像（400x400）。
-
-  favicon.svg と OGP のバッジは「ネイビーの角丸 ＋ 白の明朝『全』＋ 角のオレンジ」で
-  できているが、X はアイコンを円形に切り抜くため角が存在しない。角のアクセントを
-  そのまま持ち込むと「全」に重なるか、切り取られるかのどちらかになる。
-
-  そこで角のアクセントは、円に合う縁のリングに置き換えてある。半径 186・太さ 12 で、
-  切り抜き半径 200 の内側に収まる。「全」は中央に据える（タイムラインでは 32px 程度まで
-  縮むため、中央の一文字が読めることを最優先にする）。
+  X のプロフィール画像（400×400）。build/gen-icons.mjs が作る。手で編集しない。
+  サイトのアイコン（favicon.svg）と同じ紺地に道のりのマーク。X は円形に切り抜くので、
+  マークは半径 150 の円の内側に収める。
 -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
-  <rect width="400" height="400" fill="#1B2233"/>
-  <circle cx="200" cy="200" r="186" fill="none" stroke="#B5432A" stroke-width="12"/>
-  <text x="200" y="280" text-anchor="middle" font-size="198" font-weight="800" fill="#FFFFFF"
-        font-family="Hiragino Mincho ProN, Yu Mincho, YuMincho, serif">全</text>
+  <rect width="400" height="400" fill="#1C2E55"/>
+  <path d="M128.0 275.5 L182.0 221.5 L218.0 248.5 L272.0 163.0" fill="none" stroke="#FFFFFF" stroke-width="24.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="128.0" cy="275.5" r="20.3" fill="#FFFFFF"/>
+  <circle cx="272.0" cy="154.0" r="31.5" fill="#9DB7E8"/>
 </svg>

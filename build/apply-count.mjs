@@ -26,7 +26,7 @@
  *      build/data/count-ignore.json に理由付きで登録して黙らせる。
  *
  * 画像に焼き込んだ冊数はここでは扱えない。
- *   assets/x-header.png … SVG が正本にあるので月 1 回焼き直す（docs/operations.md の「X アカウント」）
+ *   assets/x-header.png … node build/gen-icons.mjs が冊数を数え直して SVG と PNG を作り直す（docs/operations.md の「X アカウント」）
  *   assets/ogp*.png     … build/gen-ogp.mjs が BOOKS から数え直して焼き直す
  */
 import fs from 'fs';
@@ -176,7 +176,7 @@ function anchors(t) {
     // X のヘッダー画像の正本。2026-09-18 まで公開当初の冊数のまま X に出ていた。
     // SVG を直したら PNG を焼き直して X に上げ直す（docs/operations.md の「画像を書き出す」）
     { file: 'assets/x-header.svg', why: 'X ヘッダーの収録冊数',
-      re: /(font-weight="800">)([\d,]+)(冊<\/tspan>を図鑑化)/g, value: t.total },
+      re: /(font-weight="900" fill="#1C2433">)([\d,]+)(冊<\/tspan>を図鑑化)/g, value: t.total },
     { file: 'build/lib/rank.mjs', why: '偏差値を数値で書いていない本の数',
       re: /(冊のうち )([\d,]+)( 冊がこの書き方)/g, value: t.nonHensachi },
     // ポータルのヒーロー統計。全科目を合わせた収録大学数（科目ごとの数とは別）

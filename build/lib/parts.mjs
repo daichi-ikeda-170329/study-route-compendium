@@ -23,6 +23,26 @@ const AFF_AZ = amazonEnabled(ROOT);
  * <head> の共通部分。
  * @param {object} o title/desc/url/ogImage/subject(色用)/noindex/jsonLd
  */
+/**
+ * アイコンの版。**アイコンの意匠を変えたら上げる。**
+ *
+ * アイコンは端末・ブラウザ・検索エンジンが長く覚えておくので、URL が同じだと
+ * 古い意匠（2026-11 までの黒地に黄色）が出続ける。URL に版を付けて取り直させる。
+ * 手書き HTML（ポータル・科目トップ・404）と manifest.webmanifest にも同じ版を書く。
+ * そろっているかは test/icons.test.mjs が見る。作り方は build/gen-icons.mjs。
+ */
+export const ICON_VERSION = '20261206';
+
+/** <head> に置くアイコンと manifest の行（生成ページ・手書き HTML で共通） */
+export function iconLinks() {
+  const v = `?v=${ICON_VERSION}`;
+  return `<link rel="icon" href="/favicon.ico${v}" sizes="48x48">
+<link rel="icon" href="/favicon.svg${v}" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest${v}">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png${v}">`;
+}
+
 export function head(o) {
   const img = o.ogImage || `${ORIGIN}/assets/ogp.png`;
   return `<meta charset="UTF-8">
@@ -46,10 +66,7 @@ export function head(o) {
 <meta name="twitter:title" content="${esc(o.ogTitle || o.title)}">
 <meta name="twitter:description" content="${esc(o.desc)}">
 <meta name="twitter:image" content="${img}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#FFFFFF">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+${iconLinks()}
 <link rel="preconnect" href="https://images-fe.ssl-images-amazon.com">
 <link rel="stylesheet" href="/assets/site.css">
 <!-- 解析イベントの送信口。**search.js より先に読む**（allowlist を通らない

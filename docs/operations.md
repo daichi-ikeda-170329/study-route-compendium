@@ -22,7 +22,7 @@ git push
 5. 科目トップの title・meta・OG・JSON-LD・本文・ヒーロー統計の冊数 ← `apply-count.mjs`
 6. 科目トップの図鑑・ルート一覧・ガイドの静的な中身 ← `prerender-tops.mjs`
 7. OGP 画像 ← `gen-ogp.mjs`（`--check` が CI で落とすので、忘れても公開はされない）
-8. `assets/x-header.png`（X のヘッダー画像。SVG が正本なので「[画像を書き出す](#画像を書き出す)」の手順で作り直す）
+8. `assets/x-header.png`（X のヘッダー画像。`node build/gen-icons.mjs` で作り直す。「[画像を書き出す](#画像を書き出す)」）
 
 説明文（`desc` / `bestFor` / `pros` / `cons`）を一括で書き換えるときは、書き換え前の
 スナップショットを `data/_backup/` に取り、新しい文章を `data/_rewrite/` に置いてから
@@ -317,19 +317,19 @@ AdSense のポリシー違反になるため、ラベルで明確に分ける。
 
 ### 画像を書き出す
 
-アイコンとヘッダーは SVG が正本で、PNG はそこから書き出す。SVG を直したら
-次を実行して PNG を作り直す（`sips` は SVG を扱えないため Chrome を使う）。
+X のアイコン・ヘッダーと `/favicon.ico` は `build/gen-icons.mjs` が作る（2026-12-06 から）。
+サイトのアイコン（`favicon.svg`・紺地に道のりのマーク）と同じ意匠で、ヘッダーの冊数はデータから入れる。
 
 ```bash
-CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-for n in "x-icon 400 400" "x-header 1500 500"; do
-  set -- $n
-  printf '<!doctype html><meta charset=utf-8><style>html,body{margin:0}img{display:block;width:%spx;height:%spx}</style><img src="file://%s/assets/%s.svg">' \
-    "$2" "$3" "$(pwd)" "$1" > /tmp/wrap.html
-  "$CHROME" --headless --disable-gpu --hide-scrollbars --force-device-scale-factor=1 \
-    --window-size="$2","$3" --screenshot="$(pwd)/assets/$1.png" file:///tmp/wrap.html
-done
+node build/gen-icons.mjs
 ```
+
+`assets/x-icon.png`（400×400）と `assets/x-header.png`（1500×500）は**サイトからは参照しない。
+X の「プロフィールを編集」から手でアップロードする。**冊数が変わったら（`npm run build` の
+「収録冊数」が SVG を書き換える）、このコマンドで PNG も作り直して上げ直す。
+
+アイコンの意匠そのものを変えたら、`build/lib/parts.mjs` の `ICON_VERSION` を上げてから
+`npm run build` を流す。URL が変わらないと、端末・ブラウザ・検索結果が古いアイコンを持ち続ける。
 
 書き出したら見た目を必ず確認する。**アイコンは X が円形に切り抜き、ヘッダーは
 左下にアイコンが重なる。**どちらも切り抜き後の姿で見ないと判断できない。

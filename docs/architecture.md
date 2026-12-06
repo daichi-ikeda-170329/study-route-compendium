@@ -58,6 +58,8 @@
 | `build/theme.css` / `build/apply-theme.mjs` | **サイト共通の見た目の正本**（色・書体・角丸・カード。2026-11-04〜）と、それを圧縮して `site.css`・科目トップの CSS 7 本・手書き HTML 2 枚の末尾へ配るスクリプト | `theme.css` は手で編集。配り先のマーカー内は触らない |
 | `build/apply-book-text.mjs` | `data/_rewrite/` の説明文を `data/subjects/<科目>/books.json` に流し込む | 手で編集 |
 | `build/gen-ogp.mjs` | OGP 画像の生成。`--check` でデータとのずれを落とす | 手で編集 |
+| `build/generate-chat-kb.mjs` | ルート相談のデータ `assets/generated/chat-kb.json` を正本から作る。`--check` でずれを落とす | 手で編集 |
+| `build/gen-icons.mjs` | `favicon.ico` と X のアイコン・ヘッダー画像（`assets/x-*.svg/png`）を作る。手で流す（`npm run build` には入れていない） | 手で編集 |
 | `build/ogp/` | OGP の SVG テンプレートと、ラスタライズに使うフォントの用意 | 手で編集 |
 | `build/.cache/fonts/` | OGP に使うフォント（Google Fonts から取る）。`.gitignore` 済み | 生成（触らない） |
 | `build/content/legal.mjs` | 信頼性ページの本文 | 手で編集 |
