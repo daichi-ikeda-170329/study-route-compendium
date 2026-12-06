@@ -9,6 +9,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import { loadShare, loadQuiz, loadPage, allAnswerCombos, fakeStorage, SUBJECTS } from './helpers.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { ROOT } from './helpers.mjs';
 
 const RTShare = loadShare();
 const QUIZZES = Object.fromEntries(SUBJECTS.map(s => [s, loadQuiz(s)]));
@@ -592,4 +595,14 @@ test('生成ページの共有バー: 本の並びを渡すと X と LINE の本
   assert.ok(params.get('text').includes('①システム英単語\n②Next Stage 英文法・語法問題'));
   const line = decodeURIComponent(html.match(/href="https:\/\/line\.me\/R\/share\?text=([^"]+)"/)[1].replace(/&amp;/g, '&'));
   assert.ok(line.includes('③入門英文解釈の技術70'));
+});
+
+test('「LINEで送る」のマークは共通の 1 つ（文字を吹き出しの中心にそろえた版）を使う', () => {
+  assert.match(ShareText.LINE_ICON, /^<svg width="20" height="20" viewBox="0 0 24 24"/);
+  assert.match(ShareText.LINE_ICON, /fill-rule="evenodd"/, '文字は吹き出しから切り抜く');
+  const html = shareBar({ url: 'https://route-taizen.com/english/routes/march/', head: '共有', text: '本文' });
+  assert.ok(html.includes(ShareText.LINE_ICON), '生成ページの共有バーが共通のマークを使っていない');
+  const src = fs.readFileSync(path.join(ROOT, 'assets/js/share.js'), 'utf8');
+  assert.match(src, /RTShareText\.LINE_ICON/, '科目トップの共有欄が共通のマークを使っていない');
+  assert.ok(!/M12 3C6\.5 3 2 6\.6/.test(src), '古いマーク（文字がずれていた）が share.js に残っている');
 });

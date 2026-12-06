@@ -142,7 +142,14 @@
     return 'https://line.me/R/share?text=' + encodeURIComponent(String(text));
   }
 
-  var api = { compose: compose, xURL: xURL, lineURL: lineURL, xWeight: xWeight, TAGS: TAGS, X_LIMIT: X_LIMIT };
+  /**
+   * 「LINEで送る」のマーク（2026-12-06〜）。吹き出しの中の「LINE」を、文字ごと 1 つの図形で
+   * 切り抜き、吹き出しの中心（x 12.2・y 10.95）にそろえて置く。以前のマークは文字が
+   * 右下にずれていた。色は currentColor（ボタンの文字色）に従う
+   */
+  var LINE_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 6-3.5 8.2-6 1.5-1.6 2.2-3.3 2.2-4.9C22.4 6.6 17.5 3 12 3ZM4.42 8.7L5.77 8.7L5.77 11.85L7.87 11.85L7.87 13.2L4.42 13.2ZM8.88 8.7L10.22 8.7L10.22 13.2L8.88 13.2ZM11.22 13.2L11.22 8.7L12.57 8.7L14.38 11.1L14.38 8.7L15.72 8.7L15.72 13.2L14.38 13.2L12.57 10.8L12.57 13.2ZM16.73 8.7L19.98 8.7L19.98 9.95L18.07 9.95L18.07 10.32L19.77 10.32L19.77 11.57L18.07 11.57L18.07 11.95L19.98 11.95L19.98 13.2L16.73 13.2Z"/></svg>';
+
+  var api = { compose: compose, xURL: xURL, lineURL: lineURL, xWeight: xWeight, TAGS: TAGS, X_LIMIT: X_LIMIT, LINE_ICON: LINE_ICON };
   global.RTShareText = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

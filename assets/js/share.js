@@ -490,7 +490,7 @@
     /* 並びは「よく使う順」。LINE と X は押した時点の画面からルートの中身を本文に入れる（shareLine / shareX）。
        href は中身を読めなかったときの控え */
     var btns = '<a class="btn btn-ghost" href="' + esc(lineURL(opts.tweet, opts.url)) + '" target="_blank" rel="noopener noreferrer" onclick="return RTShare.shareLine(this)">'
-      + '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 6-3.5 8.2-6 1.5-1.6 2.2-3.3 2.2-4.9C22.4 6.6 17.5 3 12 3Zm-5.6 10.6H4.5a.5.5 0 0 1-.5-.5V9.3a.5.5 0 0 1 1 0v3.3h1.4a.5.5 0 0 1 0 1Zm2-.5a.5.5 0 0 1-1 0V9.3a.5.5 0 0 1 1 0v3.8Zm4.6 0a.5.5 0 0 1-.9.3L10.2 11v2.1a.5.5 0 0 1-1 0V9.3a.5.5 0 0 1 .9-.3l1.9 2.6V9.3a.5.5 0 0 1 1 0v3.8Zm3.1-2.4a.5.5 0 0 1 0 1h-1.4v.9h1.4a.5.5 0 0 1 0 1h-1.9a.5.5 0 0 1-.5-.5V9.3c0-.3.2-.5.5-.5h1.9a.5.5 0 0 1 0 1h-1.4v.9h1.4Z"/></svg>'
+      + ((global.RTShareText && global.RTShareText.LINE_ICON) || '')
       + 'LINEで送る</a>';
     btns += '<a class="btn btn-ghost" href="' + esc(xURL) + '" target="_blank" rel="noopener noreferrer" onclick="return RTShare.shareX(this)">'
       + '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-7 8 8.2 12h-6.4l-5-7.3L5.9 22H2.8l7.5-8.6L2.4 2h6.6l4.5 6.6L18.9 2Zm-1.1 18h1.7L7.3 3.8H5.5L17.8 20Z"/></svg>'

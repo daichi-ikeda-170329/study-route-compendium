@@ -220,7 +220,7 @@ export function shareBar(o) {
     <span class="sharebar__t">${esc(o.head)}</span>
     <div class="sharebar__btns">
     <a class="sharebar__b" href="${esc(line)}" target="_blank" rel="noopener noreferrer" data-rt-line="${esc(c.line)}">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 6-3.5 8.2-6 1.5-1.6 2.2-3.3 2.2-4.9C22.4 6.6 17.5 3 12 3Z"/></svg>
+      ${shareText.LINE_ICON}
       LINEで送る</a>
     <a class="sharebar__b" href="${esc(x)}" target="_blank" rel="noopener noreferrer">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-7 8 8.2 12h-6.4l-5-7.3L5.9 22H2.8l7.5-8.6L2.4 2h6.6l4.5 6.6L18.9 2Zm-1.1 18h1.7L7.3 3.8H5.5L17.8 20Z"/></svg>
