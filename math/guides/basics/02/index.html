@@ -22,10 +22,11 @@
 <meta name="twitter:title" content="網羅型と精選型 — どちらを選ぶべきか - 数学ルート大全">
 <meta name="twitter:description" content="残り時間から逆算すると、答えは自動的に決まります。高校数学の参考書は、大きく2つの系統に分かれます。チャート式やFocus Goldに代表される網羅型と、基礎問題精講のように問題を絞り込んだ精選型です。どちらが優れているかという議論に意味…">
 <meta name="twitter:image" content="https://route-taizen.com/assets/ogp-math.png">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/favicon.ico?v=20261206" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=20261206" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest?v=20261206">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261206">
 <link rel="preconnect" href="https://images-fe.ssl-images-amazon.com">
 <link rel="stylesheet" href="/assets/site.css">
 <!-- 解析イベントの送信口。**search.js より先に読む**（allowlist を通らない
@@ -41,6 +42,8 @@
      defer にすると、この 1 本だけで描画のブロックが約 300ms 減る（Lighthouse 実測）。 -->
 <script src="/assets/js/analytics.js" defer></script>
 <script src="/assets/js/search.js" defer></script>
+<!-- 右下の「ルート相談」。中身（chat-engine.js と相談データ）は開いたときに読む -->
+<script src="/assets/js/chat.js" defer></script>
 <!-- Google アナリティクス 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DQ5WFXEFMX"></script>
 <script>
@@ -209,7 +212,7 @@ table.cmp td.rk__why{min-width:230px;color:var(--ink-2)}
     <span class="sep">/</span><b>網羅型と精選型 — どちらを選ぶべきか</b>
   </nav>
 
-  <article>
+  <article class="page-2col">
     <div class="art-head">
       <div class="eyebrow">Basics</div>
       <h1 class="art-h1">網羅型と精選型 — どちらを選ぶべきか</h1>

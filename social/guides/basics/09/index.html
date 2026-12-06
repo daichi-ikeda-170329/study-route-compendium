@@ -22,10 +22,11 @@
 <meta name="twitter:title" content="地理は暗記科目ではありません - 社会ルート大全">
 <meta name="twitter:description" content="覚える量は最小、その代わり「考え方」を身につける科目です。地理は、社会の中でもっとも暗記量が少ない科目です。その代わり、統計と地図から推論する力が求められます。日本史・世界史のように「覚えた分だけ伸びる」わけではないので、勉強法を間違える…">
 <meta name="twitter:image" content="https://route-taizen.com/assets/ogp-social.png">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/favicon.ico?v=20261206" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=20261206" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest?v=20261206">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261206">
 <link rel="preconnect" href="https://images-fe.ssl-images-amazon.com">
 <link rel="stylesheet" href="/assets/site.css">
 <!-- 解析イベントの送信口。**search.js より先に読む**（allowlist を通らない
@@ -41,6 +42,8 @@
      defer にすると、この 1 本だけで描画のブロックが約 300ms 減る（Lighthouse 実測）。 -->
 <script src="/assets/js/analytics.js" defer></script>
 <script src="/assets/js/search.js" defer></script>
+<!-- 右下の「ルート相談」。中身（chat-engine.js と相談データ）は開いたときに読む -->
+<script src="/assets/js/chat.js" defer></script>
 <!-- Google アナリティクス 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DQ5WFXEFMX"></script>
 <script>
@@ -209,7 +212,7 @@ table.cmp td.rk__why{min-width:230px;color:var(--ink-2)}
     <span class="sep">/</span><b>地理は暗記科目ではありません</b>
   </nav>
 
-  <article>
+  <article class="page-2col">
     <div class="art-head">
       <div class="eyebrow">Basics</div>
       <h1 class="art-h1">地理は暗記科目ではありません</h1>

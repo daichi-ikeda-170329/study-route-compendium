@@ -22,10 +22,11 @@
 <meta name="twitter:title" content="運営者について - ルート大全">
 <meta name="twitter:description" content="ルート大全は現役の大学生が個人で運営している無料サイトです。作った理由、収録データの作り方、収益の仕組みをまとめました。">
 <meta name="twitter:image" content="https://route-taizen.com/assets/ogp.png">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/favicon.ico?v=20261206" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=20261206" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest?v=20261206">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261206">
 <link rel="preconnect" href="https://images-fe.ssl-images-amazon.com">
 <link rel="stylesheet" href="/assets/site.css">
 <!-- 解析イベントの送信口。**search.js より先に読む**（allowlist を通らない
@@ -41,6 +42,8 @@
      defer にすると、この 1 本だけで描画のブロックが約 300ms 減る（Lighthouse 実測）。 -->
 <script src="/assets/js/analytics.js" defer></script>
 <script src="/assets/js/search.js" defer></script>
+<!-- 右下の「ルート相談」。中身（chat-engine.js と相談データ）は開いたときに読む -->
+<script src="/assets/js/chat.js" defer></script>
 <!-- Google アナリティクス 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DQ5WFXEFMX"></script>
 <script>
@@ -65,7 +68,16 @@ gtag('config', 'G-DQ5WFXEFMX', {
 </script>
 <!-- Google AdSense -->
 <meta name="google-adsense-account" content="ca-pub-4704595822429716">
-<style>:root{--sc:#24427C}</style>
+<style>:root{--sc:#24427C}
+/* ページ内の目次。解説記事（build/generate-articles.mjs）の .toc と同じ見た目 */
+.toc{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--sc);padding:19px 22px;margin-top:26px;box-shadow:var(--sh-s)}
+.toc h2{font-family:var(--serif);font-weight:800;font-size:14px;letter-spacing:.05em;margin-bottom:11px}
+.toc ol{list-style:none;counter-reset:t;display:flex;flex-direction:column;gap:2px}
+.toc li{counter-increment:t;font-size:13px;line-height:1.6;display:flex;gap:10px;align-items:center}
+.toc li::before{content:counter(t,decimal-leading-zero);font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-weight:600}
+.toc a{color:var(--ink-2);font-weight:700;display:inline-flex;align-items:center;min-height:26px}
+.toc a:hover{color:var(--accent-deep)}
+</style>
 </head>
 <body>
 
@@ -110,13 +122,26 @@ gtag('config', 'G-DQ5WFXEFMX', {
     <span class="sep">/</span><b>運営者について</b>
   </nav>
 
-  <article>
+  <article class="page-2col">
     <div class="art-head">
       <div class="eyebrow">運営者情報</div>
       <h1 class="art-h1">運営者について</h1>
-      <p class="page-updated">最終更新: <time datetime="2026-11-25">2026-11-25</time></p>
+      <p class="page-updated">最終更新: <time datetime="2026-12-06">2026-12-06</time></p>
       <p class="art-lead">ルート大全は、現役の大学生が個人で運営しているサイトです。塾や予備校、出版社とは関係がありません。</p>
     </div>
+
+    <nav class="toc toc--auto" aria-label="このページの目次">
+      <h2>このページの内容</h2>
+      <ol>
+        <li><a href="#s1">なぜ作ったか</a></li>
+        <li><a href="#s2">運営者</a></li>
+        <li><a href="#s3">収録データについて</a></li>
+        <li><a href="#s4">収益について</a></li>
+        <li><a href="#s5">連絡先</a></li>
+        <li><a href="#s6">更新について</a></li>
+        <li><a href="#s7">関連サイト（大学に入ってからの学習）</a></li>
+      </ol>
+    </nav>
 
     <section class="block prose" id="s1">
       <h2 class="sec">なぜ作ったか</h2>
@@ -267,7 +292,7 @@ gtag('config', 'G-DQ5WFXEFMX', {
    "name": "運営者について - ルート大全",
    "description": "ルート大全は現役の大学生が個人で運営している無料サイトです。作った理由、収録データの作り方、収益の仕組みをまとめました。",
    "inLanguage": "ja",
-   "dateModified": "2026-11-25",
+   "dateModified": "2026-12-06",
    "isPartOf": {
     "@id": "https://route-taizen.com/#website"
    },
