@@ -45,7 +45,7 @@ var RTPace = window.RTPace;
 /* HTML のインライン属性（onclick="go('catalog')" など）から呼ばれる名前を window へ載せ直す。
    function 宣言は巻き上げ済みなので本体より先に載せられる。本体の途中で例外が出ても
    画面の操作が死なないよう、あえてここで載せる。以下は自動生成。 */
-window.searchUnis = searchUnis; window.isMed = isMed; window.resolveUni = resolveUni; window.pickBunri = pickBunri; window.bookLv = bookLv; window.levelFromHen = levelFromHen; window.levelFromDone = levelFromDone; window.moshiComparable = moshiComparable; window.recalcStatus = recalcStatus; window.targetHen = targetHen; window.renderVerdict = renderVerdict; window.go = go; window.covLoad = covLoad; window.covErr = covErr; window.buildFilters = buildFilters; window.setFilter = setFilter; window.bookCardHTML = bookCardHTML; window.renderCatalog = renderCatalog; window.findConnections = findConnections; window.openModal = openModal; window.closeModal = closeModal; window.buildRoutePicker = buildRoutePicker; window.buildSenseiPicker = buildSenseiPicker; window.selectTier = selectTier; window.selectSensei = selectSensei; window.syncMode = syncMode; window.setMode = setMode; window.sugSync = sugSync; window.sugClose = sugClose; window.renderUniSug = renderUniSug; window.pickUni = pickUni; window.applyUni = applyUni; window.renderDoneSug = renderDoneSug; window.addDone = addDone; window.removeDone = removeDone; window.renderDoneChips = renderDoneChips; window.segAria = segAria; window.wireSeg = wireSeg; window.routeEmptyHTML = routeEmptyHTML; window.climbNodeHTML = climbNodeHTML; window.paraNodeHTML = paraNodeHTML; window.renderRoute = renderRoute; window.renderRouteBody = renderRouteBody; window.renderHome = renderHome; window.startQuiz = startQuiz; window.activeQuizSteps = activeQuizSteps; window.renderQuiz = renderQuiz; window.pickOpt = pickOpt; window.nextQuiz = nextQuiz; window.focusResult = focusResult; window.renderQuizResult = renderQuizResult; window.applyQuiz = applyQuiz; window.renderGuide = renderGuide; window.toggleGuide = toggleGuide; window.syncRouteSegs = syncRouteSegs; window.applySharedUni = applySharedUni; window.sharedUniName = sharedUniName;
+window.searchUnis = searchUnis; window.isMed = isMed; window.resolveUni = resolveUni; window.pickBunri = pickBunri; window.bookLv = bookLv; window.levelFromHen = levelFromHen; window.levelFromDone = levelFromDone; window.moshiComparable = moshiComparable; window.recalcStatus = recalcStatus; window.targetHen = targetHen; window.renderVerdict = renderVerdict; window.go = go; window.covLoad = covLoad; window.covErr = covErr; window.buildFilters = buildFilters; window.setFilter = setFilter; window.bookCardHTML = bookCardHTML; window.renderCatalog = renderCatalog; window.findConnections = findConnections; window.openModal = openModal; window.closeModal = closeModal; window.buildRoutePicker = buildRoutePicker; window.buildSenseiPicker = buildSenseiPicker; window.selectTier = selectTier; window.selectSensei = selectSensei; window.syncMode = syncMode; window.setMode = setMode; window.sugSync = sugSync; window.sugClose = sugClose; window.renderUniSug = renderUniSug; window.pickUni = pickUni; window.applyUni = applyUni; window.renderDoneSug = renderDoneSug; window.addDone = addDone; window.removeDone = removeDone; window.renderDoneChips = renderDoneChips; window.segAria = segAria; window.wireSeg = wireSeg; window.routeEmptyHTML = routeEmptyHTML; window.climbNodeHTML = climbNodeHTML; window.paraNodeHTML = paraNodeHTML; window.renderRoute = renderRoute; window.renderRouteBody = renderRouteBody; window.renderHome = renderHome; window.startQuiz = startQuiz; window.activeQuizSteps = activeQuizSteps; window.renderQuiz = renderQuiz; window.pickOpt = pickOpt; window.nextQuiz = nextQuiz; window.backQuiz = backQuiz; window.focusResult = focusResult; window.renderQuizResult = renderQuizResult; window.applyQuiz = applyQuiz; window.renderGuide = renderGuide; window.toggleGuide = toggleGuide; window.syncRouteSegs = syncRouteSegs; window.applySharedUni = applySharedUni; window.sharedUniName = sharedUniName;
 
 
 /* 診断結果の共有（assets/js/share.js）。
@@ -1032,7 +1032,7 @@ function renderQuiz(){
         </button>`).join("")}
       </div>
       <div class="quiz-nav">
-        ${quizState.step>0?`<button class="btn btn-back" onclick="quizState.step--;renderQuiz()">戻る</button>`:""}
+        ${quizState.step>0?`<button class="btn btn-back" onclick="backQuiz()">戻る</button>`:""}
         <button class="btn btn-primary" id="quizNext" onclick="nextQuiz()" ${quizState.ans[q.key]==null?"disabled style='opacity:.4;pointer-events:none'":""}>
           ${quizState.step===steps.length-1?"診断結果を見る":"次へ"}
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1041,6 +1041,8 @@ function renderQuiz(){
     </div>`;
 }
 function pickOpt(key,v){ quizState.ans[key]=v; renderQuiz(); }
+/** 診断の「戻る」。quizState はこのファイルの中だけの変数なので、ボタンからはこの関数を呼ぶ */
+function backQuiz(){ if(quizState.step>0) quizState.step--; renderQuiz(); }
 function nextQuiz(){ quizState.step++; renderQuiz(); }
 /**
  * 結果を出したあと、見出しへプログラム的にフォーカスを移す。
