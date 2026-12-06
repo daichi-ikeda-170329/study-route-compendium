@@ -1,7 +1,7 @@
 /**
  * フッターのリンクが 1 か所（build/lib/parts.mjs の FOOTER_LINKS）から出ていることを検査する。
- * 2026-09-10 まで手書き HTML には「詳細検索」「学習の記録」が無く、/progress/ にはトップから
- * 辿れなかった（仕様書 2.4）。
+ * 2026-09-10 まで手書き HTML には「詳細検索」が無かった（仕様書 2.4）。
+ * 学習の記録（/progress/）は 2026-12-06 に廃止した。
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -12,10 +12,10 @@ import { ROOT } from './helpers.mjs';
 const { FOOTER_LINKS } = await import('../build/lib/parts.mjs');
 const { TARGETS, applyToSource } = await import('../build/apply-footer.mjs');
 
-test('FOOTER_LINKS に詳細検索と学習の記録がある', () => {
+test('FOOTER_LINKS に詳細検索があり、廃止した学習の記録は無い', () => {
   const hrefs = FOOTER_LINKS.site.map(l => l.href);
   assert.ok(hrefs.includes('/search/'));
-  assert.ok(hrefs.includes('/progress/'));
+  assert.ok(!hrefs.includes('/progress/'), '学習の記録は廃止した');
   assert.equal(FOOTER_LINKS.legal.length, 7, '信頼性ページは 7 つ');
   assert.ok(FOOTER_LINKS.legal.some(l => l.href === '/contact/'), 'お問い合わせへの導線が全ページのフッターに要る');
 });
@@ -31,13 +31,12 @@ test('手書き HTML 9 枚のフッターは FOOTER_LINKS と一致している'
   }
 });
 
-test('トップの使い方節から学習の記録へ辿れる', () => {
-  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-  const how = html.slice(html.indexOf('id="howto"'), html.indexOf('</section>', html.indexOf('id="howto"')));
-  assert.match(how, /<a href="\/progress\/">学習の記録<\/a>に残せます。/);
-});
-
-test('/progress/ は noindex のまま', () => {
-  const html = fs.readFileSync(path.join(ROOT, 'progress/index.html'), 'utf8');
-  assert.match(html, /<meta name="robots" content="[^"]*noindex/);
+test('学習の記録（/progress/）の名残がサイトに無い', () => {
+  assert.ok(!fs.existsSync(path.join(ROOT, 'progress')), 'progress/ を消す');
+  for (const t of TARGETS) {
+    const src = fs.readFileSync(path.join(ROOT, t.rel), 'utf8');
+    assert.ok(!src.includes('/progress/'), `${t.rel}: /progress/ へのリンクが残っている`);
+    assert.ok(!src.includes('progress.js'), `${t.rel}: progress.js を読み込んでいる`);
+    assert.ok(!src.includes('refine.js'), `${t.rel}: refine.js を読み込んでいる`);
+  }
 });

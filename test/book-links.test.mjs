@@ -78,12 +78,13 @@ test('書籍ページの「あとに進む」にも同じ並びが出る', () =>
   assert.ok(['waseda-eigo', 'keio-eigo', 'todai25'].some(id => ids.includes(id)), `ページの先頭 3 冊: ${ids.join(', ')}`);
 });
 
-test('書籍ページは 基本情報 → どんな人に向いているか で始まり、状態の記録は購入の後ろに置く（2026-12〜）', () => {
+test('書籍ページは 基本情報 → どんな人に向いているか で始まり、購入する で終わる（状態の記録は 2026-12-06 に廃止）', () => {
   for (const rel of ['english/books/rules4/index.html', 'math/books/ao/index.html']) {
     const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
     const h2 = [...html.matchAll(/<h2 class="sec"[^>]*>([^<]*)<\/h2>/g)].map(m => m[1]);
     assert.deepEqual(h2.slice(0, 2), ['基本情報', 'どんな人に向いているか'], `${rel}: ${h2.join(' / ')}`);
-    assert.deepEqual(h2.slice(-2), ['購入する', 'この参考書の状態を記録する'], `${rel}: ${h2.join(' / ')}`);
+    assert.equal(h2[h2.length - 1], '購入する', `${rel}: ${h2.join(' / ')}`);
+    assert.ok(!html.includes('この参考書の状態を記録する'), `${rel}: 廃止した「状態を記録する」が残っている`);
   }
 });
 

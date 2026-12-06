@@ -35,7 +35,6 @@ export const KEY_PAGES = [
   { url: '/search/', name: '詳細検索' },
   { url: '/compare/?a=english:rules4&b=english:supremacy', name: '2 冊比較' },
   { url: '/new/', name: '新刊・評価準備中' },
-  { url: '/progress/', name: '学習の記録' },
   { url: '/privacy/', name: 'プライバシー' },
   { url: '/methodology/', name: '算出方法' },
 ];

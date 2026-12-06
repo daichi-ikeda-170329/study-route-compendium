@@ -133,49 +133,6 @@ test('学習ペースを変えると残り時間が変わる', async ({ page }) 
 });
 
 /* ============================================================
-   5. 進捗の保存・再読み込み・取り出し
-   ============================================================ */
-
-test('進捗を保存でき、再読み込みしても残る', async ({ page }) => {
-  await page.goto('/math/books/ao/', { waitUntil: 'domcontentloaded' });
-  const sel = page.locator('[data-rt-progress] select');
-  await sel.selectOption('in_progress');
-  await page.reload({ waitUntil: 'domcontentloaded' });
-  await expect(page.locator('[data-rt-progress] select')).toHaveValue('in_progress');
-
-  await page.goto('/progress/', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('#pgList .pg-row')).toHaveCount(1);
-
-  // 取り出しの中身が作れる（ダウンロードそのものはブラウザ差が大きいので中身だけ見る）
-  const out = await page.evaluate(() => window.RTProgress.exportData());
-  expect(out.version).toBe(1);
-  expect(Object.keys(out.books)).toContain('math:ao');
-});
-
-/* ============================================================
-   6. 任意の追加質問を飛ばせる
-   ============================================================ */
-
-test('追加質問を開かなくても結果が読める', async ({ page }) => {
-  await page.goto('/math/#quiz', { waitUntil: 'domcontentloaded' });
-  await waitForApp(page);
-  for (let step = 0; step < 8; step++) {
-    if (await page.locator('#quizShell .result-hero').count()) break;
-    const opt = page.locator('#quizShell .opt').first();
-    if (!(await opt.count())) break;
-    await opt.click();
-    const next = page.locator('#quizNext');
-    if (!(await next.count())) break;
-    await next.click();
-    await page.waitForTimeout(150);
-  }
-  await expect(page.locator('#quizShell .result-hero')).toBeVisible();
-  const refine = page.locator('#quizShell .rt-refine details');
-  await expect(refine).toHaveCount(1);
-  await expect(refine, '最初から開いている').not.toHaveAttribute('open', /.*/);
-});
-
-/* ============================================================
    7. 詳細検索の複合 filter
    ============================================================ */
 
@@ -205,7 +162,7 @@ test('狭い画面でも自サイト由来の横はみ出しが無い', async ({
      /math/books/ と /science/books/ が 320px で 7px 横スクロールするのを見逃していた
      （.bcards の grid-template-columns:1fr が、書影の代替表示に入る長い出版社名で
      中身の最小幅まで広がっていた）。 */
-  for (const url of ['/', '/math/', '/search/', '/progress/', '/math/books/ao/',
+  for (const url of ['/', '/math/', '/search/', '/math/books/ao/',
     '/math/books/', '/science/books/', '/math/routes/top/', '/univ/todai/', '/guides/']) {
     await page.goto(url, { waitUntil: 'domcontentloaded' });
     await waitForApp(page);
@@ -231,7 +188,7 @@ test('自サイト由来のエラーと 404 が無い', async ({ page }) => {
     if (u.includes('127.0.0.1') || u.includes('localhost')) notFound.push(`${res.status()} ${u}`);
   });
 
-  for (const url of ['/', '/math/', '/search/', '/progress/', '/math/books/ao/', '/math/routes/top/']) {
+  for (const url of ['/', '/math/', '/search/', '/math/books/ao/', '/math/routes/top/']) {
     await page.goto(url, { waitUntil: 'domcontentloaded' });
     await waitForApp(page);
     await page.waitForTimeout(400);
@@ -245,7 +202,7 @@ test('自サイト由来のエラーと 404 が無い', async ({ page }) => {
    ============================================================ */
 
 test('主要ページで最初の Tab がフォーカスできる要素へ入る', async ({ page }) => {
-  for (const url of ['/', '/search/', '/progress/']) {
+  for (const url of ['/', '/search/', '/math/routes/top/']) {
     await page.goto(url, { waitUntil: 'domcontentloaded' });
     await page.keyboard.press('Tab');
     const f = await focused(page);
