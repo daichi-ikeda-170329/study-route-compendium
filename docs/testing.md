@@ -30,9 +30,9 @@ build と、呼び出した検査のユニットテスト・サイト検査・E2
 | ファイル | 見ているもの | 流すべきとき |
 |---|---|---|
 | `test/share.test.mjs` | 診断結果の共有 URL の往復・不正な URL・ルート共有の `encode`/`apply`・X の投稿画面に渡す `text=` の書式 | `QUIZ` を変えた / 科目トップのルート画面を触った / 共有の文面を変えた |
-| `test/search.test.mjs` | 索引の中身・正規化・あだ名で引けること・`aliases.json` の実在確認 | `BOOKS` を変えた / `aliases.json` を触った（先に `generate-search.mjs` を流す） |
+| `test/search.test.mjs` | 索引の中身・正規化・あだ名で引けること・候補の並び（あだ名そのもの → 書名の頭 → 書名の途中 → 書名以外）・`aliases.json` の実在確認 | `BOOKS` を変えた / `aliases.json` を触った（先に `generate-search.mjs` を流す） |
 | `test/no-device-storage.test.mjs` | `assets/js/*.js` が localStorage・Cookie へ書き込まないこと（sessionStorage は対象外）と、廃止した保存機能の残骸が無いこと | `assets/js/` に手を入れた |
-| `test/chat.test.mjs` | ルート相談の受け答え: 診断と同じルートを出すか・全志望レベルでルートが出るか・本や大学や比較の引き当て・分からない入力で作り話をしないか・全ページが `chat.js` を読むか | `chat-engine.js`・相談データ・ルートの形を変えた |
+| `test/chat.test.mjs` | ルート相談の受け答え: 診断と同じルートを出すか・全志望レベルでルートが出るか・本や大学や比較の引き当て（あだ名・名前の一部・「A と B」）・次の本や進め方がルートと本のデータどおりか・1 文からの読み取り・相談窓口の案内・分からない入力で作り話をしないか・どんな入力でも例外を出さないか・全ページが `chat.js` を読むか | `chat-engine.js`・相談データ・ルートの形を変えた |
 | `test/icons.test.mjs` | `/favicon.ico` があり、アイコンの URL に版（`ICON_VERSION`）が付き、手書き HTML・manifest とそろっていること | アイコンや `<head>` を触った |
 | `test/css-syntax.test.mjs` | 共通 CSS に本体の抜けたセレクタが無いこと（次の規則とつながって意図しない指定が掛かる） | `build/theme.css` や CSS を触った |
 | `test/pace.test.mjs` | 日程の計算（分野の等分・仕上げの後置・端数の切り上げ） | `pace.js` を触った |

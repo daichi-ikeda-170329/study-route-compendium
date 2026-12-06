@@ -35,9 +35,9 @@
 | `assets/js/book-index.js` | 検索が引く 1,390 冊の索引 | 生成 |
 | `assets/js/pace.js` | ルート画面の進めるペース（いつまでに何を終えるか）。設定はメモリだけに持ち、端末には保存しない | 手で編集 |
 | `assets/js/book-page.js` | 書籍ページのスマホ追従購入バー（`.buybar`）。端末への保存はしない | 手で編集 |
-| `assets/js/chat.js` | 全ページ右下の「ルート相談」の画面。開いたときに `chat-engine.js` と相談データを読む。会話は sessionStorage（`rt-chat:v1`）だけに置き、タブを閉じると消える | 手で編集 |
-| `assets/js/chat-engine.js` | ルート相談の受け答え（AI ではなく、サイトのデータだけで答える）。画面を持たず Node のテストから呼べる | 手で編集 |
-| `assets/generated/chat-kb.json` | ルート相談が答えに使うデータ（科目・ルート・本の要点・大学・記事・よくある質問） | 生成（`generate-chat-kb.mjs`） |
+| `assets/js/chat.js` | 全ページ右下の「ルート相談」の画面。開いたときに `chat-engine.js` と相談データを読む。会話は sessionStorage（`rt-chat:v1`）だけに置き、タブを閉じると消える。入力中は大学名・書名の候補を出す（上下キー・Enter・Esc で選べる）。購入バーなど画面下の固定バーの上に出る | 手で編集 |
+| `assets/js/chat-engine.js` | ルート相談の受け答え（AI ではなく、サイトのデータだけで答える）。画面を持たず Node のテストから呼べる。選択式の流れのほか、1 文からの読み取り（科目・大学・偏差値・残り時間）、本の次・前・やさしい本・進め方、2 冊・2 校の比較、段階ごとのおすすめ、出版社、大学の出題の特徴、学習ペースの割り算に答える。つらい気持ちを打ち明けられたら公的な相談窓口を先に出す。本の説明文や大学の出題は要るときだけ `assets/generated/subjects/<科目>.{books,unis}.json` を読む | 手で編集 |
+| `assets/generated/chat-kb.json` | ルート相談が答えに使うデータ（科目・ルート・本の要点・大学・記事・よくある質問・段階名と、おすすめページの段階の見出し・分野名） | 生成（`generate-chat-kb.mjs`） |
 | `assets/ogp.png` / `assets/ogp-<科目>.png` | OGP 画像（サイト共通 + 7 科目）。冊数はデータから流し込む | 生成（`gen-ogp.mjs`） |
 | `assets/ogp/<科目>/<id>.png` | 参考書 1 冊ごとの OGP 画像 1,390 枚 | 同上 |
 | `assets/x-icon.svg` / `.png` | X のプロフィール画像（400×400） | SVG を手で編集し PNG を書き出す |
