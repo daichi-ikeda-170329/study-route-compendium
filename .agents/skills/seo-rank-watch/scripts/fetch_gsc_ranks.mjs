@@ -147,7 +147,7 @@ async function main() {
   if (!credPath) {
     console.error('未実施: Search Console の認証情報が無い。');
     console.error('  GSC_SERVICE_ACCOUNT_JSON にパスを渡すか、private/gsc-service-account.json に置く。');
-    console.error('  設定手順は .claude/skills/seo-rank-watch/SKILL.md の「GSC を有効にする」を参照。');
+    console.error('  設定手順は .agents/skills/seo-rank-watch/SKILL.md の「GSC を有効にする」を参照。');
     process.exit(2);
   }
 

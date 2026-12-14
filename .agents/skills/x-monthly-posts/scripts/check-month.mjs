@@ -2,7 +2,7 @@
 /**
  * X の月次投稿ファイル（docs/x-posts/YYYY-MM.md）を検査する。
  *
- *   node .claude/skills/x-monthly-posts/scripts/check-month.mjs 2026-11
+ *   node .agents/skills/x-monthly-posts/scripts/check-month.mjs 2026-11
  *
  * 見るもの:
  *   - 月の全日に「### M/D(曜) HH:MM — …」の見出しが 1 本ずつあるか

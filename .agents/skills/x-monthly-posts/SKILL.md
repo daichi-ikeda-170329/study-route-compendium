@@ -17,7 +17,7 @@ description: ルート大全の X（@route_taizen）の翌月分の投稿文を�
 - **本文の末尾に自サイトの URL を 1 本入れる**（utm 付き。6 節の `rt_a_catalog` などを型ごとに使う）
 - **返信・スレッド・アンケートは使わない。** 予約できないか、できるかを確かめられていない。参加を促すときは「リプで◯◯とだけ教えてください」
 - **280 以内**（全角 2・半角 1・URL は一律 23）。`build/gen-x-posts.mjs` の `weightedLen` で数える
-- 数字（難易度・時間・問題数・ルートでの本数と位置）は **書籍ページの表示から写す**。ルート本数は「◯◯の志望校別ルート N 本のうち M 本の本編」の N・M を使う（全科目の段階数 42 と混ぜない）
+- 数字（難易度・時間・問題数・ルートでの本数と位置）は **書籍ページの表示から写す**。ルート本数は「◯◯の志望校別ルート N 本のうち M 本の本編」の N・M を使う。全科目の段階数は、各科目の `stages.json` にある `stages` の項目数を合計する
 - 試験日程など外の事実は一次情報（大学入試センターなど）で確かめ、出典をファイルの冒頭に書く
 - 特定の本・講師・予備校を否定しない。「合う人／合わない人」で書く（13 節）
 - 古い冊数を書かない（`npm test` の冊数検査が落ちる）
@@ -26,7 +26,7 @@ description: ルート大全の X（@route_taizen）の翌月分の投稿文を�
 
 ### 1. 前月の実績を取る（推測で埋めない）
 
-1. **X の各投稿の表示回数** — Claude in Chrome で `https://x.com/route_taizen` を開く。Chrome は株式会社O-kun のアカウントでログインしているが、表示回数は他アカウントからも見える。一覧は仮想スクロールで、長いループの JS は 45 秒で固まる。**1 回 8 スクロールまでに分け、`window.__seen` に貯めて何度か呼ぶ**:
+1. **X の各投稿の表示回数** — ルート大全は個人の案件なので、Claude in Chrome の個人用プロファイルで `https://x.com/route_taizen` を開く。表示回数は公開されている投稿で確認できる。一覧は仮想スクロールで、長いループの JS は 45 秒で固まる。**1 回 8 スクロールまでに分け、`window.__seen` に貯めて何度か呼ぶ**:
 
    ```js
    window.__seen = window.__seen || new Map();
@@ -74,7 +74,7 @@ description: ルート大全の X（@route_taizen）の翌月分の投稿文を�
 ### 5. 検査してコミットする
 
 ```bash
-node .claude/skills/x-monthly-posts/scripts/check-month.mjs YYYY-MM   # 全日・280 以内・URL 実在・返信/アンケート混入なし
+node .agents/skills/x-monthly-posts/scripts/check-month.mjs YYYY-MM   # 全日・280 以内・URL 実在・返信/アンケート混入なし
 npm run check:data && npm test && npm run check:site && npm run check:counts
 ```
 

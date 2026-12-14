@@ -30,15 +30,15 @@ description: route-taizen.com の検索順位を継続的に改善する。1 位
 
 ```bash
 # 今日どのキーワードを触ってよいかを一覧する（最初に必ず実行する）
-node .claude/skills/seo-rank-watch/scripts/status.mjs --repo .
+node .agents/skills/seo-rank-watch/scripts/status.mjs --repo .
 
 # GSC から順位を取る（認証情報が要る。未設定なら終了コード 2）
-node .claude/skills/seo-rank-watch/scripts/fetch_gsc_ranks.mjs --repo . --append
-node .claude/skills/seo-rank-watch/scripts/fetch_gsc_ranks.mjs --repo . --days 7
+node .agents/skills/seo-rank-watch/scripts/fetch_gsc_ranks.mjs --repo . --append  # 既定の 28 日窓で rank-history.json に追記
+node .agents/skills/seo-rank-watch/scripts/fetch_gsc_ranks.mjs --repo . --days 7  # 7 日窓で取得し、表示のみ
 
 # WebSearch で目視した順位を追記する
 echo '[{"keyword":"青チャート Focus Gold どっち","rank":3,"url":"https://route-taizen.com/math/guides/ao-vs-fg/"}]' \
-  | node .claude/skills/seo-rank-watch/scripts/record_ranks.mjs --repo . --source websearch
+  | node .agents/skills/seo-rank-watch/scripts/record_ranks.mjs --repo . --source websearch
 ```
 
 ## 順位の取り方
@@ -116,17 +116,19 @@ echo '[{"keyword":"青チャート Focus Gold どっち","rank":3,"url":"https:/
 
 内部リンクは SEO 目的だけでなく、検索ユーザーの「次に知りたい・やりたいこと」へ誘導する。
 
-**このサイト固有の注意。** `<科目>/guides/<slug>/` などの生成ページは
-`build/` のスクリプトが出力する。**HTML を直接編集しない。**正本
-（`<科目>/index.html` の `BOOKS` / `ROUTES`、`build/data/` のデータ）を直してから
-`npm run build` で作り直す。どのページが生成物かは README「ディレクトリ構成」を見る。
+**このサイト固有の注意。** 科目データの正本は `data/subjects/<科目>/` の JSON、
+記事本文は `build/content/`（`articles.mjs` など）、台帳は `build/data/` にある。
+`<科目>/guides/<slug>/` などの生成ページは、元のデータやスクリプトを直して再生成する。
+**生成 HTML は直接編集しない。** 配置は README「ディレクトリの要点」を見る。
 
-編集後は必ず次を通す。
+`npm run build` を実行し、再実行で新たな差分が出なくなるまで繰り返す（通常 2 回）。
+生成後は次の順で検査する。
 
 ```bash
-npm run build && npm test
+npm run check:data
+npm test
 npm run check:site
-node build/check-links.mjs --internal
+npm run check:counts
 ```
 
 `npm run check:links`（引数なし）は**流さない。**全冊ぶんの外部リンクを
