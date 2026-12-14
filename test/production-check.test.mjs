@@ -19,7 +19,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
-import { ROOT } from './helpers.mjs';
+import { ROOT, assertDistFresh } from './helpers.mjs';
 
 const DIST = path.join(ROOT, 'dist');
 const HAS_DIST = fs.existsSync(path.join(DIST, 'index.html'));
@@ -49,6 +49,7 @@ function runCheck(url) {
 }
 
 test('dist/ だけを配信していれば通る（終了コード 0）', skip, async (t) => {
+  assertDistFresh();
   const port = 4351;
   const srv = await serve(port, 'dist');
   t.after(() => srv.kill());

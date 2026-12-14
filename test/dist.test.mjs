@@ -12,12 +12,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT } from './helpers.mjs';
+import { ROOT, assertDistFresh } from './helpers.mjs';
 import { listDist, auditDist, FORBIDDEN_PATH } from '../build/build-public.mjs';
 
 const DIST = path.join(ROOT, 'dist');
 const HAS_DIST = fs.existsSync(DIST) && listDist().length > 0;
 const skip = HAS_DIST ? undefined : { skip: 'dist/ がまだ無い（node build/build-public.mjs を先に流す）' };
+
+test('dist/ の代表ページが直下のファイルと一致する', skip, assertDistFresh);
 
 test('公開してはいけないパスと秘密情報が dist/ に無い', skip, () => {
   const problems = auditDist();

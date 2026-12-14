@@ -5,6 +5,7 @@
  * 科目ページの描画コードは assets/js/subject-<科目>.js にあり、データは
  * data/subjects/<科目>/ にある。実行時と同じ形（RT_SUBJECT_APP(DATA)）で vm 上に組み立てる。
  */
+import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'vm';
@@ -15,6 +16,17 @@ const require = createRequire(import.meta.url);
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { loadSubjectData } = await import('../build/lib/load-subject-data.mjs');
 const { clientBooks, clientLegal: buildLegal } = await import('../build/lib/subject-assets.mjs');
+
+/** build-public.mjs がそのまま写す代表ページを比べる。dist/ が無い場合は呼び出し側で飛ばす。 */
+export function assertDistFresh() {
+  for (const file of ['index.html', 'science/index.html']) {
+    const copy = path.join(ROOT, 'dist', file);
+    assert.ok(
+      fs.existsSync(copy) && fs.readFileSync(copy).equals(fs.readFileSync(path.join(ROOT, file))),
+      `dist/ が古い（直下の ${file} と食い違う）。npm run build を流す`,
+    );
+  }
+}
 
 /** share.js を新しく読み込む */
 export function loadShare() {
