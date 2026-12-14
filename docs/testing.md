@@ -16,6 +16,8 @@ npm run check:counts     # 収録冊数
 npm run check:search-style  # 検索ボックスの CSS が全ページへ配られているか
 ```
 
+手元の `dist/` が古いと `production-check` と `dist` のテストが落ちる。`npm run build` で作り直す。
+
 **E2E は HTTP 経由で走る**（`build/serve.mjs` が静的配信する）。`file://` で開いた
 確認は、絶対パスのリンクと localStorage の扱いが本番と違うので、確かめたことに
 ならない。ブラウザは `npx playwright install chromium` で入れる。
