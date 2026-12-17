@@ -17,7 +17,7 @@ description: 「参考書を追加して」「書影が出ない」「教材デ�
 |---|---|
 | `data/subjects/<科目>/books.json` | 通常の追加・改訂・書影修正の正本（既存の 1 レコード 1 行書式を維持） |
 | `build/data/new-books.json` | 評価準備中の新刊投入用。対象 ID がここにある間は書影修正もここへ反映し、`node build/apply-new-books.mjs` で正本へ反映。評価確定後はここから外し正本を評価済みに更新 |
-| `build/data/verification.json` | 確認済み項目の出典 URL と確認日を `docs/data-verification.md` に従い `<科目>:<id>` へ記録。旧版の出典を新版へ流用せず、根拠のない項目は未確認のままにする |
+| `build/data/verification.json` | 確認済み項目の出典 URL と確認日を `docs/data-verification.md` に従い `<科目>:<id>` へ記録。構成・ページ数・目次の出典は `sources` に持たせる。旧版の出典を新版へ流用せず、根拠のない項目は未確認のままにする |
 | `data/subjects/<科目>/routes.json` / 英語 `focus.json` | 依頼にルートや英語重点対策への採用が含まれる場合のみ既存形式で参照を更新 |
 
 ### ビルドと派生生成物
@@ -28,10 +28,10 @@ description: 「参考書を追加して」「書影が出ない」「教材デ�
 
 ## 2. 書影の取得と方針
 
-- 対象版に一致する ISBN を確認する。候補順は `assets/js/cover-resolver.js` と `build/data/cover-provider-policies.json` に従う（個別 URL → Amazon ISBN-10／ASIN → 学参ドットコム → Google Books → openBD → 学参ドットコム小画像。NDL 書影 API は停止中として除外）。
+- 対象版に一致する ISBN を確認する。候補順は `assets/js/cover-resolver.js` と `build/data/cover-provider-policies.json` に従い、個別 URL、Amazon（ISBN-10／ASIN）、学参ドットコム、Google Books、openBD、学参ドットコム小画像の順で有効な候補を試す（NDL 書影 API は停止中として除外）。
 - 自動候補で実物表紙が出ない場合は、出版社公式商品ページから対象版の画像 URL を特定し、利用条件を確認したうえで `books.json` の `cover` に指定する。URL を開いて正面の縦長画像・透かしなし・対象版一致を目視確認する（新規取得元は `docs/cover-policy.md` に準拠）。
 - 1×1 画像や書名だけの自動画像は採用しない。実物画像が確認できなければ `nocover: true` で書名＋出版社の代替表示にする（一時エラーは再確認へ回す）。ルート枠見本のみ `coverExample` を使用。
-- 表紙画像は外部 URL 参照とし、画像ファイルを保存・加工・同梱しない。候補と順序は生成された `build/data/cover-ledger.json` の `<科目>:<id>` で確認する。
+- 表紙画像は外部 URL 参照とし、画像ファイルを保存・加工・同梱しない。候補順は科目別に作らず、生成された `build/data/cover-ledger.json` の `<科目>:<id>` で候補と順序を確認する。
 
 ## 3. 終了前の検証
 
@@ -47,16 +47,16 @@ description: 「参考書を追加して」「書影が出ない」「教材デ�
 
 - 差分で詳細・一覧リンク・検索索引、採用先ルート／大学別ページのリンクを確認する。評価済み詳細は sitemap 掲載、`provisional` 詳細は `noindex,follow` かつ sitemap 除外を確認する。
 - `npm run serve` で対象の科目トップ・一覧・詳細・関連ページをスマホ幅含めて開き、書名・版・表紙（または代替表示）を目視確認する。
-- 到達診断の補助には `npm run check:covers:live`（失敗件数は終了コードに出ないため出力を読む）と `node build/check-links.mjs --covers` を使える。
+- 到達診断の補助には `npm run check:covers:live`（各書籍の先頭候補だけを HTTP で確認して台帳の `availability` を更新。失敗件数は終了コードに出ないため出力を読む）と `node build/check-links.mjs --covers`（候補を順に試す監査）を使える。HTTP の到達結果に加えて、対象書の画像そのものを目視確認する。
 
-## 4. よくある漏れと禁止事項
+## 4. よくある漏れとやらないこと
 
 よくある漏れ:
-- 評価未了（`provisional`）の本を通常書籍と同様に描画し、難易度欠落で図鑑描画や判定が壊れる
+- 評価未了（`provisional`）の本を通常書籍と同様に描画し、難易度欠落で図鑑描画が止まる・最難関と誤判定される
 - 文字だけの仮画像や透かし入り画像を目視せずに表紙採用する
 - 追加後にビルドと `check:counts` を省き、古い冊数・派生統計を残す
 - 科目トップと詳細で取得元が食い違う、または停止中の NDL API を参照する
 
-禁止事項:
+やらないこと:
 - 生成 HTML・索引・書影台帳・sitemap・件数表示を手編集しない（件数・最新刊行年をハードコードしない）
 - 書誌や評価を推測で埋めない。出典 URL・確認日の無い項目を `verified` にせず、現物未確認のまま `physicalReview: true` にしない

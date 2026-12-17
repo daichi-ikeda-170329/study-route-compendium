@@ -7,7 +7,7 @@ description: route-taizen.com の検索順位を継続的に改善する。1 位
 
 対象サイト: https://route-taizen.com （GitHub Pages。`main` への push で公開）
 
-**1 回の実行で改善するキーワードは必ず 1 つだけ。**「測定 → 1 位に近い語を 1 つ選定 → 検索意図を分析 → 改善 → 7 日観察 → 実測判定」を 1 位達成まで繰り返す。
+**1 回の実行で改善するキーワードは必ず 1 つだけ。**「測定・1 位に近い語を 1 つ選定・検索意図を分析・改善・7 日観察・実測判定」のサイクルを 1 位達成まで繰り返す。
 
 ## 1. データと状態
 
@@ -46,7 +46,7 @@ echo '[{"keyword":"青チャート Focus Gold どっち","rank":3,"url":"https:/
 GSC 有効化（運営者作業）:
 1. Google Cloud で Search Console API を有効化し、サービスアカウントの JSON 鍵を発行する。
 2. Search Console の `route-taizen.com` プロパティへサービスアカウントを**制限付きユーザー**で追加する。
-3. 鍵を `private/gsc-service-account.json`（`.gitignore` 済み）へ置くか、環境変数 `GSC_SERVICE_ACCOUNT_JSON` で指定する。
+3. 鍵を `private/gsc-service-account.json`（`.gitignore` 済み）へ置くか、環境変数 `GSC_SERVICE_ACCOUNT_JSON` に鍵ファイルのパスを渡す。
 
 ## 3. 実行手順
 
@@ -87,7 +87,7 @@ GSC 有効化（運営者作業）:
 
 ### ステップ 5: 1 キーワードだけ改善・ビルド・検証する
 
-ギャップに応じて必要な施策だけ実装する（`title`・`description`・導入文・FAQ・不足コンテンツ・実データ・ユーザー導線に沿った記事↔大学別↔参考書詳細の内部リンク）。
+ギャップに応じて必要な施策だけ実装する（`title`・`description`・導入文・FAQ・不足コンテンツ・実データ・ユーザー導線に沿った記事・大学別ページ・参考書詳細ページを相互に結ぶ内部リンク）。
 
 - **正本だけ編集する**: 科目データは `data/subjects/<科目>/`、記事本文は `build/content/`（`articles.mjs` 等）、台帳は `build/data/`。**生成 HTML（`<科目>/guides/<slug>/` 等）は直接編集しない**（配置は README「ディレクトリの要点」参照）。
 - `npm run build` を生成差分が収束するまで実行（通常 2 回）し、次をすべて通す。
@@ -99,7 +99,7 @@ npm run check:site
 npm run check:counts
 ```
 
-- 引数なしの `npm run check:links` は全冊の外部リンクを問い合わせる週次 CI 用のため流さない（記事編集で見るべきは内部リンクのみ）。
+- 引数なしの `npm run check:links` は全冊の外部リンクを Amazon・楽天へ問い合わせる週次 CI 用ジョブ（`build/check-links.mjs` 冒頭参照）のため流さない。記事編集で見るべきは内部リンクのみ。
 
 ### ステップ 6: 改善を記録して 7 日待つ
 
@@ -132,12 +132,12 @@ npm run check:counts
 - 実施した改善内容
 - `observing` 中のキーワードと `nextReviewDate`
 
-## 5. 禁止事項
+## 5. してはいけないこと
 
 - Google SERP を独自スクリプトでスクレイピングする（GSC または WebSearch を使う）
 - 1 回で 2 キーワード以上を改善する
 - `observing` の 7 日間クールダウンを破る
-- `rank-history.json` の過去データを書き換える
+- `rank-history.json` の過去データを書き換える（`record_ranks.mjs` が同日二重記録を拒否する）
 - 認証キーや秘密情報を出力・コミットする
 - `noindex` や大規模構造変更を承認なしで適用する
 - 改善効果を断定する、候補が無いのに無理に編集する

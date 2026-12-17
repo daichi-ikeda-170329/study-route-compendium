@@ -26,7 +26,7 @@ description: ルート大全の X（@route_taizen）の翌月分の投稿文を�
 
 ### ステップ 1: 前月の実績を実測する（推測で埋めない）
 
-1. **各投稿の表示回数**: 個人用 Chrome プロファイル（手順は `browse` スキル）で `https://x.com/route_taizen` を開く。仮想スクロールのため長いループは固まるので、**1 回 8 スクロールまでに分けて `window.__seen` に蓄積する**。
+1. **各投稿の表示回数**: ルート大全は個人の案件のため、個人用 Chrome プロファイル（Claude Code は Claude in Chrome。手順は `browse` スキル）で `https://x.com/route_taizen` を開く。仮想スクロールで長いループの JS は 45 秒で固まるため、**1 回 8 スクロールまでに分けて `window.__seen` に蓄積し、何度か呼ぶ**。
 
 ```js
 window.__seen = window.__seen || new Map();
@@ -43,9 +43,9 @@ for (let i = 0; i < 8; i++) {
 [...window.__seen.values()].sort().join('\n')
 ```
 
-2. **フォロワー数**: プロフィール画面で確認する。
+2. **フォロワー数**: プロフィール画面のスクリーンショットで確認する。
 3. **返信件数**: `https://x.com/route_taizen/with_replies` で他者への返信件数を数える（伸ばす本命施策のため必須）。
-4. **サイト流入**: Vault `00-Dashboard/ルート大全.md` の「X 流入」「X 経由クリック」列を確認する。GA4 を開ける場合は `utm_campaign` 別も見る（**2026-09-19 以前は汚染されているため跨いで比較しない**）。
+4. **サイト流入**: Vault `00-Dashboard/ルート大全.md`（Deck が日次で更新）の「X 流入」「X 経由クリック」列を確認する。GA4 を開ける場合は `utm_campaign` 別も見る（**2026-09-19 以前は汚染されているため跨いで比較しない**）。
 5. 前月ファイルの各投稿（型・テーマ・時刻・URL 有無）と表示回数を突き合わせる。
 
 ### ステップ 2: 分析する
@@ -61,7 +61,7 @@ for (let i = 0; i < 8; i++) {
 
 ### ステップ 4: 投稿文を書く
 
-- 型の配分は分析に基づき決める（初期値: A 12・B 4・C 6・D 4・E 4・質問募集 1）。
+- 型の配分は分析に基づき決める（初期値は 2026-10 の配分: A 12・B 4・C 6・D 4・E 4・質問募集 1）。
 - 過去月のファイルを `rg` で引き、同じ本・同じ対決の連続を避ける。
 - A 型（図鑑カード）・E 型（データ事実）の下書きや候補データは `node build/gen-x-posts.mjs YYYY-MM` で生成できる。ただし `docs/x-posts/used.json` を書き換えるため、採用した本だけ残して `used.json` を整えるか出力を参考に手書きする。
 - 固定ポストやプロフィールの修正提案があればファイル冒頭へ文面ごと書く。
@@ -69,11 +69,11 @@ for (let i = 0; i < 8; i++) {
 ### ステップ 5: 検証・コミット・確認事項への追記
 
 ```bash
-node .agents/skills/x-monthly-posts/scripts/check-month.mjs YYYY-MM
+node .agents/skills/x-monthly-posts/scripts/check-month.mjs YYYY-MM   # 全日・280 以内・URL 実在・返信/アンケート混入なし
 npm run check:data && npm test && npm run check:site && npm run check:counts
 ```
 
-すべて通ったらコミット・プッシュし、Vault `00-Dashboard/確認事項.md` の AI 節へ「翌月分を予約投稿する（初回投稿日時つき）」を 1 行追加する。
+すべて通ったらコミット・プッシュし、Vault `00-Dashboard/確認事項.md` の AI 節へ「翌月分を予約投稿する」を 1 行追加し、最初の投稿の日時を添える。
 
 ## 3. 最終報告
 
