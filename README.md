@@ -2,21 +2,14 @@
 
 大学受験の参考書 1,618 冊を科目別に図鑑化し、志望校から逆算した参考書ルートを提示する無料サイト。
 
-公開 URL: https://route-taizen.com/
-リポジトリ: https://github.com/daichi-ikeda-170329/study-route-compendium
-
 ## 概要
 
-英語・国語・数学・理科・社会の 5 科目それぞれについて、市販の参考書を難易度・役割・接続関係で整理した「参考書図鑑」と、志望校と現在地から組み立てる「参考書ルート」を提供する。情報・小論文の 2 科目は参考書図鑑と 1 冊ごとの詳細ページだけを持つ（`build/lib/extract.mjs` の `SUBJECTS` で `catalogOnly: true`）。
+- **公開 URL**: https://route-taizen.com/
+- **対象と範囲**: 英語・国語・数学・理科・社会の 5 科目で「参考書図鑑」と「参考書ルート」を提供し、情報・小論文の 2 科目で参考書図鑑と書籍詳細ページを提供する
+- **2 層構造**: 科目トップ（`<科目>/index.html`）は 1 枚の HTML + 事前描画と配信 JSON で図鑑・ルート・診断・学習ガイドを切り替え、書籍・志望校別ルート・大学別・記事などの生成ページは `data/subjects/<科目>/` から `build/` が自動出力する
+- **収益・ライセンス**: 書籍リンク（Amazon・楽天）と Google AdSense で運営する。コードとマークアップは MIT（[LICENSE](LICENSE)）、文章と評価データは著作権を留保する（[data/LICENSE.md](data/LICENSE.md)）
 
-サイトは 2 層でできている。
-
-- **科目トップ**（`<科目>/index.html`）— 1 枚の HTML の中で図鑑・ルート・診断・学習ガイドを切り替える。HTML は markup と事前描画（`build/prerender-tops.mjs`）だけで、描画コードは `assets/js/subject-<科目>.js`（7 科目で同じ関数は `assets/js/subject-common.js`）、CSS は `assets/css/subject-<科目>.css`。データは `assets/js/subject-loader.js` が配信用の JSON を取ってから描く
-- **生成ページ**（書籍・志望校別ルート・大学別・記事・学習ガイド・信頼性ページほか）— `data/subjects/<科目>/` を正本として `build/` のスクリプトが出力する。**手で編集しない**
-
-収益はページ内の書籍リンク（Amazon アソシエイト・楽天アフィリエイト）と Google AdSense による。
-
-## 収録数とページ数
+### 収録数（合計 1,618 冊）
 
 | 科目 | ディレクトリ | 収録冊数 |
 |---|---|---|
@@ -29,151 +22,62 @@
 | 小論文 | `shoron/` | 106 |
 | 合計 | — | 1,618 |
 
-冊数は `data/subjects/<科目>/books.json` のレコード数で、`npm run check:counts`（`build/apply-count.mjs --check`）が
-ポータル・科目トップ・この表との一致を確かめる。公開ページ数は `sitemap.xml` の `<loc>` の数
-（`grep -c "<loc>" sitemap.xml` で数える。2026-09-11 時点で 1,751）。
+冊数は `data/subjects/<科目>/books.json` のレコード数で、`npm run check:counts`（`build/apply-count.mjs --check`）がポータル・科目トップ・この表との一致を検証する。
 
-## ディレクトリの要点
+## 主な機能
+
+- **参考書図鑑・詳細ページ**: 市販の参考書を難易度・役割・接続関係で整理し、1 冊ごとの解説と関連書籍を表示
+- **志望校別参考書ルート・3 分診断**: 志望校と現在地から逆算した学習ルートを提示し、URL で共有可能
+- **横断検索・比較・大学別ページ**: 科目横断の書籍検索、書籍比較、大学別対策ページ、新刊・学習ガイドを提供
+- **静的ビルドと品質検査**: `data/subjects/<科目>/` を単一正本（`loadSubjectData`）とし、データ検証・HTML 生成・冊数整合・E2E / アクセシビリティ検査を一貫して実行
+
+## 構成
 
 | パス | 中身 | 編集 |
 |---|---|---|
-| `data/subjects/<科目>/` | **科目データの正本**（書籍・ルート・大学・学習ガイド・段・設定・重点対策） | 手で編集 |
-| `build/data/` | 台帳（大学の slug と出典・年度表記・冊数の前回値・更新日・OGP のハッシュなど） | 台帳ごとに決まっている |
-| `build/` | 生成・検査のスクリプト。入口は `build/all.mjs` だけ | 手で編集 |
-| `build/content/` | 記事と信頼性ページの本文 | 手で編集 |
-| `index.html` / `404.html` | ポータルと 404 | markup は手で編集（書き込み区間は触らない） |
-| `<科目>/index.html` | 科目トップの markup | 同上 |
-| `assets/js/`・`assets/css/`・`assets/site.css` | 科目トップの描画コード・共有・検索・比較・画像書き出しなど | 手で編集 |
-| `assets/generated/` | 科目データの配信用 JSON・検索索引 | 生成 |
-| `<科目>/books/`・`<科目>/routes/`・`<科目>/guides/`・`univ/`・`guides/`・`compare/`・`new/` ほか | 生成ページ | 生成（手で編集しない） |
-| `test/` / `e2e/` | ユニットテスト / E2E とアクセシビリティ | 手で編集 |
-| `docs/` | 設計・運用・調査の記録 | 手で編集 |
-| `dist/` | 公開用の写し（`pages.yml` がこれだけを配信する） | 生成 |
+| `data/subjects/<科目>/` | 科目データの正本（`books.json`・`routes.json`・`universities.json` ほか） | 手で編集 |
+| `build/` | 生成・検査スクリプト（入口は `build/all.mjs`）と本文 `build/content/`・台帳 `build/data/` | 手で編集 |
+| `index.html` / `<科目>/index.html` | ポータル・科目トップのマークアップ（書き込み区間は触らない） | 手で編集 |
+| `assets/js/`・`assets/css/` | 科目トップの描画・共有・検索・比較コード（配信 JSON は `assets/generated/` に生成） | 手で編集 |
+| `<科目>/books/`・`univ/`・`guides/` ほか | スクリプトが生成する静的 HTML ページ群 | 生成（手動編集不可） |
+| `dist/` | GitHub Pages（`pages.yml`）が配信する公開用の写し | 生成 |
+| `test/` / `e2e/` | ユニットテスト / Playwright による E2E とアクセシビリティ検査 | 手で編集 |
+| `docs/` | 設計・データモデル・運用・テスト・運営者手動設定の記録 | 手で編集 |
 
-全体の一覧と各スクリプトの役割は `docs/architecture.md`。
+## 動かし方
 
-## ビルドと検査
-
-入口はひとつ。順序は `build/all.mjs` が持つので、個々のスクリプトを手で並べない。
+ビルドの入口は `build/all.mjs` に統一されている。データを変えたときは差分が出なくなるまで流す（通常 2 回）。
 
 ```bash
 npm ci
 npm run build              # データ検証 → 生成 → 冊数 → sitemap → OGP → 公開用 dist/
-npm run build -- --no-ogp  # OGP 画像を飛ばす
-npm run check:generated    # 生成せずに、ずれているかだけ見る
+npm run build -- --no-ogp  # OGP 画像生成を省略
+npm run check:generated    # 生成物とのずれを確認
+npm run serve              # 手元確認用 HTTP サーバー（file:// は使わない）
 ```
 
-データを変えたら**差分が出なくなるまで流す（通常 2 回）**。1 回目で科目トップが変わると、2 回目で一覧の更新日が動く。
-
-push の前に流すもの。
+push 前の検査コマンド:
 
 ```bash
-npm run check:data         # データの形・ISBN・出典台帳（生成の前の関門）
+npm run check:data         # データの形・ISBN・出典台帳の検証
 npm test                   # ユニットテスト（test/*.test.mjs）
 npm run check:site         # データと出力 HTML の検査
-npm run check:counts       # 収録冊数
-npm run test:e2e           # E2E とアクセシビリティ（320/375/768/1366px。UI を触ったとき）
+npm run check:counts       # 収録冊数の整合チェック
+npm run test:e2e           # E2E とアクセシビリティ（UI 変更時）
 ```
 
-手元で見るときは `npm run serve`（HTTP で配信する。`file://` では確かめない）。
-各テストが何を見ているかと流すタイミングは `docs/testing.md`。
+## 関連ドキュメント
 
-## データの正本と読み口
-
-- 科目データの正本は **`data/subjects/<科目>/` の JSON だけ**（`books.json` `routes.json` `universities.json` `guides.json` `stages.json` `config.json`、英語だけ `focus.json`）
-- 読み口は **`build/lib/load-subject-data.mjs` の `loadSubjectData(ROOT, dir)` の 1 本**。生成もテストもここを通す
-- 形の検査は `build/lib/validate-subject-data.mjs`（`npm run check:data`）。配信用は `build/lib/subject-assets.mjs` が作る
-- 項目の一覧・型・値の読み方は `docs/data-model.md`
-
-## ドキュメント
-
-| ファイル | 内容 |
-|---|---|
-| `docs/architecture.md` | ディレクトリ・ビルドの手順と順序・生成スクリプト・記事の記法・大学別ページ・検索・科目トップの静的化 |
-| `docs/data-model.md` | データファイルの項目と型・難易度の並びとスケール・シリーズ・書影・書名と著者名 |
-| `docs/operations.md` | 更新手順・冊数の整合・新刊・アフィリエイト・AdSense・X・OGP・IndexNow・DNS・外部サービス |
-| `docs/sharing.md` | 共有 URL のスキーマ・`v` の運用・進めるペース |
-| `docs/testing.md` | テストの一覧と流すべきタイミング・`check-site.mjs` の検査項目 |
-| `docs/deployment-runbook.md` | 配信の反映・切り分け・切り戻し・Search Console へのサイトマップ送信 |
-| `docs/style-guide.md` | 文章のスタイルガイド（`check-site.mjs` が一部を機械で検査する） |
-| `docs/data-quality.md` | データ品質レポート（生成物） |
-| `docs/remediation-progress.md` | 運営者の残作業（OWNER ACTION）の正本と、改修で決めた守りごと（経緯は `docs/archive/`） |
-| `CONTRIBUTING.md` | 変更の進め方 |
-
-## 運営者が行う手動設定
-
-コードでは完結しない作業。**やっていないものを「やった」と書かない。**
-
-### GitHub Pages の配信元（切り替え済み）
-
-`.github/workflows/pages.yml` が作る `dist/` だけを配信している。
-2026-09-04 に切り替え、**2026-09-21 に切り替え直した**（下を読む）。
-
-配信の反映待ち・切り分け・切り戻しの手順は **`docs/deployment-runbook.md`** にまとめてある。
-公開状態は `npm run check:production` で機械的に確かめる（終了コード 0 = 一致 / 1 = 食い違い /
-2 = 未検査。**2 を成功として扱わない**）。
-
-**2026-09-21 に、配信元の設定が `legacy`（リポジトリ直下を配信）に戻っていたのを見つけて直した。**
-本番の URL が 404 を返すかどうかだけでは判断できないので、設定そのものを
-`gh api …/pages --jq '{build_type,source}'` で見る（`"workflow"` なら正しい）。
-経緯・直し方・切り戻し・環境を作り直すときの順番は `docs/deployment-runbook.md` の 1.1・4・5 節。
-
-### Google Search Console
-
-未登録の理由ごとの読み方（どれがこちらの不備で、どれが待つだけか）は
-`docs/search-console-indexing.md` にまとめてある。**件数を見て慌てる前にそちらを読む。**
-
-- [x] 所有権の確認（DNS の TXT か、`2d7e64a…txt` のファイル）
-- [x] `https://route-taizen.com/sitemap.xml` を送信（**2026-09-14 に運営者が送信済みと確認**。**コードでは代替できない手作業**。手順は `docs/deployment-runbook.md` の「Search Console にサイトマップを送信する」。IndexNow は `pages.yml` がデプロイ後に自動で送る）
-- [x] カバレッジで index 登録の状況と、除外の理由を確認（**2026-09-18 に確認**。登録済み 1,140 / 検出-未登録 607。`docs/search-console-indexing.md` の実測表）
-- [x] 「ページにリダイレクトがあります」に出ている URL を書き出し（**2026-09-14 に運営者が確認済み**。2 件ともホスト正規化）、
-      `docs/search-console-indexing.md` の 3 種類のどれかを判定する
-      （`http://` と `www.` はホスト正規化。**正しい状態なので消さない**）
-- [x] 主要クエリの表示回数・CTR・平均掲載順位をページ単位で確認（**2026-09-18 に確認**。`docs/growth-plan-2026-09-18.md` の 1 節）
-- [x] リッチリザルト検査で、書籍ページのパンくずと `Book` を確認（**2026-09-19 に実施**。`/science/books/jokyu-seiko/` で「1 件の有効なアイテムを検出しました」＝**パンくずリストは有効・エラー 0**。`Book` は検出されないが、これは正常 — Google のリッチリザルトテストはリッチリザルトの対象になる型だけを検出し、`Book` は対象外。構造化データ自体は生成ページ 1,671 枚を全件パースして検証済み）
-- [x] 数値を `docs/kpi-snapshots.md` へ**期間つきで**記録（**2026-09-19 に記録**。Search Console と GA4 の実測。GA4 側は CI の水増しを含むと明記した）
-- [x] 実測した件数を `docs/search-console-indexing.md` の「4. 実測の記録」へ 1 行足す（2026-09-07・2026-09-18）
-
-### Google アナリティクス 4
-
-- [x] イベントが `docs/analytics-events.md` の表と一致しているか確認（**2026-09-19 に実測**。allowlist の 19 件のうち**実際に送っているのは 10 件**で、科目トップの計測 9 件は契約だけで未実装だった（実ブラウザで図鑑・ルート・診断を操作しても呼ばれない）。表を「送っている」「まだ呼び出しが無い」に分け、`test/analytics.test.mjs` が食い違いを検出するようにした。**実装は流入が戻ってから**）
-- [x] データ保持期間の設定を確認（**2026-09-19 にイベントデータの保持を 2 か月 → 14 か月へ変更**。24 時間後に有効）
-- [ ] Google シグナルを使うかどうかを判断（使うと収集範囲が広がる）
-- [x] Search Console のプロパティを GA4 にリンク（**2026-09-19 に作成**。sc-domain:route-taizen.com ↔ ウェブストリーム 15515594368。GA4 の「Google オーガニック検索クエリ」レポートが使えるようになる）
-- [x] Bing Webmaster Tools に登録（**2026-09-19 に運営者が登録**。管理画面でサイト `route-taizen.com/` を確認。同日に `https://route-taizen.com/sitemap.xml` を送信（状態「Processing」）し、Site Scan（1,000 ページ）を開始した。管理画面の推奨「IndexNow is in batch mode」を受けて、IndexNow は push で変わったページだけを送る方式に変えた。**数日後に確かめること:** サイトマップの状態と検出 URL 数、Site Scan の結果、推奨が消えたか）
-
-### Google AdSense
-
-- [ ] **自動広告の除外設定。** 3 分診断の質問画面・重要な注意書き・共有の操作・
-      結果の最重要部分に広告を入れない。管理画面の「広告」→「サイトごと」から
-      除外する領域を指定する。コードからは指定できない
-- [ ] RPM と viewability を確認し、CLS・診断完了率と突き合わせる
-
-### 同意管理（CMP）
-
-- [x] 欧州経済領域・英国・スイスからのアクセスがあるかを GA4 で確認（**2026-09-19 に確認**。28 日で France 4・Germany 4・Poland 4 の計 12 ユーザー＝全体の 0.04%。**ある**が極小。詳細は `docs/growth-plan-2026-09-18.md` の 6.2）
-- [ ] ある場合、Google 認定 CMP と Consent Mode v2 の設定が要る（AdSense の
-      管理画面から設定する）。**法令上どこまで必要かは運営者の確認事項**として
-      未判断のままにしてある
-
-### リポジトリの説明
-
-**実施済み（2026-09-05）。** 以前の Description は `参考書1,052冊` を含み実数と食い違っていた。
-GitHub の設定なので `npm run build` では直らない。冊数を書かない文面に変え、Topics も設定した
-（2026-09-08 に `gh repo view` で再確認。Topics は `education` / `github-pages` / `japanese` / `static-site`）。
-
-- [x] Description と Topics を実態に合わせた（実行したコマンドと完了判定は `docs/operations.md` の「リポジトリの説明」）。
-
-### ライセンス
-
-- [x] 2026-09-11 に運営者の判断で決めた。**プログラムとマークアップは MIT**（`LICENSE`）、
-      **文章とデータ（`data/`・`build/content/`・`docs/` の文章、難易度・到達目安・想定学習時間・
-      書籍の解説などの評価データ）は著作権を留保**（`data/LICENSE.md`。無断転載・再配布を禁じる）。
-      書影は出版社などの著作物で、リポジトリに含めず、サイトでは提供元の商品画像 URL を参照して
-      表示している（保存・加工はしていない）。`LICENSE` は公開物（`dist/`）には入れない
-
-### 連絡先
-
-- [x] 2026-09-21 に運営者の判断で決めた。連絡先ページ `/contact/` を置き、**窓口は X（@route_taizen）の
-      返信または DM だけ**（メールアドレスは公開しない。`docs/growth-plan-2026-09-18.md` の 7.3）。
-      セキュリティ上の報告は GitHub Security Advisory へ案内している（`SECURITY.md`）
+- [アーキテクチャとビルド順序](docs/architecture.md)
+- [データモデルと各項目の型](docs/data-model.md)
+- [運用手順（更新・新刊・アフィリエイト・OGP・DNS）](docs/operations.md)
+- [共有 URL スキーマ](docs/sharing.md)
+- [テスト一覧と実行タイミング](docs/testing.md)
+- [配信ランブック（反映・切り分け・切り戻し）](docs/deployment-runbook.md)
+- [文章スタイルガイド](docs/style-guide.md)
+- [データ品質レポート（生成物）](docs/data-quality.md)
+- [運営者の残作業と改修の守りごと](docs/remediation-progress.md)
+- [運営者が行う手動設定（Search Console・GA4・AdSense・ライセンス等）](docs/owner-manual-setup.md)
+- [変更の進め方](CONTRIBUTING.md)
+- [セキュリティ報告](SECURITY.md)
+- [AI エージェント向け開発メモ](CLAUDE.md)
