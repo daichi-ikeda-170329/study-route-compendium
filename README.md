@@ -7,7 +7,7 @@
 - **公開 URL**: https://route-taizen.com/
 - **対象と範囲**: 英語・国語・数学・理科・社会の 5 科目で「参考書図鑑」と「参考書ルート」を提供し、情報・小論文の 2 科目で参考書図鑑と書籍詳細ページを提供する
 - **2 層構造**: 科目トップ（`<科目>/index.html`）は 1 枚の HTML + 事前描画と配信 JSON で図鑑・ルート・診断・学習ガイドを切り替え、書籍・志望校別ルート・大学別・記事などの生成ページは `data/subjects/<科目>/` から `build/` が自動出力する
-- **収益・ライセンス**: 書籍リンク（Amazon・楽天）と Google AdSense で運営する。コードとマークアップは MIT（[LICENSE](LICENSE)）、文章と評価データは著作権を留保する（[data/LICENSE.md](data/LICENSE.md)）
+- **収益・ライセンス**: 書籍リンク（Amazon・楽天）と Google AdSense で運営する。コードとマークアップは MIT（[`LICENSE`](LICENSE)）、文章と評価データは著作権を留保する（[`data/LICENSE.md`](data/LICENSE.md)）
 
 ### 収録数（合計 1,618 冊）
 
