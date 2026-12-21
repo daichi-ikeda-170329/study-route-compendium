@@ -47,11 +47,11 @@
 <!-- Google アナリティクス 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DQ5WFXEFMX"></script>
 <script>
-/* 本番以外（localhost・CI の E2E・プレビュー）から GA4 へ送らない。
+/* 本番以外の閲覧と本番の自動点検から GA4 へ送らない。
    2026-09-18 に GA4 の直近 7 日が 2,294 ユーザー中 2,237 が Direct・1,428 が米国（GitHub Actions の
    E2E）で、実際の読者の数十倍の水増しになっていた。assets/js/analytics.js の開発判定は
    独自イベントにしか効かず、初期化時に自動で送られる page_view はここで止めるしかない */
-if (location.hostname !== 'route-taizen.com') window['ga-disable-G-DQ5WFXEFMX'] = true;
+if (location.hostname !== 'route-taizen.com' || navigator.webdriver === true) window['ga-disable-G-DQ5WFXEFMX'] = true;
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
@@ -182,7 +182,7 @@ gtag('config', 'G-DQ5WFXEFMX', {
     <div class="eyebrow">Route by target</div>
     <h1 class="sec" style="font-size:29px">地方旧帝・神戸の理科参考書ルート</h1>
     <p class="sec-lead">阪大・名大・東北・九大・北大を目指す人に向けた理科の並びです。導入から過去問まで、50冊の中から「何を・どの順で」やるかを物理・化学・生物・地学別にまとめています。すでに終えた段階は飛ばして構いません。</p>
-    <p class="page-updated">最終更新: <time datetime="2026-12-06">2026-12-06</time></p>
+    <p class="page-updated">最終更新: <time datetime="2026-12-21">2026-12-21</time></p>
     <dl class="tier-head">
       <div><dt>目標</dt><dd>旧帝大 合格</dd></div>
       <div><dt>想定レベル</dt><dd>偏差値 57〜67</dd></div>
@@ -724,13 +724,13 @@ https://route-taizen.com/science/routes/kyutei/">
         </li>
         <li class="rstep">
           <span class="rstep__no">04</span>
-          <a class="rstep__cov" href="/science/books/juyo-mondaishu-seibutsu/" tabindex="-1" aria-hidden="true"><span class="rt-cov" style="--cc:#5B4E9E"><span class="rt-cov__ph"><b>生物 重要問題集</b><em>数研出版</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/441014216X.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/441014216X.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/441014216X.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/441014216X.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/441014216X.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/441014216X.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784410142161.jpg|https://books.google.com/books/content?vid=ISBN9784410142161&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784410142161.jpg|https://www.gakusan.com/bookimage_s/9784410142161.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span></a>
+          <a class="rstep__cov" href="/science/books/juyo-mondaishu-seibutsu/" tabindex="-1" aria-hidden="true"><span class="rt-cov" style="--cc:#5B4E9E"><span class="rt-cov__ph"><b>生物 重要問題集</b><em>数研出版</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4410142178.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4410142178.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4410142178.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4410142178.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4410142178.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4410142178.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784410142178.jpg|https://books.google.com/books/content?vid=ISBN9784410142178&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784410142178.jpg|https://www.gakusan.com/bookimage_s/9784410142178.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span></a>
           <div class="rstep__body">
             <span class="rstep__role">応用演習</span>
             <a class="rstep__name" href="/science/books/juyo-mondaishu-seibutsu/">生物 重要問題集</a>
             <span class="rstep__meta">数研出版／難易度 6／55〜70</span>
             <p class="rstep__note">A・B問題を通しで解き、間違えた問題は解説の論理を再現して復習する。</p>
-            <p class="buy__edition">2026 ［実戦］ 生物 重要問題集 生物基礎・生物／ISBN 9784410142161</p><div class="buy buy--inline" data-rt-placement="route_step"><a class="az" href="https://www.amazon.co.jp/dp/441014216X/ref=nosim?tag=routetaizen-22" target="_blank" rel="nofollow sponsored noopener noreferrer" data-rt-buy="amazon" data-rt-bid="juyo-mondaishu-seibutsu" data-rt-sub="science" aria-label="2026 ［実戦］ 生物 重要問題集 生物基礎・生物：Amazonで価格を見る">Amazonで価格を見る</a><a class="rk" href="https://hb.afl.rakuten.co.jp/hgc/56ba2770.50b55cf7.56ba2771.68ff96bc/?pc=https%3A%2F%2Fbooks.rakuten.co.jp%2Fsearch%3Fsitem%3D9784410142161%26g%3D001&amp;m=https%3A%2F%2Fbooks.rakuten.co.jp%2Fsearch%3Fsitem%3D9784410142161%26g%3D001" target="_blank" rel="nofollow sponsored noopener noreferrer" data-rt-buy="rakuten" data-rt-bid="juyo-mondaishu-seibutsu" data-rt-sub="science" aria-label="2026 ［実戦］ 生物 重要問題集 生物基礎・生物：楽天ブックスで探す">楽天ブックスで探す</a><span class="buy__pr">広告リンク</span></div>
+            <p class="buy__edition">2027 ［実戦］ 生物 重要問題集 生物基礎・生物／ISBN 9784410142178</p><div class="buy buy--inline" data-rt-placement="route_step"><a class="az" href="https://www.amazon.co.jp/dp/4410142178/ref=nosim?tag=routetaizen-22" target="_blank" rel="nofollow sponsored noopener noreferrer" data-rt-buy="amazon" data-rt-bid="juyo-mondaishu-seibutsu" data-rt-sub="science" aria-label="2027 ［実戦］ 生物 重要問題集 生物基礎・生物：Amazonで価格を見る">Amazonで価格を見る</a><a class="rk" href="https://hb.afl.rakuten.co.jp/hgc/56ba2770.50b55cf7.56ba2771.68ff96bc/?pc=https%3A%2F%2Fbooks.rakuten.co.jp%2Fsearch%3Fsitem%3D9784410142178%26g%3D001&amp;m=https%3A%2F%2Fbooks.rakuten.co.jp%2Fsearch%3Fsitem%3D9784410142178%26g%3D001" target="_blank" rel="nofollow sponsored noopener noreferrer" data-rt-buy="rakuten" data-rt-bid="juyo-mondaishu-seibutsu" data-rt-sub="science" aria-label="2027 ［実戦］ 生物 重要問題集 生物基礎・生物：楽天ブックスで探す">楽天ブックスで探す</a><span class="buy__pr">広告リンク</span></div>
             <p class="rstep__alts">代わりに使える本：<a href="/science/books/omori-saikyo-172/">大森徹の最強問題集 172問 生物［生物基礎・生物］</a>、<a href="/science/books/canpass-seibutsu/">国公立標準問題集 CanPass 生物基礎+生物</a></p>
           </div>
         </li>
@@ -815,13 +815,13 @@ https://route-taizen.com/science/routes/kyutei/">
         </li>
         <li class="rstep">
           <span class="rstep__no">03</span>
-          <a class="rstep__cov" href="/science/books/juyo-mondaishu-seibutsu/" tabindex="-1" aria-hidden="true"><span class="rt-cov" style="--cc:#5B4E9E"><span class="rt-cov__ph"><b>生物 重要問題集</b><em>数研出版</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/441014216X.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/441014216X.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/441014216X.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/441014216X.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/441014216X.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/441014216X.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784410142161.jpg|https://books.google.com/books/content?vid=ISBN9784410142161&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784410142161.jpg|https://www.gakusan.com/bookimage_s/9784410142161.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span></a>
+          <a class="rstep__cov" href="/science/books/juyo-mondaishu-seibutsu/" tabindex="-1" aria-hidden="true"><span class="rt-cov" style="--cc:#5B4E9E"><span class="rt-cov__ph"><b>生物 重要問題集</b><em>数研出版</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4410142178.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4410142178.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4410142178.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4410142178.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4410142178.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4410142178.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784410142178.jpg|https://books.google.com/books/content?vid=ISBN9784410142178&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784410142178.jpg|https://www.gakusan.com/bookimage_s/9784410142178.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span></a>
           <div class="rstep__body">
             <span class="rstep__role">応用演習</span>
             <a class="rstep__name" href="/science/books/juyo-mondaishu-seibutsu/">生物 重要問題集</a>
             <span class="rstep__meta">数研出版／難易度 6／55〜70</span>
             <p class="rstep__note">A問題を全問、B問題は頻出分野に絞って解き、応用力を最短で付ける。</p>
-            <p class="buy__edition">2026 ［実戦］ 生物 重要問題集 生物基礎・生物／ISBN 9784410142161</p><div class="buy buy--inline" data-rt-placement="route_step"><a class="az" href="https://www.amazon.co.jp/dp/441014216X/ref=nosim?tag=routetaizen-22" target="_blank" rel="nofollow sponsored noopener noreferrer" data-rt-buy="amazon" data-rt-bid="juyo-mondaishu-seibutsu" data-rt-sub="science" aria-label="2026 ［実戦］ 生物 重要問題集 生物基礎・生物：Amazonで価格を見る">Amazonで価格を見る</a><a class="rk" href="https://hb.afl.rakuten.co.jp/hgc/56ba2770.50b55cf7.56ba2771.68ff96bc/?pc=https%3A%2F%2Fbooks.rakuten.co.jp%2Fsearch%3Fsitem%3D9784410142161%26g%3D001&amp;m=https%3A%2F%2Fbooks.rakuten.co.jp%2Fsearch%3Fsitem%3D9784410142161%26g%3D001" target="_blank" rel="nofollow sponsored noopener noreferrer" data-rt-buy="rakuten" data-rt-bid="juyo-mondaishu-seibutsu" data-rt-sub="science" aria-label="2026 ［実戦］ 生物 重要問題集 生物基礎・生物：楽天ブックスで探す">楽天ブックスで探す</a><span class="buy__pr">広告リンク</span></div>
+            <p class="buy__edition">2027 ［実戦］ 生物 重要問題集 生物基礎・生物／ISBN 9784410142178</p><div class="buy buy--inline" data-rt-placement="route_step"><a class="az" href="https://www.amazon.co.jp/dp/4410142178/ref=nosim?tag=routetaizen-22" target="_blank" rel="nofollow sponsored noopener noreferrer" data-rt-buy="amazon" data-rt-bid="juyo-mondaishu-seibutsu" data-rt-sub="science" aria-label="2027 ［実戦］ 生物 重要問題集 生物基礎・生物：Amazonで価格を見る">Amazonで価格を見る</a><a class="rk" href="https://hb.afl.rakuten.co.jp/hgc/56ba2770.50b55cf7.56ba2771.68ff96bc/?pc=https%3A%2F%2Fbooks.rakuten.co.jp%2Fsearch%3Fsitem%3D9784410142178%26g%3D001&amp;m=https%3A%2F%2Fbooks.rakuten.co.jp%2Fsearch%3Fsitem%3D9784410142178%26g%3D001" target="_blank" rel="nofollow sponsored noopener noreferrer" data-rt-buy="rakuten" data-rt-bid="juyo-mondaishu-seibutsu" data-rt-sub="science" aria-label="2027 ［実戦］ 生物 重要問題集 生物基礎・生物：楽天ブックスで探す">楽天ブックスで探す</a><span class="buy__pr">広告リンク</span></div>
             <p class="rstep__alts">代わりに使える本：<a href="/science/books/canpass-seibutsu/">国公立標準問題集 CanPass 生物基礎+生物</a>、<a href="/science/books/omori-saikyo-172/">大森徹の最強問題集 172問 生物［生物基礎・生物］</a></p>
           </div>
         </li>
@@ -1206,7 +1206,7 @@ https://route-taizen.com/science/routes/kyutei/">
   },
   {
    "@type": "WebPage",
-   "dateModified": "2026-12-06",
+   "dateModified": "2026-12-21",
    "@id": "https://route-taizen.com/science/routes/kyutei/#webpage",
    "url": "https://route-taizen.com/science/routes/kyutei/",
    "name": "地方旧帝・神戸の理科参考書ルート｜阪大・名大・東北・九大・北大 - 理科ルート大全",

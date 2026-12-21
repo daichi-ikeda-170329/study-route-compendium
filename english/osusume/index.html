@@ -47,11 +47,11 @@
 <!-- Google アナリティクス 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DQ5WFXEFMX"></script>
 <script>
-/* 本番以外（localhost・CI の E2E・プレビュー）から GA4 へ送らない。
+/* 本番以外の閲覧と本番の自動点検から GA4 へ送らない。
    2026-09-18 に GA4 の直近 7 日が 2,294 ユーザー中 2,237 が Direct・1,428 が米国（GitHub Actions の
    E2E）で、実際の読者の数十倍の水増しになっていた。assets/js/analytics.js の開発判定は
    独自イベントにしか効かず、初期化時に自動で送られる page_view はここで止めるしかない */
-if (location.hostname !== 'route-taizen.com') window['ga-disable-G-DQ5WFXEFMX'] = true;
+if (location.hostname !== 'route-taizen.com' || navigator.webdriver === true) window['ga-disable-G-DQ5WFXEFMX'] = true;
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
@@ -143,7 +143,7 @@ h2.sec .cnt{font-family:var(--mono);font-size:12px;color:var(--muted);font-weigh
     <div class="eyebrow">Recommended</div>
     <h1 class="sec" style="font-size:29px">英語の参考書おすすめ　55冊</h1>
     <p class="sec-lead">収録している英語の参考書301冊のうち、9段階の志望校ルートで実際に本線として組み込んだのがこの55冊です。並び順は採用回数の多い順で、多くの志望校で共通して通る定番ほど上に来ます。「誰かの主観で選んだ順位」ではなく「ルートを組んだ結果として何回必要になったか」で並べています。</p>
-    <p class="page-updated">最終更新: <time datetime="2026-12-06">2026-12-06</time></p>
+    <p class="page-updated">最終更新: <time datetime="2026-12-21">2026-12-21</time></p>
     <p class="sec-lead">残りの246冊が悪い本というわけではありません。特定の志望校・特定の弱点に効く本や、上の本が合わなかったときの代替として、各ページで挙げています。全冊を見るなら<a href="/english/books/">英語の参考書一覧</a>へ。</p>
   </div>
 
@@ -217,11 +217,11 @@ h2.sec .cnt{font-family:var(--mono);font-size:12px;color:var(--muted);font-weigh
       </a>
       <a class="pcard" href="/english/books/pass-jun1/" style="--bc:#2E7D9A">
         <span class="pcard__rank">5</span>
-        <span class="pcard__cov"><span class="rt-cov" style="--cc:#2E7D9A"><span class="rt-cov__ph"><b>英検準1級 でる順パス単</b><em>旺文社</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/401094983X.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/401094983X.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/401094983X.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/401094983X.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/401094983X.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/401094983X.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784010949832.jpg|https://books.google.com/books/content?vid=ISBN9784010949832&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784010949832.jpg|https://www.gakusan.com/bookimage_s/9784010949832.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span></span>
+        <span class="pcard__cov"><span class="rt-cov" style="--cc:#2E7D9A"><span class="rt-cov__ph"><b>英検準1級 でる順パス単</b><em>旺文社</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4010951184.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4010951184.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4010951184.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4010951184.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4010951184.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4010951184.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784010951187.jpg|https://books.google.com/books/content?vid=ISBN9784010951187&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784010951187.jpg|https://www.gakusan.com/bookimage_s/9784010951187.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span></span>
         <div class="pcard__body">
           <div class="pcard__top"><span class="pcard__stage">単語</span><span>旺文社</span></div>
           <b>英検準1級 でる順パス単</b>
-          <p>英検準1級向けの単語1,600+熟語300の単語帳（5訂版）で、早慶・上智の語彙レベルと重なるため受験用の2冊目として使われる。同帯の単語王2202や鉄壁が入試向…</p>
+          <p>英検準1級向けの単語1,600+熟語300の単語帳（6訂版）で、早慶・上智の語彙レベルと重なるため受験用の2冊目として使われる。同帯の単語王2202や鉄壁が入試向…</p>
           <div class="pcard__meta">
             <span class="pcard__adopt">ルート採用 2 回</span>
             
@@ -391,11 +391,11 @@ h2.sec .cnt{font-family:var(--mono);font-size:12px;color:var(--muted);font-weigh
       </a>
       <a class="pcard" href="/english/books/vintage/" style="--bc:#24427C">
         <span class="pcard__rank">5</span>
-        <span class="pcard__cov"><span class="rt-cov" style="--cc:#24427C"><span class="rt-cov__ph"><b>Vintage 英文法・語法</b><em>いいずな書店</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4864603758.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4864603758.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4864603758.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4864603758.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4864603758.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4864603758.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784864603751.jpg|https://books.google.com/books/content?vid=ISBN9784864603751&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784864603751.jpg|https://www.gakusan.com/bookimage_s/9784864603751.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span></span>
+        <span class="pcard__cov"><span class="rt-cov" style="--cc:#24427C"><span class="rt-cov__ph"><b>Vintage 英文法・語法</b><em>いいずな書店</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4868100467.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4868100467.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4868100467.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4868100467.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4868100467.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4868100467.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784868100461.jpg|https://books.google.com/books/content?vid=ISBN9784868100461&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784868100461.jpg|https://www.gakusan.com/bookimage_s/9784868100461.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span></span>
         <div class="pcard__body">
           <div class="pcard__top"><span class="pcard__stage">文法</span><span>いいずな書店</span></div>
           <b>Vintage 英文法・語法</b>
-          <p>ネクステと並ぶ網羅系4択（いいずな書店・3rd Edition）。同型のネクステと比べ解説が詳しく、「なぜその答えか」を確かめながら進める。文法からイディオム・会…</p>
+          <p>ネクステと並ぶ網羅系4択（いいずな書店・4th Edition）。同型のネクステと比べ解説が詳しく、「なぜその答えか」を確かめながら進める。文法からイディオム・会…</p>
           <div class="pcard__meta">
             <span class="pcard__adopt">ルート採用 7 回</span>
             <span>役割：文法網羅</span>
@@ -430,11 +430,11 @@ h2.sec .cnt{font-family:var(--mono);font-size:12px;color:var(--muted);font-weigh
       <div class="pcards">
       <a class="pcard" href="/english/books/hijii-dokkai-hisshu/" style="--bc:#5B4E9E">
         <span class="pcard__rank">1</span>
-        <span class="pcard__cov"><span class="rt-cov" style="--cc:#5B4E9E"><span class="rt-cov__ph"><b>読解のための英文法(必修編)</b><em>KADOKAWA</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/404605056X.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/404605056X.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/404605056X.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/404605056X.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/404605056X.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/404605056X.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784046050564.jpg|https://books.google.com/books/content?vid=ISBN9784046050564&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784046050564.jpg|https://www.gakusan.com/bookimage_s/9784046050564.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span></span>
+        <span class="pcard__cov"><span class="rt-cov" style="--cc:#5B4E9E"><span class="rt-cov__ph"><b>読解のための英文法(必修編)</b><em>KADOKAWA</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4043300670.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4043300670.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4043300670.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4043300670.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4043300670.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4043300670.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784043300679.jpg|https://books.google.com/books/content?vid=ISBN9784043300679&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784043300679.jpg|https://www.gakusan.com/bookimage_s/9784043300679.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span></span>
         <div class="pcard__body">
           <div class="pcard__top"><span class="pcard__stage">解釈</span><span>KADOKAWA</span></div>
           <b>読解のための英文法(必修編)</b>
-          <p>肘井学が読解で使う形に文法を再編成した講義型の解釈入門書（KADOKAWA）。同帯の入門英文問題精講が短文精読の問題集なのに対し、例文→確認→発展の段階で講義を読…</p>
+          <p>肘井学が読解で使う形に文法を再編成した講義型の解釈入門書（KADOKAWA、2026年12月の改訂版）。同帯の入門英文問題精講が短文精読の問題集なのに対し、例文で…</p>
           <div class="pcard__meta">
             <span class="pcard__adopt">ルート採用 23 回</span>
             <span>役割：解釈</span>
@@ -1193,7 +1193,7 @@ h2.sec .cnt{font-family:var(--mono);font-size:12px;color:var(--muted);font-weigh
   },
   {
    "@type": "CollectionPage",
-   "dateModified": "2026-12-06",
+   "dateModified": "2026-12-21",
    "@id": "https://route-taizen.com/english/osusume/#webpage",
    "url": "https://route-taizen.com/english/osusume/",
    "name": "英語の参考書おすすめ55冊｜志望校ルートで実際に選んだ定番 - 英語ルート大全",

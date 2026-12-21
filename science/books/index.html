@@ -47,11 +47,11 @@
 <!-- Google アナリティクス 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DQ5WFXEFMX"></script>
 <script>
-/* 本番以外（localhost・CI の E2E・プレビュー）から GA4 へ送らない。
+/* 本番以外の閲覧と本番の自動点検から GA4 へ送らない。
    2026-09-18 に GA4 の直近 7 日が 2,294 ユーザー中 2,237 が Direct・1,428 が米国（GitHub Actions の
    E2E）で、実際の読者の数十倍の水増しになっていた。assets/js/analytics.js の開発判定は
    独自イベントにしか効かず、初期化時に自動で送られる page_view はここで止めるしかない */
-if (location.hostname !== 'route-taizen.com') window['ga-disable-G-DQ5WFXEFMX'] = true;
+if (location.hostname !== 'route-taizen.com' || navigator.webdriver === true) window['ga-disable-G-DQ5WFXEFMX'] = true;
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
@@ -132,7 +132,7 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
     <h1 class="sec" style="font-size:29px">理科の参考書一覧　411冊</h1>
     <p class="sec-lead">理科ルート大全に収録している理科の参考書411冊を、役割別・難易度順に並べた索引です。各冊のページで、レベル・到達目安・向いている人・強みと注意点・次に進む本を確認できます。対象は物理・化学・生物・地学。</p>
     <p class="sec-lead">411冊は多すぎるという場合は、志望校ルートで実際に本線として選んだ本だけを集めた<a href="/science/osusume/">理科の参考書おすすめ</a>から見てください。</p>
-    <p class="page-updated">最終更新: <time datetime="2026-12-06">2026-12-06</time></p>
+    <p class="page-updated">最終更新: <time datetime="2026-12-21">2026-12-21</time></p>
     <details class="scale">
   <summary>難易度 10 段階の意味と、役割との違い</summary>
   <div class="scale__in">
@@ -2549,13 +2549,13 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
       </a>
       <a class="bcard" href="/science/books/juyo-mondaishu-seibutsu/" style="--bc:#5B4E9E">
         <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#5B4E9E"><span class="rt-cov__ph"><b>生物 重要問題集</b><em>数研出版</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/441014216X.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/441014216X.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/441014216X.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/441014216X.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/441014216X.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/441014216X.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784410142161.jpg|https://books.google.com/books/content?vid=ISBN9784410142161&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784410142161.jpg|https://www.gakusan.com/bookimage_s/9784410142161.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
+          <span class="rt-cov" style="--cc:#5B4E9E"><span class="rt-cov__ph"><b>生物 重要問題集</b><em>数研出版</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4410142178.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4410142178.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4410142178.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4410142178.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4410142178.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4410142178.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784410142178.jpg|https://books.google.com/books/content?vid=ISBN9784410142178&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784410142178.jpg|https://www.gakusan.com/bookimage_s/9784410142178.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
           <div class="bcard__meta">
             <div class="bcard__top"><span class="bcard__stage">標準</span><span class="bcard__pub">数研出版</span></div>
             <b>生物 重要問題集</b>
           </div>
         </div>
-        <p>直近の入試問題をA問題・B問題に分けて140題収める数研出版の演習書。毎年改訂される点が理系標準問題集 生物との違い。生物 基礎問題精講の後に…</p>
+        <p>入試問題から選んだ良問を標準的なA問題と応用のB問題に分けて収める数研出版の演習書。毎年改訂される点が理系標準問題集 生物との違い。生物 基礎…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 6／55〜70</span></div>
       </a>
       <a class="bcard" href="/science/books/seibutsu-sogo-40/" style="--bc:#5B4E9E">
@@ -4740,13 +4740,13 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
       </a>
       <a class="bcard" href="/science/books/tetsuryokukai-todai-butsuri/" style="--bc:#3D4657">
         <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#3D4657"><span class="rt-cov__ph"><b>鉄緑会東大物理問題集 資料・問題篇/解答篇</b><em>KADOKAWA（中経出版）</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4046076801.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4046076801.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4046076801.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4046076801.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4046076801.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4046076801.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784046076809.jpg|https://books.google.com/books/content?vid=ISBN9784046076809&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784046076809.jpg|https://www.gakusan.com/bookimage_s/9784046076809.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
+          <span class="rt-cov" style="--cc:#3D4657"><span class="rt-cov__ph"><b>鉄緑会東大物理問題集 資料・問題篇/解答篇</b><em>KADOKAWA</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4043300786.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4043300786.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4043300786.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4043300786.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4043300786.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4043300786.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784043300785.jpg|https://books.google.com/books/content?vid=ISBN9784043300785&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784043300785.jpg|https://www.gakusan.com/bookimage_s/9784043300785.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
           <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">過去問</span><span class="bcard__pub">KADOKAWA（中経出版）</span></div>
+            <div class="bcard__top"><span class="bcard__stage">過去問</span><span class="bcard__pub">KADOKAWA</span></div>
             <b>鉄緑会東大物理問題集 資料・問題篇/解答篇</b>
           </div>
         </div>
-        <p>鉄緑会が編む東大物理の過去問集で、10年分（2016〜2025年度）にテーマ別の特別講義を付ける（KADOKAWA）。東大の物理25カ年・東大…</p>
+        <p>鉄緑会が編む東大物理の過去問集で、10年分（2017〜2026年度）にテーマ別の特別講義を付ける（KADOKAWA）。東大の物理25カ年・東大…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span>難易度 10／68〜82</span></div>
       </a>
       <a class="bcard" href="/science/books/kyodai-butsuri-25/" style="--bc:#3D4657">
@@ -4943,7 +4943,7 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
    "name": "理科の参考書一覧411冊｜難易度・役割つき索引 - 理科ルート大全",
    "description": "大学受験の理科参考書411冊を、役割別・難易度順に並べた索引。1 冊ごとにレベル・到達目安・向いている人・次に進む本を確認できます。物理・化学・生物・地学に対応。",
    "inLanguage": "ja",
-   "dateModified": "2026-12-06",
+   "dateModified": "2026-12-21",
    "isPartOf": {
     "@id": "https://route-taizen.com/#website"
    },

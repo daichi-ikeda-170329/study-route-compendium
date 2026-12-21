@@ -40,11 +40,11 @@
 <link rel="stylesheet" href="/assets/css/subject-english.css?v=54ee1e6814">
 <!-- consent-default:start — build/apply-consent.mjs が build/lib/parts.mjs の CONSENT_DEFAULT から書き込む。手で編集しない -->
 <script>
-/* 本番以外（localhost・CI の E2E・プレビュー）から GA4 へ送らない。
+/* 本番以外の閲覧と本番の自動点検から GA4 へ送らない。
    2026-09-18 に GA4 の直近 7 日が 2,294 ユーザー中 2,237 が Direct・1,428 が米国（GitHub Actions の
    E2E）で、実際の読者の数十倍の水増しになっていた。assets/js/analytics.js の開発判定は
    独自イベントにしか効かず、初期化時に自動で送られる page_view はここで止めるしかない */
-if (location.hostname !== 'route-taizen.com') window['ga-disable-G-DQ5WFXEFMX'] = true;
+if (location.hostname !== 'route-taizen.com' || navigator.webdriver === true) window['ga-disable-G-DQ5WFXEFMX'] = true;
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
@@ -147,7 +147,7 @@ gtag('config', 'G-DQ5WFXEFMX', {
         <div class="stat"><b id="stat-unis">160</b><span>収録大学 — 医学部・国際系は別扱い</span></div>
         <div class="stat"><b>9</b><span>対応分野 — 単語から過去問まで</span></div>
       </div>
-      <p class="page-updated" id="topUpdated">最終更新: <time datetime="2026-11-23">2026-11-23</time></p>
+      <p class="page-updated" id="topUpdated">最終更新: <time datetime="2026-12-21">2026-12-21</time></p>
     </div>
 
     <div class="home-block">
@@ -781,7 +781,7 @@ gtag('config', 'G-DQ5WFXEFMX', {
 <script src="/assets/js/share.js" defer></script>
 <script src="/assets/js/pace.js" defer></script>
 <div id="rtLoadStatus" class="rt-load-status" role="status" aria-live="polite" hidden></div>
-<script>/* RT_SUBJECT_ASSETS — build/generate-subject-assets.mjs が書き換える。手で編集しない */window.RT_SUBJECT_ASSETS={"v":1,"subject":"english","files":{"core":"/assets/generated/subjects/english.core.json?v=03f24fc092","books":"/assets/generated/subjects/english.books.json?v=2738058c62","routes":"/assets/generated/subjects/english.routes.json?v=57e7f8b293","unis":"/assets/generated/subjects/english.unis.json?v=e1a1bf8c0e","guides":"/assets/generated/subjects/english.guides.json?v=c835724557"},"bytes":{"core":2972,"books":350098,"routes":35260,"unis":36025,"guides":21738}};window.RT_SUBJECT_QUEUE=[];(["searchUnis","isMed","resolveUni","pickBunri","bookLv","levelFromHen","levelFromDone","moshiComparable","recalcStatus","targetHen","renderVerdict","buildFilters","setFilter","bookCardHTML","renderCatalog","findConnections","openModal","closeModal","buildRoutePicker","buildSenseiPicker","selectTier","selectSensei","syncMode","setMode","sugSync","sugClose","renderUniSug","pickUni","applyUni","renderDoneSug","addDone","removeDone","renderDoneChips","segAria","wireSeg","routeEmptyHTML","climbNodeHTML","paraNodeHTML","renderRoute","renderRouteBody","renderHome","startQuiz","activeQuizSteps","renderQuiz","pickOpt","backQuiz","nextQuiz","focusResult","renderQuizResult","applyQuiz","guidePagePath","renderGuide","toggleGuide","henCheck","syncRouteSegs","applySharedUni","sharedUniName","go"]).forEach(function(n){if(window[n])return;window[n]=function(){window.RT_SUBJECT_QUEUE.push([n,[].slice.call(arguments)])};window[n].__rtStub=1});window.RT_SUBJECT_FLUSH=function(){var q=window.RT_SUBJECT_QUEUE;window.RT_SUBJECT_QUEUE=[];q.forEach(function(c){var f=window[c[0]];if(typeof f==="function"&&!f.__rtStub)f.apply(null,c[1])})};</script>
+<script>/* RT_SUBJECT_ASSETS — build/generate-subject-assets.mjs が書き換える。手で編集しない */window.RT_SUBJECT_ASSETS={"v":1,"subject":"english","files":{"core":"/assets/generated/subjects/english.core.json?v=03f24fc092","books":"/assets/generated/subjects/english.books.json?v=96c73dcd8f","routes":"/assets/generated/subjects/english.routes.json?v=57e7f8b293","unis":"/assets/generated/subjects/english.unis.json?v=e1a1bf8c0e","guides":"/assets/generated/subjects/english.guides.json?v=c835724557"},"bytes":{"core":2972,"books":350238,"routes":35260,"unis":36025,"guides":21738}};window.RT_SUBJECT_QUEUE=[];(["searchUnis","isMed","resolveUni","pickBunri","bookLv","levelFromHen","levelFromDone","moshiComparable","recalcStatus","targetHen","renderVerdict","buildFilters","setFilter","bookCardHTML","renderCatalog","findConnections","openModal","closeModal","buildRoutePicker","buildSenseiPicker","selectTier","selectSensei","syncMode","setMode","sugSync","sugClose","renderUniSug","pickUni","applyUni","renderDoneSug","addDone","removeDone","renderDoneChips","segAria","wireSeg","routeEmptyHTML","climbNodeHTML","paraNodeHTML","renderRoute","renderRouteBody","renderHome","startQuiz","activeQuizSteps","renderQuiz","pickOpt","backQuiz","nextQuiz","focusResult","renderQuizResult","applyQuiz","guidePagePath","renderGuide","toggleGuide","henCheck","syncRouteSegs","applySharedUni","sharedUniName","go"]).forEach(function(n){if(window[n])return;window[n]=function(){window.RT_SUBJECT_QUEUE.push([n,[].slice.call(arguments)])};window[n].__rtStub=1});window.RT_SUBJECT_FLUSH=function(){var q=window.RT_SUBJECT_QUEUE;window.RT_SUBJECT_QUEUE=[];q.forEach(function(c){var f=window[c[0]];if(typeof f==="function"&&!f.__rtStub)f.apply(null,c[1])})};</script>
 <script src="/assets/js/cover-policies.js" defer></script>
 <script src="/assets/js/cover-resolver.js" defer></script>
 <script src="/assets/js/route-image.js" defer></script>

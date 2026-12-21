@@ -47,11 +47,11 @@
 <!-- Google アナリティクス 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DQ5WFXEFMX"></script>
 <script>
-/* 本番以外（localhost・CI の E2E・プレビュー）から GA4 へ送らない。
+/* 本番以外の閲覧と本番の自動点検から GA4 へ送らない。
    2026-09-18 に GA4 の直近 7 日が 2,294 ユーザー中 2,237 が Direct・1,428 が米国（GitHub Actions の
    E2E）で、実際の読者の数十倍の水増しになっていた。assets/js/analytics.js の開発判定は
    独自イベントにしか効かず、初期化時に自動で送られる page_view はここで止めるしかない */
-if (location.hostname !== 'route-taizen.com') window['ga-disable-G-DQ5WFXEFMX'] = true;
+if (location.hostname !== 'route-taizen.com' || navigator.webdriver === true) window['ga-disable-G-DQ5WFXEFMX'] = true;
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
@@ -130,7 +130,7 @@ gtag('config', 'G-DQ5WFXEFMX', {
         <span class="bk-tag"><i></i>過去問 — 物理</span>
         <h1 class="bk-name">京大入試詳解25年 物理〈第3版〉</h1>
         <p class="bk-official">京大入試詳解25年 物理〈第3版〉／駿台文庫（2025 年）</p>
-        <p class="page-updated">最終更新: <time datetime="2026-12-06">2026-12-06</time></p>
+        <p class="page-updated">最終更新: <time datetime="2026-12-21">2026-12-21</time></p>
         </div>
         <div class="buy buy--hero" data-rt-placement="book_hero">
           <a class="az" href="https://www.amazon.co.jp/dp/4796124276/ref=nosim?tag=routetaizen-22" target="_blank" rel="nofollow sponsored noopener noreferrer" data-rt-buy="amazon" data-rt-bid="kyodai-nyushi-shokai-butsuri-25" data-rt-sub="science">Amazonで価格を見る</a>
@@ -251,9 +251,9 @@ gtag('config', 'G-DQ5WFXEFMX', {
       <div class="bcmp">
       <a class="bcard" href="/science/books/tetsuryokukai-todai-butsuri/" style="--bc:#3D4657">
         <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#3D4657"><span class="rt-cov__ph"><b>鉄緑会東大物理問題集 資料・問題篇/解答篇</b><em>KADOKAWA（中経出版）</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4046076801.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4046076801.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4046076801.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4046076801.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4046076801.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4046076801.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784046076809.jpg|https://books.google.com/books/content?vid=ISBN9784046076809&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784046076809.jpg|https://www.gakusan.com/bookimage_s/9784046076809.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
+          <span class="rt-cov" style="--cc:#3D4657"><span class="rt-cov__ph"><b>鉄緑会東大物理問題集 資料・問題篇/解答篇</b><em>KADOKAWA</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4043300786.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4043300786.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4043300786.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4043300786.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4043300786.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4043300786.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784043300785.jpg|https://books.google.com/books/content?vid=ISBN9784043300785&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784043300785.jpg|https://www.gakusan.com/bookimage_s/9784043300785.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
           <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">過去問</span><span class="bcard__pub">KADOKAWA（中経出版）</span></div>
+            <div class="bcard__top"><span class="bcard__stage">過去問</span><span class="bcard__pub">KADOKAWA</span></div>
             <b>鉄緑会東大物理問題集 資料・問題篇/解答篇</b>
           </div>
         </div>
@@ -525,7 +525,7 @@ https://route-taizen.com/science/books/kyodai-nyushi-shokai-butsuri-25/">
    "name": "京大入試詳解25年 物理〈第3版〉のレベルと使い方｜難易度・対象・次に進む本 - 理科ルート大全",
    "description": "京大入試詳解25年 物理〈第3版〉（駿台文庫）のレベルと使い方。理科（物理）の過去問、難易度10/10、到達目安65〜80、25年分（2025〜2001年度）・学習80〜120時間。京大志望で過去問演習を重ねたい受験生向け。",
    "inLanguage": "ja",
-   "dateModified": "2026-12-06",
+   "dateModified": "2026-12-21",
    "isPartOf": {
     "@id": "https://route-taizen.com/#website"
    },

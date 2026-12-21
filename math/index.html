@@ -40,11 +40,11 @@
 <link rel="stylesheet" href="/assets/css/subject-math.css?v=07e40398eb">
 <!-- consent-default:start — build/apply-consent.mjs が build/lib/parts.mjs の CONSENT_DEFAULT から書き込む。手で編集しない -->
 <script>
-/* 本番以外（localhost・CI の E2E・プレビュー）から GA4 へ送らない。
+/* 本番以外の閲覧と本番の自動点検から GA4 へ送らない。
    2026-09-18 に GA4 の直近 7 日が 2,294 ユーザー中 2,237 が Direct・1,428 が米国（GitHub Actions の
    E2E）で、実際の読者の数十倍の水増しになっていた。assets/js/analytics.js の開発判定は
    独自イベントにしか効かず、初期化時に自動で送られる page_view はここで止めるしかない */
-if (location.hostname !== 'route-taizen.com') window['ga-disable-G-DQ5WFXEFMX'] = true;
+if (location.hostname !== 'route-taizen.com' || navigator.webdriver === true) window['ga-disable-G-DQ5WFXEFMX'] = true;
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
@@ -147,7 +147,7 @@ gtag('config', 'G-DQ5WFXEFMX', {
         <div class="stat"><b id="stat-unis">160</b><span>収録大学 — 医学部は別扱い</span></div>
         <div class="stat"><b>2026</b><span>年度入試対応（新課程・数C）</span></div>
       </div>
-      <p class="page-updated" id="topUpdated">最終更新: <time datetime="2026-11-23">2026-11-23</time></p>
+      <p class="page-updated" id="topUpdated">最終更新: <time datetime="2026-12-21">2026-12-21</time></p>
     </div>
 
     <div class="home-block">
@@ -291,10 +291,10 @@ gtag('config', 'G-DQ5WFXEFMX', {
       <div class="bc-tags"><span class="tag tag-stage" style="background:#2E7D9A">導入</span><span class="tag" style="background:var(--surface-3);color:var(--ink-2)">IA</span></div>
     </div>
   </div><div class="book-card" role="button" tabindex="0" onclick="openModal('koko-korede-wakaru-sugaku')">
-    <div class="book-card__cover"><div class="bcov fb"><div class="bcov-fb" style="background:linear-gradient(160deg,#5CB85C,#2E7D32)"><span class="fb-spine"></span><span class="fb-pub">文英堂（シグマベスト）</span><span class="fb-title long">高校 これでわかる数学</span><span class="fb-band">IAIIBC</span></div></div></div>
+    <div class="book-card__cover"><div class="bcov fb"><div class="bcov-fb" style="background:linear-gradient(160deg,#5CB85C,#2E7D32)"><span class="fb-spine"></span><span class="fb-pub">文英堂</span><span class="fb-title long">高校 これでわかる数学</span><span class="fb-band">IAIIBC</span></div></div></div>
     <div class="book-card__body">
       <div class="bc-name">高校 これでわかる数学</div>
-      <div class="bc-pub">文英堂（シグマベスト）</div>
+      <div class="bc-pub">文英堂</div>
       <div class="bc-diff"><span class="diff-dots"><i style="background:#2F8659"></i><i style="background:#2F8659"></i><i style=""></i><i style=""></i><i style=""></i><i style=""></i><i style=""></i><i style=""></i><i style=""></i><i style=""></i></span></div>
       <div class="bc-hensachi">目安 <b>35〜50</b></div>
       <div class="bc-tags"><span class="tag tag-stage" style="background:#2E7D9A">導入</span><span class="tag" style="background:var(--surface-3);color:var(--ink-2)">IAIIBC</span></div>
@@ -748,7 +748,7 @@ gtag('config', 'G-DQ5WFXEFMX', {
 <script src="/assets/js/share.js" defer></script>
 <script src="/assets/js/pace.js" defer></script>
 <div id="rtLoadStatus" class="rt-load-status" role="status" aria-live="polite" hidden></div>
-<script>/* RT_SUBJECT_ASSETS — build/generate-subject-assets.mjs が書き換える。手で編集しない */window.RT_SUBJECT_ASSETS={"v":1,"subject":"math","files":{"core":"/assets/generated/subjects/math.core.json?v=0017800b5f","books":"/assets/generated/subjects/math.books.json?v=ff2874ae70","routes":"/assets/generated/subjects/math.routes.json?v=f2f8b9b9ac","unis":"/assets/generated/subjects/math.unis.json?v=6e8199ae85","guides":"/assets/generated/subjects/math.guides.json?v=b483f56935"},"bytes":{"core":2720,"books":208638,"routes":19700,"unis":23171,"guides":20092}};window.RT_SUBJECT_QUEUE=[];(["searchUnis","facBunri","isMed","resolveUni","pickBunri","levelFromHen","levelFromDone","moshiComparable","recalcStatus","targetHen","renderVerdict","buildFilters","setFilter","bookCardHTML","renderCatalog","findConnections","openModal","closeModal","buildRoutePicker","selectTier","syncMode","setMode","sugSync","sugClose","renderUniSug","pickUni","applyUni","renderDoneSug","addDone","removeDone","renderDoneChips","segAria","wireSeg","renderRoute","renderRouteBody","renderHome","startQuiz","activeQuizSteps","renderQuiz","pickOpt","backQuiz","nextQuiz","focusResult","renderQuizResult","applyQuiz","guidePagePath","renderGuide","toggleGuide","henCheck","syncRouteSegs","applySharedUni","sharedUniName","go"]).forEach(function(n){if(window[n])return;window[n]=function(){window.RT_SUBJECT_QUEUE.push([n,[].slice.call(arguments)])};window[n].__rtStub=1});window.RT_SUBJECT_FLUSH=function(){var q=window.RT_SUBJECT_QUEUE;window.RT_SUBJECT_QUEUE=[];q.forEach(function(c){var f=window[c[0]];if(typeof f==="function"&&!f.__rtStub)f.apply(null,c[1])})};</script>
+<script>/* RT_SUBJECT_ASSETS — build/generate-subject-assets.mjs が書き換える。手で編集しない */window.RT_SUBJECT_ASSETS={"v":1,"subject":"math","files":{"core":"/assets/generated/subjects/math.core.json?v=0017800b5f","books":"/assets/generated/subjects/math.books.json?v=3dea6a05a3","routes":"/assets/generated/subjects/math.routes.json?v=f2f8b9b9ac","unis":"/assets/generated/subjects/math.unis.json?v=6e8199ae85","guides":"/assets/generated/subjects/math.guides.json?v=b483f56935"},"bytes":{"core":2720,"books":208535,"routes":19700,"unis":23171,"guides":20092}};window.RT_SUBJECT_QUEUE=[];(["searchUnis","facBunri","isMed","resolveUni","pickBunri","levelFromHen","levelFromDone","moshiComparable","recalcStatus","targetHen","renderVerdict","buildFilters","setFilter","bookCardHTML","renderCatalog","findConnections","openModal","closeModal","buildRoutePicker","selectTier","syncMode","setMode","sugSync","sugClose","renderUniSug","pickUni","applyUni","renderDoneSug","addDone","removeDone","renderDoneChips","segAria","wireSeg","renderRoute","renderRouteBody","renderHome","startQuiz","activeQuizSteps","renderQuiz","pickOpt","backQuiz","nextQuiz","focusResult","renderQuizResult","applyQuiz","guidePagePath","renderGuide","toggleGuide","henCheck","syncRouteSegs","applySharedUni","sharedUniName","go"]).forEach(function(n){if(window[n])return;window[n]=function(){window.RT_SUBJECT_QUEUE.push([n,[].slice.call(arguments)])};window[n].__rtStub=1});window.RT_SUBJECT_FLUSH=function(){var q=window.RT_SUBJECT_QUEUE;window.RT_SUBJECT_QUEUE=[];q.forEach(function(c){var f=window[c[0]];if(typeof f==="function"&&!f.__rtStub)f.apply(null,c[1])})};</script>
 <script src="/assets/js/cover-policies.js" defer></script>
 <script src="/assets/js/cover-resolver.js" defer></script>
 <script src="/assets/js/route-image.js" defer></script>

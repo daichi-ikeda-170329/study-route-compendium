@@ -1,17 +1,17 @@
 {
- "generatedAt": "2026-11-23",
+ "generatedAt": "2026-12-21",
  "total": 1618,
  "byStatus": {
   "verified": 1305,
-  "partial": 266,
-  "unverified": 43,
+  "partial": 268,
+  "unverified": 41,
   "notApplicable": 4
  },
  "bySubject": {
   "english": {
    "total": 301,
-   "verified": 254,
-   "partial": 41,
+   "verified": 253,
+   "partial": 42,
    "unverified": 5,
    "notApplicable": 1
   },
@@ -25,15 +25,15 @@
   "math": {
    "total": 185,
    "verified": 103,
-   "partial": 65,
-   "unverified": 16,
+   "partial": 66,
+   "unverified": 15,
    "notApplicable": 1
   },
   "science": {
    "total": 411,
-   "verified": 360,
+   "verified": 361,
    "partial": 40,
-   "unverified": 10,
+   "unverified": 9,
    "notApplicable": 1
   },
   "social": {
@@ -62,17 +62,17 @@
   "author": 1272,
   "problems": 1265,
   "year": 93,
-  "official": 402,
-  "pub": 61,
-  "isbn13": 47
+  "official": 396,
+  "pub": 59,
+  "isbn13": 44
  },
  "byPriority": {
   "route": {
    "label": "ルートに採用している教材（3 分診断の結果に出るものを含む）",
    "total": 542,
-   "unverified": 15,
-   "partial": 103,
-   "verified": 420
+   "unverified": 13,
+   "partial": 107,
+   "verified": 418
   },
   "joho": {
    "label": "情報科（市販書が少なく、記載の確度が低い）",
@@ -83,34 +83,34 @@
   },
   "curriculum": {
    "label": "新課程対応が要確認の教材",
-   "total": 50,
+   "total": 49,
    "unverified": 6,
-   "partial": 4,
+   "partial": 3,
    "verified": 40
   },
   "other": {
    "label": "その他",
-   "total": 991,
+   "total": 992,
    "unverified": 20,
-   "partial": 142,
-   "verified": 829
+   "partial": 141,
+   "verified": 831
   }
  },
  "duplicateIsbn": [],
  "mismatchCounts": {
-  "official": 230,
+  "official": 228,
   "pub": 14,
   "year": 12
  },
  "staleChecks": 0,
- "textMarkRemaining": 128,
+ "textMarkRemaining": 127,
  "extras": {
   "english": {
    "toc": 144,
    "howto": 247,
    "finish": 247,
-   "editions": 183,
-   "pages": 248,
+   "editions": 184,
+   "pages": 249,
    "media": 118
   },
   "japanese": {
@@ -134,7 +134,7 @@
    "howto": 322,
    "finish": 322,
    "editions": 237,
-   "pages": 340,
+   "pages": 341,
    "media": 73
   },
   "social": {

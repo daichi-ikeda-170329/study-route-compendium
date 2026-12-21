@@ -47,11 +47,11 @@
 <!-- Google アナリティクス 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DQ5WFXEFMX"></script>
 <script>
-/* 本番以外（localhost・CI の E2E・プレビュー）から GA4 へ送らない。
+/* 本番以外の閲覧と本番の自動点検から GA4 へ送らない。
    2026-09-18 に GA4 の直近 7 日が 2,294 ユーザー中 2,237 が Direct・1,428 が米国（GitHub Actions の
    E2E）で、実際の読者の数十倍の水増しになっていた。assets/js/analytics.js の開発判定は
    独自イベントにしか効かず、初期化時に自動で送られる page_view はここで止めるしかない */
-if (location.hostname !== 'route-taizen.com') window['ga-disable-G-DQ5WFXEFMX'] = true;
+if (location.hostname !== 'route-taizen.com' || navigator.webdriver === true) window['ga-disable-G-DQ5WFXEFMX'] = true;
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
@@ -130,7 +130,7 @@ gtag('config', 'G-DQ5WFXEFMX', {
         <span class="bk-tag"><i></i>入試標準 — 化学</span>
         <h1 class="bk-name">化学重要問題集</h1>
         <p class="bk-official">2027 実戦 化学重要問題集 化学基礎・化学／数研出版（2026 年）</p>
-        <p class="page-updated">最終更新: <time datetime="2026-12-06">2026-12-06</time></p>
+        <p class="page-updated">最終更新: <time datetime="2026-12-21">2026-12-21</time></p>
         </div>
         <div class="buy buy--hero" data-rt-placement="book_hero">
           <a class="az" href="https://www.amazon.co.jp/dp/4410143379/ref=nosim?tag=routetaizen-22" target="_blank" rel="nofollow sponsored noopener noreferrer" data-rt-buy="amazon" data-rt-bid="juyo-mondai" data-rt-sub="science">Amazonで価格を見る</a>
@@ -166,7 +166,7 @@ gtag('config', 'G-DQ5WFXEFMX', {
         </dl>
       </div>
       <p class="spec__note">難易度・到達目安・想定学習時間は編集部の推定です（<a href="/methodology/">算出方法</a>）。</p>
-      <p class="spec__note">書誌情報・構成の確認元: <a href="https://www.hanmoto.com/bd/isbn/9784410143373" target="_blank" rel="noopener noreferrer">版元ドットコム</a>（2026-11-23 確認）・<a href="https://www.chart.co.jp/goods/item/rika/72534.php" target="_blank" rel="noopener noreferrer">数研出版の公式書籍情報</a>（2026-11-20 確認）。</p>
+      <p class="spec__note">書誌情報・構成の確認元: <a href="https://www.hanmoto.com/bd/isbn/9784410143373" target="_blank" rel="noopener noreferrer">版元ドットコム</a>（2026-11-23 確認）・<a href="https://www.chart.co.jp/goods/item/rika/79175.php" target="_blank" rel="noopener noreferrer">数研出版の公式書籍情報</a>（2026-12-21 確認）・<a href="https://www.chart.co.jp/sp/goods/item/rika/79175.php" target="_blank" rel="noopener noreferrer">数研出版の公式書籍情報</a>（2026-12-21 確認）。</p>
     </section>
 
     <section class="block prose">
@@ -640,7 +640,7 @@ https://route-taizen.com/science/books/juyo-mondai/">
    "name": "化学重要問題集のレベルと使い方｜難易度・対象・次に進む本 - 理科ルート大全",
    "description": "化学重要問題集（数研出版）のレベルと使い方。理科（化学）の入試標準、難易度6/10、到達目安55〜68、学習60〜90時間。基礎を終えた国公立・早慶志望の受験生向け。",
    "inLanguage": "ja",
-   "dateModified": "2026-12-06",
+   "dateModified": "2026-12-21",
    "isPartOf": {
     "@id": "https://route-taizen.com/#website"
    },

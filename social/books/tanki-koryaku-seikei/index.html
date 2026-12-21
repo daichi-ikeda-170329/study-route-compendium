@@ -47,11 +47,11 @@
 <!-- Google アナリティクス 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DQ5WFXEFMX"></script>
 <script>
-/* 本番以外（localhost・CI の E2E・プレビュー）から GA4 へ送らない。
+/* 本番以外の閲覧と本番の自動点検から GA4 へ送らない。
    2026-09-18 に GA4 の直近 7 日が 2,294 ユーザー中 2,237 が Direct・1,428 が米国（GitHub Actions の
    E2E）で、実際の読者の数十倍の水増しになっていた。assets/js/analytics.js の開発判定は
    独自イベントにしか効かず、初期化時に自動で送られる page_view はここで止めるしかない */
-if (location.hostname !== 'route-taizen.com') window['ga-disable-G-DQ5WFXEFMX'] = true;
+if (location.hostname !== 'route-taizen.com' || navigator.webdriver === true) window['ga-disable-G-DQ5WFXEFMX'] = true;
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
@@ -130,7 +130,7 @@ gtag('config', 'G-DQ5WFXEFMX', {
         <span class="bk-tag"><i></i>共通テスト — 政治・経済</span>
         <h1 class="bk-name">短期攻略 政経</h1>
         <p class="bk-official">短期攻略 大学入学共通テスト 政治・経済(駿台受験シリーズ)／駿台文庫（2020 年）</p>
-        <p class="page-updated">最終更新: <time datetime="2026-12-06">2026-12-06</time></p>
+        <p class="page-updated">最終更新: <time datetime="2026-12-21">2026-12-21</time></p>
         </div>
         <div class="buy buy--hero" data-rt-placement="book_hero">
           <a class="az" href="https://www.amazon.co.jp/dp/4796123547/ref=nosim?tag=routetaizen-22" target="_blank" rel="nofollow sponsored noopener noreferrer" data-rt-buy="amazon" data-rt-bid="tanki-koryaku-seikei" data-rt-sub="social">Amazonで価格を見る</a>
@@ -215,7 +215,7 @@ gtag('config', 'G-DQ5WFXEFMX', {
       <li class="rpos__tier">
         <h3><a href="/social/routes/chikoku/">地方国公立</a><span>二次に記述・短文論述がある学部</span></h3>
         <ul class="rpos__lines">
-          <li><b>政治・経済・時短・精選型</b>：3 冊中 2 冊目。前は<a href="/social/books/saitan-route-kokyoseikei/">最短ルート政経</a>、次は<a href="/social/books/akahon-kt-kokyoseikei/">共テ赤本 政経</a>。代わりに使える本：<a href="/social/books/jissen-koryaku-kokyoseikei/">実戦攻略 公共政経</a>。<span class="rpos__note">このルートでの狙い：1155円・薄型で直前期から間に合う</span></li>
+          <li><b>政治・経済・時短・精選型</b>：3 冊中 2 冊目。前は<a href="/social/books/saitan-route-kokyoseikei/">最短ルート政経</a>、次は<a href="/social/books/akahon-kt-kokyoseikei/">共テ赤本 政経</a>。代わりに使える本：<a href="/social/books/jissen-koryaku-kokyoseikei/">実戦攻略 公共政経</a>。<span class="rpos__note">このルートでの狙い：薄型で直前期から間に合う</span></li>
         </ul>
         <p class="rpos__unis">この段階の志望校の例：<a href="/univ/tsukuba/">筑波大学</a>・<a href="/univ/chiba/">千葉大学</a>・<a href="/univ/tmu/">東京都立大学</a>・<a href="/univ/kpu/">京都府立大学</a>・<a href="/univ/gakugei/">東京学芸大学</a></p>
       </li>
@@ -578,7 +578,7 @@ https://route-taizen.com/social/books/tanki-koryaku-seikei/">
    "name": "短期攻略 政経のレベルと使い方｜難易度・対象・次に進む本 - 社会ルート大全",
    "description": "短期攻略 政経（駿台文庫）のレベルと使い方。社会（政治・経済）の共通テスト、難易度5/10、到達目安共テ7〜8.5割、学習15〜20時間。直前期に政経分野だけ締めたい受験生向け。",
    "inLanguage": "ja",
-   "dateModified": "2026-12-06",
+   "dateModified": "2026-12-21",
    "isPartOf": {
     "@id": "https://route-taizen.com/#website"
    },

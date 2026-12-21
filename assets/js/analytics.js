@@ -120,6 +120,7 @@
     }
     if (!r.ok) return r;
     try {
+      if (global.navigator && global.navigator.webdriver === true) return r;
       if (typeof global.gtag === 'function') global.gtag('event', r.name, r.params);
     } catch (e) { /* 計測の失敗で機能を止めない */ }
     return r;

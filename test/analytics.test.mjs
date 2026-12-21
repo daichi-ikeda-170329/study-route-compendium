@@ -9,12 +9,48 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 import { createRequire } from 'node:module';
 import { ROOT } from './helpers.mjs';
 
 const require = createRequire(import.meta.url);
 const A = require(path.join(ROOT, 'assets/js/analytics.js'));
 const DOC = fs.readFileSync(path.join(ROOT, 'docs', 'analytics-events.md'), 'utf8');
+
+test('本番の自動点検だけ GA4 を無効化し、通常の購入クリックは店舗と位置を送る', async () => {
+  const { analytics } = await import('../build/lib/parts.mjs');
+  const init = analytics().match(/<script>([\s\S]*?)<\/script>/)[1];
+  const events = fs.readFileSync(path.join(ROOT, 'assets/js/analytics.js'), 'utf8');
+  for (const webdriver of [true, false, undefined]) {
+    let click;
+    const ctx = vm.createContext({
+      location: { hostname: 'route-taizen.com', origin: 'https://route-taizen.com', pathname: '/' },
+      navigator: { webdriver },
+      document: { addEventListener(type, fn) { if (type === 'click') click = fn; } }
+    });
+    ctx.window = ctx;
+    vm.runInContext(init, ctx);
+    const config = ctx.dataLayer.find(args => args[0] === 'config');
+    assert.equal(ctx['ga-disable-' + config[1]], webdriver ? true : undefined);
+    vm.runInContext(events, ctx);
+    for (const store of ['amazon', 'rakuten']) {
+      const attrs = { 'data-rt-sub': 'math', 'data-rt-bid': 'ao', 'data-rt-buy': store };
+      const link = {
+        getAttribute: key => attrs[key],
+        closest: () => ({ getAttribute: () => 'route_step' })
+      };
+      const before = ctx.dataLayer.length;
+      click({ target: { closest: () => link } });
+      assert.equal(ctx.dataLayer.length, before + (webdriver ? 0 : 1));
+      if (!webdriver) {
+        const [type, name, params] = ctx.dataLayer.at(-1);
+        assert.equal(type, 'event');
+        assert.equal(name, 'affiliate_click');
+        assert.deepEqual({ ...params }, { subject_id: 'math', book_id: 'ao', store, placement: 'route_step' });
+      }
+    }
+  }
+});
 
 const SKIP = new Set(['.git', 'node_modules', 'dist', 'test-results', 'playwright-report']);
 function files(exts, dir = ROOT, out = []) {

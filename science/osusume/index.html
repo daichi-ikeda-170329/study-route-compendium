@@ -47,11 +47,11 @@
 <!-- Google アナリティクス 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DQ5WFXEFMX"></script>
 <script>
-/* 本番以外（localhost・CI の E2E・プレビュー）から GA4 へ送らない。
+/* 本番以外の閲覧と本番の自動点検から GA4 へ送らない。
    2026-09-18 に GA4 の直近 7 日が 2,294 ユーザー中 2,237 が Direct・1,428 が米国（GitHub Actions の
    E2E）で、実際の読者の数十倍の水増しになっていた。assets/js/analytics.js の開発判定は
    独自イベントにしか効かず、初期化時に自動で送られる page_view はここで止めるしかない */
-if (location.hostname !== 'route-taizen.com') window['ga-disable-G-DQ5WFXEFMX'] = true;
+if (location.hostname !== 'route-taizen.com' || navigator.webdriver === true) window['ga-disable-G-DQ5WFXEFMX'] = true;
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
@@ -143,7 +143,7 @@ h2.sec .cnt{font-family:var(--mono);font-size:12px;color:var(--muted);font-weigh
     <div class="eyebrow">Recommended</div>
     <h1 class="sec" style="font-size:29px">理科の参考書おすすめ　148冊</h1>
     <p class="sec-lead">収録している理科の参考書411冊のうち、8段階の志望校ルートで実際に本線として組み込んだのがこの148冊です。並び順は採用回数の多い順で、多くの志望校で共通して通る定番ほど上に来ます。「誰かの主観で選んだ順位」ではなく「ルートを組んだ結果として何回必要になったか」で並べています。</p>
-    <p class="page-updated">最終更新: <time datetime="2026-12-06">2026-12-06</time></p>
+    <p class="page-updated">最終更新: <time datetime="2026-12-21">2026-12-21</time></p>
     <p class="sec-lead">残りの263冊が悪い本というわけではありません。特定の志望校・特定の弱点に効く本や、上の本が合わなかったときの代替として、各ページで挙げています。全冊を見るなら<a href="/science/books/">理科の参考書一覧</a>へ。</p>
   </div>
 
@@ -1294,11 +1294,11 @@ h2.sec .cnt{font-family:var(--mono);font-size:12px;color:var(--muted);font-weigh
       </a>
       <a class="pcard" href="/science/books/juyo-mondaishu-seibutsu/" style="--bc:#5B4E9E">
         <span class="pcard__rank">3</span>
-        <span class="pcard__cov"><span class="rt-cov" style="--cc:#5B4E9E"><span class="rt-cov__ph"><b>生物 重要問題集</b><em>数研出版</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/441014216X.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/441014216X.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/441014216X.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/441014216X.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/441014216X.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/441014216X.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784410142161.jpg|https://books.google.com/books/content?vid=ISBN9784410142161&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784410142161.jpg|https://www.gakusan.com/bookimage_s/9784410142161.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span></span>
+        <span class="pcard__cov"><span class="rt-cov" style="--cc:#5B4E9E"><span class="rt-cov__ph"><b>生物 重要問題集</b><em>数研出版</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4410142178.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4410142178.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4410142178.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4410142178.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4410142178.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4410142178.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784410142178.jpg|https://books.google.com/books/content?vid=ISBN9784410142178&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784410142178.jpg|https://www.gakusan.com/bookimage_s/9784410142178.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span></span>
         <div class="pcard__body">
           <div class="pcard__top"><span class="pcard__stage">標準</span><span>数研出版</span></div>
           <b>生物 重要問題集</b>
-          <p>直近の入試問題をA問題・B問題に分けて140題収める数研出版の演習書。毎年改訂される点が理系標準問題集 生物との違い。生物 基礎問題精講の後に置く入試標準の演習に…</p>
+          <p>入試問題から選んだ良問を標準的なA問題と応用のB問題に分けて収める数研出版の演習書。毎年改訂される点が理系標準問題集 生物との違い。生物 基礎問題精講の後に置く入…</p>
           <div class="pcard__meta">
             <span class="pcard__adopt">ルート採用 10 回</span>
             <span>役割：応用演習</span>
@@ -2667,7 +2667,7 @@ h2.sec .cnt{font-family:var(--mono);font-size:12px;color:var(--muted);font-weigh
   },
   {
    "@type": "CollectionPage",
-   "dateModified": "2026-12-06",
+   "dateModified": "2026-12-21",
    "@id": "https://route-taizen.com/science/osusume/#webpage",
    "url": "https://route-taizen.com/science/osusume/",
    "name": "理科の参考書おすすめ148冊｜志望校ルートで実際に選んだ定番 - 理科ルート大全",

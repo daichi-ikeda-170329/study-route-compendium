@@ -530,8 +530,8 @@
    "d": "2026-12-06"
   },
   "english/hijii-dokkai-hisshu": {
-   "h": "b2d0c1b9b13a",
-   "d": "2026-12-06"
+   "h": "c5978b34b528",
+   "d": "2026-12-21"
   },
   "english/hijii-dokkai-nankan": {
    "h": "fe552f541329",
@@ -958,8 +958,8 @@
    "d": "2026-12-06"
   },
   "english/pass-jun1": {
-   "h": "b97be11526a0",
-   "d": "2026-12-06"
+   "h": "59f42528bf2f",
+   "d": "2026-12-21"
   },
   "english/polaris-b0": {
    "h": "31596f99886d",
@@ -1350,8 +1350,8 @@
    "d": "2026-12-06"
   },
   "english/vintage": {
-   "h": "e8ffda7e7b84",
-   "d": "2026-12-06"
+   "h": "6398bf12bde7",
+   "d": "2026-12-21"
   },
   "english/visual-eibun-kaishaku-1": {
    "h": "325c80b95cb2",
@@ -1562,8 +1562,8 @@
    "d": "2026-10-23"
   },
   "file:guides/kaburi-check/index.html": {
-   "h": "f120bad196da",
-   "d": "2026-11-20"
+   "h": "798d835ad2ee",
+   "d": "2026-12-21"
   },
   "file:guides/kakomon-timing/index.html": {
    "h": "f11eebec6ce8",
@@ -1594,8 +1594,8 @@
    "d": "2026-10-23"
   },
   "file:guides/shuppansha-map/index.html": {
-   "h": "0ecd1f63fc66",
-   "d": "2026-11-23"
+   "h": "8cf43e5a0bda",
+   "d": "2026-12-21"
   },
   "file:guides/shuukai-sekkei/index.html": {
    "h": "cda30f73b2e0",
@@ -3374,8 +3374,8 @@
    "d": "2026-12-06"
   },
   "math/chokiso70": {
-   "h": "d56eea08a357",
-   "d": "2026-12-06"
+   "h": "eda8db7bc598",
+   "d": "2026-12-21"
   },
   "math/clear-sugaku": {
    "h": "aa7d5fc718b1",
@@ -3398,20 +3398,20 @@
    "d": "2026-12-06"
   },
   "math/fg": {
-   "h": "9d2dbbb5256e",
-   "d": "2026-12-06"
+   "h": "56f69fc2685a",
+   "d": "2026-12-21"
   },
   "math/gekkan-daisu": {
    "h": "74baa7daf882",
    "d": "2026-12-06"
   },
   "math/genki": {
-   "h": "20be48f4cf36",
-   "d": "2026-12-06"
+   "h": "f7a601047833",
+   "d": "2026-12-21"
   },
   "math/genkini-nobiru-sugaku-1a": {
-   "h": "d72843d3d298",
-   "d": "2026-12-06"
+   "h": "a62233f434b0",
+   "d": "2026-12-21"
   },
   "math/golden": {
    "h": "19083e95aced",
@@ -3450,12 +3450,12 @@
    "d": "2026-12-06"
   },
   "math/hajihaji": {
-   "h": "9fd7c8aab57d",
-   "d": "2026-12-06"
+   "h": "acee04f3cadb",
+   "d": "2026-12-21"
   },
   "math/hajitoke": {
-   "h": "a36933161b7b",
-   "d": "2026-12-06"
+   "h": "e20a52d15dfc",
+   "d": "2026-12-21"
   },
   "math/handai-bunkei-sugaku-20kanen": {
    "h": "6bb47d7e75af",
@@ -3466,16 +3466,16 @@
    "d": "2026-12-06"
   },
   "math/hatto-kakuritsu": {
-   "h": "f168adc669ce",
-   "d": "2026-12-06"
+   "h": "db3219cdf4bf",
+   "d": "2026-12-21"
   },
   "math/hissu101": {
    "h": "52c1af9ff4dd",
    "d": "2026-12-06"
   },
   "math/hitotsu": {
-   "h": "2e02e2bc4845",
-   "d": "2026-12-06"
+   "h": "58bbb6097031",
+   "d": "2026-12-21"
   },
   "math/hitotsubashi20": {
    "h": "b8472bbc0795",
@@ -3574,8 +3574,8 @@
    "d": "2026-12-06"
   },
   "math/koko-korede-wakaru-sugaku": {
-   "h": "b14e36ed01e6",
-   "d": "2026-12-06"
+   "h": "ebbcd31a4b36",
+   "d": "2026-12-21"
   },
   "math/kuro-hon": {
    "h": "32a958f65008",
@@ -3702,8 +3702,8 @@
    "d": "2026-12-06"
   },
   "math/nyumon": {
-   "h": "53f3e7045149",
-   "d": "2026-12-06"
+   "h": "95b4d8559cb9",
+   "d": "2026-12-21"
   },
   "math/nyushi-mondaishu": {
    "h": "58a58bca0749",
@@ -3722,8 +3722,8 @@
    "d": "2026-12-06"
   },
   "math/okita": {
-   "h": "cdae5cdb112a",
-   "d": "2026-12-06"
+   "h": "c6f85c3e74c5",
+   "d": "2026-12-21"
   },
   "math/omoshiroi-kyote": {
    "h": "a45b3bda5241",
@@ -3810,8 +3810,8 @@
    "d": "2026-12-06"
   },
   "math/shikkari": {
-   "h": "911209c276bf",
-   "d": "2026-12-06"
+   "h": "12fa5aa7e004",
+   "d": "2026-12-21"
   },
   "math/shin-en": {
    "h": "137fadb1dd59",
@@ -3862,8 +3862,8 @@
    "d": "2026-12-06"
   },
   "math/sugaku-no-torisetsu": {
-   "h": "a137ac81bc2a",
-   "d": "2026-12-06"
+   "h": "ce84436ffdce",
+   "d": "2026-12-21"
   },
   "math/sugaku-short-program": {
    "h": "7c0cfc48cec2",
@@ -3982,20 +3982,20 @@
    "d": "2026-12-06"
   },
   "math/yasashiko": {
-   "h": "4f82a8511769",
-   "d": "2026-12-06"
+   "h": "d7d816f663f4",
+   "d": "2026-12-21"
   },
   "math/yasashiko-mondai": {
-   "h": "a92a146d4eba",
-   "d": "2026-12-06"
+   "h": "068ebe6ac11d",
+   "d": "2026-12-21"
   },
   "math/yonstep": {
    "h": "ce356f32499a",
    "d": "2026-12-06"
   },
   "math/yozemi-kyotsu-test-jissen-mondaishu-sugaku": {
-   "h": "2e6a0096dbcc",
-   "d": "2026-12-06"
+   "h": "f9ba9b1907a6",
+   "d": "2026-12-21"
   },
   "math/zenkoku-daigaku-nyushi-mondai-seikai-sugaku": {
    "h": "4fd412fc66ea",
@@ -4006,12 +4006,12 @@
    "d": "2026-12-06"
   },
   "page:new": {
-   "h": "81a4635c428b",
-   "d": "2026-11-23"
+   "h": "d79976ea9258",
+   "d": "2026-12-21"
   },
   "report:data-quality": {
-   "h": "85d717a7a4d0",
-   "d": "2026-11-23"
+   "h": "9142279c29f8",
+   "d": "2026-12-21"
   },
   "science/access-note-kagaku": {
    "h": "8565a8c6a6dd",
@@ -4202,8 +4202,8 @@
    "d": "2026-12-06"
   },
   "science/handai-butsuri-20": {
-   "h": "8d5bbd98860b",
-   "d": "2026-12-06"
+   "h": "36c3bc6de457",
+   "d": "2026-12-21"
   },
   "science/hashimoto-daigensoku-denjiki": {
    "h": "61d0a5b1c170",
@@ -4374,16 +4374,16 @@
    "d": "2026-12-06"
   },
   "science/juyo-mondai": {
-   "h": "c4b1b97c9f67",
-   "d": "2026-12-06"
+   "h": "d90b2499bd90",
+   "d": "2026-12-21"
   },
   "science/juyo-mondaishu": {
    "h": "35032a059018",
    "d": "2026-12-06"
   },
   "science/juyo-mondaishu-seibutsu": {
-   "h": "27b739f34989",
-   "d": "2026-12-06"
+   "h": "70ab1129bb3c",
+   "d": "2026-12-21"
   },
   "science/k-lead-alpha": {
    "h": "650ea9b4ddd5",
@@ -4422,8 +4422,8 @@
    "d": "2026-12-06"
   },
   "science/kagakudai-butsuri-20": {
-   "h": "ca1258abc606",
-   "d": "2026-12-06"
+   "h": "c489ede78a3a",
+   "d": "2026-12-21"
   },
   "science/kagakukiso-shuchu": {
    "h": "c9f00a815a84",
@@ -4610,12 +4610,12 @@
    "d": "2026-12-06"
   },
   "science/kyodai-butsuri-25": {
-   "h": "700ab5dab6f3",
-   "d": "2026-12-06"
+   "h": "d97a0412309a",
+   "d": "2026-12-21"
   },
   "science/kyodai-nyushi-shokai-butsuri-25": {
-   "h": "f7978161139f",
-   "d": "2026-12-06"
+   "h": "c53766306304",
+   "d": "2026-12-21"
   },
   "science/kyodai-nyushi-shokai-kagaku-25": {
    "h": "4c655358bcb8",
@@ -4698,8 +4698,8 @@
    "d": "2026-12-06"
   },
   "science/kyudai-butsuri-15": {
-   "h": "57ae3c89d7e8",
-   "d": "2026-12-06"
+   "h": "ee8b346e5894",
+   "d": "2026-12-21"
   },
   "science/lead-alpha-chigaku-kiso": {
    "h": "5bfde93a72c0",
@@ -4822,8 +4822,8 @@
    "d": "2026-12-06"
   },
   "science/meidai-butsuri-15": {
-   "h": "9842b14de71e",
-   "d": "2026-12-06"
+   "h": "18acaeb92f48",
+   "d": "2026-12-21"
   },
   "science/meimon-mori-1": {
    "h": "00439267ff12",
@@ -5206,8 +5206,8 @@
    "d": "2026-12-06"
   },
   "science/seminar-kagaku": {
-   "h": "05f5ccc37038",
-   "d": "2026-12-06"
+   "h": "8f07536dad6a",
+   "d": "2026-12-21"
   },
   "science/seminar-seibutsu": {
    "h": "cdbfafd6f5f3",
@@ -5466,8 +5466,8 @@
    "d": "2026-12-06"
   },
   "science/tetsuryokukai-todai-butsuri": {
-   "h": "5e88ab70eeeb",
-   "d": "2026-12-06"
+   "h": "77fb2cc6483e",
+   "d": "2026-12-21"
   },
   "science/tetsuryokukai-toryumon-hado": {
    "h": "e5d9ffe7e9f8",
@@ -5482,12 +5482,12 @@
    "d": "2026-12-06"
   },
   "science/todai-butsuri-25": {
-   "h": "379e51bc2a8c",
-   "d": "2026-12-06"
+   "h": "dd84fcaa11ea",
+   "d": "2026-12-21"
   },
   "science/todai-nyushi-shokai-butsuri": {
-   "h": "14da55c49fec",
-   "d": "2026-12-06"
+   "h": "59cbd60680af",
+   "d": "2026-12-21"
   },
   "science/todai-seibutsu-25": {
    "h": "53fc2f8ed1ca",
@@ -5506,8 +5506,8 @@
    "d": "2026-12-06"
   },
   "science/tohokudai-butsuri-15": {
-   "h": "78d5168541eb",
-   "d": "2026-12-06"
+   "h": "d7ee0cad4e9b",
+   "d": "2026-12-21"
   },
   "science/toshin-jissen-butsuri": {
    "h": "66b2dbba5c40",
@@ -6922,8 +6922,8 @@
    "d": "2026-12-06"
   },
   "social/rinri-jikkyo-jissen": {
-   "h": "f522134d5d81",
-   "d": "2026-12-06"
+   "h": "6963d60b1e46",
+   "d": "2026-12-21"
   },
   "social/rinri-kageyama": {
    "h": "d63e9de4cc07",
@@ -7038,8 +7038,8 @@
    "d": "2026-12-06"
   },
   "social/rinri-yozemi-jissen": {
-   "h": "df1c3d68ea5a",
-   "d": "2026-12-06"
+   "h": "ef362e3b5433",
+   "d": "2026-12-21"
   },
   "social/ronjutsu-renshucho-new": {
    "h": "f603da2f7a2b",
@@ -7194,8 +7194,8 @@
    "d": "2026-12-06"
   },
   "social/tanki-koryaku-seikei": {
-   "h": "c2f8384aa885",
-   "d": "2026-12-06"
+   "h": "b2fbda82a889",
+   "d": "2026-12-21"
   },
   "social/tapestry-sekaishi": {
    "h": "4dbdf5208a22",
@@ -7478,8 +7478,8 @@
    "d": "2026-12-06"
   },
   "subject/english": {
-   "h": "0cabc192ff5f",
-   "d": "2026-12-06"
+   "h": "7411f273eadf",
+   "d": "2026-12-21"
   },
   "subject/japanese": {
    "h": "aec7a839884d",
@@ -7490,24 +7490,24 @@
    "d": "2026-12-06"
   },
   "subject/math": {
-   "h": "2d7c1919b6fd",
-   "d": "2026-12-06"
+   "h": "82ff16ec3a8f",
+   "d": "2026-12-21"
   },
   "subject/science": {
-   "h": "e4cac1ccf8ef",
-   "d": "2026-12-06"
+   "h": "b7d35d47f795",
+   "d": "2026-12-21"
   },
   "subject/shoron": {
    "h": "c36c2bbb94dd",
    "d": "2026-12-06"
   },
   "subject/social": {
-   "h": "d6b302d80949",
-   "d": "2026-12-06"
+   "h": "b3507fc679b9",
+   "d": "2026-12-21"
   },
   "top/english": {
-   "h": "a4d2af4ced73",
-   "d": "2026-11-23"
+   "h": "36c00f6d6c7c",
+   "d": "2026-12-21"
   },
   "top/japanese": {
    "h": "dfb7fbfa5a0a",
@@ -7518,20 +7518,20 @@
    "d": "2026-11-23"
   },
   "top/math": {
-   "h": "5e732a84e638",
-   "d": "2026-11-23"
+   "h": "0e520b7b6593",
+   "d": "2026-12-21"
   },
   "top/science": {
-   "h": "f17fa05420f5",
-   "d": "2026-11-23"
+   "h": "c785e37b5651",
+   "d": "2026-12-21"
   },
   "top/shoron": {
    "h": "4a5dd5525554",
    "d": "2026-11-23"
   },
   "top/social": {
-   "h": "25bc9f97e5c3",
-   "d": "2026-11-23"
+   "h": "f4b9a7754a83",
+   "d": "2026-12-21"
   },
   "univ/aichi": {
    "h": "0fb15ccec9ba",

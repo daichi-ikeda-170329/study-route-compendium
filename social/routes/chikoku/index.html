@@ -47,11 +47,11 @@
 <!-- Google アナリティクス 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DQ5WFXEFMX"></script>
 <script>
-/* 本番以外（localhost・CI の E2E・プレビュー）から GA4 へ送らない。
+/* 本番以外の閲覧と本番の自動点検から GA4 へ送らない。
    2026-09-18 に GA4 の直近 7 日が 2,294 ユーザー中 2,237 が Direct・1,428 が米国（GitHub Actions の
    E2E）で、実際の読者の数十倍の水増しになっていた。assets/js/analytics.js の開発判定は
    独自イベントにしか効かず、初期化時に自動で送られる page_view はここで止めるしかない */
-if (location.hostname !== 'route-taizen.com') window['ga-disable-G-DQ5WFXEFMX'] = true;
+if (location.hostname !== 'route-taizen.com' || navigator.webdriver === true) window['ga-disable-G-DQ5WFXEFMX'] = true;
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
@@ -182,7 +182,7 @@ gtag('config', 'G-DQ5WFXEFMX', {
     <div class="eyebrow">Route by target</div>
     <h1 class="sec" style="font-size:29px">地方国公立の社会参考書ルート</h1>
     <p class="sec-lead">二次に記述・短文論述がある学部を目指す人に向けた社会の並びです。それぞれの最初の段階から過去問まで、75冊の中から「何を・どの順で」やるかを日本史・世界史・地理・公共・政治・経済・倫理別にまとめています。すでに終えた段階は飛ばして構いません。</p>
-    <p class="page-updated">最終更新: <time datetime="2026-12-06">2026-12-06</time></p>
+    <p class="page-updated">最終更新: <time datetime="2026-12-21">2026-12-21</time></p>
     <dl class="tier-head">
       <div><dt>目標</dt><dd>地方国公立 合格</dd></div>
       <div><dt>想定レベル</dt><dd>偏差値 50〜60</dd></div>
@@ -1044,7 +1044,7 @@ https://route-taizen.com/social/routes/chikoku/">
             <span class="rstep__role">分野別高速演習</span>
             <a class="rstep__name" href="/social/books/tanki-koryaku-seikei/">短期攻略 政経</a>
             <span class="rstep__meta">駿台文庫／難易度 5／共テ7〜8.5割</span>
-            <p class="rstep__note">1155円・薄型で直前期から間に合う</p>
+            <p class="rstep__note">薄型で直前期から間に合う</p>
             <p class="buy__edition">短期攻略 大学入学共通テスト 政治・経済(駿台受験シリーズ)／ISBN 9784796123549</p><div class="buy buy--inline" data-rt-placement="route_step"><a class="az" href="https://www.amazon.co.jp/dp/4796123547/ref=nosim?tag=routetaizen-22" target="_blank" rel="nofollow sponsored noopener noreferrer" data-rt-buy="amazon" data-rt-bid="tanki-koryaku-seikei" data-rt-sub="social" aria-label="短期攻略 大学入学共通テスト 政治・経済(駿台受験シリーズ)：Amazonで価格を見る">Amazonで価格を見る</a><a class="rk" href="https://hb.afl.rakuten.co.jp/hgc/56ba2770.50b55cf7.56ba2771.68ff96bc/?pc=https%3A%2F%2Fbooks.rakuten.co.jp%2Fsearch%3Fsitem%3D9784796123549%26g%3D001&amp;m=https%3A%2F%2Fbooks.rakuten.co.jp%2Fsearch%3Fsitem%3D9784796123549%26g%3D001" target="_blank" rel="nofollow sponsored noopener noreferrer" data-rt-buy="rakuten" data-rt-bid="tanki-koryaku-seikei" data-rt-sub="social" aria-label="短期攻略 大学入学共通テスト 政治・経済(駿台受験シリーズ)：楽天ブックスで探す">楽天ブックスで探す</a><span class="buy__pr">広告リンク</span></div>
             <p class="rstep__alts">代わりに使える本：<a href="/social/books/jissen-koryaku-kokyoseikei/">実戦攻略 公共政経</a></p>
           </div>
@@ -1402,7 +1402,7 @@ https://route-taizen.com/social/routes/chikoku/">
   },
   {
    "@type": "WebPage",
-   "dateModified": "2026-12-06",
+   "dateModified": "2026-12-21",
    "@id": "https://route-taizen.com/social/routes/chikoku/#webpage",
    "url": "https://route-taizen.com/social/routes/chikoku/",
    "name": "地方国公立の社会参考書ルート｜二次に記述・短文論述がある学部 - 社会ルート大全",

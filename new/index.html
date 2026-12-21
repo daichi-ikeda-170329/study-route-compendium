@@ -47,11 +47,11 @@
 <!-- Google アナリティクス 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DQ5WFXEFMX"></script>
 <script>
-/* 本番以外（localhost・CI の E2E・プレビュー）から GA4 へ送らない。
+/* 本番以外の閲覧と本番の自動点検から GA4 へ送らない。
    2026-09-18 に GA4 の直近 7 日が 2,294 ユーザー中 2,237 が Direct・1,428 が米国（GitHub Actions の
    E2E）で、実際の読者の数十倍の水増しになっていた。assets/js/analytics.js の開発判定は
    独自イベントにしか効かず、初期化時に自動で送られる page_view はここで止めるしかない */
-if (location.hostname !== 'route-taizen.com') window['ga-disable-G-DQ5WFXEFMX'] = true;
+if (location.hostname !== 'route-taizen.com' || navigator.webdriver === true) window['ga-disable-G-DQ5WFXEFMX'] = true;
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
@@ -127,7 +127,7 @@ gtag('config', 'G-DQ5WFXEFMX', {
     <div class="eyebrow">New books</div>
     <h1 class="sec" style="font-size:29px">新刊・評価準備中の参考書</h1>
     <p class="sec-lead">評価が固まるまで難易度・到達目安は出しません。書名・出版社・ISBN・刊行年と役割だけを載せています。現物を確認して評価を書いたら、この一覧から外れて通常の図鑑とルートに並びます。</p>
-    <p class="page-updated">最終更新: <time datetime="2026-11-23">2026-11-23</time></p>
+    <p class="page-updated">最終更新: <time datetime="2026-12-21">2026-12-21</time></p>
   </div>
 
   <section class="block">
@@ -400,12 +400,12 @@ gtag('config', 'G-DQ5WFXEFMX', {
   <div class="block" style="margin-top:34px">
     <div class="eyebrow">This year</div>
     <h2 class="sec">2026 年に刊行された参考書</h2>
-    <p class="sec-lead">収録している 310 冊が 2026 年の刊行です。改訂版・新課程対応版を含みます。いずれも評価は済んでいるので、難易度と到達目安は各ページに出ています。</p>
+    <p class="sec-lead">収録している 314 冊が 2026 年の刊行です。改訂版・新課程対応版を含みます。いずれも評価は済んでいるので、難易度と到達目安は各ページに出ています。</p>
   </div>
 
   <section class="block">
     <div class="eyebrow">ENGLISH</div>
-    <h2 class="sec">英語<span class="ncount">38冊</span></h2>
+    <h2 class="sec">英語<span class="ncount">40冊</span></h2>
     <ul class="nlist nlist--latest">
       <li><a href="/english/books/1month-plus-moshi-reading/">1カ月で攻略!PLUS模試 共テ英語リーディング</a>
         <span>アルク／共通テスト　難易度 5／48〜62</span></li>
@@ -423,6 +423,8 @@ gtag('config', 'G-DQ5WFXEFMX', {
         <span>Gakken／文法　難易度 2／38〜52</span></li>
       <li><a href="/english/books/eiken-2kyu-derujun-pastan-shinso-5th/">英検2級 でる順パス単</a>
         <span>旺文社／単語・語彙　難易度 4／48〜58</span></li>
+      <li><a href="/english/books/pass-jun1/">英検準1級 でる順パス単</a>
+        <span>旺文社／単語・語彙　難易度 8／65〜75</span></li>
       <li><a href="/english/books/solution1/">英語長文ソリューション1</a>
         <span>かんき出版／長文読解　難易度 3／45〜55</span></li>
       <li><a href="/english/books/solution2/">英語長文ソリューション2</a>
@@ -475,6 +477,8 @@ gtag('config', 'G-DQ5WFXEFMX', {
         <span>教学社／過去問・大学別　難易度 8／65〜75</span></li>
       <li><a href="/english/books/karafuru-eibunpo-drill/">読解のためのカラふる英文法ドリル</a>
         <span>Gakken／英文解釈　難易度 1／〜45</span></li>
+      <li><a href="/english/books/hijii-dokkai-hisshu/">読解のための英文法(必修編)</a>
+        <span>KADOKAWA／英文解釈　難易度 3／45〜58</span></li>
       <li><a href="/english/books/hijii-dokkai-eibunpo-kobun-seiha/">肘井学の読解のための英文法が面白いほどわかる本 構文制覇編</a>
         <span>KADOKAWA／英文解釈　難易度 6／52〜64</span></li>
       <li><a href="/english/books/hosei-daigaku-no-eigo-10th/">法政大の英語</a>
@@ -618,7 +622,7 @@ gtag('config', 'G-DQ5WFXEFMX', {
 
   <section class="block">
     <div class="eyebrow">SCIENCE</div>
-    <h2 class="sec">理科<span class="ncount">77冊</span></h2>
+    <h2 class="sec">理科<span class="ncount">79冊</span></h2>
     <ul class="nlist nlist--latest">
       <li><a href="/science/books/kimeru-kagaku/">きめる!共通テスト 化学</a>
         <span>Gakken／化学・共通テスト　難易度 4／45〜60</span></li>
@@ -734,6 +738,8 @@ gtag('config', 'G-DQ5WFXEFMX', {
         <span>Gakken／化学・導入・講義　難易度 5／50〜65</span></li>
       <li><a href="/science/books/terui-card-riron/">照井式解法カード 理論化学の最重点</a>
         <span>Gakken／化学・導入・講義　難易度 5／50〜65</span></li>
+      <li><a href="/science/books/juyo-mondaishu-seibutsu/">生物 重要問題集</a>
+        <span>数研出版／生物・入試標準　難易度 6／55〜70</span></li>
       <li><a href="/science/books/jokyu-mondai-seiko/">生物 上級問題精講</a>
         <span>旺文社／生物・応用・難関　難易度 9／65〜80</span></li>
       <li><a href="/science/books/zenkoku-seikai/">全国大学入試問題正解 化学</a>
@@ -754,6 +760,8 @@ gtag('config', 'G-DQ5WFXEFMX', {
         <span>東進ブックス(ナガセ)／地学・知識・図録・一問一答　難易度 3／45〜65</span></li>
       <li><a href="/science/books/tetsuryokukai-todai/">鉄緑会東大化学問題集</a>
         <span>KADOKAWA／化学・過去問　難易度 10／70〜80</span></li>
+      <li><a href="/science/books/tetsuryokukai-todai-butsuri/">鉄緑会東大物理問題集 資料・問題篇/解答篇</a>
+        <span>KADOKAWA／物理・過去問　難易度 10／68〜82</span></li>
       <li><a href="/science/books/kagakudai-20/">東京科学大［理工学系］の化学20カ年</a>
         <span>教学社／化学・過去問　難易度 9／65〜75</span></li>
       <li><a href="/science/books/todai-25/">東大の化学25カ年</a>
@@ -1164,7 +1172,7 @@ gtag('config', 'G-DQ5WFXEFMX', {
    "name": "新刊・評価準備中の参考書 - ルート大全",
    "description": "収録したばかりで、難易度・到達目安の評価がまだ済んでいない参考書の一覧です。書名・出版社・ISBN・刊行年と役割だけを載せています。",
    "inLanguage": "ja",
-   "dateModified": "2026-11-23",
+   "dateModified": "2026-12-21",
    "isPartOf": {
     "@id": "https://route-taizen.com/#website"
    },

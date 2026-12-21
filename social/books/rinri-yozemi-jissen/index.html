@@ -47,11 +47,11 @@
 <!-- Google アナリティクス 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DQ5WFXEFMX"></script>
 <script>
-/* 本番以外（localhost・CI の E2E・プレビュー）から GA4 へ送らない。
+/* 本番以外の閲覧と本番の自動点検から GA4 へ送らない。
    2026-09-18 に GA4 の直近 7 日が 2,294 ユーザー中 2,237 が Direct・1,428 が米国（GitHub Actions の
    E2E）で、実際の読者の数十倍の水増しになっていた。assets/js/analytics.js の開発判定は
    独自イベントにしか効かず、初期化時に自動で送られる page_view はここで止めるしかない */
-if (location.hostname !== 'route-taizen.com') window['ga-disable-G-DQ5WFXEFMX'] = true;
+if (location.hostname !== 'route-taizen.com' || navigator.webdriver === true) window['ga-disable-G-DQ5WFXEFMX'] = true;
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
@@ -130,14 +130,14 @@ gtag('config', 'G-DQ5WFXEFMX', {
         <span class="bk-tag"><i></i>共通テスト — 倫理</span>
         <h1 class="bk-name">2027 大学入学共通テスト 実戦問題集 公共、倫理</h1>
         <p class="bk-official">2027 大学入学共通テスト 実戦問題集 公共、倫理／代々木ライブラリー（2026 年）</p>
-        <p class="page-updated">最終更新: <time datetime="2026-12-06">2026-12-06</time></p>
+        <p class="page-updated">最終更新: <time datetime="2026-12-21">2026-12-21</time></p>
         </div>
         <div class="buy buy--hero" data-rt-placement="book_hero">
           <a class="az" href="https://www.amazon.co.jp/dp/4863469454/ref=nosim?tag=routetaizen-22" target="_blank" rel="nofollow sponsored noopener noreferrer" data-rt-buy="amazon" data-rt-bid="rinri-yozemi-jissen" data-rt-sub="social">Amazonで価格を見る</a>
           <a class="rk" href="https://hb.afl.rakuten.co.jp/hgc/56ba2770.50b55cf7.56ba2771.68ff96bc/?pc=https%3A%2F%2Fbooks.rakuten.co.jp%2Fsearch%3Fsitem%3D9784863469457%26g%3D001&amp;m=https%3A%2F%2Fbooks.rakuten.co.jp%2Fsearch%3Fsitem%3D9784863469457%26g%3D001" target="_blank" rel="nofollow sponsored noopener noreferrer" data-rt-buy="rakuten" data-rt-bid="rinri-yozemi-jissen" data-rt-sub="social">楽天ブックスで探す</a>
           <span class="buy__pr">広告リンク</span>
         </div>
-        <p class="bk-desc">模試5回分と2026年度本試験を収めた実戦問題集（代々木ライブラリー、326頁）。同じ共テ対策の黒本 総合問題集や青本 実戦問題集より難度は標準的で、価格も安い。演習量を積み増す3冊目に向く。解説の詳しさは劣る。</p>
+        <p class="bk-desc">模試5回分と2026年度本試験を収めた実戦問題集（代々木ライブラリー、326頁）。同じ共テ対策の黒本 総合問題集や青本 実戦問題集より難度は標準的。演習量を積み増す3冊目に向く。解説の詳しさは劣る。</p>
         <div class="bk-meter">
           <div class="bk-meter__t"><span>難易度</span><b>5 <small style="font-size:11px;color:var(--muted)">/ 10</small></b></div>
           <div class="bk-meter__bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
@@ -209,7 +209,6 @@ gtag('config', 'G-DQ5WFXEFMX', {
         <h3><i><svg viewBox="0 0 24 24" fill="none"><path d="M12 8v5m0 3.5v.5" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke-width="1.9"/></svg></i>注意点</h3>
         <ul>
           <li>解説の詳しさは青本 実戦問題集に劣る</li>
-          <li>書店によっては入手しにくい</li>
         </ul>
       </div>
     </div>
@@ -229,7 +228,7 @@ gtag('config', 'G-DQ5WFXEFMX', {
       <p class="sec-lead">代ゼミ実戦問題集は、社会の志望校別ルート 96 本の本編には置いていませんが、次の位置で使えるようにしています。</p>
       <ul class="rpos__flat">
 
-      <li><a href="/social/routes/nikkoma/">日東駒専・産近甲龍</a>の倫理では、仕上げの本として置いています。<span class="rpos__note">990円で6回分、演習量を安く積む</span></li>
+      <li><a href="/social/routes/nikkoma/">日東駒専・産近甲龍</a>の倫理では、仕上げの本として置いています。<span class="rpos__note">1冊6回分で演習量を積む</span></li>
     </ul>
     </section>
 
@@ -541,7 +540,7 @@ https://route-taizen.com/social/books/rinri-yozemi-jissen/">
    "name": "2027 大学入学共通テスト 実戦問題集 公共、倫理（代々木ライブラリー）｜レベルと使い方 - 社会ルート大全",
    "description": "2027 大学入学共通テスト 実戦問題集 公共、倫理（代々木ライブラリー）のレベルと使い方。社会（倫理）の共通テスト、難易度5/10、到達目安共テ6割〜8割、5回分＋本試1回/326頁・学習12〜15時間。黒本と青本を終えさらに演習量を積…",
    "inLanguage": "ja",
-   "dateModified": "2026-12-06",
+   "dateModified": "2026-12-21",
    "isPartOf": {
     "@id": "https://route-taizen.com/#website"
    },

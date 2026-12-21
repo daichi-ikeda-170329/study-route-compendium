@@ -47,11 +47,11 @@
 <!-- Google アナリティクス 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DQ5WFXEFMX"></script>
 <script>
-/* 本番以外（localhost・CI の E2E・プレビュー）から GA4 へ送らない。
+/* 本番以外の閲覧と本番の自動点検から GA4 へ送らない。
    2026-09-18 に GA4 の直近 7 日が 2,294 ユーザー中 2,237 が Direct・1,428 が米国（GitHub Actions の
    E2E）で、実際の読者の数十倍の水増しになっていた。assets/js/analytics.js の開発判定は
    独自イベントにしか効かず、初期化時に自動で送られる page_view はここで止めるしかない */
-if (location.hostname !== 'route-taizen.com') window['ga-disable-G-DQ5WFXEFMX'] = true;
+if (location.hostname !== 'route-taizen.com' || navigator.webdriver === true) window['ga-disable-G-DQ5WFXEFMX'] = true;
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});
@@ -357,7 +357,7 @@ table.cmp td.rk__why{min-width:230px;color:var(--ink-2)}
             <tr><th scope="row">1980年代</th><td>6</td><td>0.4%</td><td><span class="hbar" style="--w:0%" aria-hidden="true"></span></td></tr>
             <tr><th scope="row">1990年代</th><td>17</td><td>1.1%</td><td><span class="hbar" style="--w:1%" aria-hidden="true"></span></td></tr>
             <tr><th scope="row">2000年代</th><td>54</td><td>3.3%</td><td><span class="hbar" style="--w:4%" aria-hidden="true"></span></td></tr>
-            <tr><th scope="row">2010年代</th><td>241</td><td>14.9%</td><td><span class="hbar" style="--w:19%" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row">2010年代</th><td>240</td><td>14.9%</td><td><span class="hbar" style="--w:19%" aria-hidden="true"></span></td></tr>
             <tr><th scope="row">2020年代</th><td>1296</td><td>80.3%</td><td><span class="hbar" style="--w:100%" aria-hidden="true"></span></td></tr>
           </tbody>
         </table>
