@@ -5,7 +5,7 @@
  *
  * 新刊は現物を読んでいないため、難易度・到達目安・強み・注意点・向いている人を
  * 持たない。これらを推測で埋めると既存の収録本との物差しが狂うので、空のまま
- * 掲載し `provisional: true` を立てて「評価準備中」と明示する。
+ * 掲載し `provisional: true` を立てて「新刊」の札を付ける（難易度と到達目安は「未掲載」。2026-12-30 まで「新刊・評価準備中」）。
  *
  * **数字を持たない本は描画を壊す。** 生成側・科目トップの両方で、次の 3 つを
  * 必ず分岐する（詳細は docs/new-books-plan.md の 7 節）。
@@ -20,7 +20,7 @@ import fs from 'fs';
 import path from 'path';
 
 /** 画面に出す文言。科目トップ側（各 index.html）にも同じ文字列がある */
-export const PROVISIONAL_LABEL = '新刊・評価準備中';
+export const PROVISIONAL_LABEL = '新刊';
 
 /** 承認済み新刊の JSON で必須の項目。1 つでも欠けたら注入を止める */
 export const REQUIRED_FIELDS = ['id', 'subject', 'name', 'official', 'pub', 'year', 'stage'];

@@ -251,7 +251,7 @@ function renderBook(book, ctx) {
   // meta description は 120 字以内。本文の頭を写すのではなく、検索結果で
   // 「自分に関係あるか」を判断できる要素（役割・難易度・向く人）だけを並べる。
   const desc = clip(prov
-    ? `${pageName}（${by}${book.pub}）の書誌情報。${fieldName}の${st.label}に置かれる新刊で、難易度と到達目安は評価準備中です。`
+    ? `${pageName}（${by}${book.pub}）の書誌情報。${fieldName}の${st.label}に置かれる新刊です。`
     : `${pageName}（${by}${book.pub}）のレベルと使い方。${fieldName}の${st.label}、難易度${book.diff}/10、到達目安${hensachiPlain(book)}${descFacts(book)}。${book.bestFor}向け。`, 120);
 
   const crumbItems = [
@@ -339,9 +339,9 @@ function renderBook(book, ctx) {
     ['出版年', placeholder ? '志望校・年度による' : (book.year ? `${book.year} 年` : '—')],
     ['対象範囲', esc(book.subjects || '—')],
     ['役割', esc(st.label || '—')],
-    ['難易度', prov ? `<span class="bk-prov">${esc(PROVISIONAL_LABEL)}</span>`
+    ['難易度', prov ? '未掲載'
       : `${book.diff} / 10（${bandOf(book.diff)}）${series ? `<br><small style="color:var(--muted)">${esc(series.label)}の全体の目安</small>` : ''}`],
-    ['到達目安', prov ? '評価準備中'
+    ['到達目安', prov ? '未掲載'
       : `${esc(hensachiPlain(book) || '—')}<br><small style="color:var(--muted)">全統記述模試の換算</small>`],
     ['問題数・構成', esc(book.problems || '—')],
     ['想定学習時間', esc(book.hours || '—')],
@@ -479,7 +479,7 @@ ${/* 購入リンクは本文の後ろの「購入する」節（book_footer）1
       追従バー（book_sticky）にも置いていたが、説明文より先に購入ボタンが来る並びが
       「アフィリエイトの目録」に見えるため外した（AdSense の「有用性の低いコンテンツ」対策）。
       本文より前に購入リンクを戻さない。test/book-purchase-order.test.mjs が固定している */ ''}        <p class="bk-desc">${prov
-    ? `${esc(book.pub)}から刊行された新刊です。現物の確認が済んでいないため、難易度と到達目安の評価は準備中です。`
+    ? `${esc(book.pub)}から刊行された新刊です。難易度と到達目安は載せていません。`
     : esc(book.desc)}</p>
         ${prov ? `<div class="bk-provbox">
           <b>${esc(PROVISIONAL_LABEL)}</b>

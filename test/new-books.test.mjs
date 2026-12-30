@@ -116,14 +116,14 @@ test('カードは難易度を持たない本でも undefined を出さない', 
   const html = bookCard(PROV, SUB, STAGES);
   assert.ok(!html.includes('undefined'), `undefined が出た:\n${html}`);
   assert.ok(!html.includes('NaN'));
-  assert.ok(html.includes(PROVISIONAL_LABEL), '「評価準備中」のバッジが出ていない');
+  assert.ok(html.includes(`<span class="bcard__prov">${PROVISIONAL_LABEL}</span>`), '「新刊」のバッジが出ていない');
   assert.ok(!html.includes('難易度'), '難易度の数字を出してはいけない');
 });
 
 test('カードは評価済みの本ではこれまでどおり難易度を出す', () => {
   const html = bookCard({ ...PROV, provisional: false, diff: 4, hensachi: '45〜58', desc: '説明' }, SUB, STAGES);
   assert.ok(html.includes('難易度 4'));
-  assert.ok(!html.includes(PROVISIONAL_LABEL));
+  assert.ok(!html.includes('bcard__prov'), '評価済みの本に「新刊」のバッジが出ている');
   assert.ok(!html.includes('undefined'));
 });
 

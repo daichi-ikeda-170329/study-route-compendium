@@ -102,7 +102,7 @@ if (!AFF && !ADSENSE) document.getElementById("prBar")?.remove();
    新刊（評価が未了の本）
    ============================================================
    現物を読んでいないので難易度・到達目安・強み・注意点・向いている人を持たない。
-   数字を作らず「評価準備中」と出す。生成側は build/lib/newbooks.mjs が同じ判定を
+   数字を作らず、札は「新刊」、難易度と到達目安は「未掲載」と出す。生成側は build/lib/newbooks.mjs が同じ判定を
    持っているので、文言を変えるときは両方を直す。設計は docs/new-books-plan.md。
 
    diff を持たない本は 3 通りの壊れ方をする。
@@ -110,7 +110,7 @@ if (!AFF && !ADSENSE) document.getElementById("prBar")?.remove();
      2. b.pros.map / b.subjects.split → TypeError で描画そのものが止まる
      3. d<=2 ? … : 最難関 形の分類     → 比較が全部 false になり最難関に化ける
    3 は静かに間違うので最も危ない。 */
-const PROV_LABEL = "新刊・評価準備中";
+const PROV_LABEL = "新刊";
 /* 難易度順の並びで末尾へ落とす。diff の無い本を a.diff-b.diff に通すと NaN になり、
    比較子が非対称になって並び順が実行ごとに変わる */
 /* 難易度の並び順。diff（1〜10）が同じ本は目安偏差値（下限→上限→書名）で細かく並べる。
@@ -520,7 +520,7 @@ function openModal(id){
   /* 個別ページの無い本（配信データの noPage。判定は build/lib/book-page.mjs）には詳細ページへのボタンを出さない */
   const detail = b.noPage ? "" : `<div class="mb-block"><h6>この参考書をもっと詳しく</h6>
     <a class="detail-btn" href="/math/books/${b.id}/">
-      <span>「${bookName(b)}」の詳細ページ<small>${isProv(b) ? "書誌情報と役割（評価は準備中）" : "レベル・向いている人・同じレベルの他の選択肢・次に進む本"}</small></span>
+      <span>「${bookName(b)}」の詳細ページ<small>${isProv(b) ? "書誌情報と役割" : "レベル・向いている人・同じレベルの他の選択肢・次に進む本"}</small></span>
       <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a></div>`;
   const amazon = (az||rk) ? `<div class="mb-block"><h6>購入・詳細を見る</h6>
@@ -543,8 +543,8 @@ function openModal(id){
       <button class="modal__close" onclick="closeModal()" aria-label="閉じる"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
     </div>
     <dl class="spec-grid">
-      <div class="spec"><dt>難易度</dt><dd>${isProv(b) ? `<span class="spec-prov">${PROV_LABEL}</span>` : `${b.diff}<small> /10</small><div class="diffbar"><i style="width:${b.diff*10}%;background:${diffColor(b.diff)}"></i></div>`}</dd></div>
-      <div class="spec"><dt>対象・到達目安</dt><dd style="font-size:12.5px;line-height:1.4">${b.hensachi || "評価準備中"}</dd></div>
+      <div class="spec"><dt>難易度</dt><dd>${isProv(b) ? `<span class="spec-prov">未掲載</span>` : `${b.diff}<small> /10</small><div class="diffbar"><i style="width:${b.diff*10}%;background:${diffColor(b.diff)}"></i></div>`}</dd></div>
+      <div class="spec"><dt>対象・到達目安</dt><dd style="font-size:12.5px;line-height:1.4">${b.hensachi || "未掲載"}</dd></div>
       <div class="spec"><dt>分量</dt><dd style="font-size:12px;line-height:1.4">${b.problems || "—"}</dd></div>
       <div class="spec"><dt>目安時間</dt><dd style="font-size:12.5px">${b.hours || "—"}</dd></div>
     </dl>

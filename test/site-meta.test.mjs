@@ -51,23 +51,32 @@ test('年度への「完全対応」を名乗っていない（全件確認し�
 
 test('公開 HTML に作成途中に見える表記が無い（「更新中」「順次確認」・ナビの「評価準備中」）', () => {
   // 2026-12-30 に AdSense の 4 度目の不承認（有用性の低いコンテンツ）を受けて外した。
-  // 本ごとの「評価準備中」（provisional の本の状態）は事実なので対象外。ここが見るのは
-  // サイト全体の年度表記と、全ページのナビ・フッター・ポータルから /new/ へ張るリンクの文言
+  // 本ごとの札も「評価準備中」をやめて「新刊」にした（過去の表記を書く /changelog/ だけ除く）
   const WIP = [
     /20\d\d年度に向けて更新中/,
     /順次確認・更新中/,
     /順次確認・更新して/,
-    /<a [^>]*href="\/new\/"[^>]*>新刊・評価準備中/,
   ];
   const bad = [];
   for (const file of htmlFiles()) {
     const src = fs.readFileSync(file, 'utf8');
+    if (/準備中/.test(src) && !file.includes(`${path.sep}changelog${path.sep}`)) bad.push(`${path.relative(ROOT, file)}: 準備中`);
     for (const re of WIP) {
       const m = re.exec(src);
       if (m) { bad.push(`${path.relative(ROOT, file)}: ${m[0]}`); break; }
     }
   }
   assert.deepEqual(bad, [], bad.slice(0, 20).join('\n'));
+});
+
+test('ブラウザ側で描く画面にも「準備中」を出さない（相談チャットの検索語とコメントは除く）', () => {
+  const dir = path.join(ROOT, 'assets', 'js');
+  const bad = [];
+  for (const f of fs.readdirSync(dir).filter(x => x.endsWith('.js') && x !== 'chat-engine.js')) {
+    const code = fs.readFileSync(path.join(dir, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    if (/準備中/.test(code)) bad.push(f);
+  }
+  assert.deepEqual(bad, []);
 });
 
 test('手書き HTML の年度コピーが site-meta.json と一致している', () => {

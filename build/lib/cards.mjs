@@ -28,7 +28,7 @@ export function bookCard(b, sub, stages, opts = {}) {
   const color = st.color || sub.color;
 
   // 新刊は現物を読んでいないので難易度を持たない。バーは 0 本、数字は出さずに
-  // 「評価準備中」と書く。ここで `難易度 ${b.diff}` を通すと undefined が出る
+  // 「新刊」とだけ書く。ここで `難易度 ${b.diff}` を通すと undefined が出る
   const prov = isProvisional(b);
   const bars = Array.from({ length: 10 }, (_, i) => `<i class="${!prov && i < b.diff ? 'on' : ''}"></i>`).join('');
   // レベル別に複数の巻をまとめている本は、難易度の数字がシリーズ全体の代表値。
@@ -55,7 +55,7 @@ export function bookCard(b, sub, stages, opts = {}) {
             <b>${esc(displayName(b, sub.dir))}</b>
           </div>
         </div>
-        <p>${esc(opts.note || clip(b.desc || `${b.pub} から刊行された新刊。評価は準備中です。`, 72))}</p>
+        <p>${esc(opts.note || clip(b.desc || `${b.pub} から刊行された新刊です。`, 72))}</p>
         <div class="bcard__foot">${foot}</div>
       </a>`;
 }
