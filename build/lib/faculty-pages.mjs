@@ -15,6 +15,7 @@ import { ORIGIN, esc, clip } from './extract.mjs';
 import { head, topBars, portalHeader, crumbs, footer, jsonLd, breadcrumbLd } from './parts.mjs';
 import { displayName } from './booktitle.mjs';
 import { placeholderSearchUrl } from './record-type.mjs';
+import { bookHref } from './book-page.mjs';
 
 /** 学部別ページに要る固有テキストの字数 */
 export const FACULTY_MIN_UNIQUE = 300;
@@ -90,9 +91,10 @@ export function renderFacultyPage(o) {
     const focus = (d && d.focus) || {};
     const rows = keys.map(k => ({ k, f: focus[k] })).filter(x => x.f);
     if (!rows.length) return '';
+    /* 書籍へのリンクは bookHref を通す（個別ページをやめた本は一覧の行へ送る。build/lib/book-page.mjs） */
     const link = (id) => {
       const b = d.books.find(x => x.id === id);
-      return b ? `<a href="/${dir}/books/${b.id}/">${esc(displayName(b, dir))}</a>` : '';
+      return b ? `<a href="${esc(bookHref(dir, b))}">${esc(displayName(b, dir))}</a>` : '';
     };
     return `    <section class="block">
       <div class="eyebrow">Focus</div>

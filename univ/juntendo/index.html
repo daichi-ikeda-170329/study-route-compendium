@@ -88,11 +88,6 @@ gtag('config', 'G-DQ5WFXEFMX', {
 .ufacts dd a{color:var(--indigo);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .usec__h3{font-family:var(--serif);font-weight:800;font-size:14.5px;letter-spacing:.03em;margin-top:24px}
 .uexam{margin-top:18px;border-top:1px solid var(--line);padding-top:4px}.uexam__parts{margin:10px 0 0 1.4em;font-size:13.5px;line-height:1.85}.uexam__parts li{padding:2px 0}.uexam p{font-size:13px;line-height:1.85;margin-top:8px;max-width:46em}.uexam p b{display:block;font-size:12px;color:var(--muted);font-weight:700}
-.usec__note{font-size:12px;color:var(--muted);line-height:1.85;margin-top:7px;max-width:44em}
-.upoints{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line)}
-.upoints li{background:var(--surface);padding:13px 16px}
-.upoints b{display:block;font-size:12.5px;font-weight:800;color:var(--sc);letter-spacing:.02em}
-.upoints span{display:block;font-size:12.5px;color:var(--ink-2);line-height:1.9;margin-top:5px}
 .ubooks__h{font-size:12.5px;font-weight:800;color:var(--sc);letter-spacing:.03em;margin-top:16px}
 .ubooks__h span{font-weight:700;color:var(--muted)}
 .ubook__also{display:block;font-size:11px;color:var(--muted);margin-top:2px}
@@ -113,6 +108,7 @@ gtag('config', 'G-DQ5WFXEFMX', {
 .unote{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--indigo);padding:17px 20px;margin-top:16px}
 .unote p{font-size:13px;color:var(--ink-2);line-height:1.95}
 .unote dl{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:14px}
+.unote dl:first-child{margin-top:0}
 .unote dl>div{background:var(--surface);padding:12px 15px}
 .unote dt{font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:.05em}
 .unote dd{font-size:13px;color:var(--ink);margin-top:5px;line-height:1.85}
@@ -208,7 +204,7 @@ gtag('config', 'G-DQ5WFXEFMX', {
 
   <div class="block" style="margin-top:26px">
     <h1 class="sec" style="font-size:29px">順天堂大学の参考書ルート</h1>
-    <p class="sec-lead">順天堂大学（私立／慈恵・日医・順天堂ほか）を目指すときに、英語・国語・数学・理科・社会でそれぞれ何がどう問われるかと、その出題に噛み合う参考書をまとめたページです。医学部医学科は他学部と条件が変わるので、別に節を設けています。</p>
+    <p class="sec-lead">順天堂大学の入試で科目ごとに問われることと、その出題に合う参考書をまとめています。</p>
     <p class="page-updated">最終更新: <time datetime="2026-11-20">2026-11-20</time></p>
     <p class="usource">出典: 順天堂大学の2027年度入試の公表資料（選抜要項・入試概要など。2026-11-20 確認） <a rel="nofollow noopener noreferrer" target="_blank" href="https://www.juntendo.ac.jp/admission/">公式サイト</a></p>
     <dl class="uhead">
@@ -267,7 +263,6 @@ https://route-taizen.com/univ/juntendo/">
 
   <section class="block" id="exam">
     <h2 class="sec">順天堂大学の入試はどう組み立てられているか</h2>
-    <p class="sec-lead">科目別の対策に入る前に、順天堂大学の入試がどういう形で行われるかを押さえておきます。</p>
       <div class="ufac-wrap" tabindex="0" role="region" aria-label="順天堂大学の学部と入試方式の表（横にスクロールできます）">
         <table class="ufac">
           <caption>順天堂大学の学部と入試方式（2027年度。大学公式の公表資料から、確かめられた学部・方式だけを載せています。2026-11-20 確認）</caption>
@@ -280,31 +275,28 @@ https://route-taizen.com/univ/juntendo/">
         </table>
       </div>
     <div class="unote">
-      <p>私立大学は、同じ大学でも入試方式によって問題そのものが変わります。学部別日程は学部ごとに作られた独自問題で、出題傾向も時間配分もそこで決まります。全学部統一方式は複数学部を 1 つの問題で選抜するため標準的な構成になりやすく、取りこぼしが直接響きます。共通テスト利用方式は個別試験を課さない代わりに高い得点率が必要です。下の科目別の説明にある「試験の構成」は方式ごとに書き分けてあるので、受ける方式を決めてから読んでください。</p>
       <dl>
-        <div><dt>個別試験（二次）の国語</dt><dd>課されません。<a class="unote__go" href="#sub-japanese">詳しくは国語の節へ</a></dd></div>
-        <div><dt>個別試験（二次）の理科</dt><dd>課されます。<a class="unote__go" href="#sub-science">詳しくは理科の節へ</a></dd></div>
-        <div><dt>個別試験（二次）の社会</dt><dd>課されません。<a class="unote__go" href="#sub-social">詳しくは社会の節へ</a></dd></div>
+        <div><dt>個別試験（二次）の国語</dt><dd>国語が課されるかどうかは、学部・入試方式で変わります。<a class="unote__go" href="#sub-japanese">詳しくは国語の節へ</a></dd></div>
+        <div><dt>個別試験（二次）の理科</dt><dd>物理・化学・生物から出題されます。<a class="unote__go" href="#sub-science">詳しくは理科の節へ</a></dd></div>
+        <div><dt>個別試験（二次）の社会</dt><dd>社会が課されるかどうかは、学部・入試方式で変わります。<a class="unote__go" href="#sub-social">詳しくは社会の節へ</a></dd></div>
       </dl>
-      <p style="margin-top:12px">英語と数学は、学部・学科によって課されるかどうかも配点も大きく変わるため、ここでは可否を出していません。科目別の説明と募集要項で確認してください。</p>
+      <p style="margin-top:12px">大学・学部・入試方式によって必要科目は異なるため、出願時は公式の募集要項を確認してください。</p>
     </div>
   </section>
 
   <section class="block" id="med">
     <h2 class="sec">順天堂大学の医学部医学科について</h2>
-    <p class="sec-lead">医学部医学科は、同じ大学の他学部と同じ問題を使う場合でも、合格に必要な得点率が大きく上がります。理科の科目指定が別に決められていたり、面接・小論文が課されたりするのも医学科の特徴です。私立の医科大学では、医学部だけの独自問題を作っている大学もあります。</p>
     <div class="unote">
-      <p>このページの参考書は、科目ごとに英語は私立医学部、国語は共通テスト対策、数学は私立医学部、理科は日東駒専・産近甲龍、社会は共通テスト対策のルートから選んでいます。医学科は科目によって求められる到達点が違うため、志望レベルも科目ごとに変えてあります。</p>
       <dl>
         <div><dt>理科の科目指定（医学科）</dt><dd>医学科:物化生から2科目(地学不可)。A方式1次は英200・数100・理科200・小論文、共テ併用方式などあり。理科2科目120分</dd></div>
       </dl>
-      <p style="margin-top:12px">面接・小論文の有無と配点、共通テストの必要科目は年度によって変わります。出願前に必ず募集要項で確認してください。小論文の対策は<a href="/shoron/">小論文ルート大全</a>にまとめています。</p>
+      <p style="margin-top:12px">小論文の対策は<a href="/shoron/">小論文ルート大全</a>にまとめています。</p>
     </div>
   </section>
 
   <section class="block">
     <h2 class="sec">科目ごとの目標</h2>
-    <p class="sec-lead">順天堂大学で科目ごとに必要になる到達度の目安です。学部・方式で配点が変わるので、科目間の相対的な目安です（<a href="/methodology/">データの作り方</a>）。</p>
+    <p class="sec-lead">学部・方式で配点が変わるため、科目間の相対的な目安です（<a href="/methodology/">データの作り方</a>）。</p>
     <table class="uhensa">
       <tr><th scope="col">科目</th><th scope="col">目標偏差値</th><th scope="col">志望レベル</th></tr>
       <tr><th scope="row">英語</th><td class="mono">66</td><td class="utier">私立医学部</td></tr>
@@ -316,13 +308,14 @@ https://route-taizen.com/univ/juntendo/">
   </section>
 
   <div class="block unote unote--read">
-    <p>各科目の「ここで問われる力」は出題説明に出てくる要素だけを出しています（書かれていない形式が出ないという意味ではありません）。「おすすめの参考書」の並び順は、その大学の出題の特徴に当てはまった数と、ルート上の位置で決めています。</p>
+    <p>各科目のおすすめの参考書は、志望レベルのルートの本を、出題の特徴に当てはまった数とルート上の位置の順に並べたもので、進める順番ではありません。</p>
   </div>
 
     <section class="block usec" id="sub-english" style="--sc:#B5432A">
       <h2 class="sec">順天堂大学の英語</h2>
       <dl class="ufacts">
         <div><dt>出題の特徴</dt><dd>80分・長文3題前後のマーク+自由英作文。英作文は写真・図表・格言等から選び200語前後で論述する独特の形式。読解量が多く速読必須で、英作文の型を事前に確立しておく</dd></div>
+        <div><dt>対策の要点</dt><dd>自由英作文、和訳・記述、長文の分量・速読、マーク式・共通テスト</dd></div>
         <div><dt>目標の目安</dt><dd>偏差値 66 前後／自由英作文・速読・超長文</dd></div>
       </dl>
       <div class="uexam">
@@ -339,13 +332,6 @@ https://route-taizen.com/univ/juntendo/">
         <p><b>この構成への備え（編集部の推定）</b>2026年度はⅠ〜Ⅳが四肢選択、Ⅴが英作文という構成。対話文・科学系論説文の選択式読解と、序論・本論・結論の形で書く英作文の練習が要る。</p>
         <p class="usource">出典（英語）: <a rel="nofollow noopener noreferrer" target="_blank" href="https://www.juntendo.ac.jp/assets/0862ac2522bba5d702768672aebd047b.pdf">2026年度 医学部 英語 出題の趣旨および構成</a>・<a rel="nofollow noopener noreferrer" target="_blank" href="https://www.juntendo.ac.jp/assets/25ee120473a05614aadab92f8fe5c1b1.pdf">2026年度 医学部 英語 出題意図</a>（2026-11-20 確認。大学が公表した問題・資料による。問題文は載せていません）</p>
       </div>
-      <h3 class="usec__h3">ここで問われる力と、その対策</h3>
-      <ul class="upoints">
-        <li><b>自由英作文</b><span>テーマについて自分の意見を英語で書かせる形式。減点されない型を先に固定し、書いたものを必ず他人に見てもらう。使い回せる表現を 20〜30 文そろえておくと、本番で書き出しに詰まらない。</span></li>
-        <li><b>和訳・記述</b><span>構文を正確に取れているかがそのまま採点対象になる。長文演習の量を増やす前に、英文解釈の型を 1 冊で固めるほうが結果的に速い。</span></li>
-        <li><b>長文の分量・速読</b><span>読む速度は語彙と構文が固まってから伸びる。時間を計った演習に切り替え、1 題あたりの持ち時間を先に決めてから解く。</span></li>
-        <li><b>マーク式・共通テスト</b><span>マーク式は取りこぼしがそのまま響く。時間内に全問へ到達する形式演習を重ね、迷った問題を捨てる基準を決めておく。</span></li>
-      </ul>
       <h3 class="usec__h3">順天堂大学向けに標準ルートへ足す重点対策</h3>
       <ul class="ufocus">
         <li class="ubook">
@@ -380,7 +366,6 @@ https://route-taizen.com/univ/juntendo/">
         </li>
       </ul>
       <h3 class="usec__h3">順天堂大学におすすめの参考書</h3>
-      <p class="usec__note">私立医学部の英語ルートに入っている本のうち、上に挙げた出題の特徴と噛み合うものを3冊選びました（重点対策の本は上に掲載）。進める順番ではないので、順番は英語のルートを見てください。</p>
       <ul class="ubooks">
         <li class="ubook">
           <a class="ubook__cov" href="/english/books/shiritsui-eigo/" tabindex="-1" aria-hidden="true"><span class="rt-cov" style="--cc:#3D4657"><span class="rt-cov__ph"><b>私立医大の英語</b><em>教学社</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4325247971.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4325247971.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4325247971.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4325247971.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4325247971.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4325247971.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784325247975.jpg|https://books.google.com/books/content?vid=ISBN9784325247975&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784325247975.jpg|https://www.gakusan.com/bookimage_s/9784325247975.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span></a>
@@ -419,15 +404,11 @@ https://route-taizen.com/univ/juntendo/">
       <dl class="ufacts">
         <div><dt>試験の構成</dt><dd>医学部は個別試験に国語なし(一次 英数理・小論文/二次 面接)/共テ利用・共テ併用方式で共テ国語を利用</dd></div>
         <div><dt>出題の特徴</dt><dd>医学部A方式は英数理+小論文で国語なし。共通テスト利用選抜・共テ併用選抜では共テ国語(現古漢)が配点に含まれるため、その方式を使う場合は共テ国語8割以上が目安。スポーツ健康科学・国際教養・保健看護などの学部は国語(現代文)を選択できる方式がある。</dd></div>
+        <div><dt>対策の要点</dt><dd>マーク式・共通テスト</dd></div>
         <div><dt>出題される分野</dt><dd>現代文が出題されます。古文・漢文は出題されません。</dd></div>
         <div><dt>目標の目安</dt><dd>偏差値 61 前後</dd></div>
       </dl>
-      <h3 class="usec__h3">ここで問われる力と、その対策</h3>
-      <ul class="upoints">
-        <li><b>マーク式・共通テスト</b><span>選択肢の切り方には型がある。本文の根拠と選択肢の言い換えを一対一で対応させる読み方を、解説の詳しい問題集で身につける。</span></li>
-      </ul>
       <h3 class="usec__h3">順天堂大学におすすめの参考書</h3>
-      <p class="usec__note">共通テスト対策の国語ルートに入っている本のうち、上に挙げた出題の特徴と噛み合うものを6冊選びました。進める順番ではないので、順番は国語のルートを見てください。</p>
       <ul class="ubooks">
         <li class="ubook">
           <a class="ubook__cov" href="/japanese/books/tanki-kyote-gendai/" tabindex="-1" aria-hidden="true"><span class="rt-cov" style="--cc:#2F6E4F"><span class="rt-cov__ph"><b>短期攻略 共通テスト現代文</b><em>駿台文庫</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4796123946.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4796123946.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4796123946.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4796123946.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4796123946.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4796123946.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784796123945.jpg|https://books.google.com/books/content?vid=ISBN9784796123945&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784796123945.jpg|https://www.gakusan.com/bookimage_s/9784796123945.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span></a>
@@ -492,6 +473,7 @@ https://route-taizen.com/univ/juntendo/">
       <h2 class="sec">順天堂大学の数学</h2>
       <dl class="ufacts">
         <div><dt>出題の特徴</dt><dd>標準〜やや難だが時間が厳しい。処理速度と正確性が最重要</dd></div>
+        <div><dt>対策の要点</dt><dd>処理速度・計算量、発想力・難問、標準問題の完成度</dd></div>
         <div><dt>目標の目安</dt><dd>偏差値 66 前後</dd></div>
       </dl>
       <div class="uexam">
@@ -506,14 +488,7 @@ https://route-taizen.com/univ/juntendo/">
         <p><b>この構成への備え（編集部の推定）</b>Ⅰ・Ⅱのマーク式で計算と図形の変換を正確に処理しつつ、Ⅲの証明を論理的に書く練習が要る。2026年度の構成への備えとして。</p>
         <p class="usource">出典（数学）: <a rel="nofollow noopener noreferrer" target="_blank" href="https://www.juntendo.ac.jp/assets/1225c0804d660131abbdbab755a83acc.pdf">2026年度 医学部 数学 問題</a>・<a rel="nofollow noopener noreferrer" target="_blank" href="https://www.juntendo.ac.jp/assets/91e0d3ee7d82b8da3ece4ddfbd72fce4.pdf">2026年度 医学部 数学 出題意図</a>（2026-11-20 確認。大学が公表した問題・資料による。問題文は載せていません）</p>
       </div>
-      <h3 class="usec__h3">ここで問われる力と、その対策</h3>
-      <ul class="upoints">
-        <li><b>処理速度・計算量</b><span>発想ではなく計算で落とす失点は、専用の練習でしか減らない。式変形の手数を減らす型を覚え、時間を計って解く。</span></li>
-        <li><b>発想力・難問</b><span>誘導が少ない問題は、解法の暗記だけでは手が出ない。1 問に時間をかけて考え切る演習を週に数問だけ入れる。</span></li>
-        <li><b>標準問題の完成度</b><span>難問より、典型問題を落とさないことで差が付く形式。網羅系を 1 冊決め、解法を再現できるかで周回する。</span></li>
-      </ul>
       <h3 class="usec__h3">順天堂大学におすすめの参考書</h3>
-      <p class="usec__note">私立医学部の数学ルートに入っている本のうち、上に挙げた出題の特徴と噛み合うものを6冊選びました。進める順番ではないので、順番は数学のルートを見てください。</p>
       <ul class="ubooks">
         <li class="ubook">
           <a class="ubook__cov" href="/math/books/shiritsu-idai/" tabindex="-1" aria-hidden="true"><span class="rt-cov" style="--cc:#B5432A"><span class="rt-cov__ph"><b>私立医大の数学</b><em>教学社</em></span><img src="https://m.media-amazon.com/images/I/51Zwcx9UtML._SL500_.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://m.media-amazon.com/images/I/51Zwcx9UtML._SL500_.jpg|https://images-fe.ssl-images-amazon.com/images/P/4325222995.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4325222995.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4325222995.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4325222995.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4325222995.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784325222996.jpg|https://books.google.com/books/content?vid=ISBN9784325222996&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784325222996.jpg|https://www.gakusan.com/bookimage_s/9784325222996.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span></a>
@@ -579,23 +554,14 @@ https://route-taizen.com/univ/juntendo/">
       <dl class="ufacts">
         <div><dt>試験の構成</dt><dd>医学科:理科2科目120分/200点。他学部:理科1科目60分/100点(要確認)</dd></div>
         <div><dt>出題の特徴</dt><dd>医学科は私立医上位で、英語の配点が高い一方、理科は標準~やや難の記述・マーク併用。物理は力学・電磁気中心で誘導に沿って文字式を処理する問題、化学は理論・有機が中心で構造決定と計算問題、生物は実験考察問題とやや長めの論述が出る。看護・保健医療系は基礎~標準レベルの化学・生物で教科書知識が中心。健康データサイエンスは数学重視。医学科志望は標準問題集完成後に私立医向けの演習が必要。</dd></div>
+        <div><dt>対策の要点</dt><dd>論述・考察、構造決定・有機、計算量、実験・データ読解、知識・正誤、時間配分</dd></div>
         <div><dt>出題される分野</dt><dd>物理・化学・生物が出題されます。地学は出題されません。</dd></div>
         <div><dt>学部ごとの科目指定</dt><dd>医療看護・保健看護・保健医療・医療科学・健康データサイエンス学部は英語+数学/理科などから選択で理科1科目(化学・生物が中心、要確認)。スポーツ健康科学部は理科不要の方式あり</dd></div>
         <div><dt>医学部医学科の場合</dt><dd>上の<a href="#med">「順天堂大学の医学部医学科について」</a>にまとめています。</dd></div>
         <div><dt>文系学部の場合</dt><dd>国際教養・スポーツ健康科学部などは理科不要。共テ利用は理科基礎可</dd></div>
         <div><dt>目標の目安</dt><dd>偏差値 55 前後</dd></div>
       </dl>
-      <h3 class="usec__h3">ここで問われる力と、その対策</h3>
-      <ul class="upoints">
-        <li><b>論述・考察</b><span>知識を書き出すだけでは点にならない。実験設定から結論までの筋道を、決められた字数で書く練習を別に取る。</span></li>
-        <li><b>構造決定・有機</b><span>構造決定は手順が決まっているので、演習量がそのまま速度になる。官能基の検出反応と、分子式からの不飽和度の計算を反射で出せるようにする。</span></li>
-        <li><b>計算量</b><span>設定を読み違えなければ解ける計算で落とすのが最も痛い。途中式を残す形で解き、どこで間違えたかを毎回記録する。</span></li>
-        <li><b>実験・データ読解</b><span>初見の実験データを読ませる出題は、知識量ではなく処理の型で差が付く。図表から読み取れることと、そこから推測したことを分けて書く。</span></li>
-        <li><b>知識・正誤</b><span>知識問題の比重が高い場合、図録・資料集を演習と並行して引く習慣が効く。用語の丸暗記ではなく、図と一緒に覚える。</span></li>
-        <li><b>時間配分</b><span>2 科目まとめて時間が与えられる形式では、科目ごとの持ち時間を自分で決める必要がある。時間を計った通し演習で配分を先に固定する。</span></li>
-      </ul>
       <h3 class="usec__h3">順天堂大学におすすめの参考書</h3>
-      <p class="usec__note">日東駒専・産近甲龍の理科ルートに入っている本のうち、上に挙げた出題の特徴と噛み合うものを12冊選びました。物理・化学・生物に分けて出しています。進める順番ではないので、順番は理科のルートを見てください。</p>
       <h4 class="ubooks__h">物理</h4>
       <ul class="ubooks">
         <li class="ubook">
@@ -722,16 +688,12 @@ https://route-taizen.com/univ/juntendo/">
       <dl class="ufacts">
         <div><dt>試験の構成</dt><dd>学部により異なる。スポーツ健康科学部は地歴1科目(歴史総合,日本史探究/歴史総合,世界史探究から1)、医学部は個別試験に社会なし</dd></div>
         <div><dt>出題の特徴</dt><dd>医学部の個別試験に地歴公民はないが、スポーツ健康科学部では選択科目として歴史総合,日本史探究/歴史総合,世界史探究が使え、社会で受験できる数少ない学部となっている。国際教養学部や医療看護学部・保健看護学部は共通テスト利用・併用方式で地歴公民を算入でき、地理探究や公共,倫理を含む5科目から選べる。学部により扱いが大きく異なるため、志望学部の要項で採用科目を必ず確認したい。</dd></div>
+        <div><dt>対策の要点</dt><dd>マーク式・共通テスト</dd></div>
         <div><dt>出題される分野</dt><dd>日本史・世界史は学部・入試方式によって扱いが変わります。地理・公共・政治・経済・倫理は出題されません。</dd></div>
         <div><dt>共通テスト</dt><dd>共通テストで必要なのは文系は1科目、理系は1科目です。</dd></div>
         <div><dt>目標の目安</dt><dd>偏差値 61 前後</dd></div>
       </dl>
-      <h3 class="usec__h3">ここで問われる力と、その対策</h3>
-      <ul class="upoints">
-        <li><b>マーク式・共通テスト</b><span>資料の読み取りに比重が移った形式なので、知識だけでは頭打ちになる。時間を計った演習で処理速度を上げる。</span></li>
-      </ul>
       <h3 class="usec__h3">順天堂大学におすすめの参考書</h3>
-      <p class="usec__note">共通テスト対策の社会ルートに入っている本のうち、上に挙げた出題の特徴と噛み合うものを8冊選びました。日本史・世界史に分けて出しています。進める順番ではないので、順番は社会のルートを見てください。</p>
       <h4 class="ubooks__h">日本史<span> — 学部・入試方式による</span></h4>
       <ul class="ubooks">
         <li class="ubook">
@@ -817,7 +779,7 @@ https://route-taizen.com/univ/juntendo/">
   <section class="block">
     <h2 class="sec">順天堂大学の過去問</h2>
     <div class="ubuy">
-      <p>ルートの最後は過去問です。順天堂大学は学部・入試方式によって収録内容の違う冊子が出ているため、当サイトでは特定の 1 冊を指定していません。志望学部と年度を確かめてから選んでください。</p>
+      <p>年度・学部・入試方式で冊子が分かれることがあるため、特定の 1 冊は指定していません。</p>
       <div class="ubuy__btns">
         <a href="https://www.amazon.co.jp/s?k=%E9%A0%86%E5%A4%A9%E5%A0%82%E5%A4%A7%E5%AD%A6%20%E8%B5%A4%E6%9C%AC%20%E9%81%8E%E5%8E%BB%E5%95%8F&amp;tag=routetaizen-22" target="_blank" rel="nofollow sponsored noopener noreferrer">Amazon で「順天堂大学 赤本」を探す</a>
         <a href="https://hb.afl.rakuten.co.jp/hgc/56ba2770.50b55cf7.56ba2771.68ff96bc/?pc=https%3A%2F%2Fbooks.rakuten.co.jp%2Fsearch%3Fsitem%3D%25E9%25A0%2586%25E5%25A4%25A9%25E5%25A0%2582%25E5%25A4%25A7%25E5%25AD%25A6%2520%25E8%25B5%25A4%25E6%259C%25AC%26g%3D001&amp;m=https%3A%2F%2Fbooks.rakuten.co.jp%2Fsearch%3Fsitem%3D%25E9%25A0%2586%25E5%25A4%25A9%25E5%25A0%2582%25E5%25A4%25A7%25E5%25AD%25A6%2520%25E8%25B5%25A4%25E6%259C%25AC%26g%3D001" target="_blank" rel="nofollow sponsored noopener noreferrer">楽天ブックスで探す</a>
@@ -827,7 +789,6 @@ https://route-taizen.com/univ/juntendo/">
 
   <section class="block">
     <h2 class="sec">同じ志望レベルの大学</h2>
-    <p class="sec-lead">私立医学部として扱っている他の大学です。</p>
     <div class="usibs">
       <a href="/univ/aichi-med/">愛知医科大学</a>
       <a href="/univ/kyorin/">杏林大学</a>

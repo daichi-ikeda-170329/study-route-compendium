@@ -112,7 +112,8 @@ test('早稲田の数学は文系・理系、理科は物理・化学・生物�
 
 test('並び順の説明はスコアの決め方を書く', () => {
   const html = fs.readFileSync(path.join(ROOT, 'univ/waseda/index.html'), 'utf8');
-  assert.match(html, /並び順は、その大学の出題の特徴に当てはまった数と、ルート上の位置で決めています/);
+  // 2026-12-30 から 1 ページ 1 回の短い文にまとめた（test/uni-pages.test.mjs）。スコアの決め方は残す
+  assert.match(html, /出題の特徴に当てはまった数とルート上の位置の順に並べたもので、進める順番ではありません/);
   assert.doesNotMatch(html, /並び順はおすすめの度合いで/);
 });
 
@@ -134,5 +135,6 @@ test('大学ページに同じ文が 2 回出ず、「最も高い到達度が�
   assert.doesNotMatch(html, /最も高い到達度が要る科目/);
   // 「出題される分野」に書いた「〜は学部・入試方式によって扱いが変わります」を節末で繰り返さない
   assert.match(html, /<span class="usec__tracks">物理・化学・生物別に用意しています<\/span>/);
-  assert.match(html, /個別試験（二次）の国語<\/dt><dd>課されます。<a class="unote__go" href="#sub-japanese">/);
+  // 「課されます。」だけの行は出さず、データにある分野と理系学部での扱いを添える（2026-12-30。早稲田の国語は現古漢・ri=0）
+  assert.match(html, /個別試験（二次）の国語<\/dt><dd>文系学部で現代文・古文・漢文が課されます。<a class="unote__go" href="#sub-japanese">/);
 });

@@ -88,11 +88,6 @@ gtag('config', 'G-DQ5WFXEFMX', {
 .ufacts dd a{color:var(--indigo);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .usec__h3{font-family:var(--serif);font-weight:800;font-size:14.5px;letter-spacing:.03em;margin-top:24px}
 .uexam{margin-top:18px;border-top:1px solid var(--line);padding-top:4px}.uexam__parts{margin:10px 0 0 1.4em;font-size:13.5px;line-height:1.85}.uexam__parts li{padding:2px 0}.uexam p{font-size:13px;line-height:1.85;margin-top:8px;max-width:46em}.uexam p b{display:block;font-size:12px;color:var(--muted);font-weight:700}
-.usec__note{font-size:12px;color:var(--muted);line-height:1.85;margin-top:7px;max-width:44em}
-.upoints{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line)}
-.upoints li{background:var(--surface);padding:13px 16px}
-.upoints b{display:block;font-size:12.5px;font-weight:800;color:var(--sc);letter-spacing:.02em}
-.upoints span{display:block;font-size:12.5px;color:var(--ink-2);line-height:1.9;margin-top:5px}
 .ubooks__h{font-size:12.5px;font-weight:800;color:var(--sc);letter-spacing:.03em;margin-top:16px}
 .ubooks__h span{font-weight:700;color:var(--muted)}
 .ubook__also{display:block;font-size:11px;color:var(--muted);margin-top:2px}
@@ -113,6 +108,7 @@ gtag('config', 'G-DQ5WFXEFMX', {
 .unote{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--indigo);padding:17px 20px;margin-top:16px}
 .unote p{font-size:13px;color:var(--ink-2);line-height:1.95}
 .unote dl{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:14px}
+.unote dl:first-child{margin-top:0}
 .unote dl>div{background:var(--surface);padding:12px 15px}
 .unote dt{font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:.05em}
 .unote dd{font-size:13px;color:var(--ink);margin-top:5px;line-height:1.85}
@@ -208,7 +204,7 @@ gtag('config', 'G-DQ5WFXEFMX', {
 
   <div class="block" style="margin-top:26px">
     <h1 class="sec" style="font-size:29px">福島県立医科大学の参考書ルート</h1>
-    <p class="sec-lead">福島県立医科大学（公立／地方医〜旧帝医）を目指すときに、英語・国語・数学・理科・社会でそれぞれ何がどう問われるかと、その出題に噛み合う参考書をまとめたページです。医学部医学科は他学部と条件が変わるので、別に節を設けています。</p>
+    <p class="sec-lead">福島県立医科大学の入試で科目ごとに問われることと、その出題に合う参考書をまとめています。</p>
     <p class="page-updated">最終更新: <time datetime="2026-11-20">2026-11-20</time></p>
     <p class="usource">出典: 福島県立医科大学の2027年度入試の公表資料（選抜要項・入試概要など。2026-11-20 確認） <a rel="nofollow noopener noreferrer" target="_blank" href="https://www.fmu.ac.jp/admission/">公式サイト</a></p>
     <dl class="uhead">
@@ -267,7 +263,6 @@ https://route-taizen.com/univ/fmu/">
 
   <section class="block" id="exam">
     <h2 class="sec">福島県立医科大学の入試はどう組み立てられているか</h2>
-    <p class="sec-lead">科目別の対策に入る前に、福島県立医科大学の入試がどういう形で行われるかを押さえておきます。</p>
       <div class="ufac-wrap" tabindex="0" role="region" aria-label="福島県立医科大学の学部と入試方式の表（横にスクロールできます）">
         <table class="ufac">
           <caption>福島県立医科大学の学部と入試方式（2027年度。大学公式の公表資料から、確かめられた学部・方式だけを載せています。2026-11-20 確認）</caption>
@@ -279,31 +274,28 @@ https://route-taizen.com/univ/fmu/">
         </table>
       </div>
     <div class="unote">
-      <p>公立大学も共通テストと個別試験の二段構えですが、個別試験の科目数を絞る大学が多く、共通テストの比重が国立より重くなりやすい傾向があります。中期日程を実施する大学もあるため、日程と配点を募集要項で確認したうえで、下の科目別の説明を読んでください。</p>
       <dl>
         <div><dt>個別試験（二次）の国語</dt><dd>課されません。<a class="unote__go" href="#sub-japanese">詳しくは国語の節へ</a></dd></div>
-        <div><dt>個別試験（二次）の理科</dt><dd>課されます。<a class="unote__go" href="#sub-science">詳しくは理科の節へ</a></dd></div>
+        <div><dt>個別試験（二次）の理科</dt><dd>物理・化学・生物から出題されます。<a class="unote__go" href="#sub-science">詳しくは理科の節へ</a></dd></div>
         <div><dt>個別試験（二次）の社会</dt><dd>課されません。<a class="unote__go" href="#sub-social">詳しくは社会の節へ</a></dd></div>
       </dl>
-      <p style="margin-top:12px">英語と数学は、学部・学科によって課されるかどうかも配点も大きく変わるため、ここでは可否を出していません。科目別の説明と募集要項で確認してください。</p>
+      <p style="margin-top:12px">大学・学部・入試方式によって必要科目は異なるため、出願時は公式の募集要項を確認してください。</p>
     </div>
   </section>
 
   <section class="block" id="med">
     <h2 class="sec">福島県立医科大学の医学部医学科について</h2>
-    <p class="sec-lead">医学部医学科は、同じ大学の他学部と同じ問題を使う場合でも、合格に必要な得点率が大きく上がります。理科の科目指定が別に決められていたり、面接・小論文が課されたりするのも医学科の特徴です。私立の医科大学では、医学部だけの独自問題を作っている大学もあります。</p>
     <div class="unote">
-      <p>このページの参考書は、科目ごとに英語は国公立医学部、国語は共通テスト対策、数学は国公立医学部、理科は医学部医学科、社会は共通テスト対策のルートから選んでいます。医学科は科目によって求められる到達点が違うため、志望レベルも科目ごとに変えてあります。</p>
       <dl>
         <div><dt>理科の科目指定（医学科）</dt><dd>医学科:物化生から2科目必須、配点200点。共テ理科は基礎/発展から2科目(要確認)</dd></div>
       </dl>
-      <p style="margin-top:12px">面接・小論文の有無と配点、共通テストの必要科目は年度によって変わります。出願前に必ず募集要項で確認してください。小論文の対策は<a href="/shoron/">小論文ルート大全</a>にまとめています。</p>
+      <p style="margin-top:12px">小論文の対策は<a href="/shoron/">小論文ルート大全</a>にまとめています。</p>
     </div>
   </section>
 
   <section class="block">
     <h2 class="sec">科目ごとの目標</h2>
-    <p class="sec-lead">福島県立医科大学で科目ごとに必要になる到達度の目安です。学部・方式で配点が変わるので、科目間の相対的な目安です（<a href="/methodology/">データの作り方</a>）。</p>
+    <p class="sec-lead">学部・方式で配点が変わるため、科目間の相対的な目安です（<a href="/methodology/">データの作り方</a>）。</p>
     <table class="uhensa">
       <tr><th scope="col">科目</th><th scope="col">目標偏差値</th><th scope="col">志望レベル</th></tr>
       <tr><th scope="row">英語</th><td class="mono">63</td><td class="utier">国公立医学部</td></tr>
@@ -315,13 +307,14 @@ https://route-taizen.com/univ/fmu/">
   </section>
 
   <div class="block unote unote--read">
-    <p>各科目の「ここで問われる力」は出題説明に出てくる要素だけを出しています（書かれていない形式が出ないという意味ではありません）。「おすすめの参考書」の並び順は、その大学の出題の特徴に当てはまった数と、ルート上の位置で決めています。</p>
+    <p>各科目のおすすめの参考書は、志望レベルのルートの本を、出題の特徴に当てはまった数とルート上の位置の順に並べたもので、進める順番ではありません。</p>
   </div>
 
     <section class="block usec" id="sub-english" style="--sc:#B5432A">
       <h2 class="sec">福島県立医科大学の英語</h2>
       <dl class="ufacts">
         <div><dt>出題の特徴</dt><dd>医系長文の記述型。和訳・説明中心で誘導は素直、標準記述の完成度が直結する</dd></div>
+        <div><dt>対策の要点</dt><dd>和訳・記述、長文の分量・速読</dd></div>
         <div><dt>目標の目安</dt><dd>偏差値 63 前後／和訳・記述・英作文</dd></div>
       </dl>
       <div class="uexam">
@@ -335,11 +328,6 @@ https://route-taizen.com/univ/fmu/">
         <p><b>この構成への備え（編集部の推定）</b>2026年度は読解中心の3大問に和文英訳と意見表明の英作文が入る構成。長文の精読に加え、記述式の英訳・英作文を書く練習が要る。</p>
         <p class="usource">出典（英語）: <a rel="nofollow noopener noreferrer" target="_blank" href="https://www.fmu.ac.jp/admission/medicine/file/answers/r8/R8igaku-zenki-eigo-mondaiv2.pdf">2026年度 医学部前期 英語 問題</a>・<a rel="nofollow noopener noreferrer" target="_blank" href="https://www.fmu.ac.jp/admission/medicine/file/answers/r8/R8igaku-zenki-eigo-syutudaiito.pdf">2026年度 医学部前期 英語 出題意図</a>（2026-11-20 確認。大学が公表した問題・資料による。問題文は載せていません）</p>
       </div>
-      <h3 class="usec__h3">ここで問われる力と、その対策</h3>
-      <ul class="upoints">
-        <li><b>和訳・記述</b><span>構文を正確に取れているかがそのまま採点対象になる。長文演習の量を増やす前に、英文解釈の型を 1 冊で固めるほうが結果的に速い。</span></li>
-        <li><b>長文の分量・速読</b><span>読む速度は語彙と構文が固まってから伸びる。時間を計った演習に切り替え、1 題あたりの持ち時間を先に決めてから解く。</span></li>
-      </ul>
       <h3 class="usec__h3">福島県立医科大学向けに標準ルートへ足す重点対策</h3>
       <ul class="ufocus">
         <li class="ubook">
@@ -374,7 +362,6 @@ https://route-taizen.com/univ/fmu/">
         </li>
       </ul>
       <h3 class="usec__h3">福島県立医科大学におすすめの参考書</h3>
-      <p class="usec__note">国公立医学部の英語ルートに入っている本のうち、上に挙げた出題の特徴と噛み合うものを5冊選びました（重点対策の本は上に掲載）。進める順番ではないので、順番は英語のルートを見てください。</p>
       <ul class="ubooks">
         <li class="ubook">
           <a class="ubook__cov" href="/english/books/igakubu-eigo/" tabindex="-1" aria-hidden="true"><span class="rt-cov" style="--cc:#3D4657"><span class="rt-cov__ph"><b>医学部の英語</b><em>教学社</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4325247963.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4325247963.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4325247963.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4325247963.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4325247963.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4325247963.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784325247968.jpg|https://books.google.com/books/content?vid=ISBN9784325247968&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784325247968.jpg|https://www.gakusan.com/bookimage_s/9784325247968.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span></a>
@@ -431,15 +418,11 @@ https://route-taizen.com/univ/fmu/">
       <dl class="ufacts">
         <div><dt>試験の構成</dt><dd>個別試験に国語なし(共通テスト国語のみ)</dd></div>
         <div><dt>出題の特徴</dt><dd>医学部・看護学部・保健科学部とも二次は英数理や面接で国語なし。共通テスト国語の比重は中程度で、共テ現古漢の安定得点が目標。</dd></div>
+        <div><dt>対策の要点</dt><dd>マーク式・共通テスト</dd></div>
         <div><dt>出題される分野</dt><dd>現代文が出題されます。古文・漢文は出題されません。</dd></div>
         <div><dt>目標の目安</dt><dd>偏差値 58 前後</dd></div>
       </dl>
-      <h3 class="usec__h3">ここで問われる力と、その対策</h3>
-      <ul class="upoints">
-        <li><b>マーク式・共通テスト</b><span>選択肢の切り方には型がある。本文の根拠と選択肢の言い換えを一対一で対応させる読み方を、解説の詳しい問題集で身につける。</span></li>
-      </ul>
       <h3 class="usec__h3">福島県立医科大学におすすめの参考書</h3>
-      <p class="usec__note">共通テスト対策の国語ルートに入っている本のうち、上に挙げた出題の特徴と噛み合うものを6冊選びました。進める順番ではないので、順番は国語のルートを見てください。</p>
       <ul class="ubooks">
         <li class="ubook">
           <a class="ubook__cov" href="/japanese/books/tanki-kyote-gendai/" tabindex="-1" aria-hidden="true"><span class="rt-cov" style="--cc:#2F6E4F"><span class="rt-cov__ph"><b>短期攻略 共通テスト現代文</b><em>駿台文庫</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4796123946.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4796123946.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4796123946.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4796123946.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4796123946.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4796123946.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784796123945.jpg|https://books.google.com/books/content?vid=ISBN9784796123945&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784796123945.jpg|https://www.gakusan.com/bookimage_s/9784796123945.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span></a>
@@ -504,6 +487,7 @@ https://route-taizen.com/univ/fmu/">
       <h2 class="sec">福島県立医科大学の数学</h2>
       <dl class="ufacts">
         <div><dt>出題の特徴</dt><dd>標準〜やや難。誘導型が多く典型の完成度が直結する</dd></div>
+        <div><dt>対策の要点</dt><dd>発想力・難問、標準問題の完成度</dd></div>
         <div><dt>目標の目安</dt><dd>偏差値 63 前後</dd></div>
       </dl>
       <div class="uexam">
@@ -518,13 +502,7 @@ https://route-taizen.com/univ/fmu/">
         <p><b>この構成への備え（編集部の推定）</b>2026年度は微積分・数列・空間図形が組み合わさる4大問構成で、解答は記述式。途中の論証まで書く答案作成と数III微積の演習が要る。</p>
         <p class="usource">出典（数学）: <a rel="nofollow noopener noreferrer" target="_blank" href="https://www.fmu.ac.jp/admission/medicine/file/answers/r8/R8igaku-zenki-suugaku-mondai.pdf">2026年度 医学部前期 数学 問題</a>・<a rel="nofollow noopener noreferrer" target="_blank" href="https://www.fmu.ac.jp/admission/medicine/file/answers/r8/R8igaku-zenki-suugaku-syutudaiito.pdf">2026年度 医学部前期 数学 出題意図</a>（2026-11-20 確認。大学が公表した問題・資料による。問題文は載せていません）</p>
       </div>
-      <h3 class="usec__h3">ここで問われる力と、その対策</h3>
-      <ul class="upoints">
-        <li><b>発想力・難問</b><span>誘導が少ない問題は、解法の暗記だけでは手が出ない。1 問に時間をかけて考え切る演習を週に数問だけ入れる。</span></li>
-        <li><b>標準問題の完成度</b><span>難問より、典型問題を落とさないことで差が付く形式。網羅系を 1 冊決め、解法を再現できるかで周回する。</span></li>
-      </ul>
       <h3 class="usec__h3">福島県立医科大学におすすめの参考書</h3>
-      <p class="usec__note">国公立医学部の数学ルートに入っている本のうち、上に挙げた出題の特徴と噛み合うものを6冊選びました。進める順番ではないので、順番は数学のルートを見てください。</p>
       <ul class="ubooks">
         <li class="ubook">
           <a class="ubook__cov" href="/math/books/fg/" tabindex="-1" aria-hidden="true"><span class="rt-cov" style="--cc:#24427C"><span class="rt-cov__ph"><b>Focus Gold</b><em>啓林館</em></span><img src="https://m.media-amazon.com/images/I/31Mc5B0eW2L._SL500_.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://m.media-amazon.com/images/I/31Mc5B0eW2L._SL500_.jpg|https://images-fe.ssl-images-amazon.com/images/P/4402252539.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4402252539.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4402252539.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4402252539.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4402252539.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784402252533.jpg|https://books.google.com/books/content?vid=ISBN9784402252533&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784402252533.jpg|https://www.gakusan.com/bookimage_s/9784402252533.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span></a>
@@ -590,20 +568,13 @@ https://route-taizen.com/univ/fmu/">
       <dl class="ufacts">
         <div><dt>試験の構成</dt><dd>理科2科目 150分(要確認)/配点 200点</dd></div>
         <div><dt>出題の特徴</dt><dd>物理は力学・電磁気を中心に大問3題程度、標準的な記述式で導出過程を書かせる。化学は理論の計算(平衡・溶解度)と有機の構造決定が定番で分量は標準、論述は短め。生物は分子生物・免疫・生理の考察問題と論述が中心で医学的題材が多い。全体に標準レベルのため高得点勝負となり、典型問題を確実に解き切る精度が重要。</dd></div>
+        <div><dt>対策の要点</dt><dd>論述・考察、構造決定・有機、計算量、時間配分</dd></div>
         <div><dt>出題される分野</dt><dd>物理・化学・生物が出題されます。地学は出題されません。</dd></div>
         <div><dt>学部ごとの科目指定</dt><dd>医学科:数学+英語+理科2(物化生から2)+面接。保健科学部は診療放射線・臨床検査が理科1〜2科目、理学療法・作業療法は理科なし。看護学部は総合問題のみ</dd></div>
         <div><dt>医学部医学科の場合</dt><dd>上の<a href="#med">「福島県立医科大学の医学部医学科について」</a>にまとめています。</dd></div>
         <div><dt>目標の目安</dt><dd>偏差値 62.5 前後</dd></div>
       </dl>
-      <h3 class="usec__h3">ここで問われる力と、その対策</h3>
-      <ul class="upoints">
-        <li><b>論述・考察</b><span>知識を書き出すだけでは点にならない。実験設定から結論までの筋道を、決められた字数で書く練習を別に取る。</span></li>
-        <li><b>構造決定・有機</b><span>構造決定は手順が決まっているので、演習量がそのまま速度になる。官能基の検出反応と、分子式からの不飽和度の計算を反射で出せるようにする。</span></li>
-        <li><b>計算量</b><span>設定を読み違えなければ解ける計算で落とすのが最も痛い。途中式を残す形で解き、どこで間違えたかを毎回記録する。</span></li>
-        <li><b>時間配分</b><span>2 科目まとめて時間が与えられる形式では、科目ごとの持ち時間を自分で決める必要がある。時間を計った通し演習で配分を先に固定する。</span></li>
-      </ul>
       <h3 class="usec__h3">福島県立医科大学におすすめの参考書</h3>
-      <p class="usec__note">医学部医学科の理科ルートに入っている本のうち、上に挙げた出題の特徴と噛み合うものを12冊選びました。物理・化学・生物に分けて出しています。進める順番ではないので、順番は理科のルートを見てください。</p>
       <h4 class="ubooks__h">物理</h4>
       <ul class="ubooks">
         <li class="ubook">
@@ -730,17 +701,12 @@ https://route-taizen.com/univ/fmu/">
       <dl class="ufacts">
         <div><dt>試験の構成</dt><dd>個別試験に社会なし 共通テスト地歴公民1科目60分</dd></div>
         <div><dt>出題の特徴</dt><dd>医学部医学科・保健科学部とも個別試験は英語・数学・理科・面接などで、地歴公民は課されない。共通テストで地歴公民1科目が必要で、医学科では共通テストの配点比率が高いため社会でも85%以上を確保したい。選択科目は『公共,倫理』『公共,政治・経済』が主流。理系科目の負担が重い受験生にとって社会は後回しになりがちだが、1科目のみなので秋から週2〜3時間の学習で仕上げる計画を立てたい。共通テスト形式の資料読解演習を12月に集中投下するのが現実的。</dd></div>
+        <div><dt>対策の要点</dt><dd>史料・資料の読み取り、マーク式・共通テスト</dd></div>
         <div><dt>出題される分野</dt><dd>日本史・世界史・地理・公共・政治・経済・倫理は出題されません。</dd></div>
         <div><dt>共通テスト</dt><dd>共通テストで必要なのは文系は1科目、理系は1科目です。</dd></div>
         <div><dt>目標の目安</dt><dd>偏差値 59 前後</dd></div>
       </dl>
-      <h3 class="usec__h3">ここで問われる力と、その対策</h3>
-      <ul class="upoints">
-        <li><b>史料・資料の読み取り</b><span>資料集は「読むもの」ではなく「引くもの」として使う。演習で出た資料を必ず資料集で確認する往復を習慣にする。</span></li>
-        <li><b>マーク式・共通テスト</b><span>資料の読み取りに比重が移った形式なので、知識だけでは頭打ちになる。時間を計った演習で処理速度を上げる。</span></li>
-      </ul>
       <h3 class="usec__h3">福島県立医科大学におすすめの参考書</h3>
-      <p class="usec__note">共通テスト対策の社会ルートに入っている本のうち、上に挙げた出題の特徴と噛み合うものを24冊選びました。日本史・世界史・地理・公共・政治・経済・倫理に分けて出しています。進める順番ではないので、順番は社会のルートを見てください。</p>
       <h4 class="ubooks__h">日本史</h4>
       <ul class="ubooks">
         <li class="ubook">
@@ -982,7 +948,7 @@ https://route-taizen.com/univ/fmu/">
   <section class="block">
     <h2 class="sec">福島県立医科大学の過去問</h2>
     <div class="ubuy">
-      <p>ルートの最後は過去問です。福島県立医科大学は学部・入試方式によって収録内容の違う冊子が出ているため、当サイトでは特定の 1 冊を指定していません。志望学部と年度を確かめてから選んでください。</p>
+      <p>年度・学部・入試方式で冊子が分かれることがあるため、特定の 1 冊は指定していません。</p>
       <div class="ubuy__btns">
         <a href="https://www.amazon.co.jp/s?k=%E7%A6%8F%E5%B3%B6%E7%9C%8C%E7%AB%8B%E5%8C%BB%E7%A7%91%E5%A4%A7%E5%AD%A6%20%E8%B5%A4%E6%9C%AC%20%E9%81%8E%E5%8E%BB%E5%95%8F&amp;tag=routetaizen-22" target="_blank" rel="nofollow sponsored noopener noreferrer">Amazon で「福島県立医科大学 赤本」を探す</a>
         <a href="https://hb.afl.rakuten.co.jp/hgc/56ba2770.50b55cf7.56ba2771.68ff96bc/?pc=https%3A%2F%2Fbooks.rakuten.co.jp%2Fsearch%3Fsitem%3D%25E7%25A6%258F%25E5%25B3%25B6%25E7%259C%258C%25E7%25AB%258B%25E5%258C%25BB%25E7%25A7%2591%25E5%25A4%25A7%25E5%25AD%25A6%2520%25E8%25B5%25A4%25E6%259C%25AC%26g%3D001&amp;m=https%3A%2F%2Fbooks.rakuten.co.jp%2Fsearch%3Fsitem%3D%25E7%25A6%258F%25E5%25B3%25B6%25E7%259C%258C%25E7%25AB%258B%25E5%258C%25BB%25E7%25A7%2591%25E5%25A4%25A7%25E5%25AD%25A6%2520%25E8%25B5%25A4%25E6%259C%25AC%26g%3D001" target="_blank" rel="nofollow sponsored noopener noreferrer">楽天ブックスで探す</a>
@@ -992,7 +958,6 @@ https://route-taizen.com/univ/fmu/">
 
   <section class="block">
     <h2 class="sec">同じ志望レベルの大学</h2>
-    <p class="sec-lead">国公立医学部として扱っている他の大学です。</p>
     <div class="usibs">
       <a href="/univ/asahikawa/">旭川医科大学</a>
       <a href="/univ/kpum/">京都府立医科大学</a>

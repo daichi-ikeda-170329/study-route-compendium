@@ -39,7 +39,7 @@ test('出典を登録していない大学は、年度を書かず確認を促�
   const dir = fs.readdirSync(path.join(ROOT, 'univ')).find(s => slugs.has(s) && !src[s]);
   assert.ok(dir, '出典未登録の大学が見つからない');
   const html = fs.readFileSync(path.join(ROOT, 'univ', dir, 'index.html'), 'utf8');
-  assert.match(html, /<p class="usource">出題形式は年度により変わります。出願前に募集要項で確認してください。<\/p>/);
+  assert.match(html, /<p class="usource">必要科目は学部・入試方式で、出題形式は年度で変わります。出願前に募集要項で確認してください。<\/p>/);
   assert.doesNotMatch(html, /class="ufac"/);
 });
 

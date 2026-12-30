@@ -59,6 +59,7 @@ import { NON_TRACK, trackKeys, trackLabel, groupTracks } from './lib/tracks.mjs'
 import { beforeRoute, beforeSentence } from './lib/route-start.mjs';
 import { tierGroup } from './lib/tiers.mjs';
 import { loadUniversitySources } from './lib/university-sources.mjs';
+import { secondStageText } from './lib/second-stage.mjs';
 import { facultyGroups, facultyVerdict, facultyPath, renderFacultyPage } from './lib/faculty-pages.mjs';
 import { loadSubjectData } from './lib/load-subject-data.mjs';
 import { head, topBars, portalHeader, crumbs, footer, jsonLd, breadcrumbLd, shareBar } from './lib/parts.mjs';
@@ -69,6 +70,7 @@ import { coverBox } from './lib/cover.mjs';
 import { displayName } from './lib/booktitle.mjs';
 import { pickBooks } from './lib/uni-book-picks.mjs';
 import { loadUniversityExams, EXAM_SECTION } from './lib/university-exams.mjs';
+import { bookHref } from './lib/book-page.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -236,28 +238,28 @@ function kakomonLinks(name, config) {
 /** perSubject から 1 科目を引く。5 件しか無いので線形で足りる */
 const bySub = (perSubject, dir) => perSubject.find(p => p.sub.dir === dir);
 
-/**
- * 区分ごとの、入試の組み立ての違い。
+/*
+ * ## 160 枚に同じ文を置かない（2026-12-30）
  *
- * ここに書くのは**どの大学にも当てはまる一般的な事実**だけにする。
- * 大学固有の話は `universities.json` の `time` / `fix` / `med` にしか無いので、
- * 固有の記述はそちらを出す（作文で埋めない）。
+ * AdSense の「有用性の低いコンテンツ」への対応。生成済みの 160 枚を走査すると、
+ * 次の文がどの大学でも同じ文のまま出ていて、大学ごとに違う事実（科目・配点・出題構成・出典）
+ * より面積を取っていた。
+ *
+ *   - 国立・公立・私立の入試の一般論（区分ごとに同じ 3〜5 文。国立 64 枚・私立 77 枚）
+ *   - 英語・数学の可否を出さない理由、「課されます。」だけの行（160 枚）
+ *   - 「ここで問われる力」の注記と並び順の説明（160 枚）、各科目の「進める順番ではないので…」（160 枚 × 5 科目）
+ *   - 対策の要点の定型文（build/lib/uni-picks.mjs の tip。同じ特徴の大学で同じ文。最大 155 枚）
+ *   - 医学部医学科の一般論と募集要項の注意（80 枚）
+ *   - 過去問の節の前置き（160 枚）、同じ志望レベルの節のリード（同じ帯で最大 65 枚）
+ *
+ * いまはこれらを外し、要るものだけを 1 ページ 1 回の短い文にしてある。
+ * 募集要項を確かめる注意は docs/data-verification.md の「大学の情報」が必ず添えるとしているので、
+ * 1 回だけ残す（出典が無い大学は冒頭の出典の行に同じ注意がある）。**事実の行は減らしていない。**
+ * 定型文を足し直すと、また 160 枚に同じ文が並ぶ（test/uni-pages.test.mjs が落とす）。
  */
-const KIND_NOTES = {
-  国立: '国公立大学は、共通テストと個別試験（二次）の二段構えです。共通テストは科目数が多い代わりに'
-    + '出題形式が固定されていて、個別試験は科目が絞られる代わりに記述の比重が上がります。'
-    + 'どちらの配点が重いかは学部・日程で変わるので、募集要項の配点表を先に見てから、'
-    + '下の科目別の説明を読んでください。',
-  公立: '公立大学も共通テストと個別試験の二段構えですが、個別試験の科目数を絞る大学が多く、'
-    + '共通テストの比重が国立より重くなりやすい傾向があります。中期日程を実施する大学もあるため、'
-    + '日程と配点を募集要項で確認したうえで、下の科目別の説明を読んでください。',
-  私立: '私立大学は、同じ大学でも入試方式によって問題そのものが変わります。学部別日程は'
-    + '学部ごとに作られた独自問題で、出題傾向も時間配分もそこで決まります。全学部統一方式は'
-    + '複数学部を 1 つの問題で選抜するため標準的な構成になりやすく、取りこぼしが直接響きます。'
-    + '共通テスト利用方式は個別試験を課さない代わりに高い得点率が必要です。'
-    + '下の科目別の説明にある「試験の構成」は方式ごとに書き分けてあるので、'
-    + '受ける方式を決めてから読んでください。',
-};
+
+/** 募集要項を確かめる注意。1 ページに 1 回だけ出す */
+const YOUKOU_NOTE = '大学・学部・入試方式によって必要科目は異なるため、出願時は公式の募集要項を確認してください。';
 
 /**
  * 医学部医学科の別扱い。
@@ -288,18 +290,20 @@ function medicalInfo(perSubject) {
  * 個別試験（二次）でその科目が課されるか。
  * 値の読み方は各科目の診断（assets/js/subject-*.js の resolveUni）と同じ。
  * 英語・数学は可否を持つフィールドが無いので**行に出さない**（推測で埋めない）。
+ *
+ * 「課されます。」だけの行は出さない（2026-12-30）。課される科目には、データにある分野を添える。
+ * 理科の `need` は大学全体で 1 つの代表値しか無く、医学科だけ 2 科目の大学などで同じページの
+ * 学部別の表（build/data/university-sources.json）と食い違うので、**科目数は出さない**。
+ * 国語・社会の `ri` が 0 の大学も、農学部・看護などで課されることがあるため「理系では課されません」と
+ * 言い切らず、確かな側（文系学部で課される）だけを書く。`ri` が 2（医学科だけ）は別の行に出す。
  */
-function secondStageRows(perSubject) {
-  const rows = [];
-  const ja = bySub(perSubject, 'japanese');
-  const sc = bySub(perSubject, 'science');
-  const so = bySub(perSubject, 'social');
+function secondStageRows(perSubject, source) {
   /* 試験の構成（time）は科目の節の「試験の構成」に出している。ここで同じ文を
-     もう一度出すと 1 ページに同じ文が 2 回並ぶので、可否だけを出して節へ送る（仕様書 2.6） */
-  if (ja) rows.push({ name: '国語', dir: 'japanese', has: ja.u.g !== 0 });
-  if (sc) rows.push({ name: '理科', dir: 'science', has: sc.u.need !== 0 });
-  if (so) rows.push({ name: '社会', dir: 'social', has: so.u.n2 !== 0 });
-  return rows;
+     もう一度出すと 1 ページに同じ文が 2 回並ぶので、可否と分野だけを出して節へ送る（仕様書 2.6） */
+  return [['japanese', '国語'], ['science', '理科'], ['social', '社会']].flatMap(([dir, name]) => {
+    const p = bySub(perSubject, dir);
+    return p ? [{ name, dir, dd: secondStageText(dir, p.u, availLists(data[dir], dir, p.u), source) }] : [];
+  });
 }
 
 /** 科目内で選べる分野（古文・漢文／物理・化学…／日本史・世界史…）の可否 */
@@ -310,18 +314,23 @@ const AVAIL_MAP = {
              ['kokyo', u => u.kokyo], ['seikei', u => u.seikei], ['rinri', u => u.rinri]],
 };
 
-/** 「日本史・世界史・地理が出題されます。公民は出題されません。」を作る */
-function availNote(d, dir, u) {
-  const rows = AVAIL_MAP[dir];
-  if (!rows) return '';
+/** 分野を「出題される／学部・入試方式による／出題されない」に分ける。AVAIL_MAP に無い科目は空 */
+function availLists(d, dir, u) {
   const ok = [], some = [], no = [];
-  for (const [k, f] of rows) {
+  for (const [k, f] of AVAIL_MAP[dir] || []) {
     const v = f(u);
     const label = trackLabel(d, k);
     if (v === 2) some.push(label);
     else if (v) ok.push(label);
     else no.push(label);
   }
+  return { ok, some, no };
+}
+
+/** 「日本史・世界史・地理が出題されます。公民は出題されません。」を作る */
+function availNote(d, dir, u) {
+  if (!AVAIL_MAP[dir]) return '';
+  const { ok, some, no } = availLists(d, dir, u);
   const parts = [];
   if (ok.length) parts.push(`${ok.join('・')}が出題されます`);
   if (some.length) parts.push(`${some.join('・')}は学部・入試方式によって扱いが変わります`);
@@ -394,7 +403,7 @@ function renderUniversity(uni, all, config) {
     /* 「選抜要項」と書かない。私立の多くは確認時点で要項の本体が未公開で、公表されていたのは
        入試の概要・科目と配点だったため（2026-09-10 の確認） */
     ? `<p class="usource">出典: ${esc(name)}の${src.year}年度入試の公表資料（選抜要項・入試概要など。${esc(src.checked)} 確認） <a rel="nofollow noopener noreferrer" target="_blank" href="${esc(src.url)}">公式サイト</a></p>`
-    : '<p class="usource">出題形式は年度により変わります。出願前に募集要項で確認してください。</p>';
+    : '<p class="usource">必要科目は学部・入試方式で、出題形式は年度で変わります。出願前に募集要項で確認してください。</p>';
   const faculties = src && Array.isArray(src.faculties) && src.faculties.length ? src.faculties : null;
   const facultyTable = faculties ? `      <div class="ufac-wrap" tabindex="0" role="region" aria-label="${esc(name)}の学部と入試方式の表（横にスクロールできます）">
         <table class="ufac">
@@ -425,9 +434,11 @@ ${faculties.map(f => `            <tr><th scope="row">${esc(f.name)}</th><td dat
     const focusIds = new Set(focusRows.map(x => x.f.id));
     const lists = picked.map(l => ({ ...l, books: l.books.filter(b => !focusIds.has(b.book.id)) })).filter(l => l.books.length);
     const nBooks = lists.reduce((a, l) => a + l.books.length, 0);
+    /* 書籍へのリンクは build/lib/book-page.mjs の bookHref を通す（個別ページをやめた本は一覧の行へ送る） */
+    const href = (b) => esc(bookHref(p.sub.dir, b));
     const bookLink = (id) => {
       const b = d.books.find(x => x.id === id);
-      return b ? `<a href="/${p.sub.dir}/books/${b.id}/">${esc(displayName(b, p.sub.dir))}</a>` : '';
+      return b ? `<a href="${href(b)}">${esc(displayName(b, p.sub.dir))}</a>` : '';
     };
     const focusHtml = focusRows.length ? `      <h3 class="usec__h3">${esc(name)}向けに標準ルートへ足す重点対策</h3>
       <ul class="ufocus">
@@ -437,10 +448,10 @@ ${focusRows.map(({ key, f }) => {
     const st = stages[b.stage] || {};
     const alts = (f.alts || []).map(bookLink).filter(Boolean);
     return `        <li class="ubook">
-          <a class="ubook__cov" href="/${p.sub.dir}/books/${b.id}/" tabindex="-1" aria-hidden="true">${coverBox(b, { color: st.color || p.sub.color, dir: p.sub.dir })}</a>
+          <a class="ubook__cov" href="${href(b)}" tabindex="-1" aria-hidden="true">${coverBox(b, { color: st.color || p.sub.color, dir: p.sub.dir })}</a>
           <div class="ubook__body">
             <span class="ubook__tag">重点:${esc(key)}</span>
-            <a class="ubook__name" href="/${p.sub.dir}/books/${b.id}/">${esc(displayName(b, p.sub.dir))}</a>
+            <a class="ubook__name" href="${href(b)}">${esc(displayName(b, p.sub.dir))}</a>
             <span class="ubook__meta">${esc(b.pub || '')}／難易度 ${b.diff}${b.hensachi ? `／${esc(b.hensachi)}` : ''}</span>
             <span class="ubook__why">${esc(f.note)}</span>
 ${alts.length ? `            <span class="ubook__note">代わりに使える本：${alts.join('、')}</span>` : ''}
@@ -458,8 +469,12 @@ ${alts.length ? `            <span class="ubook__note">代わりに使える本�
        空のフィールドを「—」で埋めると、調べていないのか無いのかが読者に伝わらない */
     const facts = [];
     if (p.u.time) facts.push({ dt: '試験の構成', dd: p.u.time });
-    facts.push({ dt: '出題の特徴', dd: p.u.no
-      || '公表されている情報から特定できていません。募集要項と過去問で確認してください。' });
+    /* 出題の特徴が無い大学に「特定できていません」の行を置かない（中身の無い行は出さない。2026-12-30） */
+    if (p.u.no) facts.push({ dt: '出題の特徴', dd: p.u.no });
+    /* 出題の特徴から取り出した対策の要点（build/lib/uni-picks.mjs の matchFeatures）。
+       要点ごとの説明文（tip）は同じ特徴の大学すべてで同じ文になり、最大 155 枚に並んでいたので
+       出さない（2026-12-30）。どの要点に当たったかは大学ごとに違うので、名前だけを残す */
+    if (features.length) facts.push({ dt: '対策の要点', dd: features.map(f => f.key).join('、') });
     const avail = availNote(d, p.sub.dir, p.u);
     if (avail) facts.push({ dt: '出題される分野', dd: avail });
     /* 節末の「〜別に用意しています」に添える一文。上の「出題される分野」に同じ文が出ているときは
@@ -480,12 +495,7 @@ ${alts.length ? `            <span class="ubook__note">代わりに使える本�
       <dl class="ufacts">
 ${facts.map(f => `        <div><dt>${esc(f.dt)}</dt><dd>${f.html ?? esc(f.dd)}</dd></div>`).join('\n')}
       </dl>
-${examHtml(EXAMS[slug], p.sub.dir, name, p.sub.ja)}${features.length ? `      <h3 class="usec__h3">ここで問われる力と、その対策</h3>
-      <ul class="upoints">
-${features.map(f => `        <li><b>${esc(f.key)}</b><span>${esc(f.tip)}</span></li>`).join('\n')}
-      </ul>
-` : ''}${focusHtml}${nBooks ? `      <h3 class="usec__h3">${esc(name)}におすすめの参考書</h3>
-      <p class="usec__note">${esc(p.tier.name)}の${esc(p.sub.ja)}ルートに入っている本のうち、上に挙げた出題の特徴と噛み合うものを${nBooks}冊選びました${focusRows.length ? '（重点対策の本は上に掲載）' : ''}。${lists.length > 1 ? `${esc(lists.map(l => l.label).join('・'))}に分けて出しています。` : ''}進める順番ではないので、順番は${esc(p.sub.ja)}のルートを見てください。</p>
+${examHtml(EXAMS[slug], p.sub.dir, name, p.sub.ja)}${focusHtml}${nBooks ? `      <h3 class="usec__h3">${esc(name)}におすすめの参考書</h3>
 ${lists.map(l => `${l.label ? `      <h4 class="ubooks__h">${esc(l.label)}${l.limited ? '<span> — 学部・入試方式による</span>' : ''}</h4>
 ` : ''}      <ul class="ubooks">
 ${l.books.map(b => {
@@ -501,10 +511,10 @@ ${l.books.map(b => {
     const why = b.reasons.filter(r => !/の対策として収録$/.test(r)).slice(0, 3).join('／');
     const also = b.also && b.also.length ? `（${b.also.join('・')}でも使う）` : '';
     return `        <li class="ubook">
-          <a class="ubook__cov" href="/${p.sub.dir}/books/${b.book.id}/" tabindex="-1" aria-hidden="true">${coverBox(b.book, { color: st.color || p.sub.color, dir: p.sub.dir })}</a>
+          <a class="ubook__cov" href="${href(b.book)}" tabindex="-1" aria-hidden="true">${coverBox(b.book, { color: st.color || p.sub.color, dir: p.sub.dir })}</a>
           <div class="ubook__body">
             <span class="ubook__tag">${[tl, st.label || ''].filter(Boolean).map(esc).join('／')}</span>
-            <a class="ubook__name" href="/${p.sub.dir}/books/${b.book.id}/">${esc(displayName(b.book, p.sub.dir))}</a>${also ? `<span class="ubook__also">${esc(also)}</span>` : ''}
+            <a class="ubook__name" href="${href(b.book)}">${esc(displayName(b.book, p.sub.dir))}</a>${also ? `<span class="ubook__also">${esc(also)}</span>` : ''}
             <span class="ubook__meta">${esc(b.book.pub || '')}／難易度 ${b.book.diff}</span>
 ${why ? `            <span class="ubook__why">${esc(why)}</span>` : ''}
           </div>
@@ -519,7 +529,7 @@ ${befores.map(x => `      <p class="usec__before">${beforeSentence(d, x.g, x.b)}
   // 同じ志望レベルの他大学（内部リンク。多すぎると読めないので 24 校で切る）
   const siblings = all.filter(x => x.tier === uni.tier && x.slug !== slug).slice(0, 24);
 
-  const stageRows = secondStageRows(perSubject);
+  const stageRows = secondStageRows(perSubject, src);
   const { azUrl, rkUrl } = kakomonLinks(name, config);
 
   const hs = perSubject.map(p => p.u.h).filter(h => typeof h === 'number');
@@ -590,11 +600,6 @@ ${head({ title, desc, url, ogImage: `${ORIGIN}/assets/ogp/univ/${slug}.png` })}
 .ufacts dd a{color:var(--indigo);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .usec__h3{font-family:var(--serif);font-weight:800;font-size:14.5px;letter-spacing:.03em;margin-top:24px}
 .uexam{margin-top:18px;border-top:1px solid var(--line);padding-top:4px}.uexam__parts{margin:10px 0 0 1.4em;font-size:13.5px;line-height:1.85}.uexam__parts li{padding:2px 0}.uexam p{font-size:13px;line-height:1.85;margin-top:8px;max-width:46em}.uexam p b{display:block;font-size:12px;color:var(--muted);font-weight:700}
-.usec__note{font-size:12px;color:var(--muted);line-height:1.85;margin-top:7px;max-width:44em}
-.upoints{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line)}
-.upoints li{background:var(--surface);padding:13px 16px}
-.upoints b{display:block;font-size:12.5px;font-weight:800;color:var(--sc);letter-spacing:.02em}
-.upoints span{display:block;font-size:12.5px;color:var(--ink-2);line-height:1.9;margin-top:5px}
 .ubooks__h{font-size:12.5px;font-weight:800;color:var(--sc);letter-spacing:.03em;margin-top:16px}
 .ubooks__h span{font-weight:700;color:var(--muted)}
 .ubook__also{display:block;font-size:11px;color:var(--muted);margin-top:2px}
@@ -615,6 +620,7 @@ ${head({ title, desc, url, ogImage: `${ORIGIN}/assets/ogp/univ/${slug}.png` })}
 .unote{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--indigo);padding:17px 20px;margin-top:16px}
 .unote p{font-size:13px;color:var(--ink-2);line-height:1.95}
 .unote dl{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:14px}
+.unote dl:first-child{margin-top:0}
 .unote dl>div{background:var(--surface);padding:12px 15px}
 .unote dt{font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:.05em}
 .unote dd{font-size:13px;color:var(--ink);margin-top:5px;line-height:1.85}
@@ -675,7 +681,7 @@ ${portalHeader()}
 
   <div class="block" style="margin-top:26px">
     <h1 class="sec" style="font-size:29px">${esc(name)}の参考書ルート</h1>
-    <p class="sec-lead">${esc(name)}（${esc(kind)}／${esc(tier.sub)}）を目指すときに、英語・国語・数学・理科・社会でそれぞれ何がどう問われるかと、その出題に噛み合う参考書をまとめたページです。${med ? '医学部医学科は他学部と条件が変わるので、別に節を設けています。' : ''}</p>
+    <p class="sec-lead">${esc(name)}の入試で科目ごとに問われることと、その出題に合う参考書をまとめています。</p>
     <p class="page-updated">最終更新: <time datetime="${updated}">${updated}</time></p>
     ${sourceLine}
     <dl class="uhead">
@@ -696,35 +702,33 @@ ${med ? '      <a href="#med">医学部医学科</a>\n' : ''}${perSubject.map(p 
 
   <section class="block" id="exam">
     <h2 class="sec">${esc(name)}の入試はどう組み立てられているか</h2>
-    <p class="sec-lead">科目別の対策に入る前に、${esc(name)}の入試がどういう形で行われるかを押さえておきます。</p>
 ${facultyTable}
 ${(FACULTY_PAGES.get(slug) || []).length ? `      <p class="ufac-go">学部別に見る: ${FACULTY_PAGES.get(slug).map(g => `<a href="${facultyPath(slug, g.slug)}">${esc(g.name)}</a>`).join('、')}</p>
 ` : ''}    <div class="unote">
-      <p>${esc(KIND_NOTES[kind] || '入試の組み立ては募集要項で確認してください。')}</p>
 ${stageRows.length ? `      <dl>
-${stageRows.map(r => `        <div><dt>個別試験（二次）の${esc(r.name)}</dt><dd>${r.has ? '課されます。' : '課されません。'}<a class="unote__go" href="#sub-${r.dir}">詳しくは${esc(r.name)}の節へ</a></dd></div>`).join('\n')}
+${stageRows.map(r => `        <div><dt>個別試験（二次）の${esc(r.name)}</dt><dd>${esc(r.dd)}<a class="unote__go" href="#sub-${r.dir}">詳しくは${esc(r.name)}の節へ</a></dd></div>`).join('\n')}
       </dl>
-      <p style="margin-top:12px">英語と数学は、学部・学科によって課されるかどうかも配点も大きく変わるため、ここでは可否を出していません。科目別の説明と募集要項で確認してください。</p>` : ''}
-    </div>
+` : ''}${src ? `      <p style="margin-top:12px">${esc(YOUKOU_NOTE)}</p>
+` : ''}    </div>
   </section>
 
 ${med ? `  <section class="block" id="med">
     <h2 class="sec">${esc(name)}の医学部医学科について</h2>
-    <p class="sec-lead">医学部医学科は、同じ大学の他学部と同じ問題を使う場合でも、合格に必要な得点率が大きく上がります。理科の科目指定が別に決められていたり、面接・小論文が課されたりするのも医学科の特徴です。私立の医科大学では、医学部だけの独自問題を作っている大学もあります。</p>
     <div class="unote">
-      <p>このページの参考書は、科目ごとに${esc(perSubject.map(p => `${p.sub.ja}は${p.tier.name}`).join('、'))}のルートから選んでいます。${med.tierMed
-        ? '医学科は科目によって求められる到達点が違うため、志望レベルも科目ごとに変えてあります。'
-        : `${esc(name)}全体の志望レベルで選んでいるので、医学科を受けるなら、下に出している条件のぶんだけ到達点を上げて考えてください。`}</p>
-${med.notes.length ? `      <dl>
+${/* 医学科の一般論（得点率・面接・独自問題）は 80 枚に同じ文で出ていたので外した（2026-12-30）。
+     残すのは、このページの参考書が医学科向けに選んだものでないこと（大学全体の志望レベルで選んだ大学だけ）と、
+     データにある医学科の条件。科目ごとの志望レベルは「科目ごとの目標」の表にある */
+  med.tierMed ? '' : `      <p>このページの参考書は${esc(name)}全体の志望レベルで選んでいるため、医学科を受けるなら下の条件のぶんだけ到達点を上げて考えてください。</p>
+`}${med.notes.length ? `      <dl>
 ${med.notes.map(n => `        <div><dt>${esc(n.dt)}</dt><dd>${esc(n.dd)}</dd></div>`).join('\n')}
-      </dl>` : ''}
-      <p style="margin-top:12px">面接・小論文の有無と配点、共通テストの必要科目は年度によって変わります。出願前に必ず募集要項で確認してください。小論文の対策は<a href="/shoron/">小論文ルート大全</a>にまとめています。</p>
+      </dl>
+` : ''}      <p style="margin-top:12px">小論文の対策は<a href="/shoron/">小論文ルート大全</a>にまとめています。</p>
     </div>
   </section>
 
 ` : ''}  <section class="block">
     <h2 class="sec">科目ごとの目標</h2>
-    <p class="sec-lead">${esc(name)}で科目ごとに必要になる到達度の目安です。学部・方式で配点が変わるので、科目間の相対的な目安です（<a href="/methodology/">データの作り方</a>）。</p>
+    <p class="sec-lead">学部・方式で配点が変わるため、科目間の相対的な目安です（<a href="/methodology/">データの作り方</a>）。</p>
     <table class="uhensa">
       <tr><th scope="col">科目</th><th scope="col">目標偏差値</th><th scope="col">志望レベル</th></tr>
 ${perSubject.map(p => `      <tr><th scope="row">${esc(p.sub.ja)}</th><td class="mono">${esc(String(p.u.h))}</td><td class="utier">${tierLabel(p.tier)}</td></tr>`).join('\n')}
@@ -732,7 +736,7 @@ ${perSubject.map(p => `      <tr><th scope="row">${esc(p.sub.ja)}</th><td class=
   </section>
 
   <div class="block unote unote--read">
-    <p>各科目の「ここで問われる力」は出題説明に出てくる要素だけを出しています（書かれていない形式が出ないという意味ではありません）。「おすすめの参考書」の並び順は、その大学の出題の特徴に当てはまった数と、ルート上の位置で決めています。</p>
+    <p>各科目のおすすめの参考書は、志望レベルのルートの本を、出題の特徴に当てはまった数とルート上の位置の順に並べたもので、進める順番ではありません。</p>
   </div>
 
 ${sections}
@@ -740,7 +744,7 @@ ${sections}
   <section class="block">
     <h2 class="sec">${esc(name)}の過去問</h2>
     <div class="ubuy">
-      <p>ルートの最後は過去問です。${esc(name)}は学部・入試方式によって収録内容の違う冊子が出ているため、当サイトでは特定の 1 冊を指定していません。志望学部と年度を確かめてから選んでください。</p>
+      <p>年度・学部・入試方式で冊子が分かれることがあるため、特定の 1 冊は指定していません。</p>
       <div class="ubuy__btns">
         <a href="${esc(azUrl)}" target="_blank" rel="nofollow sponsored noopener noreferrer">Amazon で「${esc(name)} 赤本」を探す</a>
 ${rkUrl ? `        <a href="${esc(rkUrl)}" target="_blank" rel="nofollow sponsored noopener noreferrer">楽天ブックスで探す</a>` : ''}
@@ -750,7 +754,6 @@ ${rkUrl ? `        <a href="${esc(rkUrl)}" target="_blank" rel="nofollow sponsor
 
   ${siblings.length ? `<section class="block">
     <h2 class="sec">同じ志望レベルの大学</h2>
-    <p class="sec-lead">${esc(tier.name)}として扱っている他の大学です。</p>
     <div class="usibs">
 ${siblings.map(s => `      <a href="/univ/${s.slug}/">${esc(s.name)}</a>`).join('\n')}
     </div>

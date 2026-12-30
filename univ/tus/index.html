@@ -88,11 +88,6 @@ gtag('config', 'G-DQ5WFXEFMX', {
 .ufacts dd a{color:var(--indigo);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .usec__h3{font-family:var(--serif);font-weight:800;font-size:14.5px;letter-spacing:.03em;margin-top:24px}
 .uexam{margin-top:18px;border-top:1px solid var(--line);padding-top:4px}.uexam__parts{margin:10px 0 0 1.4em;font-size:13.5px;line-height:1.85}.uexam__parts li{padding:2px 0}.uexam p{font-size:13px;line-height:1.85;margin-top:8px;max-width:46em}.uexam p b{display:block;font-size:12px;color:var(--muted);font-weight:700}
-.usec__note{font-size:12px;color:var(--muted);line-height:1.85;margin-top:7px;max-width:44em}
-.upoints{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line)}
-.upoints li{background:var(--surface);padding:13px 16px}
-.upoints b{display:block;font-size:12.5px;font-weight:800;color:var(--sc);letter-spacing:.02em}
-.upoints span{display:block;font-size:12.5px;color:var(--ink-2);line-height:1.9;margin-top:5px}
 .ubooks__h{font-size:12.5px;font-weight:800;color:var(--sc);letter-spacing:.03em;margin-top:16px}
 .ubooks__h span{font-weight:700;color:var(--muted)}
 .ubook__also{display:block;font-size:11px;color:var(--muted);margin-top:2px}
@@ -113,6 +108,7 @@ gtag('config', 'G-DQ5WFXEFMX', {
 .unote{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--indigo);padding:17px 20px;margin-top:16px}
 .unote p{font-size:13px;color:var(--ink-2);line-height:1.95}
 .unote dl{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:14px}
+.unote dl:first-child{margin-top:0}
 .unote dl>div{background:var(--surface);padding:12px 15px}
 .unote dt{font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:.05em}
 .unote dd{font-size:13px;color:var(--ink);margin-top:5px;line-height:1.85}
@@ -208,7 +204,7 @@ gtag('config', 'G-DQ5WFXEFMX', {
 
   <div class="block" style="margin-top:26px">
     <h1 class="sec" style="font-size:29px">東京理科大学の参考書ルート</h1>
-    <p class="sec-lead">東京理科大学（私立／最難関私大(TEAP利用含む)）を目指すときに、英語・国語・数学・理科・社会でそれぞれ何がどう問われるかと、その出題に噛み合う参考書をまとめたページです。</p>
+    <p class="sec-lead">東京理科大学の入試で科目ごとに問われることと、その出題に合う参考書をまとめています。</p>
     <p class="page-updated">最終更新: <time datetime="2026-11-20">2026-11-20</time></p>
     <p class="usource">出典: 東京理科大学の2027年度入試の公表資料（選抜要項・入試概要など。2026-11-20 確認） <a rel="nofollow noopener noreferrer" target="_blank" href="https://www.tus.ac.jp/admissions/university/list/general/">公式サイト</a></p>
     <dl class="uhead">
@@ -266,7 +262,6 @@ https://route-taizen.com/univ/tus/">
 
   <section class="block" id="exam">
     <h2 class="sec">東京理科大学の入試はどう組み立てられているか</h2>
-    <p class="sec-lead">科目別の対策に入る前に、東京理科大学の入試がどういう形で行われるかを押さえておきます。</p>
       <div class="ufac-wrap" tabindex="0" role="region" aria-label="東京理科大学の学部と入試方式の表（横にスクロールできます）">
         <table class="ufac">
           <caption>東京理科大学の学部と入試方式（2027年度。大学公式の公表資料から、確かめられた学部・方式だけを載せています。2026-11-20 確認）</caption>
@@ -279,19 +274,18 @@ https://route-taizen.com/univ/tus/">
         </table>
       </div>
     <div class="unote">
-      <p>私立大学は、同じ大学でも入試方式によって問題そのものが変わります。学部別日程は学部ごとに作られた独自問題で、出題傾向も時間配分もそこで決まります。全学部統一方式は複数学部を 1 つの問題で選抜するため標準的な構成になりやすく、取りこぼしが直接響きます。共通テスト利用方式は個別試験を課さない代わりに高い得点率が必要です。下の科目別の説明にある「試験の構成」は方式ごとに書き分けてあるので、受ける方式を決めてから読んでください。</p>
       <dl>
-        <div><dt>個別試験（二次）の国語</dt><dd>課されます。<a class="unote__go" href="#sub-japanese">詳しくは国語の節へ</a></dd></div>
-        <div><dt>個別試験（二次）の理科</dt><dd>課されます。<a class="unote__go" href="#sub-science">詳しくは理科の節へ</a></dd></div>
+        <div><dt>個別試験（二次）の国語</dt><dd>文系学部で現代文が課されます。<a class="unote__go" href="#sub-japanese">詳しくは国語の節へ</a></dd></div>
+        <div><dt>個別試験（二次）の理科</dt><dd>物理・化学から出題されます（生物は学部・入試方式による）。<a class="unote__go" href="#sub-science">詳しくは理科の節へ</a></dd></div>
         <div><dt>個別試験（二次）の社会</dt><dd>課されません。<a class="unote__go" href="#sub-social">詳しくは社会の節へ</a></dd></div>
       </dl>
-      <p style="margin-top:12px">英語と数学は、学部・学科によって課されるかどうかも配点も大きく変わるため、ここでは可否を出していません。科目別の説明と募集要項で確認してください。</p>
+      <p style="margin-top:12px">大学・学部・入試方式によって必要科目は異なるため、出願時は公式の募集要項を確認してください。</p>
     </div>
   </section>
 
   <section class="block">
     <h2 class="sec">科目ごとの目標</h2>
-    <p class="sec-lead">東京理科大学で科目ごとに必要になる到達度の目安です。学部・方式で配点が変わるので、科目間の相対的な目安です（<a href="/methodology/">データの作り方</a>）。</p>
+    <p class="sec-lead">学部・方式で配点が変わるため、科目間の相対的な目安です（<a href="/methodology/">データの作り方</a>）。</p>
     <table class="uhensa">
       <tr><th scope="col">科目</th><th scope="col">目標偏差値</th><th scope="col">志望レベル</th></tr>
       <tr><th scope="row">英語</th><td class="mono">60</td><td class="utier">早慶上智<small>早慶・上智</small></td></tr>
@@ -303,23 +297,16 @@ https://route-taizen.com/univ/tus/">
   </section>
 
   <div class="block unote unote--read">
-    <p>各科目の「ここで問われる力」は出題説明に出てくる要素だけを出しています（書かれていない形式が出ないという意味ではありません）。「おすすめの参考書」の並び順は、その大学の出題の特徴に当てはまった数と、ルート上の位置で決めています。</p>
+    <p>各科目のおすすめの参考書は、志望レベルのルートの本を、出題の特徴に当てはまった数とルート上の位置の順に並べたもので、進める順番ではありません。</p>
   </div>
 
     <section class="block usec" id="sub-english" style="--sc:#B5432A">
       <h2 class="sec">東京理科大学の英語</h2>
       <dl class="ufacts">
         <div><dt>出題の特徴</dt><dd>60〜80分・マーク中心(一部記述)。理系テーマの長文2〜3題+文法語彙・整序を高速処理する形式。難問より分量勝負で、構文把握を伴う速読と頻出文法の即答力が鍵</dd></div>
+        <div><dt>対策の要点</dt><dd>和訳・記述、長文の分量・速読、文法・語法の独立問題、語彙・熟語、マーク式・共通テスト</dd></div>
         <div><dt>目標の目安</dt><dd>偏差値 60 前後／速読・文法・語彙</dd></div>
       </dl>
-      <h3 class="usec__h3">ここで問われる力と、その対策</h3>
-      <ul class="upoints">
-        <li><b>和訳・記述</b><span>構文を正確に取れているかがそのまま採点対象になる。長文演習の量を増やす前に、英文解釈の型を 1 冊で固めるほうが結果的に速い。</span></li>
-        <li><b>長文の分量・速読</b><span>読む速度は語彙と構文が固まってから伸びる。時間を計った演習に切り替え、1 題あたりの持ち時間を先に決めてから解く。</span></li>
-        <li><b>文法・語法の独立問題</b><span>独立した大問として出る場合、知識の穴がそのまま失点になる。網羅系を 1 冊に決めて周回し、間違えた項目だけ総合英語に戻って読む。</span></li>
-        <li><b>語彙・熟語</b><span>語彙が足りないと読解でも英作文でも手が止まる。単語帳は途中で替えず、1 冊を回数で仕上げる。</span></li>
-        <li><b>マーク式・共通テスト</b><span>マーク式は取りこぼしがそのまま響く。時間内に全問へ到達する形式演習を重ね、迷った問題を捨てる基準を決めておく。</span></li>
-      </ul>
       <h3 class="usec__h3">東京理科大学向けに標準ルートへ足す重点対策</h3>
       <ul class="ufocus">
         <li class="ubook">
@@ -354,7 +341,6 @@ https://route-taizen.com/univ/tus/">
         </li>
       </ul>
       <h3 class="usec__h3">東京理科大学におすすめの参考書</h3>
-      <p class="usec__note">早慶・上智の英語ルートに入っている本のうち、上に挙げた出題の特徴と噛み合うものを3冊選びました（重点対策の本は上に掲載）。進める順番ではないので、順番は英語のルートを見てください。</p>
       <ul class="ubooks">
         <li class="ubook">
           <a class="ubook__cov" href="/english/books/waseda-eigo/" tabindex="-1" aria-hidden="true"><span class="rt-cov" style="--cc:#3D4657"><span class="rt-cov__ph"><b>早稲田の英語</b><em>教学社</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4325273204.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4325273204.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4325273204.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4325273204.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4325273204.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4325273204.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784325273202.jpg|https://books.google.com/books/content?vid=ISBN9784325273202&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784325273202.jpg|https://www.gakusan.com/bookimage_s/9784325273202.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span></a>
@@ -393,16 +379,11 @@ https://route-taizen.com/univ/tus/">
       <dl class="ufacts">
         <div><dt>試験の構成</dt><dd>経営学部B方式のみ国語選択可(現代文のみ 60分、数学との選択)/理・工・薬・創域理工・先進工は国語なし</dd></div>
         <div><dt>出題の特徴</dt><dd>理工系中心のため国語はほぼ課されず、経営学部B方式で「国語(現代文のみ)」を数学と選択できるにとどまる。共テ利用方式では経営学部で国語(近代以降の文章)を利用。国語の対策は共テ現代文+評論読解の基礎で十分(配点・科目は要確認)。</dd></div>
+        <div><dt>対策の要点</dt><dd>評論の抽象度、マーク式・共通テスト</dd></div>
         <div><dt>出題される分野</dt><dd>現代文が出題されます。古文・漢文は出題されません。</dd></div>
         <div><dt>目標の目安</dt><dd>偏差値 53 前後</dd></div>
       </dl>
-      <h3 class="usec__h3">ここで問われる力と、その対策</h3>
-      <ul class="upoints">
-        <li><b>評論の抽象度</b><span>抽象度の高い評論は、語彙不足と論理の追えなさが同時に効いて崩れる。設問を解く前に、段落ごとの要点を一言でまとめる練習を挟む。</span></li>
-        <li><b>マーク式・共通テスト</b><span>選択肢の切り方には型がある。本文の根拠と選択肢の言い換えを一対一で対応させる読み方を、解説の詳しい問題集で身につける。</span></li>
-      </ul>
       <h3 class="usec__h3">東京理科大学におすすめの参考書</h3>
-      <p class="usec__note">共通テスト対策の国語ルートに入っている本のうち、上に挙げた出題の特徴と噛み合うものを6冊選びました。進める順番ではないので、順番は国語のルートを見てください。</p>
       <ul class="ubooks">
         <li class="ubook">
           <a class="ubook__cov" href="/japanese/books/kimeru-gendai/" tabindex="-1" aria-hidden="true"><span class="rt-cov" style="--cc:#2F6E4F"><span class="rt-cov__ph"><b>きめる!共通テスト現代文</b><em>Gakken</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4053057914.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4053057914.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4053057914.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4053057914.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4053057914.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4053057914.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784053057914.jpg|https://books.google.com/books/content?vid=ISBN9784053057914&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784053057914.jpg|https://www.gakusan.com/bookimage_s/9784053057914.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span></a>
@@ -467,17 +448,10 @@ https://route-taizen.com/univ/tus/">
       <h2 class="sec">東京理科大学の数学</h2>
       <dl class="ufacts">
         <div><dt>出題の特徴</dt><dd>標準〜やや難で計算量が多い。微積の比重が高く、処理速度と正確性が合否を分ける</dd></div>
+        <div><dt>対策の要点</dt><dd>処理速度・計算量、発想力・難問、頻出分野、標準問題の完成度</dd></div>
         <div><dt>目標の目安</dt><dd>偏差値 58 前後</dd></div>
       </dl>
-      <h3 class="usec__h3">ここで問われる力と、その対策</h3>
-      <ul class="upoints">
-        <li><b>処理速度・計算量</b><span>発想ではなく計算で落とす失点は、専用の練習でしか減らない。式変形の手数を減らす型を覚え、時間を計って解く。</span></li>
-        <li><b>発想力・難問</b><span>誘導が少ない問題は、解法の暗記だけでは手が出ない。1 問に時間をかけて考え切る演習を週に数問だけ入れる。</span></li>
-        <li><b>頻出分野</b><span>頻出分野が偏っている場合、その分野だけを扱う本で先に密度を上げると効率がよい。ただし他分野を捨てる根拠にはしない。</span></li>
-        <li><b>標準問題の完成度</b><span>難問より、典型問題を落とさないことで差が付く形式。網羅系を 1 冊決め、解法を再現できるかで周回する。</span></li>
-      </ul>
       <h3 class="usec__h3">東京理科大学におすすめの参考書</h3>
-      <p class="usec__note">早慶の数学ルートに入っている本のうち、上に挙げた出題の特徴と噛み合うものを8冊選びました。文系・理系に分けて出しています。進める順番ではないので、順番は数学のルートを見てください。</p>
       <h4 class="ubooks__h">文系</h4>
       <ul class="ubooks">
         <li class="ubook">
@@ -565,20 +539,13 @@ https://route-taizen.com/univ/tus/">
       <dl class="ufacts">
         <div><dt>試験の構成</dt><dd>B方式:理科1科目80分 100点(英語100・数学100、学科により傾斜配点)</dd></div>
         <div><dt>出題の特徴</dt><dd>物理は大問3題で力学・電磁気・熱or波動or原子、マークシート式だが数値・文字式の選択肢が多く計算量が多い。化学は大問3題で理論・無機・有機、マーク式で有効数字入力形式の計算問題が多く、無機の知識と有機構造決定が頻出。生物は知識と考察のマーク式。学部・学科ごとに問題が異なり難度も差があるが、全体として典型問題を速く正確に解く処理能力が問われる。</dd></div>
+        <div><dt>対策の要点</dt><dd>論述・考察、構造決定・有機、計算量、知識・正誤</dd></div>
         <div><dt>出題される分野</dt><dd>物理・化学が出題されます。生物は学部・入試方式によって扱いが変わります。地学は出題されません。</dd></div>
         <div><dt>学部ごとの科目指定</dt><dd>B方式は理科1科目で学科指定(物理学科・機械・電気系等=物理指定、化学・応用化学=化学指定、生命系は生物選択可)。薬学部=化学指定。創域理工の一部学科は物化生から選択</dd></div>
         <div><dt>文系学部の場合</dt><dd>経営学部は理科なし</dd></div>
         <div><dt>目標の目安</dt><dd>偏差値 63 前後</dd></div>
       </dl>
-      <h3 class="usec__h3">ここで問われる力と、その対策</h3>
-      <ul class="upoints">
-        <li><b>論述・考察</b><span>知識を書き出すだけでは点にならない。実験設定から結論までの筋道を、決められた字数で書く練習を別に取る。</span></li>
-        <li><b>構造決定・有機</b><span>構造決定は手順が決まっているので、演習量がそのまま速度になる。官能基の検出反応と、分子式からの不飽和度の計算を反射で出せるようにする。</span></li>
-        <li><b>計算量</b><span>設定を読み違えなければ解ける計算で落とすのが最も痛い。途中式を残す形で解き、どこで間違えたかを毎回記録する。</span></li>
-        <li><b>知識・正誤</b><span>知識問題の比重が高い場合、図録・資料集を演習と並行して引く習慣が効く。用語の丸暗記ではなく、図と一緒に覚える。</span></li>
-      </ul>
       <h3 class="usec__h3">東京理科大学におすすめの参考書</h3>
-      <p class="usec__note">早慶理工・上智・理科大の理科ルートに入っている本のうち、上に挙げた出題の特徴と噛み合うものを12冊選びました。物理・化学・生物に分けて出しています。進める順番ではないので、順番は理科のルートを見てください。</p>
       <h4 class="ubooks__h">物理</h4>
       <ul class="ubooks">
         <li class="ubook">
@@ -705,17 +672,12 @@ https://route-taizen.com/univ/tus/">
       <dl class="ufacts">
         <div><dt>試験の構成</dt><dd>個別試験(B方式)に社会なし。経営学部を含め英語・数学・国語または理科で構成。共通テスト利用入試(A方式)で地歴・公民を選択できる方式がある 60分</dd></div>
         <div><dt>出題の特徴</dt><dd>理工系中心の大学で、唯一の文系学部である経営学部でも個別試験は英語・数学・国語(または理科)で、日本史・世界史などの科目試験は課されない。社会が必要になるのは共通テスト利用入試を使う場合に限られ、そこでも数学・理科の比重が大きい。したがって社会は保険として『公共,政治・経済』や『地理探究』など短期完成型を選び、共テ形式の図表読解に絞って仕上げるのが効率的。専用の私大型社会対策は基本的に不要。(要確認)</dd></div>
+        <div><dt>対策の要点</dt><dd>史料・資料の読み取り、マーク式・共通テスト</dd></div>
         <div><dt>出題される分野</dt><dd>日本史・世界史・地理・公共・政治・経済・倫理は出題されません。</dd></div>
         <div><dt>共通テスト</dt><dd>共通テストで必要なのは文系は1科目です。</dd></div>
         <div><dt>目標の目安</dt><dd>偏差値 53 前後</dd></div>
       </dl>
-      <h3 class="usec__h3">ここで問われる力と、その対策</h3>
-      <ul class="upoints">
-        <li><b>史料・資料の読み取り</b><span>資料集は「読むもの」ではなく「引くもの」として使う。演習で出た資料を必ず資料集で確認する往復を習慣にする。</span></li>
-        <li><b>マーク式・共通テスト</b><span>資料の読み取りに比重が移った形式なので、知識だけでは頭打ちになる。時間を計った演習で処理速度を上げる。</span></li>
-      </ul>
       <h3 class="usec__h3">東京理科大学におすすめの参考書</h3>
-      <p class="usec__note">共通テスト対策の社会ルートに入っている本のうち、上に挙げた出題の特徴と噛み合うものを24冊選びました。日本史・世界史・地理・公共・政治・経済・倫理に分けて出しています。進める順番ではないので、順番は社会のルートを見てください。</p>
       <h4 class="ubooks__h">日本史</h4>
       <ul class="ubooks">
         <li class="ubook">
@@ -957,7 +919,7 @@ https://route-taizen.com/univ/tus/">
   <section class="block">
     <h2 class="sec">東京理科大学の過去問</h2>
     <div class="ubuy">
-      <p>ルートの最後は過去問です。東京理科大学は学部・入試方式によって収録内容の違う冊子が出ているため、当サイトでは特定の 1 冊を指定していません。志望学部と年度を確かめてから選んでください。</p>
+      <p>年度・学部・入試方式で冊子が分かれることがあるため、特定の 1 冊は指定していません。</p>
       <div class="ubuy__btns">
         <a href="https://www.amazon.co.jp/s?k=%E6%9D%B1%E4%BA%AC%E7%90%86%E7%A7%91%E5%A4%A7%E5%AD%A6%20%E8%B5%A4%E6%9C%AC%20%E9%81%8E%E5%8E%BB%E5%95%8F&amp;tag=routetaizen-22" target="_blank" rel="nofollow sponsored noopener noreferrer">Amazon で「東京理科大学 赤本」を探す</a>
         <a href="https://hb.afl.rakuten.co.jp/hgc/56ba2770.50b55cf7.56ba2771.68ff96bc/?pc=https%3A%2F%2Fbooks.rakuten.co.jp%2Fsearch%3Fsitem%3D%25E6%259D%25B1%25E4%25BA%25AC%25E7%2590%2586%25E7%25A7%2591%25E5%25A4%25A7%25E5%25AD%25A6%2520%25E8%25B5%25A4%25E6%259C%25AC%26g%3D001&amp;m=https%3A%2F%2Fbooks.rakuten.co.jp%2Fsearch%3Fsitem%3D%25E6%259D%25B1%25E4%25BA%25AC%25E7%2590%2586%25E7%25A7%2591%25E5%25A4%25A7%25E5%25AD%25A6%2520%25E8%25B5%25A4%25E6%259C%25AC%26g%3D001" target="_blank" rel="nofollow sponsored noopener noreferrer">楽天ブックスで探す</a>
@@ -967,7 +929,6 @@ https://route-taizen.com/univ/tus/">
 
   <section class="block">
     <h2 class="sec">同じ志望レベルの大学</h2>
-    <p class="sec-lead">早慶・上智として扱っている他の大学です。</p>
     <div class="usibs">
       <a href="/univ/keio/">慶應義塾大学</a>
       <a href="/univ/icu/">国際基督教大学</a>

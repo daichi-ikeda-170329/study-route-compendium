@@ -88,11 +88,6 @@ gtag('config', 'G-DQ5WFXEFMX', {
 .ufacts dd a{color:var(--indigo);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .usec__h3{font-family:var(--serif);font-weight:800;font-size:14.5px;letter-spacing:.03em;margin-top:24px}
 .uexam{margin-top:18px;border-top:1px solid var(--line);padding-top:4px}.uexam__parts{margin:10px 0 0 1.4em;font-size:13.5px;line-height:1.85}.uexam__parts li{padding:2px 0}.uexam p{font-size:13px;line-height:1.85;margin-top:8px;max-width:46em}.uexam p b{display:block;font-size:12px;color:var(--muted);font-weight:700}
-.usec__note{font-size:12px;color:var(--muted);line-height:1.85;margin-top:7px;max-width:44em}
-.upoints{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line)}
-.upoints li{background:var(--surface);padding:13px 16px}
-.upoints b{display:block;font-size:12.5px;font-weight:800;color:var(--sc);letter-spacing:.02em}
-.upoints span{display:block;font-size:12.5px;color:var(--ink-2);line-height:1.9;margin-top:5px}
 .ubooks__h{font-size:12.5px;font-weight:800;color:var(--sc);letter-spacing:.03em;margin-top:16px}
 .ubooks__h span{font-weight:700;color:var(--muted)}
 .ubook__also{display:block;font-size:11px;color:var(--muted);margin-top:2px}
@@ -113,6 +108,7 @@ gtag('config', 'G-DQ5WFXEFMX', {
 .unote{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--indigo);padding:17px 20px;margin-top:16px}
 .unote p{font-size:13px;color:var(--ink-2);line-height:1.95}
 .unote dl{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:14px}
+.unote dl:first-child{margin-top:0}
 .unote dl>div{background:var(--surface);padding:12px 15px}
 .unote dt{font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:.05em}
 .unote dd{font-size:13px;color:var(--ink);margin-top:5px;line-height:1.85}
@@ -208,7 +204,7 @@ gtag('config', 'G-DQ5WFXEFMX', {
 
   <div class="block" style="margin-top:26px">
     <h1 class="sec" style="font-size:29px">東京都立大学の参考書ルート</h1>
-    <p class="sec-lead">東京都立大学（公立／二次は標準記述型）を目指すときに、英語・国語・数学・理科・社会でそれぞれ何がどう問われるかと、その出題に噛み合う参考書をまとめたページです。</p>
+    <p class="sec-lead">東京都立大学の入試で科目ごとに問われることと、その出題に合う参考書をまとめています。</p>
     <p class="page-updated">最終更新: <time datetime="2026-11-20">2026-11-20</time></p>
     <p class="usource">出典: 東京都立大学の2027年度入試の公表資料（選抜要項・入試概要など。2026-11-20 確認） <a rel="nofollow noopener noreferrer" target="_blank" href="https://www.tmu.ac.jp/entrance/faculty/outline.html">公式サイト</a></p>
     <dl class="uhead">
@@ -266,7 +262,6 @@ https://route-taizen.com/univ/tmu/">
 
   <section class="block" id="exam">
     <h2 class="sec">東京都立大学の入試はどう組み立てられているか</h2>
-    <p class="sec-lead">科目別の対策に入る前に、東京都立大学の入試がどういう形で行われるかを押さえておきます。</p>
       <div class="ufac-wrap" tabindex="0" role="region" aria-label="東京都立大学の学部と入試方式の表（横にスクロールできます）">
         <table class="ufac">
           <caption>東京都立大学の学部と入試方式（2027年度。大学公式の公表資料から、確かめられた学部・方式だけを載せています。2026-11-20 確認）</caption>
@@ -282,19 +277,18 @@ https://route-taizen.com/univ/tmu/">
         </table>
       </div>
     <div class="unote">
-      <p>公立大学も共通テストと個別試験の二段構えですが、個別試験の科目数を絞る大学が多く、共通テストの比重が国立より重くなりやすい傾向があります。中期日程を実施する大学もあるため、日程と配点を募集要項で確認したうえで、下の科目別の説明を読んでください。</p>
       <dl>
-        <div><dt>個別試験（二次）の国語</dt><dd>課されます。<a class="unote__go" href="#sub-japanese">詳しくは国語の節へ</a></dd></div>
-        <div><dt>個別試験（二次）の理科</dt><dd>課されます。<a class="unote__go" href="#sub-science">詳しくは理科の節へ</a></dd></div>
-        <div><dt>個別試験（二次）の社会</dt><dd>課されます。<a class="unote__go" href="#sub-social">詳しくは社会の節へ</a></dd></div>
+        <div><dt>個別試験（二次）の国語</dt><dd>文系学部で現代文が課されます（古文・漢文は学部・入試方式による）。<a class="unote__go" href="#sub-japanese">詳しくは国語の節へ</a></dd></div>
+        <div><dt>個別試験（二次）の理科</dt><dd>物理・化学・生物・地学から出題されます。<a class="unote__go" href="#sub-science">詳しくは理科の節へ</a></dd></div>
+        <div><dt>個別試験（二次）の社会</dt><dd>文系学部で1科目が課されます。<a class="unote__go" href="#sub-social">詳しくは社会の節へ</a></dd></div>
       </dl>
-      <p style="margin-top:12px">英語と数学は、学部・学科によって課されるかどうかも配点も大きく変わるため、ここでは可否を出していません。科目別の説明と募集要項で確認してください。</p>
+      <p style="margin-top:12px">大学・学部・入試方式によって必要科目は異なるため、出願時は公式の募集要項を確認してください。</p>
     </div>
   </section>
 
   <section class="block">
     <h2 class="sec">科目ごとの目標</h2>
-    <p class="sec-lead">東京都立大学で科目ごとに必要になる到達度の目安です。学部・方式で配点が変わるので、科目間の相対的な目安です（<a href="/methodology/">データの作り方</a>）。</p>
+    <p class="sec-lead">学部・方式で配点が変わるため、科目間の相対的な目安です（<a href="/methodology/">データの作り方</a>）。</p>
     <table class="uhensa">
       <tr><th scope="col">科目</th><th scope="col">目標偏差値</th><th scope="col">志望レベル</th></tr>
       <tr><th scope="row">英語</th><td class="mono">56</td><td class="utier">地方国公立</td></tr>
@@ -306,13 +300,14 @@ https://route-taizen.com/univ/tmu/">
   </section>
 
   <div class="block unote unote--read">
-    <p>各科目の「ここで問われる力」は出題説明に出てくる要素だけを出しています（書かれていない形式が出ないという意味ではありません）。「おすすめの参考書」の並び順は、その大学の出題の特徴に当てはまった数と、ルート上の位置で決めています。</p>
+    <p>各科目のおすすめの参考書は、志望レベルのルートの本を、出題の特徴に当てはまった数とルート上の位置の順に並べたもので、進める順番ではありません。</p>
   </div>
 
     <section class="block usec" id="sub-english" style="--sc:#B5432A">
       <h2 class="sec">東京都立大学の英語</h2>
       <dl class="ufacts">
         <div><dt>出題の特徴</dt><dd>90分・大問4程度。長文2題+会話・整序系+英作文(和文英訳等)。マークと記述の併用で難度は標準、高得点勝負。精読に基づく和訳・説明と基本英作文の完成度を磨く</dd></div>
+        <div><dt>対策の要点</dt><dd>和文英訳、和訳・記述、長文の分量・速読、文法・語法の独立問題、会話文、マーク式・共通テスト</dd></div>
         <div><dt>目標の目安</dt><dd>偏差値 56 前後／和訳・英作文・文法</dd></div>
       </dl>
       <div class="uexam">
@@ -325,15 +320,6 @@ https://route-taizen.com/univ/tmu/">
         <p><b>この構成への備え（編集部の推定）</b>全問が択一マークの長文読解中心なので、語彙・文法の確かさと、時事的な論説文を60分で読み切る速度、根拠を絞る推論の練習が要点。</p>
         <p class="usource">出典（英語）: <a rel="nofollow noopener noreferrer" target="_blank" href="https://www.tmu.ac.jp/assets/files/download/entrance/past-entrance-examination-questions/2026/general_special/06_mondai-bunkei-eigo.pdf">2026年度 前期 英語（文系）問題</a>・<a rel="nofollow noopener noreferrer" target="_blank" href="https://www.tmu.ac.jp/assets/files/download/entrance/past-entrance-examination-questions/2026/general_special/18_ito-bunkei-eigo.pdf">2026年度 英語（文系）出題の意図</a>・<a rel="nofollow noopener noreferrer" target="_blank" href="https://www.tmu.ac.jp/entrance/faculty/37051/38779/38776.html">過去の入試問題及び解答例等の閲覧（2026年度一般選抜）</a>（2026-11-20 確認。大学が公表した問題・資料による。問題文は載せていません）</p>
       </div>
-      <h3 class="usec__h3">ここで問われる力と、その対策</h3>
-      <ul class="upoints">
-        <li><b>和文英訳</b><span>日本語をそのまま英語に置き換えようとすると崩れる。まず日本語を平易な日本語へ言い換えてから訳す手順（和文和訳）を身につけ、例文を暗唱して使える構文を増やす。</span></li>
-        <li><b>和訳・記述</b><span>構文を正確に取れているかがそのまま採点対象になる。長文演習の量を増やす前に、英文解釈の型を 1 冊で固めるほうが結果的に速い。</span></li>
-        <li><b>長文の分量・速読</b><span>読む速度は語彙と構文が固まってから伸びる。時間を計った演習に切り替え、1 題あたりの持ち時間を先に決めてから解く。</span></li>
-        <li><b>文法・語法の独立問題</b><span>独立した大問として出る場合、知識の穴がそのまま失点になる。網羅系を 1 冊に決めて周回し、間違えた項目だけ総合英語に戻って読む。</span></li>
-        <li><b>会話文</b><span>会話特有の定型表現は長文の勉強では拾えない。頻出表現をまとめて覚える時間を別に取る。</span></li>
-        <li><b>マーク式・共通テスト</b><span>マーク式は取りこぼしがそのまま響く。時間内に全問へ到達する形式演習を重ね、迷った問題を捨てる基準を決めておく。</span></li>
-      </ul>
       <h3 class="usec__h3">東京都立大学向けに標準ルートへ足す重点対策</h3>
       <ul class="ufocus">
         <li class="ubook">
@@ -368,7 +354,6 @@ https://route-taizen.com/univ/tmu/">
         </li>
       </ul>
       <h3 class="usec__h3">東京都立大学におすすめの参考書</h3>
-      <p class="usec__note">地方国公立の英語ルートに入っている本のうち、上に挙げた出題の特徴と噛み合うものを4冊選びました（重点対策の本は上に掲載）。進める順番ではないので、順番は英語のルートを見てください。</p>
       <ul class="ubooks">
         <li class="ubook">
           <a class="ubook__cov" href="/english/books/hinshutsu-polaris/" tabindex="-1" aria-hidden="true"><span class="rt-cov" style="--cc:#8A6D2F"><span class="rt-cov__ph"><b>英語頻出問題ポラリス</b><em>KADOKAWA</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4046023902.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4046023902.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4046023902.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4046023902.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4046023902.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4046023902.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784046023902.jpg|https://books.google.com/books/content?vid=ISBN9784046023902&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784046023902.jpg|https://www.gakusan.com/bookimage_s/9784046023902.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span></a>
@@ -416,6 +401,7 @@ https://route-taizen.com/univ/tmu/">
       <dl class="ufacts">
         <div><dt>試験の構成</dt><dd>人文社会・法・経済経営 現古漢(または現古) 3問90〜120分</dd></div>
         <div><dt>出題の特徴</dt><dd>記述中心。人文社会学部は現代文・古文・漢文の3題で文学的素材が多い。法・経済経営は現代文中心で古文を含む場合あり。字数指定の説明記述が並び、標準〜やや難。学部ごとの科目構成を要項で確認すること。</dd></div>
+        <div><dt>対策の要点</dt><dd>記述・論述、古文、漢文</dd></div>
         <div><dt>出題される分野</dt><dd>現代文が出題されます。古文・漢文は学部・入試方式によって扱いが変わります。</dd></div>
         <div><dt>目標の目安</dt><dd>偏差値 57 前後</dd></div>
       </dl>
@@ -429,14 +415,7 @@ https://route-taizen.com/univ/tmu/">
         <p><b>この構成への備え（編集部の推定）</b>古文と現代文の2題構成で、どちらも「問題文に即して説明する」記述が中心。本文根拠を自分の言葉でまとめる記述練習が要点。</p>
         <p class="usource">出典（国語）: <a rel="nofollow noopener noreferrer" target="_blank" href="https://www.tmu.ac.jp/assets/files/download/entrance/past-entrance-examination-questions/2026/general_special/01_mondai-kokugo.pdf">2026年度 前期 国語 問題</a>・<a rel="nofollow noopener noreferrer" target="_blank" href="https://www.tmu.ac.jp/assets/files/download/entrance/past-entrance-examination-questions/2026/general_special/13_ito-kokugo.pdf">2026年度 国語 出題の意図</a>（2026-11-20 確認。大学が公表した問題・資料による。問題文は載せていません）</p>
       </div>
-      <h3 class="usec__h3">ここで問われる力と、その対策</h3>
-      <ul class="upoints">
-        <li><b>記述・論述</b><span>設問の条件（字数・要素・指示語の処理）を満たせているかで点が決まる。解答を書いたあとに、模範解答と要素単位で照合する手順を固定する。</span></li>
-        <li><b>古文</b><span>古文は単語と文法を先に固めないと、読解演習の効率が上がらない。単語 300 語程度と助動詞・敬語を短期間で通してから読解に入る。</span></li>
-        <li><b>漢文</b><span>句法と重要語は量が少なく、短期間で得点源にできる。独立問題として出るのか古文との融合なのかで必要量が変わる。</span></li>
-      </ul>
       <h3 class="usec__h3">東京都立大学におすすめの参考書</h3>
-      <p class="usec__note">地方国公立の国語ルートに入っている本のうち、上に挙げた出題の特徴と噛み合うものを12冊選びました。現代文・古文・漢文に分けて出しています。進める順番ではないので、順番は国語のルートを見てください。</p>
       <h4 class="ubooks__h">現代文</h4>
       <ul class="ubooks">
         <li class="ubook">
@@ -562,6 +541,7 @@ https://route-taizen.com/univ/tmu/">
       <h2 class="sec">東京都立大学の数学</h2>
       <dl class="ufacts">
         <div><dt>出題の特徴</dt><dd>標準レベル中心で誘導が丁寧。取りこぼしを防げば合格点に届く</dd></div>
+        <div><dt>対策の要点</dt><dd>標準問題の完成度</dd></div>
         <div><dt>目標の目安</dt><dd>偏差値 56 前後</dd></div>
       </dl>
       <div class="uexam">
@@ -575,12 +555,7 @@ https://route-taizen.com/univ/tmu/">
         <p><b>この構成への備え（編集部の推定）</b>3題とも記述式の誘導問題で、証明とグラフ作成を含むため、微積分と空間ベクトルの記述答案を75分で完成させる練習が要点。</p>
         <p class="usource">出典（数学）: <a rel="nofollow noopener noreferrer" target="_blank" href="https://www.tmu.ac.jp/assets/files/download/entrance/past-entrance-examination-questions/2026/general_special/07_mondai-suugaku.pdf">2026年度 前期 数学（理系共通）問題</a>・<a rel="nofollow noopener noreferrer" target="_blank" href="https://www.tmu.ac.jp/assets/files/download/entrance/past-entrance-examination-questions/2026/general_special/19_ito-rikeikyoutu-suugaku.pdf">2026年度 数学 出題の意図</a>（2026-11-20 確認。大学が公表した問題・資料による。問題文は載せていません）</p>
       </div>
-      <h3 class="usec__h3">ここで問われる力と、その対策</h3>
-      <ul class="upoints">
-        <li><b>標準問題の完成度</b><span>難問より、典型問題を落とさないことで差が付く形式。網羅系を 1 冊決め、解法を再現できるかで周回する。</span></li>
-      </ul>
       <h3 class="usec__h3">東京都立大学におすすめの参考書</h3>
-      <p class="usec__note">地方国公立の数学ルートに入っている本のうち、上に挙げた出題の特徴と噛み合うものを8冊選びました。文系・理系に分けて出しています。進める順番ではないので、順番は数学のルートを見てください。</p>
       <h4 class="ubooks__h">文系</h4>
       <ul class="ubooks">
         <li class="ubook">
@@ -668,21 +643,13 @@ https://route-taizen.com/univ/tmu/">
       <dl class="ufacts">
         <div><dt>試験の構成</dt><dd>理科2科目150分(1科目75分)(要確認)/配点は学科別</dd></div>
         <div><dt>出題の特徴</dt><dd>物理は大問3題(力学・電磁気・熱または波動)で空所補充と記述、設定は標準〜やや難で導出式を書かせる。化学は大問3〜4題で理論・無機・有機、計算と論述の混成で理論計算の比重が高い。有機は構造決定と高分子。生物は考察問題中心で論述が多く、実験データの読解と100字級の記述が出る(要確認)。</dd></div>
+        <div><dt>対策の要点</dt><dd>論述・考察、構造決定・有機、計算量、実験・データ読解、時間配分</dd></div>
         <div><dt>出題される分野</dt><dd>物理・化学・生物・地学が出題されます。</dd></div>
         <div><dt>学部ごとの科目指定</dt><dd>理学部は学科により指定(物理学科は物理必須、化学科は化学必須、生命科学は生物を含む2科目等)/システムデザイン学部は物理・化学必須(学科により選択あり)/都市環境は学科により1〜2科目</dd></div>
         <div><dt>文系学部の場合</dt><dd>人文社会・法・経済経営は共テ理科基礎2科目(または発展1科目)</dd></div>
         <div><dt>目標の目安</dt><dd>偏差値 59 前後</dd></div>
       </dl>
-      <h3 class="usec__h3">ここで問われる力と、その対策</h3>
-      <ul class="upoints">
-        <li><b>論述・考察</b><span>知識を書き出すだけでは点にならない。実験設定から結論までの筋道を、決められた字数で書く練習を別に取る。</span></li>
-        <li><b>構造決定・有機</b><span>構造決定は手順が決まっているので、演習量がそのまま速度になる。官能基の検出反応と、分子式からの不飽和度の計算を反射で出せるようにする。</span></li>
-        <li><b>計算量</b><span>設定を読み違えなければ解ける計算で落とすのが最も痛い。途中式を残す形で解き、どこで間違えたかを毎回記録する。</span></li>
-        <li><b>実験・データ読解</b><span>初見の実験データを読ませる出題は、知識量ではなく処理の型で差が付く。図表から読み取れることと、そこから推測したことを分けて書く。</span></li>
-        <li><b>時間配分</b><span>2 科目まとめて時間が与えられる形式では、科目ごとの持ち時間を自分で決める必要がある。時間を計った通し演習で配分を先に固定する。</span></li>
-      </ul>
       <h3 class="usec__h3">東京都立大学におすすめの参考書</h3>
-      <p class="usec__note">地方国公立の理科ルートに入っている本のうち、上に挙げた出題の特徴と噛み合うものを16冊選びました。物理・化学・生物・地学に分けて出しています。進める順番ではないので、順番は理科のルートを見てください。</p>
       <h4 class="ubooks__h">物理</h4>
       <ul class="ubooks">
         <li class="ubook">
@@ -848,19 +815,12 @@ https://route-taizen.com/univ/tmu/">
       <dl class="ufacts">
         <div><dt>試験の構成</dt><dd>人文社会・法・経済経営(一般方式) 国語・英語＋数学または地歴公民から1科目選択/数理方式・理系学部は社会なし</dd></div>
         <div><dt>出題の特徴</dt><dd>人文社会学部・法学部・経済経営学部の一般方式では、個別試験で数学または地歴公民から1科目を選択でき、日本史探究・世界史探究・地理探究・公共,倫理・公共,政治・経済が対象になる。国語・英語と合わせた3科目型のため私大型学習から移行しやすい。出題は語句記述と100字前後の論述の組み合わせで標準〜やや難、近現代と文化史の比重がやや高い。経済経営の数理方式や理系学部では地歴公民は不要。共通テストは文系2科目・理系1科目。</dd></div>
+        <div><dt>対策の要点</dt><dd>論述、用語・一問一答、文化史、マーク式・共通テスト</dd></div>
         <div><dt>出題される分野</dt><dd>日本史・世界史・地理・公共・政治・経済・倫理は学部・入試方式によって扱いが変わります。</dd></div>
         <div><dt>共通テスト</dt><dd>共通テストで必要なのは文系は2科目、理系は1科目です。</dd></div>
         <div><dt>目標の目安</dt><dd>偏差値 56 前後</dd></div>
       </dl>
-      <h3 class="usec__h3">ここで問われる力と、その対策</h3>
-      <ul class="upoints">
-        <li><b>論述</b><span>論述は書いた量ではなく、設問の条件に答えているかで採点される。答案を第三者に見てもらう手段を確保してから演習量を増やす。</span></li>
-        <li><b>用語・一問一答</b><span>用語の精度が直接得点になる形式。書いて答える出題があるなら、読めるだけでなく漢字で書けるところまで詰める。</span></li>
-        <li><b>文化史</b><span>文化史は後回しにされやすく、そのまま失点になりやすい分野。通史とは別に時間を取って一気に片付ける。</span></li>
-        <li><b>マーク式・共通テスト</b><span>資料の読み取りに比重が移った形式なので、知識だけでは頭打ちになる。時間を計った演習で処理速度を上げる。</span></li>
-      </ul>
       <h3 class="usec__h3">東京都立大学におすすめの参考書</h3>
-      <p class="usec__note">地方国公立の社会ルートに入っている本のうち、上に挙げた出題の特徴と噛み合うものを24冊選びました。日本史・世界史・地理・公共・政治・経済・倫理に分けて出しています。進める順番ではないので、順番は社会のルートを見てください。</p>
       <h4 class="ubooks__h">日本史<span> — 学部・入試方式による</span></h4>
       <ul class="ubooks">
         <li class="ubook">
@@ -1102,7 +1062,7 @@ https://route-taizen.com/univ/tmu/">
   <section class="block">
     <h2 class="sec">東京都立大学の過去問</h2>
     <div class="ubuy">
-      <p>ルートの最後は過去問です。東京都立大学は学部・入試方式によって収録内容の違う冊子が出ているため、当サイトでは特定の 1 冊を指定していません。志望学部と年度を確かめてから選んでください。</p>
+      <p>年度・学部・入試方式で冊子が分かれることがあるため、特定の 1 冊は指定していません。</p>
       <div class="ubuy__btns">
         <a href="https://www.amazon.co.jp/s?k=%E6%9D%B1%E4%BA%AC%E9%83%BD%E7%AB%8B%E5%A4%A7%E5%AD%A6%20%E8%B5%A4%E6%9C%AC%20%E9%81%8E%E5%8E%BB%E5%95%8F&amp;tag=routetaizen-22" target="_blank" rel="nofollow sponsored noopener noreferrer">Amazon で「東京都立大学 赤本」を探す</a>
         <a href="https://hb.afl.rakuten.co.jp/hgc/56ba2770.50b55cf7.56ba2771.68ff96bc/?pc=https%3A%2F%2Fbooks.rakuten.co.jp%2Fsearch%3Fsitem%3D%25E6%259D%25B1%25E4%25BA%25AC%25E9%2583%25BD%25E7%25AB%258B%25E5%25A4%25A7%25E5%25AD%25A6%2520%25E8%25B5%25A4%25E6%259C%25AC%26g%3D001&amp;m=https%3A%2F%2Fbooks.rakuten.co.jp%2Fsearch%3Fsitem%3D%25E6%259D%25B1%25E4%25BA%25AC%25E9%2583%25BD%25E7%25AB%258B%25E5%25A4%25A7%25E5%25AD%25A6%2520%25E8%25B5%25A4%25E6%259C%25AC%26g%3D001" target="_blank" rel="nofollow sponsored noopener noreferrer">楽天ブックスで探す</a>
@@ -1112,7 +1072,6 @@ https://route-taizen.com/univ/tmu/">
 
   <section class="block">
     <h2 class="sec">同じ志望レベルの大学</h2>
-    <p class="sec-lead">地方国公立として扱っている他の大学です。</p>
     <div class="usibs">
       <a href="/univ/ochanomizu/">お茶の水女子大学</a>
       <a href="/univ/ehime/">愛媛大学</a>

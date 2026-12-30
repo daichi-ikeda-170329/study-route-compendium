@@ -88,11 +88,6 @@ gtag('config', 'G-DQ5WFXEFMX', {
 .ufacts dd a{color:var(--indigo);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .usec__h3{font-family:var(--serif);font-weight:800;font-size:14.5px;letter-spacing:.03em;margin-top:24px}
 .uexam{margin-top:18px;border-top:1px solid var(--line);padding-top:4px}.uexam__parts{margin:10px 0 0 1.4em;font-size:13.5px;line-height:1.85}.uexam__parts li{padding:2px 0}.uexam p{font-size:13px;line-height:1.85;margin-top:8px;max-width:46em}.uexam p b{display:block;font-size:12px;color:var(--muted);font-weight:700}
-.usec__note{font-size:12px;color:var(--muted);line-height:1.85;margin-top:7px;max-width:44em}
-.upoints{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line)}
-.upoints li{background:var(--surface);padding:13px 16px}
-.upoints b{display:block;font-size:12.5px;font-weight:800;color:var(--sc);letter-spacing:.02em}
-.upoints span{display:block;font-size:12.5px;color:var(--ink-2);line-height:1.9;margin-top:5px}
 .ubooks__h{font-size:12.5px;font-weight:800;color:var(--sc);letter-spacing:.03em;margin-top:16px}
 .ubooks__h span{font-weight:700;color:var(--muted)}
 .ubook__also{display:block;font-size:11px;color:var(--muted);margin-top:2px}
@@ -113,6 +108,7 @@ gtag('config', 'G-DQ5WFXEFMX', {
 .unote{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--indigo);padding:17px 20px;margin-top:16px}
 .unote p{font-size:13px;color:var(--ink-2);line-height:1.95}
 .unote dl{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:14px}
+.unote dl:first-child{margin-top:0}
 .unote dl>div{background:var(--surface);padding:12px 15px}
 .unote dt{font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:.05em}
 .unote dd{font-size:13px;color:var(--ink);margin-top:5px;line-height:1.85}
@@ -208,7 +204,7 @@ gtag('config', 'G-DQ5WFXEFMX', {
 
   <div class="block" style="margin-top:26px">
     <h1 class="sec" style="font-size:29px">金沢大学の参考書ルート</h1>
-    <p class="sec-lead">金沢大学（国立／二次は標準記述型）を目指すときに、英語・国語・数学・理科・社会でそれぞれ何がどう問われるかと、その出題に噛み合う参考書をまとめたページです。医学部医学科は他学部と条件が変わるので、別に節を設けています。</p>
+    <p class="sec-lead">金沢大学の入試で科目ごとに問われることと、その出題に合う参考書をまとめています。</p>
     <p class="page-updated">最終更新: <time datetime="2026-11-20">2026-11-20</time></p>
     <p class="usource">出典: 金沢大学の2027年度入試の公表資料（選抜要項・入試概要など。2026-11-20 確認） <a rel="nofollow noopener noreferrer" target="_blank" href="https://www.kanazawa-u.ac.jp/en/admission/boshuyoko">公式サイト</a></p>
     <dl class="uhead">
@@ -267,7 +263,6 @@ https://route-taizen.com/univ/kanazawa/">
 
   <section class="block" id="exam">
     <h2 class="sec">金沢大学の入試はどう組み立てられているか</h2>
-    <p class="sec-lead">科目別の対策に入る前に、金沢大学の入試がどういう形で行われるかを押さえておきます。</p>
       <div class="ufac-wrap" tabindex="0" role="region" aria-label="金沢大学の学部と入試方式の表（横にスクロールできます）">
         <table class="ufac">
           <caption>金沢大学の学部と入試方式（2027年度。大学公式の公表資料から、確かめられた学部・方式だけを載せています。2026-11-20 確認）</caption>
@@ -287,31 +282,29 @@ https://route-taizen.com/univ/kanazawa/">
         </table>
       </div>
     <div class="unote">
-      <p>国公立大学は、共通テストと個別試験（二次）の二段構えです。共通テストは科目数が多い代わりに出題形式が固定されていて、個別試験は科目が絞られる代わりに記述の比重が上がります。どちらの配点が重いかは学部・日程で変わるので、募集要項の配点表を先に見てから、下の科目別の説明を読んでください。</p>
       <dl>
-        <div><dt>個別試験（二次）の国語</dt><dd>課されます。<a class="unote__go" href="#sub-japanese">詳しくは国語の節へ</a></dd></div>
-        <div><dt>個別試験（二次）の理科</dt><dd>課されます。<a class="unote__go" href="#sub-science">詳しくは理科の節へ</a></dd></div>
+        <div><dt>個別試験（二次）の国語</dt><dd>文系学部で現代文・古文・漢文が課されます。<a class="unote__go" href="#sub-japanese">詳しくは国語の節へ</a></dd></div>
+        <div><dt>個別試験（二次）の理科</dt><dd>物理・化学・生物・地学から出題されます。<a class="unote__go" href="#sub-science">詳しくは理科の節へ</a></dd></div>
         <div><dt>個別試験（二次）の社会</dt><dd>課されません。<a class="unote__go" href="#sub-social">詳しくは社会の節へ</a></dd></div>
       </dl>
-      <p style="margin-top:12px">英語と数学は、学部・学科によって課されるかどうかも配点も大きく変わるため、ここでは可否を出していません。科目別の説明と募集要項で確認してください。</p>
+      <p style="margin-top:12px">大学・学部・入試方式によって必要科目は異なるため、出願時は公式の募集要項を確認してください。</p>
     </div>
   </section>
 
   <section class="block" id="med">
     <h2 class="sec">金沢大学の医学部医学科について</h2>
-    <p class="sec-lead">医学部医学科は、同じ大学の他学部と同じ問題を使う場合でも、合格に必要な得点率が大きく上がります。理科の科目指定が別に決められていたり、面接・小論文が課されたりするのも医学科の特徴です。私立の医科大学では、医学部だけの独自問題を作っている大学もあります。</p>
     <div class="unote">
-      <p>このページの参考書は、科目ごとに英語は地方国公立、国語は地方国公立、数学は地方国公立、理科は地方国公立、社会は共通テスト対策のルートから選んでいます。金沢大学全体の志望レベルで選んでいるので、医学科を受けるなら、下に出している条件のぶんだけ到達点を上げて考えてください。</p>
+      <p>このページの参考書は金沢大学全体の志望レベルで選んでいるため、医学科を受けるなら下の条件のぶんだけ到達点を上げて考えてください。</p>
       <dl>
         <div><dt>理科の科目指定（医学科）</dt><dd>医学類:物化生から2科目</dd></div>
       </dl>
-      <p style="margin-top:12px">面接・小論文の有無と配点、共通テストの必要科目は年度によって変わります。出願前に必ず募集要項で確認してください。小論文の対策は<a href="/shoron/">小論文ルート大全</a>にまとめています。</p>
+      <p style="margin-top:12px">小論文の対策は<a href="/shoron/">小論文ルート大全</a>にまとめています。</p>
     </div>
   </section>
 
   <section class="block">
     <h2 class="sec">科目ごとの目標</h2>
-    <p class="sec-lead">金沢大学で科目ごとに必要になる到達度の目安です。学部・方式で配点が変わるので、科目間の相対的な目安です（<a href="/methodology/">データの作り方</a>）。</p>
+    <p class="sec-lead">学部・方式で配点が変わるため、科目間の相対的な目安です（<a href="/methodology/">データの作り方</a>）。</p>
     <table class="uhensa">
       <tr><th scope="col">科目</th><th scope="col">目標偏差値</th><th scope="col">志望レベル</th></tr>
       <tr><th scope="row">英語</th><td class="mono">55</td><td class="utier">地方国公立</td></tr>
@@ -323,13 +316,14 @@ https://route-taizen.com/univ/kanazawa/">
   </section>
 
   <div class="block unote unote--read">
-    <p>各科目の「ここで問われる力」は出題説明に出てくる要素だけを出しています（書かれていない形式が出ないという意味ではありません）。「おすすめの参考書」の並び順は、その大学の出題の特徴に当てはまった数と、ルート上の位置で決めています。</p>
+    <p>各科目のおすすめの参考書は、志望レベルのルートの本を、出題の特徴に当てはまった数とルート上の位置の順に並べたもので、進める順番ではありません。</p>
   </div>
 
     <section class="block usec" id="sub-english" style="--sc:#B5432A">
       <h2 class="sec">金沢大学の英語</h2>
       <dl class="ufacts">
         <div><dt>出題の特徴</dt><dd>90分・大問3(長文2+自由英作文)。設問・解答とも英語のオールイングリッシュ型で、英問英答や意見論述など「書かせる」問題が大半。英語で説明する練習が必須</dd></div>
+        <div><dt>対策の要点</dt><dd>自由英作文、要約、和訳・記述、長文の分量・速読</dd></div>
         <div><dt>目標の目安</dt><dd>偏差値 55 前後／自由英作文・要約・記述</dd></div>
       </dl>
       <div class="uexam">
@@ -341,13 +335,6 @@ https://route-taizen.com/univ/kanazawa/">
         <p><b>この構成への備え（編集部の推定）</b>2題とも選択式の読解に加え、英語で根拠を示す短答と意見論述がある。読んだ内容を使って英語で書く練習が要る。</p>
         <p class="usource">出典（英語）: <a rel="nofollow noopener noreferrer" target="_blank" href="https://www.kanazawa-u.ac.jp/wp/wp-content/uploads/2026/09/07.-8-eigo_zenki.pdf">令和8年度 前期 英語 問題</a>・<a rel="nofollow noopener noreferrer" target="_blank" href="https://www.kanazawa-u.ac.jp/wp/wp-content/uploads/2026/09/R8_Eigo_seikaikaitourei.pdf">令和8年度 前期 英語 正解・解答例</a>（2026-11-20 確認。大学が公表した問題・資料による。問題文は載せていません）</p>
       </div>
-      <h3 class="usec__h3">ここで問われる力と、その対策</h3>
-      <ul class="upoints">
-        <li><b>自由英作文</b><span>テーマについて自分の意見を英語で書かせる形式。減点されない型を先に固定し、書いたものを必ず他人に見てもらう。使い回せる表現を 20〜30 文そろえておくと、本番で書き出しに詰まらない。</span></li>
-        <li><b>要約</b><span>本文の論理構造をつかめているかを直接測る形式。段落ごとの役割（主張・具体例・反論）を印を付けながら読む練習と、字数内で言い換える練習を分けて行う。</span></li>
-        <li><b>和訳・記述</b><span>構文を正確に取れているかがそのまま採点対象になる。長文演習の量を増やす前に、英文解釈の型を 1 冊で固めるほうが結果的に速い。</span></li>
-        <li><b>長文の分量・速読</b><span>読む速度は語彙と構文が固まってから伸びる。時間を計った演習に切り替え、1 題あたりの持ち時間を先に決めてから解く。</span></li>
-      </ul>
       <h3 class="usec__h3">金沢大学向けに標準ルートへ足す重点対策</h3>
       <ul class="ufocus">
         <li class="ubook">
@@ -382,7 +369,6 @@ https://route-taizen.com/univ/kanazawa/">
         </li>
       </ul>
       <h3 class="usec__h3">金沢大学におすすめの参考書</h3>
-      <p class="usec__note">地方国公立の英語ルートに入っている本のうち、上に挙げた出題の特徴と噛み合うものを3冊選びました（重点対策の本は上に掲載）。進める順番ではないので、順番は英語のルートを見てください。</p>
       <ul class="ubooks">
         <li class="ubook">
           <a class="ubook__cov" href="/english/books/nextstage/" tabindex="-1" aria-hidden="true"><span class="rt-cov" style="--cc:#24427C"><span class="rt-cov__ph"><b>Next Stage 英文法・語法問題</b><em>桐原書店</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4342431181.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4342431181.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4342431181.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4342431181.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4342431181.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4342431181.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784342431180.jpg|https://books.google.com/books/content?vid=ISBN9784342431180&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784342431180.jpg|https://www.gakusan.com/bookimage_s/9784342431180.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span></a>
@@ -421,6 +407,7 @@ https://route-taizen.com/univ/kanazawa/">
       <dl class="ufacts">
         <div><dt>試験の構成</dt><dd>人間社会学域 現古漢 3問120分</dd></div>
         <div><dt>出題の特徴</dt><dd>記述中心で現代文・古文・漢文各1題。現代文は評論で字数指定の説明、古文は中古・中世の物語、漢文は史伝・思想が中心。人文・法・経済・学校教育等の学類で課される。標準的で基礎〜標準の徹底が有効。</dd></div>
+        <div><dt>対策の要点</dt><dd>記述・論述、古文、漢文、和歌・古文常識、評論の抽象度</dd></div>
         <div><dt>出題される分野</dt><dd>現代文・古文・漢文が出題されます。</dd></div>
         <div><dt>目標の目安</dt><dd>偏差値 55 前後</dd></div>
       </dl>
@@ -434,16 +421,7 @@ https://route-taizen.com/univ/kanazawa/">
         <p><b>この構成への備え（編集部の推定）</b>小説・古文・漢文が各1題で、字数指定の記述が中心。120字超の説明と、漢文の書き下し・現代語訳の練習が要る。</p>
         <p class="usource">出典（国語）: <a rel="nofollow noopener noreferrer" target="_blank" href="https://www.kanazawa-u.ac.jp/wp/wp-content/uploads/2026/09/01-8-kokugo_zenki.pdf">令和8年度 前期 国語 問題</a>・<a rel="nofollow noopener noreferrer" target="_blank" href="https://www.kanazawa-u.ac.jp/wp/wp-content/uploads/2026/09/R8_Kokugo_seikaikaitourei.pdf">令和8年度 前期 国語 正解・解答例</a>（2026-11-20 確認。大学が公表した問題・資料による。問題文は載せていません）</p>
       </div>
-      <h3 class="usec__h3">ここで問われる力と、その対策</h3>
-      <ul class="upoints">
-        <li><b>記述・論述</b><span>設問の条件（字数・要素・指示語の処理）を満たせているかで点が決まる。解答を書いたあとに、模範解答と要素単位で照合する手順を固定する。</span></li>
-        <li><b>古文</b><span>古文は単語と文法を先に固めないと、読解演習の効率が上がらない。単語 300 語程度と助動詞・敬語を短期間で通してから読解に入る。</span></li>
-        <li><b>漢文</b><span>句法と重要語は量が少なく、短期間で得点源にできる。独立問題として出るのか古文との融合なのかで必要量が変わる。</span></li>
-        <li><b>和歌・古文常識</b><span>和歌の修辞と当時の生活・官職の知識は、本文中で説明されないまま前提にされる。読解書とは別に一度まとめて入れておく。</span></li>
-        <li><b>評論の抽象度</b><span>抽象度の高い評論は、語彙不足と論理の追えなさが同時に効いて崩れる。設問を解く前に、段落ごとの要点を一言でまとめる練習を挟む。</span></li>
-      </ul>
       <h3 class="usec__h3">金沢大学におすすめの参考書</h3>
-      <p class="usec__note">地方国公立の国語ルートに入っている本のうち、上に挙げた出題の特徴と噛み合うものを12冊選びました。現代文・古文・漢文に分けて出しています。進める順番ではないので、順番は国語のルートを見てください。</p>
       <h4 class="ubooks__h">現代文</h4>
       <ul class="ubooks">
         <li class="ubook">
@@ -569,6 +547,7 @@ https://route-taizen.com/univ/kanazawa/">
       <h2 class="sec">金沢大学の数学</h2>
       <dl class="ufacts">
         <div><dt>出題の特徴</dt><dd>標準レベル中心。微積・確率が頻出で、記述の丁寧さが評価される</dd></div>
+        <div><dt>対策の要点</dt><dd>記述・証明、頻出分野、標準問題の完成度</dd></div>
         <div><dt>目標の目安</dt><dd>偏差値 55 前後</dd></div>
       </dl>
       <div class="uexam">
@@ -592,14 +571,7 @@ https://route-taizen.com/univ/kanazawa/">
         <p><b>この構成への備え（編集部の推定）</b>3題で、2次関数と面積、図形と三角比、確率がそれぞれ出ている。基本事項を小問の誘導に沿って解く練習が要る。</p>
         <p class="usource">出典（数学）: <a rel="nofollow noopener noreferrer" target="_blank" href="https://www.kanazawa-u.ac.jp/wp/wp-content/uploads/2026/04/02-1-8-sugaku_bunkei_zenki.pdf">令和8年度 前期 数学（文系） 問題</a>（2026-11-20 確認。大学が公表した問題・資料による。問題文は載せていません）</p>
       </div>
-      <h3 class="usec__h3">ここで問われる力と、その対策</h3>
-      <ul class="upoints">
-        <li><b>記述・証明</b><span>答案の書き方まで採点される。解けたかどうかで止めず、模範解答と自分の答案を論理の飛びで比べる。添削を受けられる環境があると速い。</span></li>
-        <li><b>頻出分野</b><span>頻出分野が偏っている場合、その分野だけを扱う本で先に密度を上げると効率がよい。ただし他分野を捨てる根拠にはしない。</span></li>
-        <li><b>標準問題の完成度</b><span>難問より、典型問題を落とさないことで差が付く形式。網羅系を 1 冊決め、解法を再現できるかで周回する。</span></li>
-      </ul>
       <h3 class="usec__h3">金沢大学におすすめの参考書</h3>
-      <p class="usec__note">地方国公立の数学ルートに入っている本のうち、上に挙げた出題の特徴と噛み合うものを8冊選びました。文系・理系に分けて出しています。進める順番ではないので、順番は数学のルートを見てください。</p>
       <h4 class="ubooks__h">文系</h4>
       <ul class="ubooks">
         <li class="ubook">
@@ -687,22 +659,14 @@ https://route-taizen.com/univ/kanazawa/">
       <dl class="ufacts">
         <div><dt>試験の構成</dt><dd>理科2科目150分(時間配分自由)/配点は学類別(理工学域300点など)</dd></div>
         <div><dt>出題の特徴</dt><dd>物理は大問3題(力学・電磁気・熱/波動)で導出過程を書く記述式、標準レベルの典型問題が中心で計算量も穏当。化学は大問4題で理論・無機・有機、計算と論述の混成で理論は溶液・平衡、有機は構造決定と高分子が定番。生物は大問4題で知識+考察、論述は50〜100字程度で分子生物学・生態が頻出。</dd></div>
+        <div><dt>対策の要点</dt><dd>論述・考察、構造決定・有機、計算量、知識・正誤、時間配分</dd></div>
         <div><dt>出題される分野</dt><dd>物理・化学・生物・地学が出題されます。</dd></div>
         <div><dt>学部ごとの科目指定</dt><dd>理工学域は物化生地から2科目(数物科学類・機械・電子情報は物理必須など類により指定)/医薬保健学域(薬・保健)は物化生から2</dd></div>
         <div><dt>医学部医学科の場合</dt><dd>上の<a href="#med">「金沢大学の医学部医学科について」</a>にまとめています。</dd></div>
         <div><dt>文系学部の場合</dt><dd>人間社会学域は共テ理科基礎2科目(または発展1科目)</dd></div>
         <div><dt>目標の目安</dt><dd>偏差値 58 前後</dd></div>
       </dl>
-      <h3 class="usec__h3">ここで問われる力と、その対策</h3>
-      <ul class="upoints">
-        <li><b>論述・考察</b><span>知識を書き出すだけでは点にならない。実験設定から結論までの筋道を、決められた字数で書く練習を別に取る。</span></li>
-        <li><b>構造決定・有機</b><span>構造決定は手順が決まっているので、演習量がそのまま速度になる。官能基の検出反応と、分子式からの不飽和度の計算を反射で出せるようにする。</span></li>
-        <li><b>計算量</b><span>設定を読み違えなければ解ける計算で落とすのが最も痛い。途中式を残す形で解き、どこで間違えたかを毎回記録する。</span></li>
-        <li><b>知識・正誤</b><span>知識問題の比重が高い場合、図録・資料集を演習と並行して引く習慣が効く。用語の丸暗記ではなく、図と一緒に覚える。</span></li>
-        <li><b>時間配分</b><span>2 科目まとめて時間が与えられる形式では、科目ごとの持ち時間を自分で決める必要がある。時間を計った通し演習で配分を先に固定する。</span></li>
-      </ul>
       <h3 class="usec__h3">金沢大学におすすめの参考書</h3>
-      <p class="usec__note">地方国公立の理科ルートに入っている本のうち、上に挙げた出題の特徴と噛み合うものを16冊選びました。物理・化学・生物・地学に分けて出しています。進める順番ではないので、順番は理科のルートを見てください。</p>
       <h4 class="ubooks__h">物理</h4>
       <ul class="ubooks">
         <li class="ubook">
@@ -868,16 +832,12 @@ https://route-taizen.com/univ/kanazawa/">
       <dl class="ufacts">
         <div><dt>試験の構成</dt><dd>個別試験に社会なし。共通テストは文系一括・人間社会学域2科目、理工学域1科目</dd></div>
         <div><dt>出題の特徴</dt><dd>人間社会学域を含め個別試験に地歴公民はなく、社会は共通テストのみ。文系一括・人間社会学域は2科目、理工学域は1科目で、医学類など理科重視の課程では扱いが異なる。共通テスト配点が高い学域が多く、社会の失点がそのまま順位に反映される。学域・学類一括入試のため受験科目の設計を早めに確定したい。日本史探究または世界史探究に、公共,政治・経済など軽量科目を組み合わせて負担を抑える戦略が取りやすい構造になっている。</dd></div>
+        <div><dt>対策の要点</dt><dd>マーク式・共通テスト</dd></div>
         <div><dt>出題される分野</dt><dd>日本史・世界史・地理・公共・政治・経済・倫理は出題されません。</dd></div>
         <div><dt>共通テスト</dt><dd>共通テストで必要なのは文系は2科目、理系は1科目です。</dd></div>
         <div><dt>目標の目安</dt><dd>偏差値 54 前後</dd></div>
       </dl>
-      <h3 class="usec__h3">ここで問われる力と、その対策</h3>
-      <ul class="upoints">
-        <li><b>マーク式・共通テスト</b><span>資料の読み取りに比重が移った形式なので、知識だけでは頭打ちになる。時間を計った演習で処理速度を上げる。</span></li>
-      </ul>
       <h3 class="usec__h3">金沢大学におすすめの参考書</h3>
-      <p class="usec__note">共通テスト対策の社会ルートに入っている本のうち、上に挙げた出題の特徴と噛み合うものを24冊選びました。日本史・世界史・地理・公共・政治・経済・倫理に分けて出しています。進める順番ではないので、順番は社会のルートを見てください。</p>
       <h4 class="ubooks__h">日本史</h4>
       <ul class="ubooks">
         <li class="ubook">
@@ -1119,7 +1079,7 @@ https://route-taizen.com/univ/kanazawa/">
   <section class="block">
     <h2 class="sec">金沢大学の過去問</h2>
     <div class="ubuy">
-      <p>ルートの最後は過去問です。金沢大学は学部・入試方式によって収録内容の違う冊子が出ているため、当サイトでは特定の 1 冊を指定していません。志望学部と年度を確かめてから選んでください。</p>
+      <p>年度・学部・入試方式で冊子が分かれることがあるため、特定の 1 冊は指定していません。</p>
       <div class="ubuy__btns">
         <a href="https://www.amazon.co.jp/s?k=%E9%87%91%E6%B2%A2%E5%A4%A7%E5%AD%A6%20%E8%B5%A4%E6%9C%AC%20%E9%81%8E%E5%8E%BB%E5%95%8F&amp;tag=routetaizen-22" target="_blank" rel="nofollow sponsored noopener noreferrer">Amazon で「金沢大学 赤本」を探す</a>
         <a href="https://hb.afl.rakuten.co.jp/hgc/56ba2770.50b55cf7.56ba2771.68ff96bc/?pc=https%3A%2F%2Fbooks.rakuten.co.jp%2Fsearch%3Fsitem%3D%25E9%2587%2591%25E6%25B2%25A2%25E5%25A4%25A7%25E5%25AD%25A6%2520%25E8%25B5%25A4%25E6%259C%25AC%26g%3D001&amp;m=https%3A%2F%2Fbooks.rakuten.co.jp%2Fsearch%3Fsitem%3D%25E9%2587%2591%25E6%25B2%25A2%25E5%25A4%25A7%25E5%25AD%25A6%2520%25E8%25B5%25A4%25E6%259C%25AC%26g%3D001" target="_blank" rel="nofollow sponsored noopener noreferrer">楽天ブックスで探す</a>
@@ -1129,7 +1089,6 @@ https://route-taizen.com/univ/kanazawa/">
 
   <section class="block">
     <h2 class="sec">同じ志望レベルの大学</h2>
-    <p class="sec-lead">地方国公立として扱っている他の大学です。</p>
     <div class="usibs">
       <a href="/univ/ochanomizu/">お茶の水女子大学</a>
       <a href="/univ/ehime/">愛媛大学</a>

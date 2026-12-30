@@ -88,11 +88,6 @@ gtag('config', 'G-DQ5WFXEFMX', {
 .ufacts dd a{color:var(--indigo);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .usec__h3{font-family:var(--serif);font-weight:800;font-size:14.5px;letter-spacing:.03em;margin-top:24px}
 .uexam{margin-top:18px;border-top:1px solid var(--line);padding-top:4px}.uexam__parts{margin:10px 0 0 1.4em;font-size:13.5px;line-height:1.85}.uexam__parts li{padding:2px 0}.uexam p{font-size:13px;line-height:1.85;margin-top:8px;max-width:46em}.uexam p b{display:block;font-size:12px;color:var(--muted);font-weight:700}
-.usec__note{font-size:12px;color:var(--muted);line-height:1.85;margin-top:7px;max-width:44em}
-.upoints{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line)}
-.upoints li{background:var(--surface);padding:13px 16px}
-.upoints b{display:block;font-size:12.5px;font-weight:800;color:var(--sc);letter-spacing:.02em}
-.upoints span{display:block;font-size:12.5px;color:var(--ink-2);line-height:1.9;margin-top:5px}
 .ubooks__h{font-size:12.5px;font-weight:800;color:var(--sc);letter-spacing:.03em;margin-top:16px}
 .ubooks__h span{font-weight:700;color:var(--muted)}
 .ubook__also{display:block;font-size:11px;color:var(--muted);margin-top:2px}
@@ -113,6 +108,7 @@ gtag('config', 'G-DQ5WFXEFMX', {
 .unote{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--indigo);padding:17px 20px;margin-top:16px}
 .unote p{font-size:13px;color:var(--ink-2);line-height:1.95}
 .unote dl{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:14px}
+.unote dl:first-child{margin-top:0}
 .unote dl>div{background:var(--surface);padding:12px 15px}
 .unote dt{font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:.05em}
 .unote dd{font-size:13px;color:var(--ink);margin-top:5px;line-height:1.85}
@@ -208,7 +204,7 @@ gtag('config', 'G-DQ5WFXEFMX', {
 
   <div class="block" style="margin-top:26px">
     <h1 class="sec" style="font-size:29px">慶應義塾大学の参考書ルート</h1>
-    <p class="sec-lead">慶應義塾大学（私立／最難関私大(TEAP利用含む)）を目指すときに、英語・国語・数学・理科・社会でそれぞれ何がどう問われるかと、その出題に噛み合う参考書をまとめたページです。医学部医学科は他学部と条件が変わるので、別に節を設けています。</p>
+    <p class="sec-lead">慶應義塾大学の入試で科目ごとに問われることと、その出題に合う参考書をまとめています。</p>
     <p class="page-updated">最終更新: <time datetime="2026-09-10">2026-09-10</time></p>
     <p class="usource">出典: 慶應義塾大学の2027年度入試の公表資料（選抜要項・入試概要など。2026-09-10 確認） <a rel="nofollow noopener noreferrer" target="_blank" href="https://www.keio.ac.jp/ja/admissions/faculty/examinations/general-admissions/">公式サイト</a></p>
     <dl class="uhead">
@@ -267,7 +263,6 @@ https://route-taizen.com/univ/keio/">
 
   <section class="block" id="exam">
     <h2 class="sec">慶應義塾大学の入試はどう組み立てられているか</h2>
-    <p class="sec-lead">科目別の対策に入る前に、慶應義塾大学の入試がどういう形で行われるかを押さえておきます。</p>
       <div class="ufac-wrap" tabindex="0" role="region" aria-label="慶應義塾大学の学部と入試方式の表（横にスクロールできます）">
         <table class="ufac">
           <caption>慶應義塾大学の学部と入試方式（2027年度。大学公式の公表資料から、確かめられた学部・方式だけを載せています。2026-09-10 確認）</caption>
@@ -289,31 +284,29 @@ https://route-taizen.com/univ/keio/">
         </table>
       </div>
     <div class="unote">
-      <p>私立大学は、同じ大学でも入試方式によって問題そのものが変わります。学部別日程は学部ごとに作られた独自問題で、出題傾向も時間配分もそこで決まります。全学部統一方式は複数学部を 1 つの問題で選抜するため標準的な構成になりやすく、取りこぼしが直接響きます。共通テスト利用方式は個別試験を課さない代わりに高い得点率が必要です。下の科目別の説明にある「試験の構成」は方式ごとに書き分けてあるので、受ける方式を決めてから読んでください。</p>
       <dl>
-        <div><dt>個別試験（二次）の国語</dt><dd>課されません。<a class="unote__go" href="#sub-japanese">詳しくは国語の節へ</a></dd></div>
-        <div><dt>個別試験（二次）の理科</dt><dd>課されます。<a class="unote__go" href="#sub-science">詳しくは理科の節へ</a></dd></div>
-        <div><dt>個別試験（二次）の社会</dt><dd>課されます。<a class="unote__go" href="#sub-social">詳しくは社会の節へ</a></dd></div>
+        <div><dt>個別試験（二次）の国語</dt><dd>国語が課されるかどうかは、学部・入試方式で変わります。<a class="unote__go" href="#sub-japanese">詳しくは国語の節へ</a></dd></div>
+        <div><dt>個別試験（二次）の理科</dt><dd>物理・化学から出題されます（生物は学部・入試方式による）。<a class="unote__go" href="#sub-science">詳しくは理科の節へ</a></dd></div>
+        <div><dt>個別試験（二次）の社会</dt><dd>文系学部で1科目が課されます。<a class="unote__go" href="#sub-social">詳しくは社会の節へ</a></dd></div>
       </dl>
-      <p style="margin-top:12px">英語と数学は、学部・学科によって課されるかどうかも配点も大きく変わるため、ここでは可否を出していません。科目別の説明と募集要項で確認してください。</p>
+      <p style="margin-top:12px">大学・学部・入試方式によって必要科目は異なるため、出願時は公式の募集要項を確認してください。</p>
     </div>
   </section>
 
   <section class="block" id="med">
     <h2 class="sec">慶應義塾大学の医学部医学科について</h2>
-    <p class="sec-lead">医学部医学科は、同じ大学の他学部と同じ問題を使う場合でも、合格に必要な得点率が大きく上がります。理科の科目指定が別に決められていたり、面接・小論文が課されたりするのも医学科の特徴です。私立の医科大学では、医学部だけの独自問題を作っている大学もあります。</p>
     <div class="unote">
-      <p>このページの参考書は、科目ごとに英語は早慶・上智、国語は早稲田・上智、数学は早慶、理科は早慶理工・上智・理科大、社会は早稲田・慶應・上智のルートから選んでいます。慶應義塾大学全体の志望レベルで選んでいるので、医学科を受けるなら、下に出している条件のぶんだけ到達点を上げて考えてください。</p>
+      <p>このページの参考書は慶應義塾大学全体の志望レベルで選んでいるため、医学科を受けるなら下の条件のぶんだけ到達点を上げて考えてください。</p>
       <dl>
         <div><dt>理科の科目指定（医学科）</dt><dd>医学科:物理・化学・生物から2科目選択(地学不可)、2科目120分 200点。難度は私立医最高峰で記述・論述多め</dd></div>
       </dl>
-      <p style="margin-top:12px">面接・小論文の有無と配点、共通テストの必要科目は年度によって変わります。出願前に必ず募集要項で確認してください。小論文の対策は<a href="/shoron/">小論文ルート大全</a>にまとめています。</p>
+      <p style="margin-top:12px">小論文の対策は<a href="/shoron/">小論文ルート大全</a>にまとめています。</p>
     </div>
   </section>
 
   <section class="block">
     <h2 class="sec">科目ごとの目標</h2>
-    <p class="sec-lead">慶應義塾大学で科目ごとに必要になる到達度の目安です。学部・方式で配点が変わるので、科目間の相対的な目安です（<a href="/methodology/">データの作り方</a>）。</p>
+    <p class="sec-lead">学部・方式で配点が変わるため、科目間の相対的な目安です（<a href="/methodology/">データの作り方</a>）。</p>
     <table class="uhensa">
       <tr><th scope="col">科目</th><th scope="col">目標偏差値</th><th scope="col">志望レベル</th></tr>
       <tr><th scope="row">英語</th><td class="mono">67</td><td class="utier">早慶上智<small>早慶・上智</small></td></tr>
@@ -325,13 +318,14 @@ https://route-taizen.com/univ/keio/">
   </section>
 
   <div class="block unote unote--read">
-    <p>各科目の「ここで問われる力」は出題説明に出てくる要素だけを出しています（書かれていない形式が出ないという意味ではありません）。「おすすめの参考書」の並び順は、その大学の出題の特徴に当てはまった数と、ルート上の位置で決めています。</p>
+    <p>各科目のおすすめの参考書は、志望レベルのルートの本を、出題の特徴に当てはまった数とルート上の位置の順に並べたもので、進める順番ではありません。</p>
   </div>
 
     <section class="block usec" id="sub-english" style="--sc:#B5432A">
       <h2 class="sec">慶應義塾大学の英語</h2>
       <dl class="ufacts">
         <div><dt>出題の特徴</dt><dd>全学部独自色が濃い。文は辞書持込可の超長文和訳英訳(120分)、経済は本文引用義務の自由英作文+和文英訳、法は超難語彙・会話中心の全マーク、SFCは超長文マーク。語彙水準は国内最高峰</dd></div>
+        <div><dt>対策の要点</dt><dd>自由英作文、和文英訳、和訳・記述、長文の分量・速読、語彙・熟語、会話文、マーク式・共通テスト</dd></div>
         <div><dt>目標の目安</dt><dd>偏差値 67 前後／超長文・語彙・自由英作文</dd></div>
       </dl>
       <div class="uexam">
@@ -345,16 +339,6 @@ https://route-taizen.com/univ/keio/">
         <p><b>この構成への備え（編集部の推定）</b>2026年度は長文読解（マーク式）に加え、本文に言及して反論する英語の論述が最後に置かれた。段落間の関係をつかむ読み方と、反論を組み立てる英作文に備える。</p>
         <p class="usource">出典（英語）: <a rel="nofollow noopener noreferrer" target="_blank" href="https://www.keio.ac.jp/files/0a3dcc9ff77b50f2cee4bd04af5672f674ff6b84e3e8e33f5010dde54e2407e1">2026年度 経済学部 英語 問題</a>・<a rel="nofollow noopener noreferrer" target="_blank" href="https://www.keio.ac.jp/files/362df9ac53d18942ba9d4cee3de9f530f13ce140f1091dbf4bafc9cf5edd6317">2026年度 経済学部 英語 出題意図および解答</a>（2026-11-20 確認。大学が公表した問題・資料による。問題文は載せていません）</p>
       </div>
-      <h3 class="usec__h3">ここで問われる力と、その対策</h3>
-      <ul class="upoints">
-        <li><b>自由英作文</b><span>テーマについて自分の意見を英語で書かせる形式。減点されない型を先に固定し、書いたものを必ず他人に見てもらう。使い回せる表現を 20〜30 文そろえておくと、本番で書き出しに詰まらない。</span></li>
-        <li><b>和文英訳</b><span>日本語をそのまま英語に置き換えようとすると崩れる。まず日本語を平易な日本語へ言い換えてから訳す手順（和文和訳）を身につけ、例文を暗唱して使える構文を増やす。</span></li>
-        <li><b>和訳・記述</b><span>構文を正確に取れているかがそのまま採点対象になる。長文演習の量を増やす前に、英文解釈の型を 1 冊で固めるほうが結果的に速い。</span></li>
-        <li><b>長文の分量・速読</b><span>読む速度は語彙と構文が固まってから伸びる。時間を計った演習に切り替え、1 題あたりの持ち時間を先に決めてから解く。</span></li>
-        <li><b>語彙・熟語</b><span>語彙が足りないと読解でも英作文でも手が止まる。単語帳は途中で替えず、1 冊を回数で仕上げる。</span></li>
-        <li><b>会話文</b><span>会話特有の定型表現は長文の勉強では拾えない。頻出表現をまとめて覚える時間を別に取る。</span></li>
-        <li><b>マーク式・共通テスト</b><span>マーク式は取りこぼしがそのまま響く。時間内に全問へ到達する形式演習を重ね、迷った問題を捨てる基準を決めておく。</span></li>
-      </ul>
       <h3 class="usec__h3">慶應義塾大学向けに標準ルートへ足す重点対策</h3>
       <ul class="ufocus">
         <li class="ubook">
@@ -389,7 +373,6 @@ https://route-taizen.com/univ/keio/">
         </li>
       </ul>
       <h3 class="usec__h3">慶應義塾大学におすすめの参考書</h3>
-      <p class="usec__note">早慶・上智の英語ルートに入っている本のうち、上に挙げた出題の特徴と噛み合うものを3冊選びました（重点対策の本は上に掲載）。進める順番ではないので、順番は英語のルートを見てください。</p>
       <ul class="ubooks">
         <li class="ubook">
           <a class="ubook__cov" href="/english/books/hinshutsu-polaris/" tabindex="-1" aria-hidden="true"><span class="rt-cov" style="--cc:#8A6D2F"><span class="rt-cov__ph"><b>英語頻出問題ポラリス</b><em>KADOKAWA</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4046023902.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4046023902.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4046023902.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4046023902.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4046023902.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4046023902.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784046023902.jpg|https://books.google.com/books/content?vid=ISBN9784046023902&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784046023902.jpg|https://www.gakusan.com/bookimage_s/9784046023902.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span></a>
@@ -428,15 +411,11 @@ https://route-taizen.com/univ/keio/">
       <dl class="ufacts">
         <div><dt>試験の構成</dt><dd>全学部とも国語なし(文:小論文120分/法・経済・商・SFC・総合政策・環境情報:小論文 60〜120分/理工・医・薬:国語なし)</dd></div>
         <div><dt>出題の特徴</dt><dd>一般選抜では国語の科目試験は一切なく、代わりに小論文(文は英語+地歴+小論文、法は論述力、経済・商Aは小論文、SFCは小論文のみ)を課す。課題文読解型で現代文の読解力・要約力が問われるため、現代文の記述・要約練習が実質的な国語対策となる。</dd></div>
+        <div><dt>対策の要点</dt><dd>記述・論述</dd></div>
         <div><dt>出題される分野</dt><dd>現代文が出題されます。古文・漢文は出題されません。</dd></div>
         <div><dt>目標の目安</dt><dd>偏差値 67 前後</dd></div>
       </dl>
-      <h3 class="usec__h3">ここで問われる力と、その対策</h3>
-      <ul class="upoints">
-        <li><b>記述・論述</b><span>設問の条件（字数・要素・指示語の処理）を満たせているかで点が決まる。解答を書いたあとに、模範解答と要素単位で照合する手順を固定する。</span></li>
-      </ul>
       <h3 class="usec__h3">慶應義塾大学におすすめの参考書</h3>
-      <p class="usec__note">早稲田・上智の国語ルートに入っている本のうち、上に挙げた出題の特徴と噛み合うものを6冊選びました。進める順番ではないので、順番は国語のルートを見てください。</p>
       <ul class="ubooks">
         <li class="ubook">
           <a class="ubook__cov" href="/japanese/books/polaris-g3/" tabindex="-1" aria-hidden="true"><span class="rt-cov" style="--cc:#B5432A"><span class="rt-cov__ph"><b>現代文ポラリス 3 発展レベル</b><em>KADOKAWA</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4046056983.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4046056983.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4046056983.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4046056983.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4046056983.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4046056983.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784046056986.jpg|https://books.google.com/books/content?vid=ISBN9784046056986&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784046056986.jpg|https://www.gakusan.com/bookimage_s/9784046056986.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span></a>
@@ -501,6 +480,7 @@ https://route-taizen.com/univ/keio/">
       <h2 class="sec">慶應義塾大学の数学</h2>
       <dl class="ufacts">
         <div><dt>出題の特徴</dt><dd>理工は5問120分でやや難、経済は数学必須のA方式が標準〜やや難、商もB方式以外は数学必須。医学部は最難関</dd></div>
+        <div><dt>対策の要点</dt><dd>発想力・難問、標準問題の完成度</dd></div>
         <div><dt>目標の目安</dt><dd>偏差値 66 前後</dd></div>
       </dl>
       <div class="uexam">
@@ -517,13 +497,7 @@ https://route-taizen.com/univ/keio/">
         <p><b>この構成への備え（編集部の推定）</b>2026年度は[1]〜[3]がマーク式、[4]〜[6]が解答用紙Bの6大問構成。数列・確率・微積分の標準問題を速く正確に解く練習と、空間ベクトルへの備えが要る。</p>
         <p class="usource">出典（数学）: <a rel="nofollow noopener noreferrer" target="_blank" href="https://www.keio.ac.jp/files/c126c64a9ac1d017c01394940314e55281395a424dd7b80a149bd225e165d3c7">2026年度 経済学部 数学 問題</a>・<a rel="nofollow noopener noreferrer" target="_blank" href="https://www.keio.ac.jp/files/3b94a1f8a53974d3c68e35889da97461676e38b8b7c32c6ff50ebe942ff8bee4">2026年度 経済学部 数学 解答例・出題意図</a>（2026-11-20 確認。大学が公表した問題・資料による。問題文は載せていません）</p>
       </div>
-      <h3 class="usec__h3">ここで問われる力と、その対策</h3>
-      <ul class="upoints">
-        <li><b>発想力・難問</b><span>誘導が少ない問題は、解法の暗記だけでは手が出ない。1 問に時間をかけて考え切る演習を週に数問だけ入れる。</span></li>
-        <li><b>標準問題の完成度</b><span>難問より、典型問題を落とさないことで差が付く形式。網羅系を 1 冊決め、解法を再現できるかで周回する。</span></li>
-      </ul>
       <h3 class="usec__h3">慶應義塾大学におすすめの参考書</h3>
-      <p class="usec__note">早慶の数学ルートに入っている本のうち、上に挙げた出題の特徴と噛み合うものを8冊選びました。文系・理系に分けて出しています。進める順番ではないので、順番は数学のルートを見てください。</p>
       <h4 class="ubooks__h">文系</h4>
       <ul class="ubooks">
         <li class="ubook">
@@ -611,21 +585,14 @@ https://route-taizen.com/univ/keio/">
       <dl class="ufacts">
         <div><dt>試験の構成</dt><dd>理工:理科2科目120分/各100点 計200点(英語150・数学150)</dd></div>
         <div><dt>出題の特徴</dt><dd>物理は大問3題で力学・電磁気+熱or波動or原子、空所補充形式で長い問題文に沿って式を立てる。日常題材や見慣れない設定が多く、近似や微小変化の扱いが頻出。化学は大問3題で理論・無機・有機、有機は構造決定と高分子、理論は計算が多く結果のみを書く形式で正確さが問われる。両科目とも量が多く処理速度勝負。医学部は理科3科目から2科目で記述・論述比重が高い。</dd></div>
+        <div><dt>対策の要点</dt><dd>論述・考察、構造決定・有機、計算量、時間配分</dd></div>
         <div><dt>出題される分野</dt><dd>物理・化学が出題されます。生物は学部・入試方式によって扱いが変わります。地学は出題されません。</dd></div>
         <div><dt>学部ごとの科目指定</dt><dd>理工学部は物理・化学の2科目必須(生物不可)。薬学部は化学1科目(100分150点)。看護医療学部は化学・生物から1科目</dd></div>
         <div><dt>医学部医学科の場合</dt><dd>上の<a href="#med">「慶應義塾大学の医学部医学科について」</a>にまとめています。</dd></div>
         <div><dt>文系学部の場合</dt><dd>文系学部は理科なし(環境情報・総合政策は情報/数学等)</dd></div>
         <div><dt>目標の目安</dt><dd>偏差値 68 前後</dd></div>
       </dl>
-      <h3 class="usec__h3">ここで問われる力と、その対策</h3>
-      <ul class="upoints">
-        <li><b>論述・考察</b><span>知識を書き出すだけでは点にならない。実験設定から結論までの筋道を、決められた字数で書く練習を別に取る。</span></li>
-        <li><b>構造決定・有機</b><span>構造決定は手順が決まっているので、演習量がそのまま速度になる。官能基の検出反応と、分子式からの不飽和度の計算を反射で出せるようにする。</span></li>
-        <li><b>計算量</b><span>設定を読み違えなければ解ける計算で落とすのが最も痛い。途中式を残す形で解き、どこで間違えたかを毎回記録する。</span></li>
-        <li><b>時間配分</b><span>2 科目まとめて時間が与えられる形式では、科目ごとの持ち時間を自分で決める必要がある。時間を計った通し演習で配分を先に固定する。</span></li>
-      </ul>
       <h3 class="usec__h3">慶應義塾大学におすすめの参考書</h3>
-      <p class="usec__note">早慶理工・上智・理科大の理科ルートに入っている本のうち、上に挙げた出題の特徴と噛み合うものを12冊選びました。物理・化学・生物に分けて出しています。進める順番ではないので、順番は理科のルートを見てください。</p>
       <h4 class="ubooks__h">物理</h4>
       <ul class="ubooks">
         <li class="ubook">
@@ -752,20 +719,11 @@ https://route-taizen.com/univ/keio/">
       <dl class="ufacts">
         <div><dt>試験の構成</dt><dd>地理歴史1科目(文・法=日本史探究・世界史探究から1 60分/経済B方式=日本史探究・世界史探究から1 80分/商A・B方式=日本史探究・世界史探究・地理探究から1 60分)。公民(政経・倫理)は全学部で選択不可、共通テスト利用入試は実施なし</dd></div>
         <div><dt>出題の特徴</dt><dd>公民が使えず日本史・世界史(商のみ地理可)に限定される点が最大の特徴。文学部は史料・図版を用いた記述中心で用語の漢字書き取りが厳しく、法学部は語群から選ぶマーク形式ながら難問・奇問が多く時事や文化史も出る。経済学部B方式は1500年以降(近現代中心)に範囲が限定され、200〜400字規模の論述が課されるため因果関係を文章化する訓練が必須。商学部は経済・産業史と統計的思考を問う。学部別対策の比重が極めて大きい。</dd></div>
+        <div><dt>対策の要点</dt><dd>論述、史料・資料の読み取り、用語・一問一答、通史・因果の理解、文化史、マーク式・共通テスト</dd></div>
         <div><dt>出題される分野</dt><dd>日本史・世界史が出題されます。地理は学部・入試方式によって扱いが変わります。公共・政治・経済・倫理は出題されません。</dd></div>
         <div><dt>目標の目安</dt><dd>偏差値 68 前後</dd></div>
       </dl>
-      <h3 class="usec__h3">ここで問われる力と、その対策</h3>
-      <ul class="upoints">
-        <li><b>論述</b><span>論述は書いた量ではなく、設問の条件に答えているかで採点される。答案を第三者に見てもらう手段を確保してから演習量を増やす。</span></li>
-        <li><b>史料・資料の読み取り</b><span>資料集は「読むもの」ではなく「引くもの」として使う。演習で出た資料を必ず資料集で確認する往復を習慣にする。</span></li>
-        <li><b>用語・一問一答</b><span>用語の精度が直接得点になる形式。書いて答える出題があるなら、読めるだけでなく漢字で書けるところまで詰める。</span></li>
-        <li><b>通史・因果の理解</b><span>用語を先に詰めても、因果がつながっていないと論述にも正誤判定にも使えない。講義系で流れを通してから暗記に入る。</span></li>
-        <li><b>文化史</b><span>文化史は後回しにされやすく、そのまま失点になりやすい分野。通史とは別に時間を取って一気に片付ける。</span></li>
-        <li><b>マーク式・共通テスト</b><span>資料の読み取りに比重が移った形式なので、知識だけでは頭打ちになる。時間を計った演習で処理速度を上げる。</span></li>
-      </ul>
       <h3 class="usec__h3">慶應義塾大学におすすめの参考書</h3>
-      <p class="usec__note">早稲田・慶應・上智の社会ルートに入っている本のうち、上に挙げた出題の特徴と噛み合うものを12冊選びました。日本史・世界史・地理に分けて出しています。進める順番ではないので、順番は社会のルートを見てください。</p>
       <h4 class="ubooks__h">日本史</h4>
       <ul class="ubooks">
         <li class="ubook">
@@ -890,7 +848,7 @@ https://route-taizen.com/univ/keio/">
   <section class="block">
     <h2 class="sec">慶應義塾大学の過去問</h2>
     <div class="ubuy">
-      <p>ルートの最後は過去問です。慶應義塾大学は学部・入試方式によって収録内容の違う冊子が出ているため、当サイトでは特定の 1 冊を指定していません。志望学部と年度を確かめてから選んでください。</p>
+      <p>年度・学部・入試方式で冊子が分かれることがあるため、特定の 1 冊は指定していません。</p>
       <div class="ubuy__btns">
         <a href="https://www.amazon.co.jp/s?k=%E6%85%B6%E6%87%89%E7%BE%A9%E5%A1%BE%E5%A4%A7%E5%AD%A6%20%E8%B5%A4%E6%9C%AC%20%E9%81%8E%E5%8E%BB%E5%95%8F&amp;tag=routetaizen-22" target="_blank" rel="nofollow sponsored noopener noreferrer">Amazon で「慶應義塾大学 赤本」を探す</a>
         <a href="https://hb.afl.rakuten.co.jp/hgc/56ba2770.50b55cf7.56ba2771.68ff96bc/?pc=https%3A%2F%2Fbooks.rakuten.co.jp%2Fsearch%3Fsitem%3D%25E6%2585%25B6%25E6%2587%2589%25E7%25BE%25A9%25E5%25A1%25BE%25E5%25A4%25A7%25E5%25AD%25A6%2520%25E8%25B5%25A4%25E6%259C%25AC%26g%3D001&amp;m=https%3A%2F%2Fbooks.rakuten.co.jp%2Fsearch%3Fsitem%3D%25E6%2585%25B6%25E6%2587%2589%25E7%25BE%25A9%25E5%25A1%25BE%25E5%25A4%25A7%25E5%25AD%25A6%2520%25E8%25B5%25A4%25E6%259C%25AC%26g%3D001" target="_blank" rel="nofollow sponsored noopener noreferrer">楽天ブックスで探す</a>
@@ -900,7 +858,6 @@ https://route-taizen.com/univ/keio/">
 
   <section class="block">
     <h2 class="sec">同じ志望レベルの大学</h2>
-    <p class="sec-lead">早慶・上智として扱っている他の大学です。</p>
     <div class="usibs">
       <a href="/univ/icu/">国際基督教大学</a>
       <a href="/univ/sophia/">上智大学</a>

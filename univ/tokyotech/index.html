@@ -88,11 +88,6 @@ gtag('config', 'G-DQ5WFXEFMX', {
 .ufacts dd a{color:var(--indigo);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .usec__h3{font-family:var(--serif);font-weight:800;font-size:14.5px;letter-spacing:.03em;margin-top:24px}
 .uexam{margin-top:18px;border-top:1px solid var(--line);padding-top:4px}.uexam__parts{margin:10px 0 0 1.4em;font-size:13.5px;line-height:1.85}.uexam__parts li{padding:2px 0}.uexam p{font-size:13px;line-height:1.85;margin-top:8px;max-width:46em}.uexam p b{display:block;font-size:12px;color:var(--muted);font-weight:700}
-.usec__note{font-size:12px;color:var(--muted);line-height:1.85;margin-top:7px;max-width:44em}
-.upoints{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line)}
-.upoints li{background:var(--surface);padding:13px 16px}
-.upoints b{display:block;font-size:12.5px;font-weight:800;color:var(--sc);letter-spacing:.02em}
-.upoints span{display:block;font-size:12.5px;color:var(--ink-2);line-height:1.9;margin-top:5px}
 .ubooks__h{font-size:12.5px;font-weight:800;color:var(--sc);letter-spacing:.03em;margin-top:16px}
 .ubooks__h span{font-weight:700;color:var(--muted)}
 .ubook__also{display:block;font-size:11px;color:var(--muted);margin-top:2px}
@@ -113,6 +108,7 @@ gtag('config', 'G-DQ5WFXEFMX', {
 .unote{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--indigo);padding:17px 20px;margin-top:16px}
 .unote p{font-size:13px;color:var(--ink-2);line-height:1.95}
 .unote dl{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:14px}
+.unote dl:first-child{margin-top:0}
 .unote dl>div{background:var(--surface);padding:12px 15px}
 .unote dt{font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:.05em}
 .unote dd{font-size:13px;color:var(--ink);margin-top:5px;line-height:1.85}
@@ -208,7 +204,7 @@ gtag('config', 'G-DQ5WFXEFMX', {
 
   <div class="block" style="margin-top:26px">
     <h1 class="sec" style="font-size:29px">東京科学大学の参考書ルート</h1>
-    <p class="sec-lead">東京科学大学（国立／最難関国立）を目指すときに、英語・国語・数学・理科・社会でそれぞれ何がどう問われるかと、その出題に噛み合う参考書をまとめたページです。医学部医学科は他学部と条件が変わるので、別に節を設けています。</p>
+    <p class="sec-lead">東京科学大学の入試で科目ごとに問われることと、その出題に合う参考書をまとめています。</p>
     <p class="page-updated">最終更新: <time datetime="2026-11-20">2026-11-20</time></p>
     <p class="usource">出典: 東京科学大学の2027年度入試の公表資料（選抜要項・入試概要など。2026-11-20 確認） <a rel="nofollow noopener noreferrer" target="_blank" href="https://admissions.isct.ac.jp/ja/013/undergraduate/entrance-examination">公式サイト</a></p>
     <dl class="uhead">
@@ -267,7 +263,6 @@ https://route-taizen.com/univ/tokyotech/">
 
   <section class="block" id="exam">
     <h2 class="sec">東京科学大学の入試はどう組み立てられているか</h2>
-    <p class="sec-lead">科目別の対策に入る前に、東京科学大学の入試がどういう形で行われるかを押さえておきます。</p>
       <div class="ufac-wrap" tabindex="0" role="region" aria-label="東京科学大学の学部と入試方式の表（横にスクロールできます）">
         <table class="ufac">
           <caption>東京科学大学の学部と入試方式（2027年度。大学公式の公表資料から、確かめられた学部・方式だけを載せています。2026-11-20 確認）</caption>
@@ -284,31 +279,29 @@ https://route-taizen.com/univ/tokyotech/">
         </table>
       </div>
     <div class="unote">
-      <p>国公立大学は、共通テストと個別試験（二次）の二段構えです。共通テストは科目数が多い代わりに出題形式が固定されていて、個別試験は科目が絞られる代わりに記述の比重が上がります。どちらの配点が重いかは学部・日程で変わるので、募集要項の配点表を先に見てから、下の科目別の説明を読んでください。</p>
       <dl>
-        <div><dt>個別試験（二次）の国語</dt><dd>課されません。<a class="unote__go" href="#sub-japanese">詳しくは国語の節へ</a></dd></div>
-        <div><dt>個別試験（二次）の理科</dt><dd>課されます。<a class="unote__go" href="#sub-science">詳しくは理科の節へ</a></dd></div>
+        <div><dt>個別試験（二次）の国語</dt><dd>国語が課されるかどうかは、学部・入試方式で変わります。<a class="unote__go" href="#sub-japanese">詳しくは国語の節へ</a></dd></div>
+        <div><dt>個別試験（二次）の理科</dt><dd>物理・化学から出題されます（生物は学部・入試方式による）。<a class="unote__go" href="#sub-science">詳しくは理科の節へ</a></dd></div>
         <div><dt>個別試験（二次）の社会</dt><dd>課されません。<a class="unote__go" href="#sub-social">詳しくは社会の節へ</a></dd></div>
       </dl>
-      <p style="margin-top:12px">英語と数学は、学部・学科によって課されるかどうかも配点も大きく変わるため、ここでは可否を出していません。科目別の説明と募集要項で確認してください。</p>
+      <p style="margin-top:12px">大学・学部・入試方式によって必要科目は異なるため、出願時は公式の募集要項を確認してください。</p>
     </div>
   </section>
 
   <section class="block" id="med">
     <h2 class="sec">東京科学大学の医学部医学科について</h2>
-    <p class="sec-lead">医学部医学科は、同じ大学の他学部と同じ問題を使う場合でも、合格に必要な得点率が大きく上がります。理科の科目指定が別に決められていたり、面接・小論文が課されたりするのも医学科の特徴です。私立の医科大学では、医学部だけの独自問題を作っている大学もあります。</p>
     <div class="unote">
-      <p>このページの参考書は、科目ごとに英語は東大・京大・一橋・科学大、国語は共通テスト対策、数学は東大・京大・一橋・科学大、理科は東大・京大・東京科学大、社会は共通テスト対策のルートから選んでいます。東京科学大学全体の志望レベルで選んでいるので、医学科を受けるなら、下に出している条件のぶんだけ到達点を上げて考えてください。</p>
+      <p>このページの参考書は東京科学大学全体の志望レベルで選んでいるため、医学科を受けるなら下の条件のぶんだけ到達点を上げて考えてください。</p>
       <dl>
         <div><dt>理科の科目指定（医学科）</dt><dd>医学科(旧東京医科歯科):物化生から2科目、理科120分</dd></div>
       </dl>
-      <p style="margin-top:12px">面接・小論文の有無と配点、共通テストの必要科目は年度によって変わります。出願前に必ず募集要項で確認してください。小論文の対策は<a href="/shoron/">小論文ルート大全</a>にまとめています。</p>
+      <p style="margin-top:12px">小論文の対策は<a href="/shoron/">小論文ルート大全</a>にまとめています。</p>
     </div>
   </section>
 
   <section class="block">
     <h2 class="sec">科目ごとの目標</h2>
-    <p class="sec-lead">東京科学大学で科目ごとに必要になる到達度の目安です。学部・方式で配点が変わるので、科目間の相対的な目安です（<a href="/methodology/">データの作り方</a>）。</p>
+    <p class="sec-lead">学部・方式で配点が変わるため、科目間の相対的な目安です（<a href="/methodology/">データの作り方</a>）。</p>
     <table class="uhensa">
       <tr><th scope="col">科目</th><th scope="col">目標偏差値</th><th scope="col">志望レベル</th></tr>
       <tr><th scope="row">英語</th><td class="mono">67</td><td class="utier">最難関国立<small>東大・京大・一橋・科学大</small></td></tr>
@@ -320,13 +313,14 @@ https://route-taizen.com/univ/tokyotech/">
   </section>
 
   <div class="block unote unote--read">
-    <p>各科目の「ここで問われる力」は出題説明に出てくる要素だけを出しています（書かれていない形式が出ないという意味ではありません）。「おすすめの参考書」の並び順は、その大学の出題の特徴に当てはまった数と、ルート上の位置で決めています。</p>
+    <p>各科目のおすすめの参考書は、志望レベルのルートの本を、出題の特徴に当てはまった数とルート上の位置の順に並べたもので、進める順番ではありません。</p>
   </div>
 
     <section class="block usec" id="sub-english" style="--sc:#B5432A">
       <h2 class="sec">東京科学大学の英語</h2>
       <dl class="ufacts">
         <div><dt>出題の特徴</dt><dd>90分で1500語級の超長文2題のみという特異な形式。和訳・内容説明・空所補充に英訳も長文中に組み込む。速読持久力と時間配分が最大の勝負所</dd></div>
+        <div><dt>対策の要点</dt><dd>和文英訳、和訳・記述、長文の分量・速読</dd></div>
         <div><dt>目標の目安</dt><dd>偏差値 67 前後／超長文・速読・和訳</dd></div>
       </dl>
       <div class="uexam">
@@ -339,12 +333,6 @@ https://route-taizen.com/univ/tokyotech/">
         <p><b>この構成への備え（編集部の推定）</b>長文2題に、説明・和文英訳・文脈に合う語句選択が並ぶ。長文の流れを追う読解と、短い和文英訳の練習が要点。</p>
         <p class="usource">出典（英語）: <a rel="nofollow noopener noreferrer" target="_blank" href="https://admissions.isct.ac.jp/plugins/cms/component_download_file.php?type=1&amp;pageId=3119&amp;contentsId=&amp;contentsDataId=&amp;prevId=&amp;key=6ecc9a91a07fca4d9e2b2528ad2e2d47.pdf&amp;fileName=【英語】R8一般選抜出題意図">2026年度 一般選抜（前期）英語 出題意図</a>・<a rel="nofollow noopener noreferrer" target="_blank" href="https://admissions.isct.ac.jp/ja/013/undergraduate/examination-questions">過去の入試問題及び出題の意図等</a>（2026-11-20 確認。大学が公表した問題・資料による。問題文は載せていません）</p>
       </div>
-      <h3 class="usec__h3">ここで問われる力と、その対策</h3>
-      <ul class="upoints">
-        <li><b>和文英訳</b><span>日本語をそのまま英語に置き換えようとすると崩れる。まず日本語を平易な日本語へ言い換えてから訳す手順（和文和訳）を身につけ、例文を暗唱して使える構文を増やす。</span></li>
-        <li><b>和訳・記述</b><span>構文を正確に取れているかがそのまま採点対象になる。長文演習の量を増やす前に、英文解釈の型を 1 冊で固めるほうが結果的に速い。</span></li>
-        <li><b>長文の分量・速読</b><span>読む速度は語彙と構文が固まってから伸びる。時間を計った演習に切り替え、1 題あたりの持ち時間を先に決めてから解く。</span></li>
-      </ul>
       <h3 class="usec__h3">東京科学大学向けに標準ルートへ足す重点対策</h3>
       <ul class="ufocus">
         <li class="ubook">
@@ -379,7 +367,6 @@ https://route-taizen.com/univ/tokyotech/">
         </li>
       </ul>
       <h3 class="usec__h3">東京科学大学におすすめの参考書</h3>
-      <p class="usec__note">東大・京大・一橋・科学大の英語ルートに入っている本のうち、上に挙げた出題の特徴と噛み合うものを5冊選びました（重点対策の本は上に掲載）。進める順番ではないので、順番は英語のルートを見てください。</p>
       <ul class="ubooks">
         <li class="ubook">
           <a class="ubook__cov" href="/english/books/takeoka-omoshiro/" tabindex="-1" aria-hidden="true"><span class="rt-cov" style="--cc:#2F6E4F"><span class="rt-cov__ph"><b>竹岡広信の英作文が面白いほど書ける本</b><em>KADOKAWA</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4046051264.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4046051264.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4046051264.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4046051264.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4046051264.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4046051264.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784046051264.jpg|https://books.google.com/books/content?vid=ISBN9784046051264&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784046051264.jpg|https://www.gakusan.com/bookimage_s/9784046051264.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span></a>
@@ -436,15 +423,11 @@ https://route-taizen.com/univ/tokyotech/">
       <dl class="ufacts">
         <div><dt>試験の構成</dt><dd>個別試験に国語なし(共通テスト国語のみ)</dd></div>
         <div><dt>出題の特徴</dt><dd>理工学系・医歯学系とも二次に国語はなく共通テスト国語のみ。理工学系は共テが足切りに使われるのみで配点が極めて低い。医学科は共テ国語が合否に関わるため現古漢の共テ対策は必要。</dd></div>
+        <div><dt>対策の要点</dt><dd>マーク式・共通テスト</dd></div>
         <div><dt>出題される分野</dt><dd>現代文が出題されます。古文・漢文は出題されません。</dd></div>
         <div><dt>目標の目安</dt><dd>偏差値 62 前後</dd></div>
       </dl>
-      <h3 class="usec__h3">ここで問われる力と、その対策</h3>
-      <ul class="upoints">
-        <li><b>マーク式・共通テスト</b><span>選択肢の切り方には型がある。本文の根拠と選択肢の言い換えを一対一で対応させる読み方を、解説の詳しい問題集で身につける。</span></li>
-      </ul>
       <h3 class="usec__h3">東京科学大学におすすめの参考書</h3>
-      <p class="usec__note">共通テスト対策の国語ルートに入っている本のうち、上に挙げた出題の特徴と噛み合うものを6冊選びました。進める順番ではないので、順番は国語のルートを見てください。</p>
       <ul class="ubooks">
         <li class="ubook">
           <a class="ubook__cov" href="/japanese/books/tanki-kyote-gendai/" tabindex="-1" aria-hidden="true"><span class="rt-cov" style="--cc:#2F6E4F"><span class="rt-cov__ph"><b>短期攻略 共通テスト現代文</b><em>駿台文庫</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4796123946.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4796123946.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4796123946.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4796123946.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4796123946.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4796123946.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784796123945.jpg|https://books.google.com/books/content?vid=ISBN9784796123945&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784796123945.jpg|https://www.gakusan.com/bookimage_s/9784796123945.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span></a>
@@ -509,6 +492,7 @@ https://route-taizen.com/univ/tokyotech/">
       <h2 class="sec">東京科学大学の数学</h2>
       <dl class="ufacts">
         <div><dt>出題の特徴</dt><dd>旧東工大は3問180分の超・長時間型で、1問あたりの重量が全国最大級。微積・複素数平面・確率漸化式が頻出で、完答力と計算持久力が問われる</dd></div>
+        <div><dt>対策の要点</dt><dd>頻出分野</dd></div>
         <div><dt>目標の目安</dt><dd>偏差値 67 前後</dd></div>
       </dl>
       <div class="uexam">
@@ -524,12 +508,7 @@ https://route-taizen.com/univ/tokyotech/">
         <p><b>この構成への備え（編集部の推定）</b>大問5題を180分で解く記述式。一意性や極限の厳密な論証を書き切る練習と、場合分けを丁寧に行う練習が要点。</p>
         <p class="usource">出典（数学）: <a rel="nofollow noopener noreferrer" target="_blank" href="https://admissions.isct.ac.jp/plugins/cms/component_download_file.php?type=1&amp;pageId=3119&amp;contentsId=&amp;contentsDataId=&amp;prevId=&amp;key=309de2ba2062a753bf088c1599645ed4.pdf&amp;fileName=01_R8数学-問題">2026年度 前期日程 数学 問題</a>・<a rel="nofollow noopener noreferrer" target="_blank" href="https://admissions.isct.ac.jp/plugins/cms/component_download_file.php?type=1&amp;pageId=3119&amp;contentsId=&amp;contentsDataId=&amp;prevId=&amp;key=acfc853677e796c3dd7f13ab55af352c.pdf&amp;fileName=【数学】R8一般選抜出題意図">2026年度 一般選抜（前期）数学 出題意図</a>（2026-11-20 確認。大学が公表した問題・資料による。問題文は載せていません）</p>
       </div>
-      <h3 class="usec__h3">ここで問われる力と、その対策</h3>
-      <ul class="upoints">
-        <li><b>頻出分野</b><span>頻出分野が偏っている場合、その分野だけを扱う本で先に密度を上げると効率がよい。ただし他分野を捨てる根拠にはしない。</span></li>
-      </ul>
       <h3 class="usec__h3">東京科学大学におすすめの参考書</h3>
-      <p class="usec__note">東大・京大・一橋・科学大の数学ルートに入っている本のうち、上に挙げた出題の特徴と噛み合うものを8冊選びました。文系・理系に分けて出しています。進める順番ではないので、順番は数学のルートを見てください。</p>
       <h4 class="ubooks__h">文系</h4>
       <ul class="ubooks">
         <li class="ubook">
@@ -617,22 +596,14 @@ https://route-taizen.com/univ/tokyotech/">
       <dl class="ufacts">
         <div><dt>試験の構成</dt><dd>理工系:物理120分・化学120分(各科目別枠)/配点 各150点(計750点中300点)</dd></div>
         <div><dt>出題の特徴</dt><dd>物理は大問3題(力学・電磁気・熱または波動・原子)で全問記述・導出式を書かせる形式。設定が複雑で文字式の処理量が多く、物理現象の段階的な誘導を追う読解力が必要。化学は大問3題で理論・無機・有機、一問一答式の正誤選択(「正しいものを一つまたは二つ選べ」)と計算の混成で、正解数が不明な選択方式が独特。知識の正確さと理論計算の速さが求められる。生命理工志望の生物は考察・論述中心(要確認)。</dd></div>
+        <div><dt>対策の要点</dt><dd>論述・考察、構造決定・有機、計算量、知識・正誤、時間配分</dd></div>
         <div><dt>出題される分野</dt><dd>物理・化学が出題されます。生物は学部・入試方式によって扱いが変わります。地学は出題されません。</dd></div>
         <div><dt>学部ごとの科目指定</dt><dd>理学院・工学院・物質理工・情報理工・環境社会理工:物理・化学必須/生命理工学院は物化生から2科目</dd></div>
         <div><dt>医学部医学科の場合</dt><dd>上の<a href="#med">「東京科学大学の医学部医学科について」</a>にまとめています。</dd></div>
         <div><dt>文系学部の場合</dt><dd>文系学部なし(理工系のみ)</dd></div>
         <div><dt>目標の目安</dt><dd>偏差値 68 前後</dd></div>
       </dl>
-      <h3 class="usec__h3">ここで問われる力と、その対策</h3>
-      <ul class="upoints">
-        <li><b>論述・考察</b><span>知識を書き出すだけでは点にならない。実験設定から結論までの筋道を、決められた字数で書く練習を別に取る。</span></li>
-        <li><b>構造決定・有機</b><span>構造決定は手順が決まっているので、演習量がそのまま速度になる。官能基の検出反応と、分子式からの不飽和度の計算を反射で出せるようにする。</span></li>
-        <li><b>計算量</b><span>設定を読み違えなければ解ける計算で落とすのが最も痛い。途中式を残す形で解き、どこで間違えたかを毎回記録する。</span></li>
-        <li><b>知識・正誤</b><span>知識問題の比重が高い場合、図録・資料集を演習と並行して引く習慣が効く。用語の丸暗記ではなく、図と一緒に覚える。</span></li>
-        <li><b>時間配分</b><span>2 科目まとめて時間が与えられる形式では、科目ごとの持ち時間を自分で決める必要がある。時間を計った通し演習で配分を先に固定する。</span></li>
-      </ul>
       <h3 class="usec__h3">東京科学大学におすすめの参考書</h3>
-      <p class="usec__note">東大・京大・東京科学大の理科ルートに入っている本のうち、上に挙げた出題の特徴と噛み合うものを12冊選びました。物理・化学・生物に分けて出しています。進める順番ではないので、順番は理科のルートを見てください。</p>
       <h4 class="ubooks__h">物理</h4>
       <ul class="ubooks">
         <li class="ubook">
@@ -759,17 +730,12 @@ https://route-taizen.com/univ/tokyotech/">
       <dl class="ufacts">
         <div><dt>試験の構成</dt><dd>個別試験に社会なし。共通テスト地歴公民1科目のみ</dd></div>
         <div><dt>出題の特徴</dt><dd>旧東工大・旧医科歯科いずれの系統も個別試験に地歴公民はなく、社会は共通テストのみ。理系型のため1科目でよく、日本史探究・世界史探究・地理探究・公共,倫理・公共,政治・経済から選択できる。二次配点が圧倒的に高い一方で共通テストには足切りがあり、社会を落とすと出願段階で不利になる。負担の軽い地理探究や公共,政治・経済を選ぶ受験生が多く、資料・統計の読み取りに比重が移った共テ形式に合わせ、過去問と予想問題で処理速度を上げる対策が中心となる。</dd></div>
+        <div><dt>対策の要点</dt><dd>史料・資料の読み取り、マーク式・共通テスト</dd></div>
         <div><dt>出題される分野</dt><dd>日本史・世界史・地理・公共・政治・経済・倫理は出題されません。</dd></div>
         <div><dt>共通テスト</dt><dd>共通テストで必要なのは文系は1科目、理系は1科目です。</dd></div>
         <div><dt>目標の目安</dt><dd>偏差値 60 前後</dd></div>
       </dl>
-      <h3 class="usec__h3">ここで問われる力と、その対策</h3>
-      <ul class="upoints">
-        <li><b>史料・資料の読み取り</b><span>資料集は「読むもの」ではなく「引くもの」として使う。演習で出た資料を必ず資料集で確認する往復を習慣にする。</span></li>
-        <li><b>マーク式・共通テスト</b><span>資料の読み取りに比重が移った形式なので、知識だけでは頭打ちになる。時間を計った演習で処理速度を上げる。</span></li>
-      </ul>
       <h3 class="usec__h3">東京科学大学におすすめの参考書</h3>
-      <p class="usec__note">共通テスト対策の社会ルートに入っている本のうち、上に挙げた出題の特徴と噛み合うものを24冊選びました。日本史・世界史・地理・公共・政治・経済・倫理に分けて出しています。進める順番ではないので、順番は社会のルートを見てください。</p>
       <h4 class="ubooks__h">日本史</h4>
       <ul class="ubooks">
         <li class="ubook">
@@ -1011,7 +977,7 @@ https://route-taizen.com/univ/tokyotech/">
   <section class="block">
     <h2 class="sec">東京科学大学の過去問</h2>
     <div class="ubuy">
-      <p>ルートの最後は過去問です。東京科学大学は学部・入試方式によって収録内容の違う冊子が出ているため、当サイトでは特定の 1 冊を指定していません。志望学部と年度を確かめてから選んでください。</p>
+      <p>年度・学部・入試方式で冊子が分かれることがあるため、特定の 1 冊は指定していません。</p>
       <div class="ubuy__btns">
         <a href="https://www.amazon.co.jp/s?k=%E6%9D%B1%E4%BA%AC%E7%A7%91%E5%AD%A6%E5%A4%A7%E5%AD%A6%20%E8%B5%A4%E6%9C%AC%20%E9%81%8E%E5%8E%BB%E5%95%8F&amp;tag=routetaizen-22" target="_blank" rel="nofollow sponsored noopener noreferrer">Amazon で「東京科学大学 赤本」を探す</a>
         <a href="https://hb.afl.rakuten.co.jp/hgc/56ba2770.50b55cf7.56ba2771.68ff96bc/?pc=https%3A%2F%2Fbooks.rakuten.co.jp%2Fsearch%3Fsitem%3D%25E6%259D%25B1%25E4%25BA%25AC%25E7%25A7%2591%25E5%25AD%25A6%25E5%25A4%25A7%25E5%25AD%25A6%2520%25E8%25B5%25A4%25E6%259C%25AC%26g%3D001&amp;m=https%3A%2F%2Fbooks.rakuten.co.jp%2Fsearch%3Fsitem%3D%25E6%259D%25B1%25E4%25BA%25AC%25E7%25A7%2591%25E5%25AD%25A6%25E5%25A4%25A7%25E5%25AD%25A6%2520%25E8%25B5%25A4%25E6%259C%25AC%26g%3D001" target="_blank" rel="nofollow sponsored noopener noreferrer">楽天ブックスで探す</a>
@@ -1021,7 +987,6 @@ https://route-taizen.com/univ/tokyotech/">
 
   <section class="block">
     <h2 class="sec">同じ志望レベルの大学</h2>
-    <p class="sec-lead">東大・京大・一橋・科学大として扱っている他の大学です。</p>
     <div class="usibs">
       <a href="/univ/hitotsubashi/">一橋大学</a>
       <a href="/univ/kyodai/">京都大学</a>
