@@ -465,12 +465,11 @@ ${header(sub)}
         <p class="bk-official">${esc(book.official || book.name)}／${by ? `${esc(authors.join('・'))}／` : ''}${esc(book.pub)}${book.year ? `（${book.year} 年）` : ''}</p>
         <p class="page-updated">最終更新: <time datetime="${updated}">${updated}</time></p>
         </div>
-${placeholder ? '' : `        <div class="buy buy--hero" data-rt-placement="book_hero">
-          <a class="az" href="${esc(az)}" target="_blank" rel="${relAz}" data-rt-buy="amazon" data-rt-bid="${book.id}" data-rt-sub="${sub.dir}">Amazonで価格を見る</a>
-          ${rk ? `<a class="rk" href="${esc(rk)}" target="_blank" rel="${relRk}" data-rt-buy="rakuten" data-rt-bid="${book.id}" data-rt-sub="${sub.dir}">楽天ブックスで探す</a>` : ''}
-          ${aff ? '<span class="buy__pr">広告リンク</span>' : ''}
-        </div>`}
-        <p class="bk-desc">${prov
+${/* 購入リンクは本文の後ろの「購入する」節（book_footer）1 か所だけに置く。
+      2026-09-29〜2026-12-30 は書名の直下（book_hero）にも、2026-11-04〜2026-12-30 はスマホの
+      追従バー（book_sticky）にも置いていたが、説明文より先に購入ボタンが来る並びが
+      「アフィリエイトの目録」に見えるため外した（AdSense の「有用性の低いコンテンツ」対策）。
+      本文より前に購入リンクを戻さない。test/book-purchase-order.test.mjs が固定している */ ''}        <p class="bk-desc">${prov
     ? `${esc(book.pub)}から刊行された新刊です。現物の確認が済んでいないため、難易度と到達目安の評価は準備中です。`
     : esc(book.desc)}</p>
         ${prov ? `<div class="bk-provbox">
@@ -576,19 +575,10 @@ ${/* 共有の帯は <main> の外に置く（更新日は <main> の文字で�
     ${shareBar({ url: `${ORIGIN}/${sub.dir}/books/${book.id}/`, head: 'この参考書を共有する', text: `【ルート大全】${bn}のレベルと使い方`,
       meta: prov ? `${fieldName}の${st.label}` : [`${fieldName}の${st.label}`, `難易度 ${book.diff}/10`, hensachiPlain(book) ? `到達目安 ${hensachiPlain(book)}` : ''].filter(Boolean).join('・') })}
 </aside>
-${placeholder ? '' : `
-<div class="buybar" data-rt-placement="book_sticky" hidden>
-  <span class="buybar__name">${esc(bn)}</span>
-  <a class="az" href="${esc(az)}" target="_blank" rel="${relAz}" data-rt-buy="amazon" data-rt-bid="${book.id}" data-rt-sub="${sub.dir}">Amazon</a>
-  ${rk ? `<a class="rk" href="${esc(rk)}" target="_blank" rel="${relRk}" data-rt-buy="rakuten" data-rt-bid="${book.id}" data-rt-sub="${sub.dir}">楽天ブックス</a>` : ''}
-  ${aff ? '<span class="buybar__pr">広告</span>' : ''}
-</div>`}
 
 ${footer(sub.dir, counts)}
 
 ${jsonLd(ld)}
-
-<script src="/assets/js/book-page.js" defer></` + `script>
 
 </body>
 </html>

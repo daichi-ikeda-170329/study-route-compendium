@@ -5,16 +5,24 @@
  *   node build/apply-adsense.mjs ca-pub-… --verify-only      # 所有権の確認だけ（承認前）
  *   node build/apply-adsense.mjs ca-pub-… --in-article=1234567890 --bottom=9876543210
  *   node build/apply-adsense.mjs --off                       # 取り消す
- *   node build/apply-adsense.mjs --check                     # いまの状態を見る
+ *   node build/apply-adsense.mjs --check                     # いまの状態を見る（PR バーがずれていれば終了コード 1）
+ *   node build/apply-adsense.mjs --sync                      # 手書き HTML の PR バーだけを ads.mjs に合わせる
+ *   node build/apply-adsense.mjs --sync --check              # PR バーがずれているかだけ見る（npm run check:generated が使う）
  *
  * ID の置き場が 3 種類あるため（生成側の定数・手書き HTML の <head>・手書き HTML の
  * CONFIG）、手で書き換えると必ずどれかが取り残される。書き換えはこの 1 本に集約する。
+ *
+ * 手書き HTML の PR バーの AdSense の一文は、**広告を配信しているあいだだけ**入れる
+ * （ads.mjs の ADSENSE_LIVE。所有権の確認だけのあいだは入れない）。文言は生成ページと
+ * 同じ adsensePrSentence() から作る。`--sync` は build/all.mjs の手順に入っているので、
+ * ads.mjs を手で直した場合も npm run build で PR バーがそろう。
  *
  * 実行後は生成ページを流し直すこと（このスクリプトは生成物に触らない）。
  */
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { ADSENSE_LIVE, syncPrBar } from './lib/ads.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -40,15 +48,6 @@ const loaderBlock = (id, verifyOnly) =>
   + (verifyOnly ? '' : `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${id}" crossorigin="anonymous"></script>\n`);
 const LOADER_RE = /<!-- Google AdSense -->\n(?:<meta name="google-adsense-account" content="[^"]*">\n)?(?:<script async src="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js\?client=[^"]*" crossorigin="anonymous"><\/script>\n)?/g;
 
-/**
- * 手書き HTML の PR バーに足す一文。生成ページ側（parts.mjs の prBarText）と同じ文言にする。
- *
- * 「掲載しています」ではなく「掲載することがあります」。審査の通過前や、
- * 広告ユニットを 1 つも置いていない状態でも事実に反しないため。
- */
-const PR_SENTENCE = 'また、Google AdSense の<b>第三者配信広告</b>を掲載することがあります。';
-const PR_BAR_RE = /(<aside class="pr-bar" id="prBar"[^>]*>)([\s\S]*?)(<\/aside>)/;
-
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const write = (f, s) => fs.writeFileSync(path.join(ROOT, f), s);
 const configFile = h => h.file.includes('/') ? `data/subjects/${h.file.split('/')[0]}/config.json` : null;
@@ -59,11 +58,37 @@ const opt = k => (args.find(a => a.startsWith(`--${k}=`)) || '').split('=')[1] |
 const off = args.includes('--off');
 const verifyOnly = args.includes('--verify-only');
 const check = args.includes('--check');
+const sync = args.includes('--sync');
 const id = args.find(a => a.startsWith('ca-pub-')) || '';
 
-if (!off && !check && !id) {
-  console.error('使い方: node build/apply-adsense.mjs <ca-pub-…> [--in-article=…] [--bottom=…] | --off | --check');
+if (!off && !check && !sync && !id) {
+  console.error('使い方: node build/apply-adsense.mjs <ca-pub-…> [--in-article=…] [--bottom=…] | --off | --check | --sync [--check]');
   process.exit(1);
+}
+if (sync && (off || id)) {
+  console.error('--sync は ID の変更と同時に使わない（ID を変えるときは PR バーも一緒に書き換わる）。');
+  process.exit(1);
+}
+
+/** PR バーが ads.mjs の配信状態とずれている手書き HTML */
+const prBarDrift = () => HTML.filter(h => { const s = read(h.file); return syncPrBar(s, ADSENSE_LIVE) !== s; }).map(h => h.file);
+
+/* ---------- 手書き HTML の PR バーだけをそろえる（build/all.mjs から呼ぶ） ---------- */
+if (sync) {
+  const drifted = prBarDrift();
+  const state = ADSENSE_LIVE ? '配信中（AdSense の一文あり）' : '配信していない（AdSense の一文なし）';
+  if (check) {
+    if (drifted.length) {
+      console.error(`手書き HTML の PR バーが ads.mjs の状態（${state}）とずれている: ${drifted.join(', ')}`);
+      console.error('node build/apply-adsense.mjs --sync を流す');
+      process.exit(1);
+    }
+    console.log(`手書き HTML の PR バーは最新（${state}）`);
+    process.exit(0);
+  }
+  for (const f of drifted) write(f, syncPrBar(read(f), ADSENSE_LIVE));
+  console.log(`手書き HTML の PR バーをそろえた（${state}。書き換え ${drifted.length} / 対象 ${HTML.length} ファイル）`);
+  process.exit(0);
 }
 if (id && !/^ca-pub-\d{16}$/.test(id)) {
   console.error(`ID の形式が違う: ${id}\nAdSense の「アカウント情報」に出る ca-pub- + 数字 16 桁をそのまま渡す。`);
@@ -96,7 +121,10 @@ if (check) {
     console.log(`${h.file.padEnd(20)} script: ${head ? '有効' : '無し'} meta: ${meta ? '有り' : '無し'} CONFIG: ${conf || '(空)'}`);
   }
   console.log(`${ADS_TXT.padEnd(20)} ${fs.existsSync(path.join(ROOT, ADS_TXT)) ? read(ADS_TXT).trim() : '(なし)'}`);
-  process.exit(0);
+  const drifted = prBarDrift();
+  console.log(`PR バーの AdSense の一文  : ${ADSENSE_LIVE ? '配信中なので入れる' : '配信していないので入れない'}`
+    + ` — ${drifted.length ? `ずれている（${drifted.join(', ')}。node build/apply-adsense.mjs --sync を流す）` : '全ファイル最新'}`);
+  process.exit(drifted.length ? 1 : 0);
 }
 
 /* ---------- 反映 ---------- */
@@ -131,12 +159,8 @@ for (const h of HTML) {
     const next = source.replace(/"adsenseId":(\s*)"[^"]*"/, `"adsenseId":$1"${off ? '' : id}"`);
     if (next !== source) { write(dataFile, next); changed.push(dataFile); }
   }
-  if (PR_BAR_RE.test(s)) {
-    s = s.replace(PR_BAR_RE, (m, open, body, close) => {
-      const base = body.replace(PR_SENTENCE, '');
-      return open + (off ? base : base + PR_SENTENCE) + close;
-    });
-  }
+  // PR バーの AdSense の一文は配信するときだけ入れる（--verify-only・--off では外す）
+  s = syncPrBar(s, !off && !verifyOnly);
   write(h.file, s);
   changed.push(h.file);
 }

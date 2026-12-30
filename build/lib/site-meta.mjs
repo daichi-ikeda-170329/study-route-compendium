@@ -9,9 +9,10 @@
  * 年度を上げるときは site-meta.json の admissionYear だけを変え、
  * `node build/apply-site-meta.mjs` を流す。--check で差分検査だけもできる。
  *
- * **「完全対応」と書かない。** 全件を確認し終えた事実が無いため、標準表記は
- * 「順次確認・更新中」にしてある（指示書 3 節・7.1 節）。年度と新課程も
- * 別の話なので、同義に扱わない。
+ * **「完全対応」「入試対応」と書かない。** 全件を確認し終えた事実が無いため、標準表記は
+ * 対象とする入試年度だけを示す「2027年度入試向け」にしてある（指示書 3 節・7.1 節）。
+ * 2026-12-30 までは「順次確認・更新中」「更新中」だったが、作成途中のサイトに見えるので
+ * やめた。更新した日は各ページの「最終更新」が示す。年度と新課程も別の話なので、同義に扱わない。
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -47,7 +48,13 @@ export function footerBlurb(n) {
  * meta description / og:description の末尾に付ける一文。
  * 「◯◯年度入試対応・完全無料」を置き換える。断定しない表現にしてある。
  */
-export const ADMISSION_META_SENTENCE = `${ADMISSION_YEAR}年度に向けて更新中・完全無料。`;
+export const ADMISSION_META_SENTENCE = `${ADMISSION_YEAR}年度入試向け・完全無料。`;
+
+/**
+ * ポータルの FAQ（新課程への対応）の答えに入る年度の一文。build/apply-site-meta.mjs が書き込む。
+ * 全件の確認を終えたとは書かない。作成途中に見える「順次確認・更新中」も使わない。
+ */
+export const ADMISSION_FAQ_SENTENCE = `掲載内容は${ADMISSION_YEAR}年度入試を前提に整理し、出版社の改訂や大学の発表に合わせて随時直しています。`;
 
 /**
  * 件数の表示。**公開表示の単位は「冊」に統一する。**
@@ -59,10 +66,10 @@ export function books(n) {
 }
 
 /**
- * 「2027年度入試に向けて順次確認・更新中」の説明本文。FAQ や方法論で使う。
+ * 年度の扱いの説明本文。FAQ や方法論で使う。
  */
 export function admissionParagraph() {
-  return `掲載内容は${ADMISSION_YEAR}年度入試に向けて順次確認・更新しています。`
+  return ADMISSION_FAQ_SENTENCE
     + `全ページの${ADMISSION_YEAR}年度対応を確認し終えた状態ではないため、`
     + `「完全対応」とは書いていません。出願要項・出題範囲は必ず大学の公式発表で確認してください。`;
 }

@@ -17,7 +17,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   ADMISSION_YEAR, ADMISSION_LABEL, ADMISSION_LABEL_SHORT,
-  ADMISSION_META_SENTENCE, CURRICULUM_LABEL, STALE_YEAR_PATTERNS, footerBlurb,
+  ADMISSION_META_SENTENCE, ADMISSION_FAQ_SENTENCE, CURRICULUM_LABEL, STALE_YEAR_PATTERNS, footerBlurb,
 } from './lib/site-meta.mjs';
 import { SUBJECTS, X_HANDLE } from './lib/extract.mjs';
 
@@ -41,21 +41,23 @@ const RULES = [
     min: 8,
   },
   {
+    // 「— 」のあとの年度で始まる部分を丸ごと現行のラベルにする（2026-12-30 に「順次確認・更新中」から
+    // 「〜年度入試向け」へ替えた。前の言い回しからも移れるよう、年度の後ろは文言を決め打ちしない）
     label: 'ヒーローのバッジ（年度つき）',
-    re: /(<span class="hero__badge"><i><\/i>[^<]*?)\s*—\s*20\d\d\s*(?:年度入試に向けて順次確認・更新中|年度入試対応(?:（新課程）)?|共通テスト[^<]*?対応|入試対応)(<\/span>)/g,
+    re: /(<span class="hero__badge"><i><\/i>[^<]*?)\s*—\s*20\d\d\s*(?:年度[^<]*|共通テスト[^<]*?対応|入試対応)(<\/span>)/g,
     to: `$1 — ${ADMISSION_LABEL}$2`,
     min: 6,
   },
   {
     label: 'meta / JSON-LD の説明文の末尾',
-    re: /20\d\d年度(?:入試対応・完全無料。|入試に向けて順次確認・更新中。完全無料。|に向けて更新中・完全無料。)/g,
+    re: /20\d\d年度(?:入試対応・完全無料。|入試に向けて順次確認・更新中。完全無料。|に向けて更新中・完全無料。|入試向け・完全無料。)/g,
     to: ADMISSION_META_SENTENCE,
     min: 12,
   },
   {
     label: 'FAQ の新課程の答えに入る年度',
-    re: /掲載内容は20\d\d年度入試に向けて順次確認・更新しています/g,
-    to: `掲載内容は${ADMISSION_YEAR}年度入試に向けて順次確認・更新しています`,
+    re: /掲載内容は20\d\d年度入試(?:に向けて順次確認・更新しています(?:（全ページの確認を終えた状態ではありません）)?|を前提に整理し、出版社の改訂や大学の発表に合わせて随時直しています)。/g,
+    to: ADMISSION_FAQ_SENTENCE,
     min: 2,
   },
   {

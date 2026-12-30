@@ -192,11 +192,11 @@ test('JavaScript が無くても書籍ページの説明とリンクが読める
   // 確認状況（.verif）は 2026-09-05 に、難易度の帯の 1 行（.scale__line）は 2026-11-20 に外した
   // （基本情報と同じ値の繰り返しだった）。「JS 無しでも本文が読める」は書籍の説明文で見る
   await expect(page.locator('.bk-desc')).toBeVisible();
-  // 購入リンクは難易度の直下（.buy--hero）と最下部の 2 か所にある（2026-09-29 から）
-  await expect(page.locator('main a.az')).toHaveCount(2);
-  await expect(page.locator('.buy--hero a.az')).toBeVisible();
-  // スマホの追従購入バー（2026-11-04〜）は <main> の外にあり、JS が無ければ hidden のまま出ない
-  await expect(page.locator('.buybar')).toBeHidden();
+  // 購入リンクは本文の後ろの「購入する」節の 1 か所だけ（2026-12-30〜）。書名直下の購入ボタン（.buy--hero。
+  // 2026-09-29〜）とスマホの追従購入バー（.buybar。2026-11-04〜）は廃止した
+  await expect(page.locator('main a.az')).toHaveCount(1);
+  await expect(page.locator('[data-rt-placement="book_footer"] a.az')).toBeVisible();
+  await expect(page.locator('.buy--hero, .buybar')).toHaveCount(0);
   await ctx.close();
 });
 

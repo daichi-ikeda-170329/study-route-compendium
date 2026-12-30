@@ -49,6 +49,27 @@ test('年度への「完全対応」を名乗っていない（全件確認し�
   assert.deepEqual(bad, [], bad.join('\n'));
 });
 
+test('公開 HTML に作成途中に見える表記が無い（「更新中」「順次確認」・ナビの「評価準備中」）', () => {
+  // 2026-12-30 に AdSense の 4 度目の不承認（有用性の低いコンテンツ）を受けて外した。
+  // 本ごとの「評価準備中」（provisional の本の状態）は事実なので対象外。ここが見るのは
+  // サイト全体の年度表記と、全ページのナビ・フッター・ポータルから /new/ へ張るリンクの文言
+  const WIP = [
+    /20\d\d年度に向けて更新中/,
+    /順次確認・更新中/,
+    /順次確認・更新して/,
+    /<a [^>]*href="\/new\/"[^>]*>新刊・評価準備中/,
+  ];
+  const bad = [];
+  for (const file of htmlFiles()) {
+    const src = fs.readFileSync(file, 'utf8');
+    for (const re of WIP) {
+      const m = re.exec(src);
+      if (m) { bad.push(`${path.relative(ROOT, file)}: ${m[0]}`); break; }
+    }
+  }
+  assert.deepEqual(bad, [], bad.slice(0, 20).join('\n'));
+});
+
 test('手書き HTML の年度コピーが site-meta.json と一致している', () => {
   const bad = [];
   for (const rel of HAND_WRITTEN) {

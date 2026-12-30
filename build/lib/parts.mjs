@@ -5,7 +5,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { SUBJECTS, ORIGIN, X_HANDLE, esc } from './extract.mjs';
 import { affiliateEnabled, amazonEnabled } from './load-subject-data.mjs';
-import { ADSENSE, adsenseLoader } from './ads.mjs';
+import { ADSENSE_LIVE, adsenseLoader, adsensePrSentence } from './ads.mjs';
 import { createRequire } from 'module';
 
 /**
@@ -137,19 +137,22 @@ gtag('config', '${id}', {
 
 /**
  * ページ最上部の広告表記。掲載しているものだけを名指しする。
- * アフィリエイトも AdSense も無い状態では出さない（未参加の表記を出さないため）。
+ * アフィリエイトも AdSense の配信も無い状態では出さない（未参加の表記を出さないため）。
+ *
+ * AdSense の一文は**配信しているあいだだけ**出す（ads.mjs の ADSENSE_LIVE）。
+ * 所有権の確認だけの状態では出さない。文言は手書き HTML と同じ adsensePrSentence() から作る。
  *
  * **<aside> にする。** <div> のままだと本文がランドマークの外に置かれ、
  * 支援技術の「見出し・領域の一覧」からこの表記だけが漏れる
  * （axe の region 規則が全ページで moderate 違反を出していた）。
+ *
+ * @param {boolean} live AdSense の広告を配信しているか（テストで切り替えるための引数）
  */
-function prBarText() {
+export function prBarText(live = ADSENSE_LIVE) {
   const aff = AFF
     ? '<b>アフィリエイト広告</b>を利用しています。'
     : '';
-  const ads = ADSENSE
-    ? `${AFF ? 'また、' : ''}Google AdSense の<b>第三者配信広告</b>を掲載することがあります。`
-    : '';
+  const ads = adsensePrSentence(live, { aff: AFF });
   if (!aff && !ads) return '';
   return `<aside class="pr-bar" aria-label="広告についてのお知らせ">当サイトは${aff}${ads}</aside>\n\n`;
 }
@@ -312,7 +315,7 @@ export const FOOTER_LINKS = {
   site: [
     { href: '/univ/', label: '志望校から探す' },
     { href: '/search/', label: '詳細検索' },
-    { href: '/new/', label: '新刊・評価準備中' },
+    { href: '/new/', label: '新刊' },
     { href: '/#faq', label: 'よくある質問' },
     { href: `https://x.com/${X_HANDLE}`, label: `X @${X_HANDLE}`, external: true },
   ],

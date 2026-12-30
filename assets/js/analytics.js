@@ -34,7 +34,9 @@
     book_id: function (v) { return typeof v === 'string' && ID_RE.test(v); },
     filter_id: function (v) { return typeof v === 'string' && ID_RE.test(v); },
     store: function (v) { return v === 'amazon' || v === 'rakuten'; },
-    placement: function (v) { return ['book_hero', 'book_footer', 'book_sticky', 'catalog_modal', 'compare', 'article', 'route_step'].indexOf(v) >= 0; },
+    /* book_hero（書籍の書名直下）と book_sticky（スマホの追従購入バー）は 2026-12-30 に廃止した。
+       書籍ページの購入リンクは本文の後ろの book_footer だけ（docs/analytics-events.md） */
+    placement: function (v) { return ['book_footer', 'catalog_modal', 'compare', 'article', 'route_step'].indexOf(v) >= 0; },
     /* 診断・ルートの入口。自由入力ではなく画面の種類だけ */
     mode: function (v) { return ['tier', 'uni', 'quiz', 'sensei'].indexOf(v) >= 0; },
     /* 共有の経路 */

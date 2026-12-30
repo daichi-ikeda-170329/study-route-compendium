@@ -1,11 +1,17 @@
 /**
- * 新刊・評価準備中の一覧 `/new/` を作る（仕様書 4.4）。
+ * 新刊の一覧 `/new/` を作る（仕様書 4.4）。
  *
  *   node build/generate-new.mjs
  *
- * 対象は全科目の `provisional: true` の本（build/lib/newbooks.mjs の isProvisional）。
- * 評価が固まるまで難易度・到達目安は出さず、書名・出版社・ISBN・刊行年と役割だけを載せる。
+ * 載せるのは 2 種類。いちばん新しい刊行年に出た評価済みの本と、全科目の `provisional: true` の本
+ * （build/lib/newbooks.mjs の isProvisional）。後者は評価が固まるまで難易度・到達目安は出さず、
+ * 書名・出版社・ISBN・刊行年と役割だけを載せる。
  * **0 冊のときもページは作る**（フッターとポータルからリンクしているので、消すとリンク切れになる）。
+ *
+ * 2026-12-30 に、ページ名を「新刊・評価準備中」から「新刊」に改め、評価済みの本を先に並べた。
+ * ナビとフッターに全ページで「評価準備中」と出ていると、作成途中のサイトに見えるため
+ * （AdSense の 4 度目の不承認への対応）。評価待ちの本は節を分けて事実のまま載せ、
+ * 0 冊の日はその節ごと出さない。
  * 公開経路: build/all.mjs の STEPS / build/build-public.mjs の ALLOW_DIRS（'new'）/ sitemap。
  */
 import fs from 'node:fs';
@@ -13,7 +19,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SUBJECTS, SUB_LABELS, ORIGIN, esc } from './lib/extract.mjs';
 import { loadSubjectData } from './lib/load-subject-data.mjs';
-import { isProvisional, PROVISIONAL_LABEL } from './lib/newbooks.mjs';
+import { isProvisional } from './lib/newbooks.mjs';
 import { displayName } from './lib/booktitle.mjs';
 import { head, topBars, portalHeader, footer, crumbs, jsonLd, breadcrumbLd } from './lib/parts.mjs';
 import { recordDate, saveDates } from './lib/updated.mjs';
@@ -52,14 +58,21 @@ const updated = recordDate('page:new', [
   groups.map(g => [g.s.dir, g.books.map(b => b.id)]),
   latest.map(g => [g.s.dir, g.books.map(b => b.id)]),
 ]);
-const title = `新刊・評価準備中の参考書 - ルート大全`;
-const desc = '収録したばかりで、難易度・到達目安の評価がまだ済んでいない参考書の一覧です。書名・出版社・ISBN・刊行年と役割だけを載せています。';
+const title = `新刊の参考書 - ルート大全`;
+const desc = '最近刊行された大学受験の参考書と、新しく収録した参考書を科目別にまとめた一覧です。書名・出版社・刊行年・役割と、評価が済んだ本は難易度・到達目安を載せています。';
 const crumbItems = [
   { name: 'ルート大全', url: '/', absUrl: `${ORIGIN}/` },
-  { name: '新刊・評価準備中', url: '/new/', absUrl: url },
+  { name: '新刊', url: '/new/', absUrl: url },
 ];
 
-const body = total ? groups.map(({ s, books }) => `  <section class="block">
+/* 評価待ちの本。評価済みの新刊のあとに節を分けて置く。0 冊の日は節ごと出さない */
+const body = total ? `  <div class="block" style="margin-top:34px">
+    <div class="eyebrow">Newly added</div>
+    <h2 class="sec">難易度を付ける前の、新しく収録した本</h2>
+    <p class="sec-lead">新しく収録した本のうち、同じ役割の本と比べる材料（出版社が公表している対象レベル・構成など）がまだそろわない ${total} 冊です。材料のないまま難易度を推定すると物差し自体が狂うので、書名・出版社・ISBN・刊行年と役割だけを載せ、難易度と到達目安は材料がそろってから付けます。判断の基準は<a href="/methodology/">データの作り方</a>にまとめています。</p>
+  </div>
+
+${groups.map(({ s, books }) => `  <section class="block">
     <div class="eyebrow">${esc(s.en)}</div>
     <h2 class="sec">${esc(s.ja)}<span class="ncount">${books.length}冊</span></h2>
     <ul class="nlist nlist--pending">
@@ -68,19 +81,21 @@ ${books.map(b => {
     const field = b.sub ? SUB_LABELS[b.sub] : '';
     return `      <li><a href="/${s.dir}/books/${b.id}/">${esc(displayName(b, s.dir))}</a>
         <span>${esc(b.pub || '—')}${b.year ? `／<span class="nw">${b.year} 年</span>` : ''}${b.isbn13 ? `／<span class="nw">ISBN ${esc(b.isbn13)}</span>` : ''}</span>
-        <span>${esc([field, st.label].filter(Boolean).join('・') || '—')}　<b>${esc(PROVISIONAL_LABEL)}</b></span></li>`;
+        <span>${esc([field, st.label].filter(Boolean).join('・') || '—')}</span></li>`;
   }).join('\n')}
     </ul>
-  </section>`).join('\n\n') : `  <section class="block">
-    <p class="nempty">いま評価待ちの本はありません。収録しているすべての本について、難易度・到達目安・強みと注意点を書き終えています。</p>
-    <p class="nempty">新しく収録した本のうち、同じ役割の本と比べる材料（出版社が公表している対象レベル・構成など）がまだそろわないものだけがここに並びます。材料のないまま難易度を推定すると物差し自体が狂うので、そろうまで数字は出しません。判断の基準は<a href="/methodology/">データの作り方</a>にまとめています。</p>
-  </section>`;
+  </section>`).join('\n\n')}` : '';
 
-/* 最新の刊行年に出た本。評価待ちの一覧とは別の節として下に置く */
+/* 評価済みの本も評価待ちの本も無い日だけ、空の理由を 1 行出す */
+const emptyBody = !total && !latestTotal ? `  <section class="block">
+    <p class="nempty">いま掲載している新刊はありません。</p>
+  </section>` : '';
+
+/* 最新の刊行年に出た本（評価済み）。ページの先頭に置く */
 const latestBody = latestTotal ? `  <div class="block" style="margin-top:34px">
     <div class="eyebrow">This year</div>
     <h2 class="sec">${LATEST_YEAR} 年に刊行された参考書</h2>
-    <p class="sec-lead">収録している ${latestTotal} 冊が ${LATEST_YEAR} 年の刊行です。改訂版・新課程対応版を含みます。いずれも評価は済んでいるので、難易度と到達目安は各ページに出ています。</p>
+    <p class="sec-lead">評価が済んだ本のうち ${latestTotal} 冊が ${LATEST_YEAR} 年の刊行です。改訂版・新課程対応版を含みます。難易度と到達目安は各ページに出ています。</p>
   </div>
 
 ${latest.map(({ s, books }) => `  <section class="block">
@@ -132,14 +147,15 @@ ${portalHeader()}
 
   <div class="block" style="margin-top:26px">
     <div class="eyebrow">New books</div>
-    <h1 class="sec" style="font-size:29px">新刊・評価準備中の参考書</h1>
-    <p class="sec-lead">評価が固まるまで難易度・到達目安は出しません。書名・出版社・ISBN・刊行年と役割だけを載せています。現物を確認して評価を書いたら、この一覧から外れて通常の図鑑とルートに並びます。</p>
+    <h1 class="sec" style="font-size:29px">新刊の参考書</h1>
+    <p class="sec-lead">${latestTotal ? `${LATEST_YEAR} 年に刊行された参考書` : ''}${latestTotal && total ? 'と、' : ''}${total ? '新しく収録した参考書' : ''}${latestTotal || total ? 'を科目別にまとめています。' : ''}${total ? '難易度と到達目安は、同じ役割の本と比べる材料がそろった本にだけ付けています。' : (latestTotal ? 'いずれも難易度と到達目安は各ページに出ています。' : '')}</p>
     <p class="page-updated">最終更新: <time datetime="${updated}">${updated}</time></p>
   </div>
 
-${body}
-
 ${latestBody}
+
+${body}
+${emptyBody}
 </main>
 
 ${footer('', counts)}

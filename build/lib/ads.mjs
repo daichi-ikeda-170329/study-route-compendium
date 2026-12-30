@@ -23,8 +23,54 @@ export const AD_SLOTS = {
   bottom: '',      // 本文の終わり（全生成ページ）
 };
 
-/** 広告を出す状態かどうか */
+/** AdSense の ID が入っているか（所有権の確認だけの状態も含む） */
 export const ADSENSE = Boolean(ADSENSE_CLIENT);
+
+/**
+ * 広告を実際に配信している状態か。**読者に見せる AdSense の記述はこれで出し分ける。**
+ *
+ * ADSENSE（ID が入っているか）で出し分けると、所有権の確認だけ（メタタグと ads.txt）の
+ * あいだも「AdSense の広告を掲載することがあります」「広告で運営費をまかなっています」と
+ * 書くことになり、実態と合わない（2026-12 に審査で 4 回落ちた時点でこの状態だった）。
+ */
+export const ADSENSE_LIVE = ADSENSE && ADSENSE_SERVING;
+
+/**
+ * ページ最上部の広告表記（PR バー）のうち、AdSense の一文。
+ * **生成ページ（parts.mjs の prBarText）と手書き HTML（apply-adsense.mjs が書き込む）が
+ * 同じこの関数から作る。** 片方だけ文言を変えると食い違うため。
+ *
+ * 「掲載しています」ではなく「掲載することがあります」。広告ユニットを 1 つも
+ * 置いていない状態や、自動広告が出ないページでも事実に反しないため。
+ *
+ * @param {boolean} live 広告を配信しているか。配信していなければ空文字
+ * @param {{aff?: boolean}} [opt] aff … 直前にアフィリエイトの文があるか（あれば「また、」で続ける）
+ */
+export function adsensePrSentence(live = ADSENSE_LIVE, { aff = true } = {}) {
+  if (!live) return '';
+  return `${aff ? 'また、' : ''}Google AdSense の<b>第三者配信広告</b>を掲載することがあります。`;
+}
+
+/** 手書き HTML（ポータル・科目トップ）の静的な PR バー */
+const PR_BAR_RE = /(<aside class="pr-bar" id="prBar"[^>]*>)([\s\S]*?)(<\/aside>)/;
+
+/**
+ * 手書き HTML の PR バーを、配信の状態に合わせて書き直す。
+ * AdSense の一文をいったん落とし、配信中なら付け直す。PR バーが無い HTML（404）はそのまま返す。
+ *
+ * アフィリエイトの文は静的な本文のまま残す（ポータルと科目トップの JS が、ID の有無で
+ * PR バーごと消すかを決める）。ここでは AdSense の一文だけを扱う。
+ *
+ * @param {string} src HTML の全文
+ * @param {boolean} live 広告を配信しているか
+ */
+export function syncPrBar(src, live = ADSENSE_LIVE) {
+  return src.replace(PR_BAR_RE, (m, open, body, close) => {
+    let base = body;
+    for (const aff of [true, false]) base = base.split(adsensePrSentence(true, { aff })).join('');
+    return open + base + adsensePrSentence(live, { aff: base.includes('アフィリエイト') }) + close;
+  });
+}
 
 /**
  * 所有権の確認用メタタグと、広告配信中だけ出すローダー。

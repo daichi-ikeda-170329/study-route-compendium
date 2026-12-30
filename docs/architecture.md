@@ -34,8 +34,7 @@
 | `assets/js/search.js` | 全ページ共通の参考書検索。ヘッダーの検索ボックスを動かす | 手で編集 |
 | `assets/js/book-index.js` | 検索が引く 1,390 冊の索引 | 生成 |
 | `assets/js/pace.js` | ルート画面の進めるペース（いつまでに何を終えるか）。設定はメモリだけに持ち、端末には保存しない | 手で編集 |
-| `assets/js/book-page.js` | 書籍ページのスマホ追従購入バー（`.buybar`）。端末への保存はしない | 手で編集 |
-| `assets/js/chat.js` | 全ページ右下の「ルート相談」の画面。開いたときに `chat-engine.js` と相談データを読む。会話は sessionStorage（`rt-chat:v1`）だけに置き、タブを閉じると消える。入力中は大学名・書名の候補を出す（上下キー・Enter・Esc で選べる）。購入バーなど画面下の固定バーの上に出る | 手で編集 |
+| `assets/js/chat.js` | 全ページ右下の「ルート相談」の画面。開いたときに `chat-engine.js` と相談データを読む。会話は sessionStorage（`rt-chat:v1`）だけに置き、タブを閉じると消える。入力中は大学名・書名の候補を出す（上下キー・Enter・Esc で選べる）。科目トップのタブバーなど画面下の固定バーの上に出る | 手で編集 |
 | `assets/js/chat-engine.js` | ルート相談の受け答え（AI ではなく、サイトのデータだけで答える）。画面を持たず Node のテストから呼べる。選択式の流れのほか、1 文からの読み取り（科目・大学・偏差値・残り時間）、本の次・前・やさしい本・進め方、2 冊・2 校の比較、段階ごとのおすすめ、出版社、大学の出題の特徴、学習ペースの割り算に答える。つらい気持ちを打ち明けられたら公的な相談窓口を先に出す。本の説明文や大学の出題は要るときだけ `assets/generated/subjects/<科目>.{books,unis}.json` を読む | 手で編集 |
 | `assets/generated/chat-kb.json` | ルート相談が答えに使うデータ（科目・ルート・本の要点・大学・記事・よくある質問・段階名と、おすすめページの段階の見出し・分野名） | 生成（`generate-chat-kb.mjs`） |
 | `assets/ogp.png` / `assets/ogp-<科目>.png` | OGP 画像（サイト共通 + 7 科目）。冊数はデータから流し込む | 生成（`gen-ogp.mjs`） |
@@ -118,27 +117,30 @@ npm run build -- --no-ogp  # OGP 画像を飛ばす（依存パッケージが�
 | 4 | 検索ボックスの CSS | `build/apply-search-style.mjs` |
 | 5 | 共通の見た目（テーマ） | `build/apply-theme.mjs` |
 | 6 | 手書き HTML のフッター | `build/apply-footer.mjs` |
-| 7 | 書籍ページ | `build/generate-books.mjs` |
-| 8 | 索引・おすすめ | `build/generate-index.mjs` |
-| 9 | おすすめ | `build/generate-picks.mjs` |
-| 10 | 志望校別ルート | `build/generate-routes.mjs` |
-| 11 | 大学別ページ | `build/generate-universities.mjs` |
-| 12 | 解説記事 | `build/generate-articles.mjs` |
-| 13 | 学習ガイドの静的ページ | `build/generate-guides-static.mjs` |
-| 14 | 法務・信頼性ページ | `build/generate-legal.mjs` |
-| 15 | 科目の配信アセット | `build/generate-subject-assets.mjs` |
-| 16 | 書影の出所台帳 | `build/generate-cover-ledger.mjs` |
-| 17 | 検索の絞り込み索引 | `build/generate-search-facets.mjs` |
-| 18 | 詳細検索ページ | `build/generate-search-page.mjs` |
-| 19 | 2 冊比較ページ | `build/generate-compare.mjs` |
-| 20 | 新刊・評価準備中の一覧 | `build/generate-new.mjs` |
-| 21 | 検索インデックス | `build/generate-search.mjs` |
-| 22 | 科目トップの事前描画 | `build/prerender-tops.mjs` |
-| 23 | 収録冊数 | `build/apply-count.mjs` |
-| 24 | sitemap | `build/generate-sitemap.mjs` |
-| 25 | データ品質レポート | `build/report-data-quality.mjs` |
-| 26 | OGP 画像 | `build/gen-ogp.mjs` |
-| 27 | 公開用 dist/ | `build/build-public.mjs` |
+| 7 | 手書き HTML の広告表記（PR バー） | `build/apply-adsense.mjs --sync` |
+| 8 | 同意の既定値（Consent Mode） | `build/apply-consent.mjs` |
+| 9 | 書籍ページ | `build/generate-books.mjs` |
+| 10 | 索引・おすすめ | `build/generate-index.mjs` |
+| 11 | おすすめ | `build/generate-picks.mjs` |
+| 12 | 志望校別ルート | `build/generate-routes.mjs` |
+| 13 | 大学別ページ | `build/generate-universities.mjs` |
+| 14 | 解説記事 | `build/generate-articles.mjs` |
+| 15 | 学習ガイドの静的ページ | `build/generate-guides-static.mjs` |
+| 16 | 法務・信頼性ページ | `build/generate-legal.mjs` |
+| 17 | 科目の配信アセット | `build/generate-subject-assets.mjs` |
+| 18 | 書影の出所台帳 | `build/generate-cover-ledger.mjs` |
+| 19 | 検索の絞り込み索引 | `build/generate-search-facets.mjs` |
+| 20 | 詳細検索ページ | `build/generate-search-page.mjs` |
+| 21 | 2 冊比較ページ | `build/generate-compare.mjs` |
+| 22 | 新刊の一覧 | `build/generate-new.mjs` |
+| 23 | 検索インデックス | `build/generate-search.mjs` |
+| 24 | 相談チャットのデータ | `build/generate-chat-kb.mjs` |
+| 25 | 科目トップの事前描画 | `build/prerender-tops.mjs` |
+| 26 | 収録冊数 | `build/apply-count.mjs` |
+| 27 | sitemap | `build/generate-sitemap.mjs` |
+| 28 | データ品質レポート | `build/report-data-quality.mjs` |
+| 29 | OGP 画像 | `build/gen-ogp.mjs` |
+| 30 | 公開用 dist/ | `build/build-public.mjs` |
 
 **`generate-sitemap.mjs` は生成のあと**。lastmod を各ページの `<time datetime>` から拾うので、
 先に流すと 1 世代古い日付が入る。**`prerender-tops.mjs` は `generate-*` のあと**で、
@@ -165,7 +167,8 @@ node build/fetch-authors.mjs --no-ndl  # openBD だけ（速いが取れる数�
 ```
 
 `build/apply-adsense.mjs` は AdSense の ID を全ページへ反映するもので、生成物には触らない
-（「[Google AdSense](operations.md#google-adsense)」の節を参照）。
+（「[Google AdSense](operations.md#google-adsense)」の節を参照）。`--sync` だけは上の手順 7 に入っていて、
+手書き HTML の PR バーの AdSense の一文を `ads.mjs` の配信状態（配信中だけ入れる）に合わせる。
 
 `build/check-links.mjs` は書影と商品ページの生存を外部へ問い合わせる。**押すたびに数千件の
 リクエストが飛ぶので、通常のビルドには含めない**（週 1 回 `.github/workflows/links.yml` が流す）。
@@ -475,6 +478,9 @@ print(sorted(set(bad)) or 'リンク切れなし')
 
 **この方針は守られていないと気づけない。** 2026-09-20 に AdSense が「有用性の低いコンテンツ」でサイトを却下した時点で、書籍ページ 1,390 枚の本文は 78% がページをまたいで一致する文だった。1 ページずつ読んでも定型文は自然に見えるので、全ページを横に並べて数えないと分からない。`test/book-uniqueness.test.mjs` がその共通率を測っていて、固有率が 20% を割ると落ちる（2026-09-21 の実測は 25.2%）。**全ページに同じ 1 文を足す前に、それを `/methodology/` かリンク先へ置けないかを先に考える。**
 
+**書籍ページの購入リンク（Amazon・楽天）は、本文の後ろの「購入する」節（`data-rt-placement="book_footer"`）1 か所だけに置く。**
+2026-09-29〜2026-12-30 は書名の直下（`.buy--hero`・`book_hero`）に、2026-11-04〜2026-12-30 はスマホの追従購入バー（`.buybar`・`book_sticky`、`assets/js/book-page.js`）にも置いていた。説明文より先に購入ボタンが来る並びが「アフィリエイトの目録」に見え、AdSense の審査で「有用性の低いコンテンツ」とされたため、2026-12-30 に両方を外した。`test/book-purchase-order.test.mjs` が、本文より前と `<main>` の外に購入リンクが無いことを固定している。解説記事と志望校別ルートの一冊ごとの購入リンク（`build/lib/purchase.mjs` の `purchaseLinks`）はこの対象外。
+
 説明文（`desc` / `pros` / `cons` / `bestFor`）を大きく書き換えるときは、書き換え前のスナップショットを `data/_backup/` に置く（手順は `data/_backup/README.md`）。
 
 ## サイト共通の見た目（2026-11-04〜）
@@ -487,7 +493,7 @@ print(sorted(set(bad)) or 'リンク切れなし')
 - 単独で置く「〜を見る」の導線は青い下線の文字リンクにせず、`.more-link`（枠線の小さなボタン）にする。本文中のリンクだけ `--link` に細い下線
 - 楽天ブックスのボタンは白地に赤の枠と文字。ファビコン・ホーム画面のアイコンも紺地にそろえた
 - 節の見出し（`h2.sec`）は上に 1px の墨の罫線。開閉の矢印（FAQ・難易度の定義）と選択欄の矢印は、行の縦中央に揃える
-- 角丸はボタン・入力欄 6px、カード 4〜8px。影は使わない（下に固定する購入帯とタブバーの境目だけ薄く付ける）
+- 角丸はボタン・入力欄 6px、カード 4〜8px。影は使わない（下に固定するタブバーの境目だけ薄く付ける）
 - 英字の飾り見出し（`.eyebrow`）は出さない。見出し本体と余白で区切る
 - 1px の隙間で罫線を引く一覧（`.univ-grid` など）は、末尾の空きマスに地の色が出るので、マスごとの枠に替えた
 

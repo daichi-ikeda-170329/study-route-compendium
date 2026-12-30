@@ -117,8 +117,13 @@ test('値の形が違えばそのパラメータは落ちる', () => {
   // 自由入力を book_id へ入れても通らない
   assert.deepEqual(A.sanitize('book_open', { subject_id: 'math', book_id: '東京大学 医学部' }).params, { subject_id: 'math' });
   assert.deepEqual(A.sanitize('affiliate_click', { placement: '東京大学 医学部' }).params, {});
-  for (const placement of ['book_hero', 'book_footer', 'book_sticky', 'catalog_modal', 'compare', 'article', 'route_step']) {
+  for (const placement of ['book_footer', 'catalog_modal', 'compare', 'article', 'route_step']) {
     assert.deepEqual(A.sanitize('affiliate_click', { placement }).params, { placement });
+  }
+  // 書籍の書名直下（book_hero）と追従購入バー（book_sticky）は 2026-12-30 に廃止した。
+  // 生成ページから出なくなった値を許可したまま残さない
+  for (const placement of ['book_hero', 'book_sticky']) {
+    assert.deepEqual(A.sanitize('affiliate_click', { placement }).params, {}, `廃止した ${placement} が通ってしまう`);
   }
 });
 

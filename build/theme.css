@@ -186,10 +186,6 @@ h1,h2,h3{word-break:auto-phrase;text-wrap:pretty}
 :root .ubuy__btns a{border-radius:10px}
 @media(max-width:559px){.hero__cta .btn{flex:1 1 100%;justify-content:center}}
 .tabbar{border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(16,24,40,.05)}
-@media(max-width:559px){
-  .buy--hero a{flex:1 1 0;justify-content:center;padding-left:10px;padding-right:10px}
-  .buy--hero .buy__pr{flex-basis:100%}
-}
 :root .unav a{border-radius:10px}
 .sharebar__t{letter-spacing:.04em}
 
@@ -217,7 +213,6 @@ h1,h2,h3{word-break:auto-phrase;text-wrap:pretty}
 }
 .feat__no,.sbtn small{display:none}
 .foot-subjects__t{letter-spacing:.02em;text-transform:none}
-@media(max-width:374px){.buy--hero a{flex-basis:100%}}
 
 /* =====================================================================
    紙面（2026-11-11）: 参考書の紙面のように、文字と罫線で組む
@@ -368,22 +363,19 @@ h1.sec{line-height:1.42}
 .faq details[open] summary{color:var(--navy)}
 .faq__a{font-size:14px;padding-left:2px}
 
-/* ---------- 購入ボタン: 黄色はここと見出しの強調だけに使う ---------- */
-.buy a,.buybar a,:root .ubuy__btns a{min-height:50px;border-radius:6px;font-size:14.5px;font-weight:700;justify-content:center;box-shadow:none;transition:background .15s,border-color .15s}
-.buy a.az,.buybar a.az,:root .ubuy__btns a.az{background:var(--buy);color:#fff;border:1px solid var(--buy)}
-.buy a.az:hover,.buybar a.az:hover,:root .ubuy__btns a.az:hover{background:var(--buy-h);border-color:var(--buy-h);transform:none;box-shadow:none}
-.buy a.rk,.buybar a.rk,:root .ubuy__btns a.rk{background:#fff;color:var(--rk);border:1px solid #D9A3A3}
-.buy a.rk:hover,.buybar a.rk:hover,:root .ubuy__btns a.rk:hover{background:#FDF3F3;border-color:var(--rk);transform:none}
-.buy--hero a{padding:12px 22px;font-size:14px}
+/* ---------- 購入ボタン: 黄色はここと見出しの強調だけに使う ----------
+   書籍ページの書名直下の購入ボタン（.buy--hero）とスマホの追従購入バー（.buybar）は
+   2026-12-30 に廃止した（購入リンクは本文の後ろの「購入する」節だけ。build/generate-books.mjs） */
+.buy a,:root .ubuy__btns a{min-height:50px;border-radius:6px;font-size:14.5px;font-weight:700;justify-content:center;box-shadow:none;transition:background .15s,border-color .15s}
+.buy a.az,:root .ubuy__btns a.az{background:var(--buy);color:#fff;border:1px solid var(--buy)}
+.buy a.az:hover,:root .ubuy__btns a.az:hover{background:var(--buy-h);border-color:var(--buy-h);transform:none;box-shadow:none}
+.buy a.rk,:root .ubuy__btns a.rk{background:#fff;color:var(--rk);border:1px solid #D9A3A3}
+.buy a.rk:hover,:root .ubuy__btns a.rk:hover{background:#FDF3F3;border-color:var(--rk);transform:none}
 .buy--inline a{min-height:44px;font-size:12.5px}
-.buybar{background:#fff;padding-top:8px;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(23,26,33,.06)}
-.buybar a{min-height:46px;font-size:13.5px;padding:0 16px}
 @media(max-width:559px){
-  .buy:not(.buy--inline) a{flex:1 1 0;padding-left:10px;padding-right:10px}
-  .buy:not(.buy--inline):not(.buy--hero) a{flex-basis:100%}
+  .buy:not(.buy--inline) a{flex:1 1 100%;padding-left:10px;padding-right:10px}
   .buy__note,.buy__pr{flex-basis:100%}
 }
-@media(max-width:374px){.buy:not(.buy--inline) a{flex-basis:100%}}
 :root .ubuy{background:var(--surface-2);border:0;border-left:3px solid var(--navy);border-radius:0}
 
 /* ---------- 書籍ページ ---------- */

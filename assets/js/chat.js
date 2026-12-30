@@ -15,7 +15,7 @@
  *
  * - パソコン: 右下に 400×640 前後のパネル。ページは操作したまま読める
  * - スマホ（640px 未満）: 画面いっぱいのシート。会話のリンクを押したら閉じてから移る
- * - 画面下に固定のバー（科目ページの .tabbar・書籍ページの .buybar）があれば、その上に出す
+ * - 画面下に固定のバー（科目ページの .tabbar・data-rc-avoid を付けた要素）があれば、その上に出す
  */
 (function () {
   'use strict';
@@ -240,16 +240,17 @@
       window.visualViewport.addEventListener('scroll', fitViewport);
     }
     placeAboveBars();
-    /* 書籍ページの購入バーはスクロールしてから出るので、スクロールでも測り直す */
+    /* 固定のバーは途中で出たり消えたりすることがあるので、スクロールでも測り直す
+       （書籍ページのスマホ追従購入バー .buybar は 2026-12-30 に廃止した） */
     var queued = false;
     var later = function () { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; placeAboveBars(); }); };
     window.addEventListener('resize', later);
     window.addEventListener('scroll', later, { passive: true });
-    /* 購入バーの出し入れはスクロールの後（IntersectionObserver の通知）に起きる。
-       スクロール時に測るだけだと、次にスクロールするまでボタンがバーに重なるので、バー自体の変化でも測り直す */
+    /* バーの出し入れがスクロールと関係なく起きても、次にスクロールするまでボタンがバーに
+       重ならないよう、バー自体の変化でも測り直す */
     if ('MutationObserver' in window) {
       var mo = new MutationObserver(later);
-      var bars = document.querySelectorAll('.tabbar,.buybar,[data-rc-avoid]');
+      var bars = document.querySelectorAll('.tabbar,[data-rc-avoid]');
       for (var b = 0; b < bars.length; b++) mo.observe(bars[b], { attributes: true, attributeFilter: ['hidden', 'class', 'style'] });
       mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
     }
@@ -259,7 +260,7 @@
   /** 画面下に固定のバーがあれば、その高さぶん上げる */
   function placeAboveBars() {
     var h = 0;
-    var bars = document.querySelectorAll('.tabbar,.buybar,[data-rc-avoid]');
+    var bars = document.querySelectorAll('.tabbar,[data-rc-avoid]');
     for (var i = 0; i < bars.length; i++) {
       var el = bars[i], cs = window.getComputedStyle(el);
       if (cs.position !== 'fixed' || cs.display === 'none' || cs.visibility === 'hidden') continue;

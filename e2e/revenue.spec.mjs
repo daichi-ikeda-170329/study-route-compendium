@@ -40,15 +40,20 @@ test('所有権の確認だけの状態では、広告スクリプトを要求�
   expect(ads).toEqual([]);
 });
 
-test('書籍の購入先が最初の画面にあり、上下の購入クリックを重複なく区別する', async ({ page }) => {
+test('書籍の購入先は本文の後ろの「購入する」節にだけあり、店舗ごとのクリックを重複なく計測する', async ({ page }) => {
   await page.goto('/science/books/jokyu-seiko/');
-  const hero = page.locator('.buy--hero');
-  await expect(hero.locator('a').first()).toBeInViewport();
-  expect(destination(await hero.locator('.rk').getAttribute('href'))).toBe('9784010355343');
-  await hero.locator('.az').click();
-  await page.locator('[data-rt-placement="book_footer"] .rk').click();
+  // 書名直下の購入ボタン（.buy--hero・book_hero）とスマホの追従購入バー（.buybar・book_sticky）は
+  // 2026-12-30 に廃止した。説明文より先に購入ボタンが来ないことを、最初の画面で確かめる
+  await expect(page.locator('.buy--hero, .buybar')).toHaveCount(0);
+  await expect(page.locator('a[data-rt-buy]')).toHaveCount(2);
+  await expect(page.locator('.bk-desc')).toBeInViewport();
+  const foot = page.locator('[data-rt-placement="book_footer"]');
+  await expect(foot.locator('a').first()).not.toBeInViewport();
+  expect(destination(await foot.locator('.rk').getAttribute('href'))).toBe('9784010355343');
+  await foot.locator('.az').click();
+  await foot.locator('.rk').click();
   expect(await page.evaluate(() => window.purchaseEvents)).toEqual([
-    { subject_id: 'science', book_id: 'jokyu-seiko', store: 'amazon', placement: 'book_hero' },
+    { subject_id: 'science', book_id: 'jokyu-seiko', store: 'amazon', placement: 'book_footer' },
     { subject_id: 'science', book_id: 'jokyu-seiko', store: 'rakuten', placement: 'book_footer' },
   ]);
 });

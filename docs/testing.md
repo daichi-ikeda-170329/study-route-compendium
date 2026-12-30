@@ -63,6 +63,7 @@ build と、呼び出した検査のユニットテスト・サイト検査・E2
 | ルートの重複（2026-09-10〜） | 志望校別ルートで、同じ本編（`<ol>` 以下）を持つトラックの節が 2 つ以上並んでいないか（`build/lib/tracks.mjs` の `groupTracks` でまとめる） |
 | 書名（2026-09-10〜） | カード・ルートの行・おすすめの行の書名要素に、内部略称の書名が単独で出ていないか（`build/lib/booktitle.mjs` の `displayName` を通す） |
 | 大学ページの重複（2026-09-10〜） | 大学別ページの段落を「。」で文に分け、同じ文が 2 回出ていないか |
+| 文字のまま出たタグ（2026-12-30〜） | 本文・属性値に `&lt;b&gt;` のようなエスケープされたタグが出ていないか（`build/lib/escaped-tags.mjs`。`/methodology/` に出ていた） |
 
 ### 2026-09-10 の改修で足したテスト
 
@@ -79,6 +80,9 @@ build と、呼び出した検査のユニットテスト・サイト検査・E2
 | `test/new-page.test.mjs` | `/new/` と `new-books.json` の一致・X の F 型の本文 |
 | `test/readme.test.mjs` | README に廃止した仕組みの記述が残っていないこと・コマンドが `package.json` にあること |
 | `test/indexnow.test.mjs` | IndexNow の差分送信で、git の差分から送る URL を求める部分（ページ以外・sitemap に無いページを除く、削除とリネームの扱い）。2026-09-19 追加 |
+| `test/footer-books.test.mjs` | ページ下部の科目カードの冊数。英字表記（「263 BOOKS」）も `apply-count` が拾って実数の「冊」へ直すこと。2026-12-30 追加 |
+| `test/escaped-tags.test.mjs` | 本文に文字として出たタグの検出（不等号を拾わないこと）と、信頼性ページに残っていないこと。2026-12-30 追加 |
+| `test/book-purchase-order.test.mjs` | 書籍ページの購入リンク（Amazon・楽天）が本文の後ろの「購入する」節にだけあり、書名直下の購入ボタンと追従購入バーが残っていないこと。2026-12-30 追加 |
 
 簡体字の判定表は `build/data/jis-kanji.txt`。作り直し方は `build/check-site.mjs` の
 コメントにコマンドごと書いてある。

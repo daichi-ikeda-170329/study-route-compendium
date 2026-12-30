@@ -1,5 +1,5 @@
 /**
- * 新刊・評価準備中の一覧 /new/ の検査（仕様書 4.4）。
+ * 新刊の一覧 /new/ の検査（仕様書 4.4）。2026-12-30 に「新刊・評価準備中」から改名した。
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -23,7 +23,17 @@ test('/new/ は build/data/new-books.json と各科目の provisional の本と�
   const pending = (html.match(/<ul class="nlist nlist--pending">[\s\S]*?<\/ul>/g) || []).join('');
   const listed = [...pending.matchAll(/<li><a href="\/([a-z]+)\/books\/([a-z0-9_-]+)\/">/g)].map(m => `${m[1]}:${m[2]}`).sort();
   assert.deepEqual(listed, prov);
-  if (!prov.length) assert.match(html, /いま評価待ちの本はありません。/);
+  // 評価待ちが 0 冊の日は節ごと出さない（作成途中のページに見せない）
+  if (!prov.length) assert.doesNotMatch(html, /nlist--pending|難易度を付ける前の|評価待ち/);
+});
+
+test('/new/ は「新刊の参考書」として、評価済みの新刊を先に、評価待ちの本をあとに並べる', () => {
+  assert.match(html, /<title>新刊の参考書 - ルート大全<\/title>/);
+  assert.match(html, /<h1 class="sec"[^>]*>新刊の参考書<\/h1>/);
+  assert.doesNotMatch(html, /新刊・評価準備中/, 'ページ名・パンくず・一覧の行に「新刊・評価準備中」が残っている');
+  const latestAt = html.indexOf('nlist--latest');
+  const pendingAt = html.indexOf('nlist--pending');
+  if (latestAt >= 0 && pendingAt >= 0) assert.ok(latestAt < pendingAt, '評価待ちの一覧が評価済みの新刊より前にある');
 });
 
 test('/new/ の「最新の刊行年」の一覧は、その年の評価済みの本と一致する', () => {

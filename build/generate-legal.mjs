@@ -20,7 +20,7 @@ import { fileURLToPath } from 'url';
 import { SUBJECTS, ORIGIN, X_HANDLE, esc, clip } from './lib/extract.mjs';
 import { loadSubjectData } from './lib/load-subject-data.mjs';
 import { head, topBars, portalHeader, crumbs, footer, jsonLd, breadcrumbLd, GA_ID } from './lib/parts.mjs';
-import { ADSENSE, adUnit } from './lib/ads.mjs';
+import { ADSENSE, ADSENSE_SERVING, adUnit } from './lib/ads.mjs';
 import { degreeTable } from './lib/scale.mjs';
 import { PAGES } from './content/legal.mjs';
 import { fileDate, saveDates } from './lib/updated.mjs';
@@ -280,7 +280,9 @@ for (const s of SUBJECTS) {
 const cfg = portalConfig();
 const ctxBase = {
   total, unis: uniNames.size, subjects: counts,
-  affAz: Boolean(cfg.amazonTag), affRk: Boolean(cfg.rakutenId), adsense: ADSENSE,
+  affAz: Boolean(cfg.amazonTag), affRk: Boolean(cfg.rakutenId),
+  // ID が入っているか と 広告を配信しているか は別。所有権の確認だけのあいだは、掲載をうたう文を出さない
+  adsense: ADSENSE, adsenseServing: ADSENSE_SERVING,
   ga: GA_ID, xHandle: X_HANDLE,
   // Amazon アソシエイトの登録名がリポジトリから分からないので、サイト名を使う
   amazonName: 'ルート大全',
