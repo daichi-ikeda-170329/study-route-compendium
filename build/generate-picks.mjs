@@ -18,6 +18,7 @@ import { coverBox } from './lib/cover.mjs';
 import { adUnit } from './lib/ads.mjs';
 import { byDifficultyAsc } from './lib/rank.mjs';
 import { subjectContentDate, saveDates } from './lib/updated.mjs';
+import { bookHref } from './lib/book-page.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -27,7 +28,7 @@ function card(b, sub, stages, t, rank) {
   const tiers = [...(t.where.get(b.id) || [])];
   const role = [...(t.roles.get(b.id) || [])].join('・');
   const bars = Array.from({ length: 10 }, (_, i) => `<i class="${i < b.diff ? 'on' : ''}"></i>`).join('');
-  return `      <a class="pcard" href="/${sub.dir}/books/${b.id}/" style="--bc:${st.color || sub.color}">
+  return `      <a class="pcard" href="${bookHref(sub.dir, b)}" style="--bc:${st.color || sub.color}">
         <span class="pcard__rank">${rank}</span>
         <span class="pcard__cov">${coverBox(b, { color: st.color || sub.color })}</span>
         <div class="pcard__body">
@@ -98,7 +99,7 @@ ${list.map((b, i) => card(b, sub, d.stages, t, i + 1)).join('\n')}
         numberOfItems: n,
         itemListElement: picked.map((b, i) => ({
           '@type': 'ListItem', position: i + 1, name: searchName(b, sub.dir),
-          url: `${ORIGIN}/${sub.dir}/books/${b.id}/`,
+          url: `${ORIGIN}${bookHref(sub.dir, b)}`,
         })),
       },
     ],

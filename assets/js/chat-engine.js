@@ -538,7 +538,10 @@
 
   /* ---------- 表示の部品 ---------- */
 
-  function bookUrl(kb, i) { var b = kb.books[i]; return '/' + kb.subjects[b[0]].id + '/books/' + b[1] + '/'; }
+  /* 個別ページの無い本（chat-kb の books の添字 12 が 1。判定は build/lib/book-page.mjs）は、
+     科目の参考書一覧のその本の行へ張る。判定はここでしない（印だけを見る） */
+  function hasPage(kb, i) { return kb.books[i][12] !== 1; }
+  function bookUrl(kb, i) { var b = kb.books[i]; return '/' + kb.subjects[b[0]].id + '/books/' + (hasPage(kb, i) ? b[1] + '/' : '#' + b[1]); }
   function bookLink(kb, i) { return '<a href="' + bookUrl(kb, i) + '">' + esc(kb.books[i][2]) + '</a>'; }
   function stageLabel(kb, i) { var b = kb.books[i]; return (kb.subjects[b[0]].stages || {})[b[4]] || ''; }
   function tierOf(s, id) { for (var i = 0; i < s.tiers.length; i++) if (s.tiers[i].id === id) return s.tiers[i]; return null; }
@@ -904,7 +907,7 @@
     var full = fullBook(kb, i);
     if (full === undefined) return { need: ['books:' + kb.subjects[kb.books[i][0]].id] };
     st.step = 'free'; st.book = i;
-    if (!full) return { messages: [text('この本の詳しい情報を読み込めませんでした。書籍ページをご覧ください。')], choices: baseChoices(st) };
+    if (!full) return { messages: [text('この本の詳しい情報を読み込めませんでした。' + (hasPage(kb, i) ? '書籍ページ' : '参考書一覧のこの本の行') + 'をご覧ください。')], choices: baseChoices(st) };
     var li = function (a) { return (a || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join(''); };
     var html = '<p class="rc-h">' + bookLink(kb, i) + '</p>' + (full.desc ? '<p>' + esc(full.desc) + '</p>' : '') +
       (full.pros && full.pros.length ? '<p class="rc-note"><b>強み</b></p><ul class="rc-list">' + li(full.pros) + '</ul>' : '') +
@@ -1547,9 +1550,13 @@
       var bi = strong.length ? strong[0].i : (books[0] && books[0].score >= 40 ? books[0].i : st.book);
       st.step = 'free';
       var used = has(q, ['中古', 'メルカリ']);
-      var html = '<p>価格は版や店で変わるため、このサイトでは載せていません。各本のページに Amazon・楽天ブックスの商品ページへのリンクがあり、そこで今の価格を確かめられます（リンクは広告リンクです）。</p>' +
-        (used ? '<p class="rc-note">中古で買うときは、書籍ページの刊行年（版）と同じものかを確かめてください。古い版は新課程に合っていないことがあります。書き込み式の本は書き込みの有無も見てください。</p>' : '') +
-        (bi != null ? linksHtml(['<a href="' + bookUrl(kb, bi) + '">' + esc(kb.books[bi][2]) + 'のページ（購入リンクあり）</a>']) : '') +
+      var html = '<p>価格は版や店で変わるため、このサイトでは載せていません。書籍ページと、各科目の参考書図鑑で本を開いた画面に Amazon・楽天ブックスの商品ページへのリンクがあり、そこで今の価格を確かめられます（リンクは広告リンクです）。</p>' +
+        (used ? '<p class="rc-note">中古で買うときは、このサイトに載せている刊行年・ISBN（版）と同じものかを確かめてください。古い版は新課程に合っていないことがあります。書き込み式の本は書き込みの有無も見てください。</p>' : '') +
+        (bi != null ? linksHtml([hasPage(kb, bi)
+          ? '<a href="' + bookUrl(kb, bi) + '">' + esc(kb.books[bi][2]) + 'のページ（購入リンクあり）</a>'
+          /* 個別ページの無い本は、一覧の行（購入リンクは置いていない）と、購入リンクのある図鑑を案内する */
+          : '<a href="' + bookUrl(kb, bi) + '">' + esc(kb.books[bi][2]) + '（' + esc(kb.subjects[kb.books[bi][0]].ja) + 'の参考書一覧）</a>'
+          ].concat(hasPage(kb, bi) ? [] : ['<a href="/' + kb.subjects[kb.books[bi][0]].id + '/#catalog">' + esc(kb.subjects[kb.books[bi][0]].ja) + 'の参考書図鑑（本を開くと購入リンクあり）</a>'])) : '') +
         linksHtml(['<a href="/ads/">広告について</a>']);
       return { messages: [msg(html)], choices: (bi != null ? bookChoices(kb, st, bi).slice(0, 3) : []).concat(baseChoices(st).slice(-2)) };
     }

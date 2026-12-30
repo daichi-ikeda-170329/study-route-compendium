@@ -14,7 +14,7 @@
 | `books.json` | `books` | 参考書 1 冊 1 レコード（下の表） |
 | `routes.json` | `routes` / `tiers` | 志望レベルの定義と、志望レベル × トラック × 方針のルート |
 | `universities.json` | `unis` | 大学ごとの出題形式・目標偏差値など（科目ごとに持つ項目が違う） |
-| `guides.json` | `guides` | 科目トップの学習ガイド（`t` 見出し・`s` 副題・`b` 本文 HTML）。`/<科目>/guides/basics/<nn>/` にもなる |
+| `guides.json` | `guides` | 科目トップの学習ガイド（`t` 見出し・`s` 副題・`b` 本文 HTML）。科目ごとに 1 ページの `/<科目>/guides/basics/`（節 `#g01`〜）にもなる |
 | `stages.json` | `stages` | 役割（段）の定義（`label` / `short` / `color`） |
 | `config.json` | `config` | アフィリエイト ID・AdSense ID・トラックの表示名（`trackLabels`） |
 | `focus.json`（任意） | `focus` | 出題形式 → 重点対策の本（英語だけ）。無い科目は `{}` |
@@ -25,7 +25,7 @@
 
 | 項目 | 型 | 意味 |
 |---|---|---|
-| `id` | string（必須） | URL に使う id（`/<科目>/books/<id>/`）。**公開後に変えない** |
+| `id` | string（必須） | URL に使う id（`/<科目>/books/<id>/`）と、参考書一覧の行のアンカー（`/<科目>/books/#<id>`）。**公開後に変えない** |
 | `name` | string（必須） | 図鑑の一覧で使う短い呼び名。表示は `displayName()`（下の「書名と著者名の決め方」）を通す |
 | `official` | string | 正式名称 |
 | `pageTitle` | string | 任意の書籍ページタイトル（1〜48 文字、科目サイト名は生成側が付ける）。未指定なら従来の書名と「レベルと使い方」を使う |
@@ -76,8 +76,59 @@ step:   { id, role, lvl, note, alts: [id…] }
 ### 配信する形
 
 科目トップへは `build/lib/subject-assets.mjs` の `buildAssets()` が `assets/generated/subjects/<科目>.<種類>.json`
-（`core` `books` `routes` `unis` `guides`）として配る。`books` には表示名 `dn`（略称の本だけ）、`routes` には `focus`、
+（`core` `books` `routes` `unis` `guides`）として配る。`books` には表示名 `dn`（略称の本だけ）と、個別ページの無い本の
+`noPage: true`（下の「個別ページを作る本と、一覧にまとめる本」）、`routes` には `focus`、
 `core` には画面に出す注記の文言（`legal`）が足される。
+
+## 個別ページを作る本と、一覧にまとめる本
+
+2026-12-30 から、全冊に書籍ページ（`/<科目>/books/<id>/`）を作るのをやめた（AdSense の「有用性の低いコンテンツ」への対応）。
+本そのもの（図鑑・一覧・検索・比較・診断・相談・収録冊数）は残し、固有の中身がまだ無い本と誰にも読まれていない本だけを、
+科目の参考書一覧（`/<科目>/books/`）の 1 行にまとめる。**判定の正本は `build/lib/book-page.mjs` の `bookPageStatus()` だけ**で、
+生成スクリプトもブラウザ側の JS もこの結果を使う（JS に判定を複製しない）。
+
+| 理由（`reason`） | 当たる本 | 戻し方 |
+|---|---|---|
+| `provisional` | 評価準備中の本（`provisional: true`。`build/lib/newbooks.mjs` の `isProvisional`） | 評価を書いて `provisional` を外す |
+| `quiet` | `build/data/book-page-consolidation.json` の `books` に載せた本（ルートに載らず、計測期間に検索からの入口も表示も 0 だった本。理由・期間・取得日はファイルの先頭にある） | その行を消す |
+
+**`quiet` の本でも、記事・志望校別ルート・大学別ページの本文から参照されている本は個別ページを残す**。`provisional` は参照があっても残さない（`keptBy` に参照元の種類が入る）。
+参照は記事の本文データ（`build/lib/article-refs.mjs`）・`routes.json` と `focus.json`・大学別ページと同じ選び方の逆引き（`build/lib/uni-book-picks.mjs`）から求める。
+記事の中で自動で作る表（ランキングなど）からの参照は本文データから求まらないので、同じファイルの `keep`（`{subject, id, pages}`。`pages` はその表を持つ記事）に書く。
+生成済みの記事・ルート・大学別ページが個別ページの無い本へリンクしていると `test/book-page.test.mjs` が落ちるので、そのときは `keep` へ足す。
+
+戻すときも、まとめるときも、データを直して `npm run build` を流すだけでよい（転送ページと通常のページは次のビルドで入れ替わる）。
+いまの冊数は次で数える（生成時に `build/generate-books.mjs` も同じ集計をログに出す）。
+
+```bash
+node --input-type=module -e "
+const { SUBJECTS } = await import('./build/lib/extract.mjs');
+const { loadSubjectData } = await import('./build/lib/load-subject-data.mjs');
+const { bookPageSummary } = await import('./build/lib/book-page.mjs');
+console.log(bookPageSummary(Object.fromEntries(SUBJECTS.map(s => [s.dir, loadSubjectData('.', s.dir).books]))));"
+```
+
+個別ページの無い本の扱い（どれも `hasBookPage()` が false の本）:
+
+| 場所 | 扱い | 作るところ |
+|---|---|---|
+| `/<科目>/books/<id>/` | 一覧の行へ送る転送だけのページ（meta refresh・canonical は `/<科目>/books/`・`<script>` と広告と購入リンクを置かない） | `build/generate-books.mjs`・`build/lib/redirect-stub.mjs` |
+| `/<科目>/books/` | 同じ並びのまま、リンクの無い行（`id="<id>"`）で書名・出版社・役割・難易度（あれば）・ひとこと説明（あれば）・ISBN（あれば）を出す。購入ボタンは付けない | `build/generate-index.mjs`・`build/lib/cards.mjs` の `bookRow` |
+| サイト内のリンク | `bookHref()` を通し、一覧の行（`/<科目>/books/#<id>`）へ直接張る。転送ページを経由させない | 各生成スクリプト |
+| sitemap・OGP 画像・X の投稿 | 載せない・作らない・候補にしない | `build/generate-sitemap.mjs`・`build/gen-ogp.mjs`・`build/gen-x-posts.mjs` |
+| `/new/` | 評価待ちの本の書誌一覧として載せ、書名は `bookHref()` で張る | `build/generate-new.mjs` |
+
+ブラウザ側へは、生成側が配信データに「個別ページが無い」印を載せる。JS は印だけを見て、一覧の行へ張るか、詳細ページのボタンを出さない。
+
+| 配信データ | 印 | 読む JS |
+|---|---|---|
+| `assets/generated/subjects/<科目>.books.json` | 本のレコードの `noPage: true` | `assets/js/subject-<科目>.js`（図鑑の詳細）・`assets/js/compare.js` |
+| `assets/js/book-index.js` | 1 冊の配列の 7 番目が `1` | `assets/js/search.js`（ヘッダー検索） |
+| `assets/generated/search-facets.json` | 本のレコードの `np: 1` | `assets/js/search-page.js`（`/search/`） |
+| `assets/generated/chat-kb.json` | `books` の 1 冊の配列の 13 番目（添字 12）が `1` | `assets/js/chat-engine.js`（相談チャット） |
+
+ページのある本には印を付けない。印と判定のずれ、転送ページを経由するリンク、一覧に無い行へのリンク、sitemap の転送ページは
+`build/check-site.mjs`（`checkStubs`・`checkDeliveredData`）と `test/book-page.test.mjs` が落とす。
 
 ## 参考書図鑑の分け方
 

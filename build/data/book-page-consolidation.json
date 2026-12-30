@@ -1,0 +1,1272 @@
+{
+  "note": "個別ページ（/<科目>/books/<id>/）を作らず、図鑑の一覧（/<科目>/books/#<id>）にまとめる本。判定は build/lib/book-page.mjs の bookPageStatus() だけが読む。ここから行を消せば、次のビルドで個別ページが戻る。評価準備中の本（provisional）はここに書かない（評価を書けば自動で戻る）。",
+  "note2": "記事・志望校別ルート・大学別ページの本文から参照されている本は、ここに載っていても個別ページを残す（build/lib/book-page.mjs の参照判定）。ルートの参照には、志望校別ルートのページに出る本編だけでなく、ルートのデータ（routes.json・focus.json）の基礎科目・並行して進める本・仕上げの枠や「代わりに使える本」も含む。これらは科目トップのルート画面に出るため。2026-12-30 時点で、一覧の 291 冊のうち 82 冊がこの参照で個別ページを残している。",
+  "note3": "keep は、記事の中で自動で作る表（ランキング・学習時間の比較など）から参照されていて、build/lib/book-page.mjs の参照判定（記事の本文データ・ルートと重点対策のデータ・大学別ページの逆引き）では拾えない本。評価準備中の本は書かない（参照があっても個別ページを作らない）。pages はその表を持つ記事。生成済みの記事・ルート・大学別ページが個別ページの無い本へリンクしていれば test/book-page.test.mjs が落ちるので、そのときはここへ足す。",
+  "reason": "志望校別ルートのどこにも載っておらず、計測期間に全検索エンジンからの訪問の入口が 0（GA4 のランディングページ）、Google 検索での表示も 0（Search Console）で、2026-11-22 より前から公開していた本",
+  "period": {
+    "from": "2026-09-20",
+    "to": "2026-12-29"
+  },
+  "fetched": "2026-12-30",
+  "decided": "2026-12-30",
+  "books": [
+    {
+      "subject": "english",
+      "id": "breakthrough-sogo-eigo"
+    },
+    {
+      "subject": "english",
+      "id": "chiba-daigaku-no-eigo-15kanen"
+    },
+    {
+      "subject": "english",
+      "id": "cho-polaris0"
+    },
+    {
+      "subject": "english",
+      "id": "chuo-daigaku-no-eigo-10th"
+    },
+    {
+      "subject": "english",
+      "id": "classic-kiso"
+    },
+    {
+      "subject": "english",
+      "id": "doshisha-daigaku-no-eigo-11th"
+    },
+    {
+      "subject": "english",
+      "id": "eibun-hyojun-mondai-seiko"
+    },
+    {
+      "subject": "english",
+      "id": "eibun-kaishaku-kyoshitsu-nyumon"
+    },
+    {
+      "subject": "english",
+      "id": "eibunpo-final-polaris-2"
+    },
+    {
+      "subject": "english",
+      "id": "eibunpo-final-polaris-3"
+    },
+    {
+      "subject": "english",
+      "id": "eibunpo-gohou-random-select-600"
+    },
+    {
+      "subject": "english",
+      "id": "eigo-listening-hyper-training-perfect"
+    },
+    {
+      "subject": "english",
+      "id": "eijukugo-always-1001"
+    },
+    {
+      "subject": "english",
+      "id": "eisaku-polaris2"
+    },
+    {
+      "subject": "english",
+      "id": "high-score-kyotsu-test-koryaku-reading"
+    },
+    {
+      "subject": "english",
+      "id": "hijii-sakubun"
+    },
+    {
+      "subject": "english",
+      "id": "hijii-sugu-jiyu"
+    },
+    {
+      "subject": "english",
+      "id": "hijii-zero-chobun"
+    },
+    {
+      "subject": "english",
+      "id": "hijii-zero-next"
+    },
+    {
+      "subject": "english",
+      "id": "ichikara-kitaeru-eigo-chobun-300"
+    },
+    {
+      "subject": "english",
+      "id": "ichikara-kitaeru-eigo-chobun-500"
+    },
+    {
+      "subject": "english",
+      "id": "ichikara-kitaeru-eigo-chobun-basic"
+    },
+    {
+      "subject": "english",
+      "id": "kansai-daigaku-no-eigo-11th"
+    },
+    {
+      "subject": "english",
+      "id": "kyodai-nyushi-shokai-25nen-eigo-3rd"
+    },
+    {
+      "subject": "english",
+      "id": "kyotsu-test-jissen-moshi-eigo-listening"
+    },
+    {
+      "subject": "english",
+      "id": "kyotsu-test-listening-level-0"
+    },
+    {
+      "subject": "english",
+      "id": "kyotsu-test-listening-level-1"
+    },
+    {
+      "subject": "english",
+      "id": "kyotsu-test-listening-level-2"
+    },
+    {
+      "subject": "english",
+      "id": "kyotsu-test-listening-level-3"
+    },
+    {
+      "subject": "english",
+      "id": "kyotsu-test-shinkatei-koryaku-listening"
+    },
+    {
+      "subject": "english",
+      "id": "lis-shuchu"
+    },
+    {
+      "subject": "english",
+      "id": "lr-level"
+    },
+    {
+      "subject": "english",
+      "id": "polaris-b0"
+    },
+    {
+      "subject": "english",
+      "id": "polaris-b3"
+    },
+    {
+      "subject": "english",
+      "id": "rise-kobun-kaishaku-2"
+    },
+    {
+      "subject": "english",
+      "id": "ritsumeikan-daigaku-no-eigo-11th"
+    },
+    {
+      "subject": "english",
+      "id": "sekaiichi-wakariyasui-eibunpo-color"
+    },
+    {
+      "subject": "english",
+      "id": "sokutan-hisshu"
+    },
+    {
+      "subject": "english",
+      "id": "sokutan-nyumon"
+    },
+    {
+      "subject": "english",
+      "id": "sparta-2-advanced"
+    },
+    {
+      "subject": "english",
+      "id": "todai-kakushin"
+    },
+    {
+      "subject": "english",
+      "id": "todai-nyushi-shokai-20nen-eigo-listening-3rd"
+    },
+    {
+      "subject": "english",
+      "id": "todai-nyushi-shokai-25nen-eigo-3rd"
+    },
+    {
+      "subject": "english",
+      "id": "tokigi-eibun-dokkai-senryakuteki"
+    },
+    {
+      "subject": "english",
+      "id": "toshin-kyotsu-test-jissen-listening-3rd"
+    },
+    {
+      "subject": "english",
+      "id": "toshin-kyotsu-test-jissen-reading-3rd"
+    },
+    {
+      "subject": "english",
+      "id": "tsukuba-daigaku-no-eigo-15kanen-2nd"
+    },
+    {
+      "subject": "english",
+      "id": "yamaguchi-eibunpo-jikkyo-1"
+    },
+    {
+      "subject": "english",
+      "id": "yamaguchi-eibunpo-jikkyo-2"
+    },
+    {
+      "subject": "english",
+      "id": "yumetan"
+    },
+    {
+      "subject": "english",
+      "id": "zenkoku-daigaku-nyushi-mondai-seikai-eigo-kokukoritsu"
+    },
+    {
+      "subject": "japanese",
+      "id": "bunpo-10drill"
+    },
+    {
+      "subject": "japanese",
+      "id": "daizemi-todai-pre-kokugo"
+    },
+    {
+      "subject": "japanese",
+      "id": "deguchi-gendaibun-koshiki"
+    },
+    {
+      "subject": "japanese",
+      "id": "dokkai-fukameru-tango"
+    },
+    {
+      "subject": "japanese",
+      "id": "gendaibun-training-hisshu"
+    },
+    {
+      "subject": "japanese",
+      "id": "highscore-kyotsu-gendaibun"
+    },
+    {
+      "subject": "japanese",
+      "id": "kako-review-kokugo"
+    },
+    {
+      "subject": "japanese",
+      "id": "kobedai-kokugo-15kanen-4"
+    },
+    {
+      "subject": "japanese",
+      "id": "koshiba-gendaibun-1satsu"
+    },
+    {
+      "subject": "japanese",
+      "id": "kyodai-gendai25"
+    },
+    {
+      "subject": "japanese",
+      "id": "kyodai-koten25"
+    },
+    {
+      "subject": "japanese",
+      "id": "kyodai-nyushi-shokai-25-gendaibun-3"
+    },
+    {
+      "subject": "japanese",
+      "id": "kyodai-nyushi-shokai-25-koten-3"
+    },
+    {
+      "subject": "japanese",
+      "id": "madonna-tango"
+    },
+    {
+      "subject": "japanese",
+      "id": "meijidai-kokugo-3"
+    },
+    {
+      "subject": "japanese",
+      "id": "motoi-kobun-dokkai"
+    },
+    {
+      "subject": "japanese",
+      "id": "nitoryu634"
+    },
+    {
+      "subject": "japanese",
+      "id": "obunsha-honban-moshi-kokugo"
+    },
+    {
+      "subject": "japanese",
+      "id": "okamoto-stream-kobunpo-kiso"
+    },
+    {
+      "subject": "japanese",
+      "id": "shin-gorogo-kobun-tango"
+    },
+    {
+      "subject": "japanese",
+      "id": "sokudoku-kobun-tango"
+    },
+    {
+      "subject": "japanese",
+      "id": "sou-ryomon-tokkun-1-basic"
+    },
+    {
+      "subject": "japanese",
+      "id": "todai-nyushi-shokai-25-gendaibun-3"
+    },
+    {
+      "subject": "japanese",
+      "id": "toshin-kyotsu-jissen-kanbun"
+    },
+    {
+      "subject": "japanese",
+      "id": "yagyu-cross-lecture-dokkai"
+    },
+    {
+      "subject": "japanese",
+      "id": "yagyu-koko-hajimeru-drill"
+    },
+    {
+      "subject": "japanese",
+      "id": "yasashiku-bunpo"
+    },
+    {
+      "subject": "japanese",
+      "id": "yurugoyaku-tango"
+    },
+    {
+      "subject": "math",
+      "id": "bunyabetsu-hoteishiki"
+    },
+    {
+      "subject": "math",
+      "id": "bunyabetsu-seisu"
+    },
+    {
+      "subject": "math",
+      "id": "chart-igakubu-nyushi-sugaku"
+    },
+    {
+      "subject": "math",
+      "id": "chokiso70"
+    },
+    {
+      "subject": "math",
+      "id": "densetsu-no-ryomon-100"
+    },
+    {
+      "subject": "math",
+      "id": "golden-route-sugaku-kiso"
+    },
+    {
+      "subject": "math",
+      "id": "hairi"
+    },
+    {
+      "subject": "math",
+      "id": "hokudai-rikei-sugaku-15kanen"
+    },
+    {
+      "subject": "math",
+      "id": "ichikara"
+    },
+    {
+      "subject": "math",
+      "id": "iiic-kiso"
+    },
+    {
+      "subject": "math",
+      "id": "jissen-sugaku-juyo-mondaishu-bunkei"
+    },
+    {
+      "subject": "math",
+      "id": "kyudai-rikei-sugaku-15kanen"
+    },
+    {
+      "subject": "math",
+      "id": "levelup"
+    },
+    {
+      "subject": "math",
+      "id": "matsuda-160"
+    },
+    {
+      "subject": "math",
+      "id": "matsuda-todai"
+    },
+    {
+      "subject": "math",
+      "id": "obunsha-honban-moshi-sugaku"
+    },
+    {
+      "subject": "math",
+      "id": "sekaiichi-handai"
+    },
+    {
+      "subject": "math",
+      "id": "shikkari"
+    },
+    {
+      "subject": "math",
+      "id": "todai-1ten"
+    },
+    {
+      "subject": "math",
+      "id": "todai-bunkei-sugaku-keito-to-bunseki"
+    },
+    {
+      "subject": "math",
+      "id": "tokyo-kagakudai-sugaku-20kanen"
+    },
+    {
+      "subject": "math",
+      "id": "tsukubadai-sugaku-15kanen"
+    },
+    {
+      "subject": "science",
+      "id": "akahon-kyote-rika-kiso"
+    },
+    {
+      "subject": "science",
+      "id": "hashimoto-kiso"
+    },
+    {
+      "subject": "science",
+      "id": "hayawakari-chigaku-kiso"
+    },
+    {
+      "subject": "science",
+      "id": "highscore-kagakukiso"
+    },
+    {
+      "subject": "science",
+      "id": "highscore-seibutsu-kiso"
+    },
+    {
+      "subject": "science",
+      "id": "hisshu-seiri-chigaku-kiso"
+    },
+    {
+      "subject": "science",
+      "id": "ichimonitto-kagakukiso"
+    },
+    {
+      "subject": "science",
+      "id": "kaiho-frame-rikigaku"
+    },
+    {
+      "subject": "science",
+      "id": "kameda-rironmuki"
+    },
+    {
+      "subject": "science",
+      "id": "kameda-yuki"
+    },
+    {
+      "subject": "science",
+      "id": "kango-mondaishu"
+    },
+    {
+      "subject": "science",
+      "id": "kawai-sogo-kagakukiso"
+    },
+    {
+      "subject": "science",
+      "id": "kimeru-chigaku-kiso"
+    },
+    {
+      "subject": "science",
+      "id": "kimeru-kagakukiso"
+    },
+    {
+      "subject": "science",
+      "id": "kimeru-kiso"
+    },
+    {
+      "subject": "science",
+      "id": "kishi-kagakukiso-hajime"
+    },
+    {
+      "subject": "science",
+      "id": "kiso-ichimon-itto"
+    },
+    {
+      "subject": "science",
+      "id": "kuwashikute-chigaku-kiso"
+    },
+    {
+      "subject": "science",
+      "id": "kyodai-nyushi-shokai-butsuri-25"
+    },
+    {
+      "subject": "science",
+      "id": "kyogakusha-shinkatei-koryaku-seibutsu"
+    },
+    {
+      "subject": "science",
+      "id": "kyokasho-guide-keirin-chigaku-kiso"
+    },
+    {
+      "subject": "science",
+      "id": "kyotest-jissen-sundai-kiso"
+    },
+    {
+      "subject": "science",
+      "id": "kyotest-jissen-toshin-kiso"
+    },
+    {
+      "subject": "science",
+      "id": "kyotest-sogo-kawai-kiso"
+    },
+    {
+      "subject": "science",
+      "id": "lead-alpha-chigaku-kiso"
+    },
+    {
+      "subject": "science",
+      "id": "lead-light-chigaku-kiso"
+    },
+    {
+      "subject": "science",
+      "id": "manten-no-kotsu-kiso"
+    },
+    {
+      "subject": "science",
+      "id": "mark-kiso-chigaku-kiso"
+    },
+    {
+      "subject": "science",
+      "id": "nyushi-butsuri-plus"
+    },
+    {
+      "subject": "science",
+      "id": "obunsha-honban-moshi-chigaku-kiso"
+    },
+    {
+      "subject": "science",
+      "id": "obunsha-honban-moshi-kagakukiso"
+    },
+    {
+      "subject": "science",
+      "id": "omori-41ko-kiso"
+    },
+    {
+      "subject": "science",
+      "id": "omoshiro-kyote-kagakukiso"
+    },
+    {
+      "subject": "science",
+      "id": "omoshiroi-chigaku-kiso"
+    },
+    {
+      "subject": "science",
+      "id": "rakumasu-butsuri"
+    },
+    {
+      "subject": "science",
+      "id": "ryomon-butsuri-kiso"
+    },
+    {
+      "subject": "science",
+      "id": "sakata-akira-kagakukiso"
+    },
+    {
+      "subject": "science",
+      "id": "seibutsu-atarashi-kangaeru-100sen"
+    },
+    {
+      "subject": "science",
+      "id": "seibutsu-sogo-40"
+    },
+    {
+      "subject": "science",
+      "id": "sensor-chigaku-kiso"
+    },
+    {
+      "subject": "science",
+      "id": "shin-rikei-kagaku"
+    },
+    {
+      "subject": "science",
+      "id": "shuchu-kogi-chigaku-kiso"
+    },
+    {
+      "subject": "science",
+      "id": "shuchu-kogi-kiso"
+    },
+    {
+      "subject": "science",
+      "id": "suzukawa-theme200"
+    },
+    {
+      "subject": "science",
+      "id": "suzukawa-theme75"
+    },
+    {
+      "subject": "science",
+      "id": "tamechika-all-in-one"
+    },
+    {
+      "subject": "science",
+      "id": "tanki-chigaku-kiso"
+    },
+    {
+      "subject": "science",
+      "id": "tetsuryokukai-todai-butsuri"
+    },
+    {
+      "subject": "science",
+      "id": "todai-shokai-25"
+    },
+    {
+      "subject": "science",
+      "id": "toshin-jissen-kagakukiso"
+    },
+    {
+      "subject": "science",
+      "id": "zenkoku-seikai"
+    },
+    {
+      "subject": "science",
+      "id": "zkai-jissen-kagakukiso"
+    },
+    {
+      "subject": "social",
+      "id": "chiri-geo-zuhyo"
+    },
+    {
+      "subject": "social",
+      "id": "chiri-review"
+    },
+    {
+      "subject": "social",
+      "id": "chiri-shokai-gendai-chizu"
+    },
+    {
+      "subject": "social",
+      "id": "ichidoyondara-nihonshi"
+    },
+    {
+      "subject": "social",
+      "id": "kakikomi-sekaishi"
+    },
+    {
+      "subject": "social",
+      "id": "kawai-kakomon-review-nihonshi"
+    },
+    {
+      "subject": "social",
+      "id": "kijutsu-ronjutsu-level2"
+    },
+    {
+      "subject": "social",
+      "id": "kijutsu-ronjutsu-level3"
+    },
+    {
+      "subject": "social",
+      "id": "koko-nihonshi-kyokasho"
+    },
+    {
+      "subject": "social",
+      "id": "koretadake-chiri"
+    },
+    {
+      "subject": "social",
+      "id": "koretadake-kokyoseikei"
+    },
+    {
+      "subject": "social",
+      "id": "koretadake-sekaishi-1"
+    },
+    {
+      "subject": "social",
+      "id": "koretadake-sekaishi-2"
+    },
+    {
+      "subject": "social",
+      "id": "kyotest-jissen-moshi-nihonshi"
+    },
+    {
+      "subject": "social",
+      "id": "nihonshi-guidebook-jouge"
+    },
+    {
+      "subject": "social",
+      "id": "rinri-kakomon-review"
+    },
+    {
+      "subject": "social",
+      "id": "rinri-kyokasho-jikkyo"
+    },
+    {
+      "subject": "social",
+      "id": "rinri-kyokasho-shimizu"
+    },
+    {
+      "subject": "social",
+      "id": "rinri-target1500"
+    },
+    {
+      "subject": "social",
+      "id": "rinri-toshin-ichimonto"
+    },
+    {
+      "subject": "social",
+      "id": "saishin-nihonshi-zuhyo"
+    },
+    {
+      "subject": "social",
+      "id": "sekaishi-multi-training"
+    },
+    {
+      "subject": "social",
+      "id": "shinkatei-koryaku-chiri"
+    },
+    {
+      "subject": "social",
+      "id": "shinkatei-koryaku-nihonshi"
+    },
+    {
+      "subject": "social",
+      "id": "text-teikoku-shinsho-sekaishi"
+    },
+    {
+      "subject": "social",
+      "id": "text-tokyoshoseki-sekaishi"
+    },
+    {
+      "subject": "social",
+      "id": "todai-nyushi-shokai-chiri"
+    },
+    {
+      "subject": "social",
+      "id": "todai-nyushi-shokai-nihonshi"
+    },
+    {
+      "subject": "social",
+      "id": "todai-nyushi-shokai-sekaishi"
+    },
+    {
+      "subject": "social",
+      "id": "tokyoshoseki-nihonshi-kyokasho"
+    },
+    {
+      "subject": "social",
+      "id": "toshin-mondaishu-sekaishi"
+    },
+    {
+      "subject": "social",
+      "id": "yoko-sekaishi-tankyu"
+    },
+    {
+      "subject": "social",
+      "id": "yozemi-jissen-chiri"
+    },
+    {
+      "subject": "social",
+      "id": "yozemi-jissen-sekaishi"
+    },
+    {
+      "subject": "social",
+      "id": "zenkoku-nyushi-seikai-chiri"
+    },
+    {
+      "subject": "social",
+      "id": "zenkoku-nyushi-seikai-sekaishi"
+    },
+    {
+      "subject": "joho",
+      "id": "info-1satsu-ichimon"
+    },
+    {
+      "subject": "joho",
+      "id": "info-1satsu-mondaishu"
+    },
+    {
+      "subject": "joho",
+      "id": "info-1satsu-wakaru"
+    },
+    {
+      "subject": "joho",
+      "id": "info-bunkei-yougoshu"
+    },
+    {
+      "subject": "joho",
+      "id": "info-hitotsuzutsu"
+    },
+    {
+      "subject": "joho",
+      "id": "info-honban-moshi"
+    },
+    {
+      "subject": "joho",
+      "id": "info-hyojun-mondaishu"
+    },
+    {
+      "subject": "joho",
+      "id": "info-ichimon-itto"
+    },
+    {
+      "subject": "joho",
+      "id": "info-ichimon-kanzen"
+    },
+    {
+      "subject": "joho",
+      "id": "info-jissen-mondaishu-sundai"
+    },
+    {
+      "subject": "joho",
+      "id": "info-jissen-mondaishu-toshin"
+    },
+    {
+      "subject": "joho",
+      "id": "info-jissen-moshi-zkai"
+    },
+    {
+      "subject": "joho",
+      "id": "info-jissen-taisaku-obunsha"
+    },
+    {
+      "subject": "joho",
+      "id": "info-kaiwagata-text"
+    },
+    {
+      "subject": "joho",
+      "id": "info-kakomon-kaisetsu-okajima"
+    },
+    {
+      "subject": "joho",
+      "id": "info-kakomon-kenkyu-kyogakusha"
+    },
+    {
+      "subject": "joho",
+      "id": "info-kakomon-review-kawai"
+    },
+    {
+      "subject": "joho",
+      "id": "info-mogi-tokyohorei"
+    },
+    {
+      "subject": "joho",
+      "id": "info-pattern-drill"
+    },
+    {
+      "subject": "joho",
+      "id": "info-programming-renshucho"
+    },
+    {
+      "subject": "joho",
+      "id": "info-sekaiichi-yasashii"
+    },
+    {
+      "subject": "joho",
+      "id": "info-taisaku-keirinkan"
+    },
+    {
+      "subject": "joho",
+      "id": "info-tensu-omoshiroi-ichimon"
+    },
+    {
+      "subject": "joho",
+      "id": "info-yougoshu-roots"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-10pun-drill"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-11method-kiso"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-21seiki-kadaibunshu"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-7kakan-gokaku"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-ai-shindan-ishiyaku"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-ai-shindan-kango-iryo"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-buttsuke"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-deguchi-ronri"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-gendai-keyword-file"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-gendai-wo-shiru-plus"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-gentensarenai"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-higuchi-training"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-hyoronbun-keyword100"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-igakubu-jissen"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-igakubu-kawai"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-igakubu-nankan-jissen"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-igakubu-nanmon-mensetsu"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-igakubu-seimei-rinri"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-igakubu-shuchu-kogi"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-ikei-17theme-suntan"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-ikei-saihinshutsu20"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-iryokei-zettai"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-jiji-neta-kyoiku"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-jinbun-shakai-saikyo-dokugaku"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-kakikata-kotsu-ikei20"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-kakikata-kotsu-jinbun20"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-kakikata-kotsu-rikei15"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-kakikata-kotsu-shakai16"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-kaku-neta-kango15"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-kango-gakubu-kawai"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-kango-iryo-kaitei"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-kango-iryo-saikyo-dokugaku"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-kangogakubu-bunrei-3"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-keio-7step"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-keio-bible"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-keisetsu-jidai-5kanen"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-koredake"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-koredake-ho-fukabori"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-koredake-ho-sei-chokikiso"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-koredake-ho-sei-kei"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-koredake-iryo-kango"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-koredake-jinbun-fukabori"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-koredake-jinbun-joho-kyoiku"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-koredake-kakikata-chokikiso2"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-koredake-kakikata-igaku-iryo"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-koredake-kakikata-keizai-keiei"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-koredake-kakikata-oyo"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-koredake-kango-chokikiso"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-koredake-kango-fukabori"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-koredake-keio-waseda"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-koredake-keizai-fukabori"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-koredake-keizai-keiei-chokikiso"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-koredake-kyoiku-fukabori"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-koredake-mohan-chokikiso"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-koredake-mohan-igaku-kango"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-koredake-mohan-jinbun-joho-kyoiku"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-koredake-mohan-keizai-keiei"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-koredake-qa"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-marumaru-hinshutsu"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-marumaru-iryo-kango-fukushi"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-marumaru-nyushi"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-marumaru-suisen"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-netahon-ishiyaku-kango"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-netahon-jinbun-kyoiku"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-netahon-shakai-kagaku"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-netahon-shizen-kagaku"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-okite-pro"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-okite55"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-saitensha-kakikata"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-saitensha-neta-ishiyaku-kango"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-sekaiichi-igakubu"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-sekaiichi-keio"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-sense-janai-1"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-sogo-kakomon-keizai"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-sogogata-shiboriyu"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-yagyu-platinum-rule"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-yoshioka-naruhodo10"
+    },
+    {
+      "subject": "shoron",
+      "id": "shoron-zerokara-1kagetsu-rulebook"
+    }
+  ],
+  "keep": [
+    {
+      "subject": "english",
+      "id": "cho-polaris0",
+      "pages": [
+        "/english/guides/eigo-jikan-haibun/"
+      ]
+    },
+    {
+      "subject": "english",
+      "id": "eibun-hyojun-mondai-seiko",
+      "pages": [
+        "/guides/nagaku-yomareru/"
+      ]
+    },
+    {
+      "subject": "english",
+      "id": "eibun-kaishaku-kyoshitsu-nyumon",
+      "pages": [
+        "/guides/nagaku-yomareru/"
+      ]
+    },
+    {
+      "subject": "english",
+      "id": "ichikara-kitaeru-eigo-chobun-300",
+      "pages": [
+        "/english/guides/eigo-jikan-haibun/"
+      ]
+    },
+    {
+      "subject": "english",
+      "id": "ichikara-kitaeru-eigo-chobun-basic",
+      "pages": [
+        "/english/guides/eigo-jikan-haibun/"
+      ]
+    },
+    {
+      "subject": "english",
+      "id": "sparta-2-advanced",
+      "pages": [
+        "/english/guides/tango-ranking/"
+      ]
+    },
+    {
+      "subject": "japanese",
+      "id": "shin-gorogo-kobun-tango",
+      "pages": [
+        "/japanese/guides/kobun-tango-ranking/"
+      ]
+    },
+    {
+      "subject": "math",
+      "id": "golden-route-sugaku-kiso",
+      "pages": [
+        "/math/guides/moura-ranking/"
+      ]
+    },
+    {
+      "subject": "math",
+      "id": "ichikara",
+      "pages": [
+        "/guides/tanjikan-ranking/"
+      ]
+    },
+    {
+      "subject": "math",
+      "id": "shikkari",
+      "pages": [
+        "/guides/tanjikan-ranking/"
+      ]
+    },
+    {
+      "subject": "science",
+      "id": "akahon-kyote-rika-kiso",
+      "pages": [
+        "/guides/nagaku-yomareru/"
+      ]
+    },
+    {
+      "subject": "science",
+      "id": "nyushi-butsuri-plus",
+      "pages": [
+        "/guides/nagaku-yomareru/"
+      ]
+    },
+    {
+      "subject": "science",
+      "id": "shin-rikei-kagaku",
+      "pages": [
+        "/guides/juryokyu-ranking/",
+        "/science/guides/kagaku-mondaishu-ranking/"
+      ]
+    }
+  ]
+}

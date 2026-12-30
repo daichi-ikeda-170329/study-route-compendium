@@ -19,6 +19,10 @@
  *   stages    段階の名前（科目ごと。おすすめページに段階の見出しがあれば osusume に段階 ID を並べる）
  *   sl        分野キー → 分野名（books の 12 番目は分野名で入っている）
  *
+ * books の 13 番目（添字 12）の 1 は「個別ページ（/<科目>/books/<id>/）が無い」印（2026-12-30〜。
+ * 判定の正本は build/lib/book-page.mjs）。ページのある本には付けない。チャット側
+ * （assets/js/chat-engine.js の bookUrl）はこの印だけを見て、科目の参考書一覧の行へ張る。
+ *
  * 本の説明文・強み・注意点と、大学ごとの出題の特徴は大きいので入れない。
  * チャットは要るときだけ assets/generated/subjects/<科目>.{books,unis}.json を読む。
  *
@@ -30,6 +34,7 @@ import { fileURLToPath } from 'node:url';
 import { SUBJECTS, SUB_LABELS } from './lib/extract.mjs';
 import { loadSubjectData } from './lib/load-subject-data.mjs';
 import { displayName } from './lib/booktitle.mjs';
+import { hasBookPage } from './lib/book-page.mjs';
 import { trackKeys, trackLabel } from './lib/tracks.mjs';
 import { ARTICLES } from './content/articles.mjs';
 
@@ -58,6 +63,7 @@ SUBJECTS.forEach((s, si) => {
       b.year || null,
       (aliases[`${s.dir}:${b.id}`] || []).join(' '),
       b.sub ? (SUB_LABELS[b.sub] || '') : '',
+      ...(hasBookPage(s.dir, b) ? [] : [1]),
     ]);
   }
 });

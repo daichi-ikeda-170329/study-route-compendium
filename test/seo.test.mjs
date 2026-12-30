@@ -12,6 +12,7 @@ import { ROOT } from './helpers.mjs';
 import { SUBJECTS, ORIGIN } from '../build/lib/extract.mjs';
 import { loadSubjectData } from '../build/lib/load-subject-data.mjs';
 import { bookIndexable } from '../build/lib/indexing.mjs';
+import { isRedirectStub } from '../build/lib/redirect-stub.mjs';
 
 const SKIP = new Set(['.git', 'node_modules', 'dist', 'data', 'test-results', 'playwright-report', 'e2e', 'build', 'test', 'docs']);
 function htmlFiles(dir = ROOT, out = []) {
@@ -24,11 +25,15 @@ function htmlFiles(dir = ROOT, out = []) {
   return out;
 }
 const HTML = htmlFiles();
+/* 転送だけのページ（build/lib/redirect-stub.mjs。個別ページを作らない本の古い URL など）は、
+   canonical が行き先で description を持たず、title の重複も許す決まり。通常のページの検査から外し、
+   転送ページの検査は build/check-site.mjs の checkStubs と test/book-page.test.mjs が受け持つ */
+const PAGES = HTML.filter(f => !isRedirectStub(fs.readFileSync(f, 'utf8')));
 const rel = f => path.relative(ROOT, f).split(path.sep).join('/');
 
 test('index 対象のページはすべて自己参照 canonical を持つ', () => {
   const bad = [];
-  for (const f of HTML) {
+  for (const f of PAGES) {
     if (rel(f) === '404.html') continue;
     const src = fs.readFileSync(f, 'utf8');
     if (/<meta[^>]*name="robots"[^>]*noindex/i.test(src)) continue;
@@ -113,7 +118,7 @@ test('sitemap の URL は正規ホストで、末尾スラッシュが付いて�
 
 test('title がページごとに固有である（重大な重複が無い）', () => {
   const seen = new Map();
-  for (const f of HTML) {
+  for (const f of PAGES) {
     const m = /<title>([^<]*)<\/title>/.exec(fs.readFileSync(f, 'utf8'));
     if (!m) continue;
     const t = m[1].trim();
@@ -128,7 +133,7 @@ test('title がページごとに固有である（重大な重複が無い）',
 test('meta description が空でなく、ページごとに固有である', () => {
   const seen = new Map();
   const missing = [];
-  for (const f of HTML) {
+  for (const f of PAGES) {
     const m = /<meta[^>]*name="description"[^>]*content="([^"]*)"/.exec(fs.readFileSync(f, 'utf8'));
     if (!m || !m[1].trim()) { missing.push(rel(f)); continue; }
     const d = m[1].trim();
@@ -172,7 +177,7 @@ test('index 判定は「評価準備中」だけを外す（未確認だけを�
 });
 
 test('パンくずの構造化データが全書籍ページにある', () => {
-  const books = HTML.filter(f => /\/books\/[^/]+\/index\.html$/.test(rel(f)));
+  const books = PAGES.filter(f => /\/books\/[^/]+\/index\.html$/.test(rel(f)));
   assert.ok(books.length > 1000, `書籍ページが ${books.length} 枚しかない`);
   const bad = books.filter(f => !/"@type": "BreadcrumbList"/.test(fs.readFileSync(f, 'utf8'))).map(rel);
   assert.deepEqual(bad.slice(0, 5), [], bad.slice(0, 5).join(', '));

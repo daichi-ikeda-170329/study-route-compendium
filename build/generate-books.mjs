@@ -6,6 +6,13 @@
  *   node build/generate-books.mjs math aochart 数学の 1 冊だけ（パイロット確認用）
  *
  * 出力先は <科目>/books/<id>/index.html。
+ *
+ * **個別ページを作らない本（build/lib/book-page.mjs の hasBookPage が false）には、同じ場所に
+ * 転送だけのページ（build/lib/redirect-stub.mjs）を書く**（2026-12-30〜。AdSense の
+ * 「有用性の低いコンテンツ」への対応）。行き先は科目の参考書一覧の行（/<科目>/books/#<id>）。
+ * 評価を書いた本・一覧（build/data/book-page-consolidation.json）から外した本は、次の実行で
+ * 判定が変わり、同じ場所に通常のページが書き戻される。ページの中から別の本へ張るリンクは
+ * すべて bookHref() を通す（個別ページの無い本へは一覧の行へ張り、転送ページを経由させない）。
  */
 import { addSectionNav } from './lib/book-toc.mjs';
 import fs from 'fs';
@@ -36,6 +43,8 @@ import { verificationOf, contentSourcesOf, sourceLabel } from './lib/verificatio
 import { bookIndexable, NOINDEX_META } from './lib/indexing.mjs';
 import { routePositions, adoptedPeers, tierUniversities } from './lib/route-position.mjs';
 import { amazonUrl, rakutenUrl } from './lib/purchase.mjs';
+import { bookHref, hasBookPage, bookListAnchor, bookPageSummary } from './lib/book-page.mjs';
+import { renderRedirectStub } from './lib/redirect-stub.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const [onlyDir, onlyId] = process.argv.slice(2);
@@ -106,7 +115,7 @@ function routePositionSection(book, ctx, bn) {
   if (isProvisional(book) || !d.tiers || !d.tiers.length) return '';
   const pos = routePositions(book, d);
   if (!pos.lines) return '';
-  const link = (b) => `<a href="/${sub.dir}/books/${b.id}/">${esc(displayName(b, sub.dir))}</a>`;
+  const link = (b) => `<a href="${bookHref(sub.dir, b)}">${esc(displayName(b, sub.dir))}</a>`;
   const routeLink = (tier) => `<a href="/${sub.dir}/routes/${tier.id}/">${esc(tier.name)}</a>`;
   const kindLabel = { para: '並行して進める本', final: '仕上げの本' };
 
@@ -357,7 +366,7 @@ function renderBook(book, ctx) {
       <ul class="bk-series-guide">
 ${book.seriesGuide.map(entry => {
     const item = books.find(b => b.id === entry.id);
-    return `        <li><a href="/${sub.dir}/books/${item.id}/">${esc(item.official || item.name)}</a><span>${esc(entry.note)}</span></li>`;
+    return `        <li><a href="${bookHref(sub.dir, item)}">${esc(item.official || item.name)}</a><span>${esc(entry.note)}</span></li>`;
   }).join('\n')}
       </ul>
     </section>` : '';
@@ -417,7 +426,7 @@ ${arts.map(x => `        <li><a href="${x.href}">${esc(x.title)}</a></li>`).join
       <ul class="bk-prev">
 ${prevs.map(p => {
     const pn = displayName(p.book, sub.dir);
-    return `        <li><a href="/${sub.dir}/books/${p.book.id}/">${esc(pn)}</a><span>${esc(p.tier.name)}のルートでは${esc(pn)}の次${p.count > 1 ? `（${p.count} つのルートで直前）` : ''}</span></li>`;
+    return `        <li><a href="${bookHref(sub.dir, p.book)}">${esc(pn)}</a><span>${esc(p.tier.name)}のルートでは${esc(pn)}の次${p.count > 1 ? `（${p.count} つのルートで直前）` : ''}</span></li>`;
   }).join('\n')}
       </ul>
     </section>` : '';
@@ -586,6 +595,23 @@ ${jsonLd(ld)}
 }
 
 /* ============================================================
+   個別ページを作らない本の転送ページ
+   ============================================================ */
+/**
+ * 古い URL（/<科目>/books/<id>/）へ来た人を、科目の参考書一覧のその本の行へ送る 1 枚。
+ * 本文は行き先へのリンク 1 行だけ（広告・購入リンク・計測を置かない。build/lib/redirect-stub.mjs）。
+ */
+function renderBookStub(book, sub) {
+  const bn = displayName(book, sub.dir);
+  return renderRedirectStub({
+    to: bookListAnchor(sub.dir, book.id),
+    canonical: `/${sub.dir}/books/`,
+    title: `${bn}（${sub.ja}の参考書一覧）`,
+    text: `${bn}は${sub.ja}の参考書一覧に載せています`,
+  });
+}
+
+/* ============================================================
    実行
    ============================================================ */
 const data = {};
@@ -598,6 +624,7 @@ for (const s of SUBJECTS) {
 }
 
 let written = 0;
+let stubs = 0;
 const targets = onlyDir ? SUBJECTS.filter(s => s.dir === onlyDir) : SUBJECTS;
 if (onlyDir && targets.length === 0) {
   console.error(`科目 "${onlyDir}" は存在しない。指定できるのは: ${SUBJECTS.map(s => s.dir).join(', ')}`);
@@ -612,17 +639,31 @@ for (const sub of targets) {
     console.error(`${sub.dir}: id "${onlyId}" が見つからない`);
     process.exit(1);
   }
+  let subStubs = 0;
   for (const book of list) {
     const outDir = path.join(ROOT, sub.dir, 'books', book.id);
     fs.mkdirSync(outDir, { recursive: true });
+    if (!hasBookPage(sub.dir, book)) {
+      // 更新日の台帳には触らない（転送ページは本文を持たない。ページに戻ったときは前の日付と比べて決まる）
+      fs.writeFileSync(path.join(outDir, 'index.html'), renderBookStub(book, sub));
+      subStubs++;
+      continue;
+    }
     const html = addSectionNav(renderBook(book, { sub, books: d.books, stages: d.stages, routes: d.routes, tiers: d.tiers, counts, config, data: d }));
     fs.writeFileSync(path.join(outDir, 'index.html'), pageContentDate(`${sub.dir}/${book.id}`, html));
     written++;
   }
-  console.log(`  ✓ ${sub.dir}: ${list.length} ページ`);
+  stubs += subStubs;
+  console.log(`  ✓ ${sub.dir}: ${list.length - subStubs} ページ・一覧への転送 ${subStubs} 枚`);
 }
 saveDates();
-console.log(`合計 ${written} ページを生成した。`);
+console.log(`合計 ${written} ページと、一覧への転送 ${stubs} 枚を生成した。`);
+{
+  const sum = bookPageSummary(Object.fromEntries(SUBJECTS.map(s => [s.dir, data[s.dir].books])));
+  console.log(`個別ページの判定（build/lib/book-page.mjs）: 全 ${sum.total} 冊のうち個別ページ ${sum.withPage} 冊・`
+    + `一覧へ集約 ${sum.noPage.provisional + sum.noPage.quiet} 冊（評価準備中 ${sum.noPage.provisional}・閲覧 0 ${sum.noPage.quiet}）・`
+    + `記事やルートから参照されているため残した ${sum.kept.provisional + sum.kept.quiet} 冊`);
+}
 
 /*
  * ここには以前 extractConfig() があり、科目 HTML を正規表現で読んで

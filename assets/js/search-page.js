@@ -141,7 +141,8 @@
 
     var h = make('h3', 'sf-card__name');
     var a = make('a', null, b.n);
-    a.href = '/' + subject.id + '/books/' + b.id + '/';
+    /* 個別ページの無い本（索引の np。build/generate-search-facets.mjs）は科目の参考書一覧の行へ張る */
+    a.href = b.np === 1 ? '/' + subject.id + '/books/#' + b.id : '/' + subject.id + '/books/' + b.id + '/';
     h.appendChild(a);
     box.appendChild(h);
 

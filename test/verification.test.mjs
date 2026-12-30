@@ -20,6 +20,7 @@ import {
   STATUSES, STATUS_LABEL, FACT_FIELDS, UNVERIFIED_MARK, verificationRows,
 } from '../build/lib/verification.mjs';
 import { ROOT } from './helpers.mjs';
+import { isRedirectStub } from '../build/lib/redirect-stub.mjs';
 
 const DATA = SUBJECTS.map(s => ({ sub: s, ...loadSubjectData(ROOT, s.dir) }));
 const ALL = DATA.flatMap(d => d.books.map(b => ({ b, dir: d.sub.dir })));
@@ -124,7 +125,8 @@ test('確認状況ブロックを書籍ページに出さない', () => {
   for (const s of SUBJECTS) {
     const dir = path.join(ROOT, s.dir, 'books');
     for (const d of fs.readdirSync(dir, { withFileTypes: true })) {
-      if (d.isDirectory()) files.push(path.join(dir, d.name, 'index.html'));
+      // 個別ページを作らない本の転送ページ（build/lib/redirect-stub.mjs）は書籍ページではないので数えない
+      if (d.isDirectory() && !isRedirectStub(fs.readFileSync(path.join(dir, d.name, 'index.html'), 'utf8'))) files.push(path.join(dir, d.name, 'index.html'));
     }
   }
   assert.ok(files.length > 1000, `書籍ページが ${files.length} 枚しかない`);
@@ -141,7 +143,7 @@ test('難易度の定義表を書籍ページに出さない', () => {
   for (const s of SUBJECTS) {
     const dir = path.join(ROOT, s.dir, 'books');
     for (const d of fs.readdirSync(dir, { withFileTypes: true })) {
-      if (d.isDirectory()) files.push(path.join(dir, d.name, 'index.html'));
+      if (d.isDirectory() && !isRedirectStub(fs.readFileSync(path.join(dir, d.name, 'index.html'), 'utf8'))) files.push(path.join(dir, d.name, 'index.html'));
     }
   }
   const found = files.filter(f => fs.readFileSync(f, 'utf8').includes('難易度 10 段階の意味と、役割との違い'));

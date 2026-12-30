@@ -33,6 +33,7 @@ import { loadSubjectData } from './lib/load-subject-data.mjs';
 import { tally } from './lib/tally.mjs';
 import { searchName } from './lib/booktitle.mjs';
 import { isProvisional, loadNewBooks } from './lib/newbooks.mjs';
+import { hasBookPage } from './lib/book-page.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_DIR = path.join(ROOT, 'docs', 'x-posts');
@@ -213,8 +214,10 @@ function postsE(data) {
   );
 
   // 2. 想定学習時間が最も長い 1 冊
+  /* 個別ページの無い本（build/lib/book-page.mjs）は投稿の候補にしない。「最も〜」は全冊で決めるので、
+     該当した本にページが無ければ別の本に差し替えず、その投稿を作らない（差し替えると見出しが事実でなくなる） */
   const longest = all.filter(b => Number(b.h) > 0).sort((a, b) => b.h - a.h)[0];
-  if (longest) {
+  if (longest && hasBookPage(longest._sub.dir, longest)) {
     push(
       `${all.length.toLocaleString('en-US')}冊で最も時間がかかる参考書はこれ。`,
       [
@@ -240,7 +243,7 @@ function postsE(data) {
 
   // 4. 刊行年が最も古い 1 冊
   const oldest = all.filter(b => Number(b.year) > 1900).sort((a, b) => a.year - b.year)[0];
-  if (oldest) {
+  if (oldest && hasBookPage(oldest._sub.dir, oldest)) {
     push(
       `${all.length.toLocaleString('en-US')}冊で最も古くから読み継がれている参考書。`,
       [
@@ -270,7 +273,7 @@ function postsE(data) {
     })
     .filter(Boolean)
     .sort((a, b) => b.n - a.n)[0];
-  if (adoptTop) {
+  if (adoptTop && hasBookPage(adoptTop.sub.dir, adoptTop.b)) {
     push(
       `志望レベル${tierTotal}段階ぶんの志望校別ルートを組んで、最も多く登場した参考書。`,
       [
@@ -577,6 +580,9 @@ function main() {
     if (newPosted.has(key)) continue;
     const sub = SUBJECTS.find(x => x.dir === b.subject);
     if (!sub) throw new Error(`new-books.json: ${b.id} の subject が科目名でない — ${b.subject}`);
+    // 個別ページの無い本（build/lib/book-page.mjs）は投稿の候補にしない。ページができた月に候補へ戻る
+    const record = data[sub.dir].books.find(x => x.id === b.id);
+    if (!record || !hasBookPage(sub.dir, record)) continue;
     const p = postF(b, sub, stagesOf.get(sub.dir));
     if (!p) {
       // 書名が長すぎて、落とせる行を全部落としても収まらない場合。
@@ -600,6 +606,8 @@ function main() {
       // 評価が未了の新刊は難易度も向いている人も書けないので図鑑カードにできない。
       // 新刊は F 型が扱う
       if (isProvisional(b)) continue;
+      // 個別ページの無い本（build/lib/book-page.mjs）は投稿の候補にしない（貼る URL が無い）
+      if (!hasBookPage(s.dir, b)) continue;
       ranked.push({ b, sub: s, n: t.main.get(b.id) || 0 });
     }
   }

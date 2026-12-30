@@ -24,6 +24,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT } from './helpers.mjs';
 import { SUBJECTS } from '../build/lib/extract.mjs';
+import { isRedirectStub } from '../build/lib/redirect-stub.mjs';
 
 const bytes = (rel) => fs.statSync(path.join(ROOT, rel)).size;
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
@@ -207,7 +208,9 @@ test('生成ページの JavaScript も描画をブロックしていない', ()
   for (const s of SUBJECTS) {
     const dir = path.join(ROOT, s.dir, 'books');
     if (!fs.existsSync(dir)) continue;
-    const slug = fs.readdirSync(dir, { withFileTypes: true }).find(e => e.isDirectory())?.name;
+    // 個別ページを作らない本の転送ページ（build/lib/redirect-stub.mjs。<script> を持たない）は書籍ページの見本にしない
+    const slug = fs.readdirSync(dir, { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name)
+      .find(n => fs.existsSync(path.join(dir, n, 'index.html')) && !isRedirectStub(read(`${s.dir}/books/${n}/index.html`)));
     if (slug) samples.push(`${s.dir}/books/${slug}/index.html`);
     samples.push(`${s.dir}/books/index.html`);
   }

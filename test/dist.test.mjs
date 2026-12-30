@@ -14,6 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, assertDistFresh } from './helpers.mjs';
 import { listDist, auditDist, FORBIDDEN_PATH } from '../build/build-public.mjs';
+import { isRedirectStub } from '../build/lib/redirect-stub.mjs';
 
 const DIST = path.join(ROOT, 'dist');
 const HAS_DIST = fs.existsSync(DIST) && listDist().length > 0;
@@ -112,7 +113,8 @@ test('title と h1 が空のページが無い', skip, () => {
     const src = fs.readFileSync(path.join(DIST, f), 'utf8');
     const t = /<title>([^<]*)<\/title>/.exec(src);
     if (!t || !t[1].trim()) bad.push(`${f}: title`);
-    if (!/<h1[\s>]/.test(src)) bad.push(`${f}: h1`);
+    // 転送だけのページ（build/lib/redirect-stub.mjs）は本文がリンク 1 行で、h1 を持たない決まり
+    if (!/<h1[\s>]/.test(src) && !isRedirectStub(src)) bad.push(`${f}: h1`);
   }
   assert.deepEqual(bad.slice(0, 10), [], bad.slice(0, 10).join('\n'));
 });

@@ -3,6 +3,10 @@
  *
  * 個別ページ 1,052 件への内部リンクの起点になる。sitemap だけに載せた
  * ページはクロールが遅れるため、たどれる一覧を必ず用意する。
+ *
+ * 個別ページの無い本（build/lib/book-page.mjs。2026-12-30〜）も同じ並びのまま載せる。
+ * カードの代わりにリンクの無い行（build/lib/cards.mjs の bookRow）にし、`id="<本の id>"` で
+ * サイト内のリンク（/<科目>/books/#<id>）を受ける。
  */
 import fs from 'fs';
 import path from 'path';
@@ -11,7 +15,8 @@ import { SUBJECTS, SUB_LABELS, ORIGIN, esc, clip } from './lib/extract.mjs';
 import { loadSubjectData } from './lib/load-subject-data.mjs';
 import { displayName } from './lib/booktitle.mjs';
 import { head, topBars, header, crumbs, footer, jsonLd, breadcrumbLd } from './lib/parts.mjs';
-import { bookCards } from './lib/cards.mjs';
+import { catalogCards } from './lib/cards.mjs';
+import { bookHref, hasBookPage } from './lib/book-page.mjs';
 import { adUnit } from './lib/ads.mjs';
 import { byDifficultyAsc } from './lib/rank.mjs';
 import { degreeTable } from './lib/scale.mjs';
@@ -53,7 +58,7 @@ function render(sub, d, counts) {
         }))
       : [{ label: '', list }];
 
-    const body = groups.map(g => `${g.label ? `      <h3 class="grp">${esc(g.label)}<span>${g.list.length}冊</span></h3>\n` : ''}${bookCards(g.list, sub, d.stages)}`).join('\n');
+    const body = groups.map(g => `${g.label ? `      <h3 class="grp">${esc(g.label)}<span>${g.list.length}冊</span></h3>\n` : ''}${catalogCards(g.list, sub, d.stages)}`).join('\n');
 
     return `    <section class="block" id="stage-${key}">
       <div class="eyebrow" style="color:${st.color}"><span style="display:none"></span>${esc(st.short)}</div>
@@ -84,7 +89,8 @@ ${body}
         numberOfItems: n,
         itemListElement: d.books.map((b, i) => ({
           '@type': 'ListItem', position: i + 1, name: displayName(b, sub.dir),
-          url: `${ORIGIN}/${sub.dir}/books/${b.id}/`,
+          // 個別ページの無い本は一覧の中の行（#<id>）を指す。転送ページの URL を構造化データに出さない
+          url: `${ORIGIN}${bookHref(sub.dir, b)}`,
         })),
       },
     ],
@@ -103,6 +109,11 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
 .stnav a{display:inline-flex;align-items:baseline;gap:7px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--nc);padding:10px 14px;font-size:12.5px;font-weight:700;color:var(--ink-2);transition:.15s;box-shadow:var(--sh-s)}
 .stnav a:hover{transform:translateY(-2px);box-shadow:var(--sh-m)}
 .stnav a b{font-family:var(--mono);font-size:11px;color:var(--muted);font-weight:600}
+.brow{background:var(--surface-2);border:1px solid var(--line-2);border-radius:4px;padding:13px 16px 12px;display:flex;flex-direction:column;scroll-margin-top:96px}
+.brow b{font-family:var(--serif);font-size:14.5px;font-weight:800;letter-spacing:.02em;line-height:1.5;color:var(--ink)}
+.brow p{font-size:11.8px;color:var(--muted);margin-top:9px;line-height:1.8;flex:1}
+.brow .bcard__foot{flex-wrap:wrap;row-gap:4px}
+.brow:target{border-color:var(--bc);box-shadow:0 0 0 2px var(--bc)}
 </style>
 </head>
 <body>
@@ -117,7 +128,7 @@ ${header(sub)}
   <div class="block" style="margin-top:26px">
     <div class="eyebrow">Catalog index</div>
     <h1 class="sec" style="font-size:29px">${esc(sub.ja)}の参考書一覧　${n}冊</h1>
-    <p class="sec-lead">${esc(sub.full)}に収録している${esc(sub.ja)}の参考書${n}冊を、役割別・難易度順に並べた索引です。各冊のページで、レベル・到達目安・向いている人・強みと注意点・次に進む本を確認できます。対象は${esc(sub.fields)}。</p>
+    <p class="sec-lead">${esc(sub.full)}に収録している${esc(sub.ja)}の参考書${n}冊を、役割別・難易度順に並べた索引です。書名から開く各冊のページで、レベル・到達目安・向いている人・強みと注意点・次に進む本を確認できます。対象は${esc(sub.fields)}。</p>
     ${sub.catalogOnly ? '' : `<p class="sec-lead">${n}冊は多すぎるという場合は、志望校ルートで実際に本線として選んだ本だけを集めた<a href="/${sub.dir}/osusume/">${esc(sub.ja)}の参考書おすすめ</a>から見てください。</p>`}
     <p class="page-updated">最終更新: <time datetime="${updated}">${updated}</time></p>
     ${degreeTable()}
@@ -163,7 +174,8 @@ for (const sub of SUBJECTS) {
   const outDir = path.join(ROOT, sub.dir, 'books');
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, 'index.html'), render(sub, data[sub.dir], counts));
-  console.log(`  ✓ ${sub.dir}/books/index.html  (${counts[sub.dir]}冊)`);
+  const rows = data[sub.dir].books.filter(b => !hasBookPage(sub.dir, b)).length;
+  console.log(`  ✓ ${sub.dir}/books/index.html  (${counts[sub.dir]}冊。うち個別ページの無い行 ${rows}冊)`);
 }
 
 /* 更新日の台帳を書き戻す。書き戻さないと次の実行で前回の日付を思い出せず、

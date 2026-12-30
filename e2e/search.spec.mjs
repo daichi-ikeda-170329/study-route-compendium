@@ -103,11 +103,30 @@ test('書名で探せる', async ({ page }) => {
 
 test('結果から書籍ページへ行ける', async ({ page }) => {
   await open(page);
-  const link = page.locator('.sf-card__name a').first();
+  // 個別ページのある本を選ぶ（無い本は科目の参考書一覧の行へ張る。下の検査）
+  const link = page.locator('.sf-card__name a:not([href*="#"])').first();
   const href = await link.getAttribute('href');
   expect(href).toMatch(/^\/[a-z]+\/books\/[A-Za-z0-9_-]+\/$/);
   await link.click();
   await expect(page.locator('h1')).toBeVisible();
+});
+
+test('個別ページの無い本は、科目の参考書一覧のその本の行へ行ける', async ({ page }) => {
+  await open(page);
+  /* 印（np）は build/generate-search-facets.mjs が付ける。判定の正本は build/lib/book-page.mjs。
+     転送ページ（/<科目>/books/<id>/）を経由させず、一覧の行（/<科目>/books/#<id>）へ直接張る */
+  const pick = await page.evaluate(() => {
+    const idx = window.__rtSearchIndex;
+    const b = idx.books.find((x) => x.np === 1);
+    return b ? { id: b.id, n: b.n, dir: idx.subjects[b.s].id } : null;
+  });
+  expect(pick, '個別ページの無い本が索引に無い').toBeTruthy();
+  await page.locator('#sfQuery').fill(pick.n);
+  const link = page.locator(`.sf-card__name a[href="/${pick.dir}/books/#${pick.id}"]`);
+  await expect(link).toBeVisible();
+  await link.click();
+  await expect(page).toHaveURL(new RegExp(`/${pick.dir}/books/#${pick.id}$`));
+  await expect(page.locator(`[id="${pick.id}"]`)).toBeVisible();
 });
 
 test('キーボードだけで絞り込める', async ({ page }) => {

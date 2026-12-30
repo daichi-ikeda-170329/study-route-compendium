@@ -23,6 +23,7 @@ import { displayName } from './lib/booktitle.mjs';
 import { purchaseLinks } from './lib/purchase.mjs';
 import { adUnit } from './lib/ads.mjs';
 import { subjectContentDate, saveDates } from './lib/updated.mjs';
+import { bookHref } from './lib/book-page.mjs';
 
 /* 大学名 → /univ/<slug>/ の対応。台帳に載っている大学だけをリンクにする
    （載っていない大学はページが無いので、素のテキストのまま出す） */
@@ -82,13 +83,13 @@ function stepList(steps, bookById, sub, stages, config, mark = false) {
     const ri = mark ? ` data-ri-item${riAttrs({ no: i + 1, name: displayName(b, sub.dir), role: s.role || st.label || '', diff: b.diff ?? '' })}` : '';
     return `        <li class="rstep"${ri}>
           <span class="rstep__no">${String(i + 1).padStart(2, '0')}</span>
-          <a class="rstep__cov" href="/${sub.dir}/books/${b.id}/" tabindex="-1" aria-hidden="true">${coverBox(b, { color: st.color || sub.color, dir: sub.dir })}</a>
+          <a class="rstep__cov" href="${bookHref(sub.dir, b)}" tabindex="-1" aria-hidden="true">${coverBox(b, { color: st.color || sub.color, dir: sub.dir })}</a>
           <div class="rstep__body">
             <span class="rstep__role">${esc(s.role || '')}</span>
-            <a class="rstep__name" href="/${sub.dir}/books/${b.id}/">${esc(displayName(b, sub.dir))}</a>
+            <a class="rstep__name" href="${bookHref(sub.dir, b)}">${esc(displayName(b, sub.dir))}</a>
             <span class="rstep__meta">${esc(b.pub)}／難易度 ${b.diff}／${esc(b.hensachi || '')}</span>
             ${s.note ? `<p class="rstep__note">${esc(s.note)}</p>` : ''}${purchase ? `\n            ${purchase}` : ''}
-            ${alts.length ? `<p class="rstep__alts">代わりに使える本：${alts.map(a => `<a href="/${sub.dir}/books/${a.id}/">${esc(displayName(a, sub.dir))}</a>`).join('、')}</p>` : ''}
+            ${alts.length ? `<p class="rstep__alts">代わりに使える本：${alts.map(a => `<a href="${bookHref(sub.dir, a)}">${esc(displayName(a, sub.dir))}</a>`).join('、')}</p>` : ''}
           </div>
         </li>`;
   }).filter(Boolean).join('\n');
@@ -101,8 +102,8 @@ function sideList(steps, bookById, sub, stages, mark = false) {
     const st = stages[b.stage] || {};
     const ri = mark ? ` data-ri-item${riAttrs({ kind: 'para', name: displayName(b, sub.dir) })}` : '';
     return `          <li${ri}>
-            <a class="rside__cov" href="/${sub.dir}/books/${b.id}/" tabindex="-1" aria-hidden="true">${coverBox(b, { color: st.color || sub.color, dir: sub.dir })}</a>
-            <div><a class="rside__name" href="/${sub.dir}/books/${b.id}/">${esc(displayName(b, sub.dir))}</a>${s.note ? `<span>${esc(s.note)}</span>` : ''}</div>
+            <a class="rside__cov" href="${bookHref(sub.dir, b)}" tabindex="-1" aria-hidden="true">${coverBox(b, { color: st.color || sub.color, dir: sub.dir })}</a>
+            <div><a class="rside__name" href="${bookHref(sub.dir, b)}">${esc(displayName(b, sub.dir))}</a>${s.note ? `<span>${esc(s.note)}</span>` : ''}</div>
           </li>`;
   }).filter(Boolean).join('\n');
 }
@@ -230,7 +231,7 @@ ${bodies}
   const focusRows = Object.entries(d.focus || {}).filter(([, f]) => bookById.has(f.id));
   const bookA = (id) => {
     const b = bookById.get(id);
-    return b ? `<a href="/${sub.dir}/books/${b.id}/">${esc(displayName(b, sub.dir))}</a>` : '';
+    return b ? `<a href="${bookHref(sub.dir, b)}">${esc(displayName(b, sub.dir))}</a>` : '';
   };
   const focusSection = focusRows.length ? `  <section class="block" id="focus">
     <div class="eyebrow">Focus by format</div>

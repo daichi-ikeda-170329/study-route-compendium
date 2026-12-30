@@ -4,7 +4,11 @@
  * 5 科目の BOOKS を 1 本にまとめ、検索用の文字列を作り置きした配列にする。
  * 検索は利用者の端末で走るので、索引は全ページから読める静的ファイルとして置く。
  *
- * 1 冊 = [科目インデックス, id, 書名, 出版社, 役割の短縮名, 検索用の追加語]
+ * 1 冊 = [科目インデックス, id, 書名, 出版社, 役割の短縮名, 検索用の追加語(, 1)]
+ *
+ * 7 番目の 1 は「個別ページ（/<科目>/books/<id>/）が無い」印（2026-12-30〜。判定の正本は
+ * build/lib/book-page.mjs）。ページのある本には付けない（索引を太らせない）。検索側
+ * （assets/js/search.js）はこの印だけを見て、科目の参考書一覧の行（/<科目>/books/#<id>）へ送る。
  *
  * 追加語には次の 3 つが入る。
  *   - 正式名・収録範囲・分野・役割（書名と出版社だけでは引けない語）
@@ -19,6 +23,7 @@ import { fileURLToPath } from 'url';
 import { createRequire } from 'module';
 import { SUBJECTS, SUB_LABELS } from './lib/extract.mjs';
 import { loadSubjectData } from './lib/load-subject-data.mjs';
+import { hasBookPage } from './lib/book-page.mjs';
 
 /* 検索側（assets/js/search.js）と同じ正規化を使う。
    索引と検索で別々に実装すると、片方だけ直したときに黙って引けなくなる */
@@ -80,7 +85,9 @@ for (let i = 0; i < SUBJECTS.length; i++) {
   for (const b of d.books) {
     const st = d.stages[b.stage] || {};
     const aliases = aliasMap.get(`${s.dir}:${b.id}`) || [];
-    books.push([i, b.id, b.name, b.pub || '', st.short || '', extraTerms(b, d.stages, aliases)]);
+    const row = [i, b.id, b.name, b.pub || '', st.short || '', extraTerms(b, d.stages, aliases)];
+    if (!hasBookPage(s.dir, b)) row.push(1);
+    books.push(row);
   }
 }
 

@@ -41,6 +41,7 @@ import { isProvisional, PROVISIONAL_LABEL } from './lib/newbooks.mjs';
 import { ensureFonts } from './ogp/fonts.mjs';
 import { subjectSvg, bookSvg, univSvg, W } from './ogp/templates.mjs';
 import { tierGroup } from './lib/tiers.mjs';
+import { hasBookPage } from './lib/book-page.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -150,10 +151,23 @@ function bookLines(b) {
   return out;
 }
 
+/**
+ * 個別ページの無い本（build/lib/book-page.mjs）の画像は作らない。台帳から外すので、
+ * 末尾の孤児削除が画像を消す。--check では台帳に残っている分を「ずれ」として数える。
+ * ページに戻った本は台帳に無いので、次の実行で書き出される。
+ */
 async function genBooks(data, hashes) {
   for (const s of SUBJECTS) {
     const d = data[s.dir];
     for (const b of d.books) {
+      if (!hasBookPage(s.dir, b)) {
+        const rel = `assets/ogp/${s.dir}/${b.id}.png`;
+        if (rel in hashes) {
+          if (CHECK) stale.push(`${rel}（個別ページの無い本。台帳から外す）`);
+          else delete hashes[rel];
+        }
+        continue;
+      }
       const st = d.stages[b.stage] || {};
       await emit(`assets/ogp/${s.dir}/${b.id}.png`, bookSvg({
         name: displayName(b, s.dir), subject: s.full, color: s.color,

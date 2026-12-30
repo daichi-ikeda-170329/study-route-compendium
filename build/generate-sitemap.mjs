@@ -8,12 +8,18 @@
  * 今日の日付を入れると、何も変えていないページまで更新したと申告することになり、
  * クローラーが lastmod を信用しなくなる。ページ側の <time datetime> が正本で、
  * 無い場合だけ git のコミット日に落とす。
+ *
+ * **転送だけのページ（build/lib/redirect-stub.mjs の isRedirectStub）は載せない。**
+ * まとめたあとの古い URL（個別ページを作らない本の /<科目>/books/<id>/、1 ページへまとめた
+ * 学習ガイドの古い節など）は、行き先のページだけを載せる。判定はディレクトリ名ではなく
+ * ファイルの中身で行う（add() が 1 か所で弾く）。
  */
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { SUBJECTS, ORIGIN } from './lib/extract.mjs';
 import { fileDate, saveDates } from './lib/updated.mjs';
+import { isRedirectStub } from './lib/redirect-stub.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -27,8 +33,10 @@ function lastmodOf(relDir) {
   return fileDate(path.join(relDir, 'index.html'));
 }
 
-/** URL を 1 本足す。loc からディレクトリを割り出して lastmod を引く */
+/** URL を 1 本足す。loc からディレクトリを割り出して lastmod を引く。転送ページは足さない */
 function add(list, dirPath, priority, changefreq) {
+  const file = path.join(ROOT, dirPath, 'index.html');
+  if (fs.existsSync(file) && isRedirectStub(fs.readFileSync(file, 'utf8'))) return;
   list.push({
     loc: dirPath === '' ? `${ORIGIN}/` : `${ORIGIN}/${dirPath}/`,
     priority, changefreq, lastmod: lastmodOf(dirPath),
@@ -66,11 +74,16 @@ for (const s of SUBJECTS) {
       add(urls, `${s.dir}/${sub}/${id}`, priority, sub === 'routes' ? 'weekly' : 'monthly');
     }
   }
-  // 学習ガイドの静的ページ（/<科目>/guides/basics/<nn>/。build/generate-guides-static.mjs）
-  const basics = path.join(ROOT, s.dir, 'guides', 'basics');
-  if (fs.existsSync(basics)) {
-    for (const d of fs.readdirSync(basics, { withFileTypes: true }).filter(x => x.isDirectory()).map(x => x.name).sort()) {
-      if (fs.existsSync(path.join(basics, d, 'index.html'))) add(urls, `${s.dir}/guides/basics/${d}`, '0.7', 'monthly');
+  /* 記事の下にもう 1 段あるページ（学習ガイドの /<科目>/guides/basics/ の古い節など。
+     build/generate-guides-static.mjs）。段の名前では決め打ちせず、index.html のある子を拾う。
+     親（/<科目>/guides/<x>/）は上の繰り返しで載る。転送ページの子は add() が弾く */
+  const guidesDir = path.join(ROOT, s.dir, 'guides');
+  if (fs.existsSync(guidesDir)) {
+    for (const g of fs.readdirSync(guidesDir, { withFileTypes: true }).filter(x => x.isDirectory()).map(x => x.name).sort()) {
+      const parent = path.join(guidesDir, g);
+      for (const d of fs.readdirSync(parent, { withFileTypes: true }).filter(x => x.isDirectory()).map(x => x.name).sort()) {
+        if (fs.existsSync(path.join(parent, d, 'index.html'))) add(urls, `${s.dir}/guides/${g}/${d}`, '0.7', 'monthly');
+      }
     }
   }
 }

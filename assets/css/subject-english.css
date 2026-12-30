@@ -336,7 +336,7 @@ h2.sec{font-family:var(--serif);font-weight:800;font-size:24px;letter-spacing:.0
 .g-card.open .chev{transform:rotate(180deg)}
 .g-body{display:none;padding:0 20px 20px;border-top:1px solid var(--line-2);margin-top:-2px}
 .g-card.open .g-body{display:block;animation:fade .25s ease}
-/* 本文を 1 本 1 ページで読む静的な置き場へのリンク（/<科目>/guides/basics/<nn>/） */
+/* 本文を読む静的な置き場へのリンク（科目ごとに 1 ページの /<科目>/guides/basics/ の節 #g<nn>） */
 .g-page{display:inline-block;margin:0 20px 16px 58px;padding:4px 0;font-size:12px;font-weight:700;color:var(--indigo);text-decoration:underline;text-underline-offset:3px}
 .g-noscript{margin-top:14px;font-size:13px}
 .g-noscript a{color:var(--indigo);font-weight:700;text-decoration:underline}

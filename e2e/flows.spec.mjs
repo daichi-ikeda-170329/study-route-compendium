@@ -217,8 +217,8 @@ test('学習ガイドは見出しだけで届き、3 番を開くと本文が入
   await card.locator('.g-card__head').click();
   await card.locator('.g-card__head').click();
   expect(await card.locator('.g-body p').count()).toBe(n);
-  // 1 本 1 ページの静的な置き場へのリンク
-  await expect(card.locator('a.g-page')).toHaveAttribute('href', '/english/guides/basics/03/');
+  // 科目ごとに 1 ページへまとめた学習ガイドの、この 1 本の節へのリンク（2026-12-30 まで 1 本 1 ページだった）
+  await expect(card.locator('a.g-page')).toHaveAttribute('href', '/english/guides/basics/#g03');
   expect(errors).toEqual([]);
 });
 

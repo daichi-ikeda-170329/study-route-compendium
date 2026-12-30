@@ -13,6 +13,10 @@
  * （AdSense の 4 度目の不承認への対応）。評価待ちの本は節を分けて事実のまま載せ、
  * 0 冊の日はその節ごと出さない。
  * 公開経路: build/all.mjs の STEPS / build/build-public.mjs の ALLOW_DIRS（'new'）/ sitemap。
+ *
+ * 2026-12-30 から、評価待ちの本は個別ページを持たない（build/lib/book-page.mjs）。
+ * この節はそれらの書誌の一覧として読めるようにし、書名のリンクは bookHref() に任せる
+ * （科目の参考書一覧の行へ送る）。
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -23,6 +27,7 @@ import { isProvisional } from './lib/newbooks.mjs';
 import { displayName } from './lib/booktitle.mjs';
 import { head, topBars, portalHeader, footer, crumbs, jsonLd, breadcrumbLd } from './lib/parts.mjs';
 import { recordDate, saveDates } from './lib/updated.mjs';
+import { bookHref } from './lib/book-page.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -69,7 +74,7 @@ const crumbItems = [
 const body = total ? `  <div class="block" style="margin-top:34px">
     <div class="eyebrow">Newly added</div>
     <h2 class="sec">難易度を付ける前の、新しく収録した本</h2>
-    <p class="sec-lead">新しく収録した本のうち、同じ役割の本と比べる材料（出版社が公表している対象レベル・構成など）がまだそろわない ${total} 冊です。材料のないまま難易度を推定すると物差し自体が狂うので、書名・出版社・ISBN・刊行年と役割だけを載せ、難易度と到達目安は材料がそろってから付けます。判断の基準は<a href="/methodology/">データの作り方</a>にまとめています。</p>
+    <p class="sec-lead">新しく収録した本のうち、同じ役割の本と比べる材料（出版社が公表している対象レベル・構成など）がまだそろわない ${total} 冊の書誌です。書名・出版社・刊行年・ISBN と、図鑑での役割を載せています。材料のないまま難易度を推定すると物差し自体が狂うので、難易度と到達目安は材料がそろってから付けます。書名からは、その本を載せている科目の参考書一覧（1 冊ごとのページがある本はそのページ）へ移れます。判断の基準は<a href="/methodology/">データの作り方</a>にまとめています。</p>
   </div>
 
 ${groups.map(({ s, books }) => `  <section class="block">
@@ -79,7 +84,7 @@ ${groups.map(({ s, books }) => `  <section class="block">
 ${books.map(b => {
     const st = data[s.dir].stages[b.stage] || {};
     const field = b.sub ? SUB_LABELS[b.sub] : '';
-    return `      <li><a href="/${s.dir}/books/${b.id}/">${esc(displayName(b, s.dir))}</a>
+    return `      <li><a href="${bookHref(s.dir, b)}">${esc(displayName(b, s.dir))}</a>
         <span>${esc(b.pub || '—')}${b.year ? `／<span class="nw">${b.year} 年</span>` : ''}${b.isbn13 ? `／<span class="nw">ISBN ${esc(b.isbn13)}</span>` : ''}</span>
         <span>${esc([field, st.label].filter(Boolean).join('・') || '—')}</span></li>`;
   }).join('\n')}
@@ -95,7 +100,7 @@ const emptyBody = !total && !latestTotal ? `  <section class="block">
 const latestBody = latestTotal ? `  <div class="block" style="margin-top:34px">
     <div class="eyebrow">This year</div>
     <h2 class="sec">${LATEST_YEAR} 年に刊行された参考書</h2>
-    <p class="sec-lead">評価が済んだ本のうち ${latestTotal} 冊が ${LATEST_YEAR} 年の刊行です。改訂版・新課程対応版を含みます。難易度と到達目安は各ページに出ています。</p>
+    <p class="sec-lead">評価が済んだ本のうち ${latestTotal} 冊が ${LATEST_YEAR} 年の刊行です。改訂版・新課程対応版を含みます。難易度と到達目安は各行に添えています。</p>
   </div>
 
 ${latest.map(({ s, books }) => `  <section class="block">
@@ -105,7 +110,7 @@ ${latest.map(({ s, books }) => `  <section class="block">
 ${books.map(b => {
     const st = data[s.dir].stages[b.stage] || {};
     const field = b.sub ? SUB_LABELS[b.sub] : '';
-    return `      <li><a href="/${s.dir}/books/${b.id}/">${esc(displayName(b, s.dir))}</a>
+    return `      <li><a href="${bookHref(s.dir, b)}">${esc(displayName(b, s.dir))}</a>
         <span>${esc(b.pub || '—')}${esc([field, st.label].filter(Boolean).join('・') ? `／${[field, st.label].filter(Boolean).join('・')}` : '')}　難易度 ${b.diff}／${esc(b.hensachi || '—')}</span></li>`;
   }).join('\n')}
     </ul>
@@ -148,7 +153,7 @@ ${portalHeader()}
   <div class="block" style="margin-top:26px">
     <div class="eyebrow">New books</div>
     <h1 class="sec" style="font-size:29px">新刊の参考書</h1>
-    <p class="sec-lead">${latestTotal ? `${LATEST_YEAR} 年に刊行された参考書` : ''}${latestTotal && total ? 'と、' : ''}${total ? '新しく収録した参考書' : ''}${latestTotal || total ? 'を科目別にまとめています。' : ''}${total ? '難易度と到達目安は、同じ役割の本と比べる材料がそろった本にだけ付けています。' : (latestTotal ? 'いずれも難易度と到達目安は各ページに出ています。' : '')}</p>
+    <p class="sec-lead">${latestTotal ? `${LATEST_YEAR} 年に刊行された参考書` : ''}${latestTotal && total ? 'と、' : ''}${total ? '新しく収録した参考書' : ''}${latestTotal || total ? 'を科目別にまとめています。' : ''}${total ? '難易度と到達目安は、同じ役割の本と比べる材料がそろった本にだけ付けています。' : (latestTotal ? 'いずれも難易度と到達目安を各行に添えています。' : '')}</p>
     <p class="page-updated">最終更新: <time datetime="${updated}">${updated}</time></p>
   </div>
 

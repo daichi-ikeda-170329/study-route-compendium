@@ -44,6 +44,12 @@ function build() {
   return map;
 }
 
+/** 記事の本文から参照されている本のキー（`<科目>/<id>`）。build/lib/book-page.mjs の参照判定が使う */
+export function articleBookKeys() {
+  if (!cache) cache = build();
+  return [...cache.keys()];
+}
+
 /** その本を取り上げている記事。新しい順に最大 max 本 */
 export function articlesForBook(dir, id, max = 4) {
   if (!cache) cache = build();

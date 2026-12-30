@@ -28,6 +28,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isRedirectStub, redirectTarget } from './lib/redirect-stub.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ARGS = process.argv.slice(2);
@@ -43,6 +44,24 @@ const UA = 'route-taizen-production-check/1.0 (+https://route-taizen.com/)';
 
 const meta = JSON.parse(fs.readFileSync(path.join(ROOT, 'build/data/site-meta.json'), 'utf8'));
 const counts = JSON.parse(fs.readFileSync(path.join(ROOT, 'build/data/count-state.json'), 'utf8'));
+
+/**
+ * リポジトリにある、個別ページを作らない本の転送ページを 1 枚（build/lib/book-page.mjs・
+ * build/lib/redirect-stub.mjs）。公開サイトでも同じ URL が転送ページとして返るかを見る。無ければ null
+ */
+function firstBookStub() {
+  for (const dir of fs.readdirSync(ROOT, { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name).sort()) {
+    const books = path.join(ROOT, dir, 'books');
+    if (!fs.existsSync(path.join(books, 'index.html'))) continue;
+    for (const id of fs.readdirSync(books, { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name).sort()) {
+      const f = path.join(books, id, 'index.html');
+      if (!fs.existsSync(f)) continue;
+      const src = fs.readFileSync(f, 'utf8');
+      if (isRedirectStub(src)) return { pathname: `/${dir}/books/${id}/`, to: redirectTarget(src) };
+    }
+  }
+  return null;
+}
 
 /** 総冊数の表記ゆれ（1390 と 1,390）をどちらも受ける */
 function countVariants(n) {
@@ -203,6 +222,17 @@ async function main() {
   // 7. sitemap の代表 URL が 1 回で 200 になる（リダイレクトを挟まない）
   for (const p of ['/', '/science/', '/english/books/', '/about/', '/changelog/']) {
     await expectNoRedirect(p);
+  }
+
+  // 7-2. 個別ページを作らない本の古い URL は、404 ではなく一覧の行へ送る転送ページで返る
+  //      （検索結果・ブックマークから来た人を行き止まりにしない。build/lib/redirect-stub.mjs）
+  const stub = firstBookStub();
+  if (stub) {
+    const r = await expectOk(stub.pathname, `${stub.pathname}（個別ページを作らない本の古い URL）`);
+    if (r && r.status === 200) {
+      const ok = isRedirectStub(r.body) && redirectTarget(r.body) === stub.to;
+      record(`${stub.pathname} が一覧の行（${stub.to}）への転送ページ`, ok, ok ? '' : '転送ページになっていない（反映待ちか、古い書籍ページが残っている）');
+    }
   }
 
   // 8. ホスト正規化の 301 だけが残っている。BASE を差し替えたときは飛ばす

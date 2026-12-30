@@ -1422,7 +1422,7 @@
    "d": "2026-09-09"
   },
   "file:build/content/legal.mjs": {
-   "h": "63544728d06d",
+   "h": "b1f29019dccb",
    "d": "2026-12-30"
   },
   "file:english/guides/basics/01/index.html": {
@@ -1477,6 +1477,10 @@
    "h": "e0c36059916d",
    "d": "2026-10-23"
   },
+  "file:english/guides/basics/index.html": {
+   "h": "db7e77491d1c",
+   "d": "2026-12-30"
+  },
   "file:english/guides/bunpo-comparison/index.html": {
    "h": "0425aeb4297a",
    "d": "2026-09-08"
@@ -1494,8 +1498,8 @@
    "d": "2026-09-09"
   },
   "file:english/guides/index.html": {
-   "h": "0fab2256081f",
-   "d": "2026-10-23"
+   "h": "7e2f4578cfb3",
+   "d": "2026-12-30"
   },
   "file:english/guides/kaishaku-comparison/index.html": {
    "h": "ce62dba0cf22",
@@ -1534,12 +1538,12 @@
    "d": "2026-09-04"
   },
   "file:guides/basics/index.html": {
-   "h": "1e3fc9671e01",
-   "d": "2026-10-23"
+   "h": "65663da05caf",
+   "d": "2026-12-30"
   },
   "file:guides/choose/index.html": {
-   "h": "288dd7e7c9cb",
-   "d": "2026-10-23"
+   "h": "4358e61554af",
+   "d": "2026-12-30"
   },
   "file:guides/dokugaku-set/index.html": {
    "h": "79beaf44ac84",
@@ -1582,16 +1586,16 @@
    "d": "2026-11-23"
   },
   "file:guides/ranking/index.html": {
-   "h": "7dc6ab5c75a6",
-   "d": "2026-10-23"
+   "h": "fa03122ea8c8",
+   "d": "2026-12-30"
   },
   "file:guides/route-hours/index.html": {
    "h": "769755fb2ce9",
    "d": "2026-09-09"
   },
   "file:guides/route/index.html": {
-   "h": "027f26a919a7",
-   "d": "2026-10-23"
+   "h": "9c869e2e1752",
+   "d": "2026-12-30"
   },
   "file:guides/shuppansha-map/index.html": {
    "h": "8cf43e5a0bda",
@@ -1602,8 +1606,8 @@
    "d": "2026-09-09"
   },
   "file:guides/stats/index.html": {
-   "h": "fab3c4a1434d",
-   "d": "2026-10-23"
+   "h": "4fe1168b2722",
+   "d": "2026-12-30"
   },
   "file:guides/tanjikan-ranking/index.html": {
    "h": "4a9ca319cf23",
@@ -1614,8 +1618,8 @@
    "d": "2026-10-23"
   },
   "file:guides/versus/index.html": {
-   "h": "fcb473e5e3a3",
-   "d": "2026-10-23"
+   "h": "24cbccf3b0d5",
+   "d": "2026-12-30"
   },
   "file:japanese/guides/access-vs-rules/index.html": {
    "h": "7a852c8a48ce",
@@ -1669,6 +1673,10 @@
    "h": "3736ffb0947d",
    "d": "2026-10-23"
   },
+  "file:japanese/guides/basics/index.html": {
+   "h": "6075795f038c",
+   "d": "2026-12-30"
+  },
   "file:japanese/guides/gendaibun-goi/index.html": {
    "h": "fe92e317d10f",
    "d": "2026-09-09"
@@ -1678,8 +1686,8 @@
    "d": "2026-09-08"
   },
   "file:japanese/guides/index.html": {
-   "h": "ac4dd08cff36",
-   "d": "2026-10-23"
+   "h": "6e8440d3f879",
+   "d": "2026-12-30"
   },
   "file:japanese/guides/kanbun-start/index.html": {
    "h": "8fe8d5390bb2",
@@ -1753,6 +1761,10 @@
    "h": "6598f1812e33",
    "d": "2026-10-23"
   },
+  "file:math/guides/basics/index.html": {
+   "h": "72042aba7129",
+   "d": "2026-12-30"
+  },
   "file:math/guides/bunkei-sugaku/index.html": {
    "h": "a066e2e6e161",
    "d": "2026-09-09"
@@ -1766,8 +1778,8 @@
    "d": "2026-09-08"
   },
   "file:math/guides/index.html": {
-   "h": "c36dc676565a",
-   "d": "2026-10-23"
+   "h": "46513a82bdd8",
+   "d": "2026-12-30"
   },
   "file:math/guides/moura-comparison/index.html": {
    "h": "615548b44366",
@@ -1825,6 +1837,10 @@
    "h": "7170f55b4139",
    "d": "2026-10-23"
   },
+  "file:science/guides/basics/index.html": {
+   "h": "80514e03010e",
+   "d": "2026-12-30"
+  },
   "file:science/guides/butsuri-route/index.html": {
    "h": "6ecb329969fb",
    "d": "2026-09-08"
@@ -1834,8 +1850,8 @@
    "d": "2026-10-28"
   },
   "file:science/guides/index.html": {
-   "h": "82d2268fe08a",
-   "d": "2026-10-23"
+   "h": "3401c8a57acb",
+   "d": "2026-12-30"
   },
   "file:science/guides/juyo-vs-shinenshu/index.html": {
    "h": "9e3df97878e7",
@@ -1925,6 +1941,10 @@
    "h": "2f6f514bef47",
    "d": "2026-10-23"
   },
+  "file:social/guides/basics/index.html": {
+   "h": "b9ff4232bcee",
+   "d": "2026-12-30"
+  },
   "file:social/guides/chiri-route/index.html": {
    "h": "e5dec7aa3a80",
    "d": "2026-09-09"
@@ -1934,8 +1954,8 @@
    "d": "2026-11-23"
   },
   "file:social/guides/index.html": {
-   "h": "9dbffa9f3ccc",
-   "d": "2026-10-23"
+   "h": "29a4998e4f27",
+   "d": "2026-12-30"
   },
   "file:social/guides/nihonshi-route/index.html": {
    "h": "143871f41327",
@@ -7476,6 +7496,34 @@
   "social/zusetsu-seikei-hamajima": {
    "h": "a614221a354b",
    "d": "2026-12-06"
+  },
+  "subject-text/english": {
+   "h": "77eb382ac691",
+   "d": "2026-12-21"
+  },
+  "subject-text/japanese": {
+   "h": "82bb560fb528",
+   "d": "2026-12-06"
+  },
+  "subject-text/joho": {
+   "h": "982ee324bcaa",
+   "d": "2026-12-06"
+  },
+  "subject-text/math": {
+   "h": "25c1ccc5223f",
+   "d": "2026-12-21"
+  },
+  "subject-text/science": {
+   "h": "754088becbaf",
+   "d": "2026-12-21"
+  },
+  "subject-text/shoron": {
+   "h": "91d254deda97",
+   "d": "2026-12-06"
+  },
+  "subject-text/social": {
+   "h": "38915fe81128",
+   "d": "2026-12-21"
   },
   "subject/english": {
    "h": "9f73769d785e",

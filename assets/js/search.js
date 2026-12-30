@@ -3,6 +3,8 @@
  *
  * ヘッダーに常設した検索ボックス（#rtSearch）から、全科目の参考書を横断して
  * 探し、選ぶとその参考書の詳細ページ（/<科目>/books/<id>/）へ移動する。
+ * 個別ページの無い本（索引の 7 番目が 1。build/generate-search.mjs）は、科目の参考書一覧の
+ * その本の行（/<科目>/books/#<id>）へ移動する。判定はしない（印だけを見る）。
  *
  * 設計の要点
  *  - 索引（/assets/js/book-index.js）は最初に検索欄へ触れたときに読み込む。
@@ -225,7 +227,8 @@
   }
 
   function bookURL(b) {
-    return "/" + global.RT_BOOK_INDEX.subjects[b[0]][0] + "/books/" + b[1] + "/";
+    var dir = global.RT_BOOK_INDEX.subjects[b[0]][0];
+    return b[6] === 1 ? "/" + dir + "/books/#" + b[1] : "/" + dir + "/books/" + b[1] + "/";
   }
 
   /* ============================================================

@@ -77,6 +77,11 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
 .stnav a{display:inline-flex;align-items:baseline;gap:7px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--nc);padding:10px 14px;font-size:12.5px;font-weight:700;color:var(--ink-2);transition:.15s;box-shadow:var(--sh-s)}
 .stnav a:hover{transform:translateY(-2px);box-shadow:var(--sh-m)}
 .stnav a b{font-family:var(--mono);font-size:11px;color:var(--muted);font-weight:600}
+.brow{background:var(--surface-2);border:1px solid var(--line-2);border-radius:4px;padding:13px 16px 12px;display:flex;flex-direction:column;scroll-margin-top:96px}
+.brow b{font-family:var(--serif);font-size:14.5px;font-weight:800;letter-spacing:.02em;line-height:1.5;color:var(--ink)}
+.brow p{font-size:11.8px;color:var(--muted);margin-top:9px;line-height:1.8;flex:1}
+.brow .bcard__foot{flex-wrap:wrap;row-gap:4px}
+.brow:target{border-color:var(--bc);box-shadow:0 0 0 2px var(--bc)}
 </style>
 </head>
 <body>
@@ -130,7 +135,7 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
   <div class="block" style="margin-top:26px">
     <div class="eyebrow">Catalog index</div>
     <h1 class="sec" style="font-size:29px">社会の参考書一覧　349冊</h1>
-    <p class="sec-lead">社会ルート大全に収録している社会の参考書349冊を、役割別・難易度順に並べた索引です。各冊のページで、レベル・到達目安・向いている人・強みと注意点・次に進む本を確認できます。対象は日本史・世界史・地理・公民。</p>
+    <p class="sec-lead">社会ルート大全に収録している社会の参考書349冊を、役割別・難易度順に並べた索引です。書名から開く各冊のページで、レベル・到達目安・向いている人・強みと注意点・次に進む本を確認できます。対象は日本史・世界史・地理・公民。</p>
     <p class="sec-lead">349冊は多すぎるという場合は、志望校ルートで実際に本線として選んだ本だけを集めた<a href="/social/osusume/">社会の参考書おすすめ</a>から見てください。</p>
     <p class="page-updated">最終更新: <time datetime="2026-12-21">2026-12-21</time></p>
     <details class="scale">
@@ -387,28 +392,18 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>入試の作問と用語集の見出し語が紐づく世界史の標準的な教科書（山川出版社）。東書 世界史探究や新詳世界史探究に比べ図版より本文記述が中心で、正誤…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 4／全レベル<span class="bcard__series">全レベル（調べ先）</span></span></div>
       </a>
-      <a class="bcard" href="/social/books/text-teikoku-shinsho-sekaishi/" style="--bc:#3D4657">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#3D4657"><span class="rt-cov__ph"><b>新詳世界史探究</b><em>帝国書院</em></span><img src="https://shop.r10s.jp/learners/cabinet/10093409/img20231020_18081922.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://shop.r10s.jp/learners/cabinet/10093409/img20231020_18081922.jpg|https://images-fe.ssl-images-amazon.com/images/P/4807165852.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4807165852.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4807165852.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4807165852.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4807165852.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784807165858.jpg|https://books.google.com/books/content?vid=ISBN9784807165858&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784807165858.jpg|https://www.gakusan.com/bookimage_s/9784807165858.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">教科</span><span class="bcard__pub">帝国書院</span></div>
-            <b>新詳世界史探究</b>
-          </div>
-        </div>
-        <p>地図出版社が作った教科書で、勢力範囲・交易路・人の移動を色分け地図で見せる（帝国書院）。詳説世界史では薄い東南アジアやインド洋交易の記述が厚い…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 4／全レベル<span class="bcard__series">全レベル（調べ先）</span></span></div>
-      </a>
-      <a class="bcard" href="/social/books/text-tokyoshoseki-sekaishi/" style="--bc:#3D4657">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#3D4657"><span class="rt-cov__ph"><b>東書 世界史探究</b><em>東京書籍</em></span><img src="https://ten.tokyo-shoseki.co.jp/text/hs_current/assets/img/textbook/shakai/shakai_16595.png" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://ten.tokyo-shoseki.co.jp/text/hs_current/assets/img/textbook/shakai/shakai_16595.png|https://images-fe.ssl-images-amazon.com/images/P/4487165954.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4487165954.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4487165954.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4487165954.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4487165954.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784487165957.jpg|https://books.google.com/books/content?vid=ISBN9784487165957&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784487165957.jpg|https://www.gakusan.com/bookimage_s/9784487165957.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">教科</span><span class="bcard__pub">東京書籍</span></div>
-            <b>東書 世界史探究</b>
-          </div>
-        </div>
-        <p>写真・地図・図解を本文と同じ面に置く教科書（東京書籍）。詳説世界史より文章が平易で、資料を読ませて考えさせる問いが各節に埋め込まれている。山川…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 4／全レベル<span class="bcard__series">全レベル（調べ先）</span></span></div>
-      </a>
+      <div class="brow" id="text-teikoku-shinsho-sekaishi" style="--bc:#3D4657">
+        <div class="bcard__top"><span class="bcard__stage">教科</span><span class="bcard__pub">帝国書院</span></div>
+        <b>新詳世界史探究</b>
+        <p>地図出版社が作った教科書で、勢力範囲・交易路・人の移動を色分け地図で見せる（帝国書院）。</p>
+        <div class="bcard__foot"><span>難易度 4 / 10<span class="bcard__series">全レベル（調べ先）</span></span><span>ISBN 9784807165858</span></div>
+      </div>
+      <div class="brow" id="text-tokyoshoseki-sekaishi" style="--bc:#3D4657">
+        <div class="bcard__top"><span class="bcard__stage">教科</span><span class="bcard__pub">東京書籍</span></div>
+        <b>東書 世界史探究</b>
+        <p>写真・地図・図解を本文と同じ面に置く教科書（東京書籍）。</p>
+        <div class="bcard__foot"><span>難易度 4 / 10<span class="bcard__series">全レベル（調べ先）</span></span><span>ISBN 9784487165957</span></div>
+      </div>
       <a class="bcard" href="/social/books/text-yamakawa-shin-sekaishi/" style="--bc:#3D4657">
         <div class="bcard__head">
           <span class="rt-cov" style="--cc:#3D4657"><span class="rt-cov__ph"><b>新世界史</b><em>山川出版社</em></span><img src="https://www.gakusan.com/bookimage/9784634701335.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://www.gakusan.com/bookimage/9784634701335.jpg|https://images-fe.ssl-images-amazon.com/images/P/4634701375.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4634701375.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4634701375.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4634701375.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4634701375.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784634701373.jpg|https://books.google.com/books/content?vid=ISBN9784634701373&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784634701373.jpg|https://www.gakusan.com/bookimage_s/9784634701373.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
@@ -684,17 +679,11 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>荒巻豊志による上級講義本の下巻で、帝国主義から現代まで。二つの大戦と冷戦を国際経済体制と結び付けて説明する点が、用語整理型のヨコから見る世界史…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 7／60〜72</span></div>
       </a>
-      <a class="bcard" href="/social/books/kato-sekaishi-1/" style="--bc:#2E7D9A">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#2E7D9A"><span class="rt-cov__ph"><b>加藤の世界史「なぜ」と「流れ」がわかる本①</b><em>ナガセ(東進ブックス)</em></span><img src="https://www.gakusan.com/bookimage/9784868270140.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://www.gakusan.com/bookimage/9784868270140.jpg|https://books.google.com/books/content?vid=ISBN9784868270140&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784868270140.jpg|https://www.gakusan.com/bookimage_s/9784868270140.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">導入</span><span class="bcard__pub">ナガセ(東進ブックス)</span></div>
-            <b>加藤の世界史「なぜ」と「流れ」がわかる本①</b>
-          </div>
-        </div>
-        <p>ナガセ(東進ブックス) から刊行された新刊。評価は準備中です。</p>
-        <div class="bcard__foot"><span class="bcard__prov">新刊・評価準備中</span></div>
-      </a>
+      <div class="brow" id="kato-sekaishi-1" style="--bc:#2E7D9A">
+        <div class="bcard__top"><span class="bcard__stage">導入</span><span class="bcard__pub">ナガセ(東進ブックス)</span></div>
+        <b>加藤の世界史「なぜ」と「流れ」がわかる本①</b>
+        <div class="bcard__foot"><span>ISBN 9784868270140</span></div>
+      </div>
       </div>
       <h3 class="grp">日本史<span>17冊</span></h3>
       <div class="bcards">
@@ -720,28 +709,18 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>教科書の内容をやさしい言葉に置き換えた入門書（旺文社）。同じ導入帯の金谷①古代が図解主体なのに対し、こちらは詳説日本史と同じ章立てをたどるため…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 2／〜48</span></div>
       </a>
-      <a class="bcard" href="/social/books/ichidoyondara-nihonshi/" style="--bc:#2E7D9A">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#2E7D9A"><span class="rt-cov__ph"><b>一度読んだら絶対に忘れない日本史の教科書</b><em>SBクリエイティブ</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4815601453.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4815601453.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4815601453.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4815601453.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4815601453.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4815601453.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784815601454.jpg|https://books.google.com/books/content?vid=ISBN9784815601454&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784815601454.jpg|https://www.gakusan.com/bookimage_s/9784815601454.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">導入</span><span class="bcard__pub">SBクリエイティブ</span></div>
-            <b>一度読んだら絶対に忘れない日本史の教科書</b>
-          </div>
-        </div>
-        <p>山﨑圭一による通読型の入門書（SBクリエイティブ）。同じ導入帯の金谷①古代が板書図解で整理するのに対し、こちらは因果でつなぐ叙述として古代から…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 2／35〜50</span></div>
-      </a>
-      <a class="bcard" href="/social/books/nihonshi-guidebook-jouge/" style="--bc:#2E7D9A">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#2E7D9A"><span class="rt-cov__ph"><b>中学から使える 詳説日本史ガイドブック 上・下</b><em>山川出版社</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4634020173.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4634020173.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4634020173.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4634020173.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4634020173.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4634020173.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784634020177.jpg|https://books.google.com/books/content?vid=ISBN9784634020177&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784634020177.jpg|https://www.gakusan.com/bookimage_s/9784634020177.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">導入</span><span class="bcard__pub">山川出版社</span></div>
-            <b>中学から使える 詳説日本史ガイドブック 上・下</b>
-          </div>
-        </div>
-        <p>詳説日本史の記述を中学の既習事項からかみ砕く上下巻の副読本（山川出版社）。同じ導入帯の教科書よりやさしいが1冊完結なのに対し、こちらは教科書と…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 2／35〜50</span></div>
-      </a>
+      <div class="brow" id="ichidoyondara-nihonshi" style="--bc:#2E7D9A">
+        <div class="bcard__top"><span class="bcard__stage">導入</span><span class="bcard__pub">SBクリエイティブ</span></div>
+        <b>一度読んだら絶対に忘れない日本史の教科書</b>
+        <p>山﨑圭一による通読型の入門書（SBクリエイティブ）。</p>
+        <div class="bcard__foot"><span>難易度 2 / 10</span><span>ISBN 9784815601454</span></div>
+      </div>
+      <div class="brow" id="nihonshi-guidebook-jouge" style="--bc:#2E7D9A">
+        <div class="bcard__top"><span class="bcard__stage">導入</span><span class="bcard__pub">山川出版社</span></div>
+        <b>中学から使える 詳説日本史ガイドブック 上・下</b>
+        <p>詳説日本史の記述を中学の既習事項からかみ砕く上下巻の副読本（山川出版社）。</p>
+        <div class="bcard__foot"><span>難易度 2 / 10</span><span>ISBN 9784634020177</span></div>
+      </div>
       <a class="bcard" href="/social/books/movista-ueno-nihonshi-2/" style="--bc:#2E7D9A">
         <div class="bcard__head">
           <span class="rt-cov" style="--cc:#2E7D9A"><span class="rt-cov__ph"><b>ムビスタ上野の日本史近代現代</b><em>Gakken</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4053059674.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4053059674.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4053059674.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4053059674.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4053059674.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4053059674.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784053059673.jpg|https://books.google.com/books/content?vid=ISBN9784053059673&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784053059673.jpg|https://www.gakusan.com/bookimage_s/9784053059673.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
@@ -1202,17 +1181,11 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>畠山創による520頁の講義本（Z会）。条文や判例の争点、経済理論の導出まで書き込み、板書を再現した紙面で因果関係をつなぐ。同じ導入帯の蔭山面白…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 6／50〜72</span></div>
       </a>
-      <a class="bcard" href="/social/books/kageyama-sekaiichi-seikei/" style="--bc:#2E7D9A">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#2E7D9A"><span class="rt-cov__ph"><b>蔭山克秀の世界一わかりやすい政治・経済</b><em>かんき出版</em></span><img src="https://www.gakusan.com/bookimage/9784761231873.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://www.gakusan.com/bookimage/9784761231873.jpg|https://books.google.com/books/content?vid=ISBN9784761231873&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784761231873.jpg|https://www.gakusan.com/bookimage_s/9784761231873.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">導入</span><span class="bcard__pub">かんき出版</span></div>
-            <b>蔭山克秀の世界一わかりやすい政治・経済</b>
-          </div>
-        </div>
-        <p>かんき出版 から刊行された新刊。評価は準備中です。</p>
-        <div class="bcard__foot"><span class="bcard__prov">新刊・評価準備中</span></div>
-      </a>
+      <div class="brow" id="kageyama-sekaiichi-seikei" style="--bc:#2E7D9A">
+        <div class="bcard__top"><span class="bcard__stage">導入</span><span class="bcard__pub">かんき出版</span></div>
+        <b>蔭山克秀の世界一わかりやすい政治・経済</b>
+        <div class="bcard__foot"><span>ISBN 9784761231873</span></div>
+      </div>
       </div>
       <h3 class="grp">倫理<span>9冊</span></h3>
       <div class="bcards">
@@ -2450,17 +2423,11 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>入試の典型問題を「精講」の解説で処理する基礎演習書（旺文社）。同じ基礎帯のスピマス日本史が整理中心なのに対し、こちらは誤答の理由まで解説する。…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 5／50〜60</span></div>
       </a>
-      <a class="bcard" href="/social/books/kanaya-nihonshi-themashi/" style="--bc:#24427C">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#24427C"><span class="rt-cov__ph"><b>金谷の日本史 テーマ史</b><em>ナガセ(東進ブックス)</em></span><img src="https://www.gakusan.com/bookimage/9784868270072.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://www.gakusan.com/bookimage/9784868270072.jpg|https://books.google.com/books/content?vid=ISBN9784868270072&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784868270072.jpg|https://www.gakusan.com/bookimage_s/9784868270072.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">基礎</span><span class="bcard__pub">ナガセ(東進ブックス)</span></div>
-            <b>金谷の日本史 テーマ史</b>
-          </div>
-        </div>
-        <p>ナガセ(東進ブックス) から刊行された新刊。評価は準備中です。</p>
-        <div class="bcard__foot"><span class="bcard__prov">新刊・評価準備中</span></div>
-      </a>
+      <div class="brow" id="kanaya-nihonshi-themashi" style="--bc:#24427C">
+        <div class="bcard__top"><span class="bcard__stage">基礎</span><span class="bcard__pub">ナガセ(東進ブックス)</span></div>
+        <b>金谷の日本史 テーマ史</b>
+        <div class="bcard__foot"><span>ISBN 9784868270072</span></div>
+      </div>
       </div>
       <h3 class="grp">地理<span>4冊</span></h3>
       <div class="bcards">
@@ -2613,17 +2580,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>石川晶康『日本史探究授業の実況中継』の各回とリンクした問題集の標準コース。基礎コースと上級コースの間で、共通テスト〜日東駒専・産近甲龍が目安。…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 6／50〜62</span></div>
       </a>
-      <a class="bcard" href="/social/books/kijutsu-ronjutsu-level2/" style="--bc:#5B4E9E">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#5B4E9E"><span class="rt-cov__ph"><b>日本史〈記述式〉レベル別問題集(2) 記述・論述対策 標準編</b><em>ナガセ（東進ブックス）</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4890858075.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4890858075.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4890858075.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4890858075.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4890858075.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4890858075.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784890858071.jpg|https://books.google.com/books/content?vid=ISBN9784890858071&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784890858071.jpg|https://www.gakusan.com/bookimage_s/9784890858071.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">標準</span><span class="bcard__pub">ナガセ（東進ブックス）</span></div>
-            <b>日本史〈記述式〉レベル別問題集(2) 記述・論述対策 標準編</b>
-          </div>
-        </div>
-        <p>記述・論述に特化したレベル別問題集の標準編（東進ブックス）。上級編にあたる記述論述③上級より字数が短く、MARCHや地方国公立の記述設問を扱う…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 6／50〜62</span></div>
-      </a>
+      <div class="brow" id="kijutsu-ronjutsu-level2" style="--bc:#5B4E9E">
+        <div class="bcard__top"><span class="bcard__stage">標準</span><span class="bcard__pub">ナガセ（東進ブックス）</span></div>
+        <b>日本史〈記述式〉レベル別問題集(2) 記述・論述対策 標準編</b>
+        <p>記述・論述に特化したレベル別問題集の標準編（東進ブックス）。</p>
+        <div class="bcard__foot"><span>難易度 6 / 10</span><span>ISBN 9784890858071</span></div>
+      </div>
       <a class="bcard" href="/social/books/zenlevel-nihonshi-3/" style="--bc:#5B4E9E">
         <div class="bcard__head">
           <span class="rt-cov" style="--cc:#5B4E9E"><span class="rt-cov__ph"><b>全レベル③私大標準</b><em>旺文社</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4010353651.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4010353651.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4010353651.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4010353651.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4010353651.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4010353651.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784010353653.jpg|https://books.google.com/books/content?vid=ISBN9784010353653&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784010353653.jpg|https://www.gakusan.com/bookimage_s/9784010353653.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
@@ -2712,17 +2674,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>早慶・上智など上位私大の過去問を集めた全レベル問題集の第4巻（旺文社）。標準帯の全レベル③私大標準より難度が高く、史料や細かい正誤判定が続く。…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span>難易度 8／63〜72</span></div>
       </a>
-      <a class="bcard" href="/social/books/shiryo-yomitoku-nihonshi/" style="--bc:#5B4E9E">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#5B4E9E"><span class="rt-cov__ph"><b>史料から読み解く日本史</b><em>山川出版社</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4634022478.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4634022478.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4634022478.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4634022478.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4634022478.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4634022478.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784634022478.jpg|https://books.google.com/books/content?vid=ISBN9784634022478&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784634022478.jpg|https://www.gakusan.com/bookimage_s/9784634022478.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">標準</span><span class="bcard__pub">山川出版社</span></div>
-            <b>史料から読み解く日本史</b>
-          </div>
-        </div>
-        <p>全60テーマの見開きで、史料と口語訳、テーマの考え方、基本問題、過去問による実践問題を並べた史料学習書。通史の知識を史料から読み取る力に結びつ…</p>
-        <div class="bcard__foot"><span class="bcard__prov">新刊・評価準備中</span></div>
-      </a>
+      <div class="brow" id="shiryo-yomitoku-nihonshi" style="--bc:#5B4E9E">
+        <div class="bcard__top"><span class="bcard__stage">標準</span><span class="bcard__pub">山川出版社</span></div>
+        <b>史料から読み解く日本史</b>
+        <p>全60テーマの見開きで、史料と口語訳、テーマの考え方、基本問題、過去問による実践問題を並べた史料学習書。</p>
+        <div class="bcard__foot"><span>ISBN 9784634022478</span></div>
+      </div>
       </div>
       <h3 class="grp">世界史<span>9冊</span></h3>
       <div class="bcards">
@@ -3156,17 +3113,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>日本史選択者が取りこぼしやすい近現代の世界史知識に絞った歴史総合の一問一答。共通テストの配点の4分の1を占める歴史総合を対象とし、スマホで解け…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 3／共テ6割〜8割</span></div>
       </a>
-      <a class="bcard" href="/social/books/shinkatei-koryaku-nihonshi/" style="--bc:#2F6E4F">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#2F6E4F"><span class="rt-cov__ph"><b>共通テスト新課程攻略問題集 歴史総合，日本史探究</b><em>教学社</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/432525451X.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/432525451X.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/432525451X.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/432525451X.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/432525451X.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/432525451X.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784325254515.jpg|https://books.google.com/books/content?vid=ISBN9784325254515&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784325254515.jpg|https://www.gakusan.com/bookimage_s/9784325254515.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">教学社</span></div>
-            <b>共通テスト新課程攻略問題集 歴史総合，日本史探究</b>
-          </div>
-        </div>
-        <p>歴史総合、日本史探究に対応した共通テスト向けのオリジナル問題集（教学社）。同じ共テ帯のこれだけ!演習編より本番形式の再現に寄り、赤本の解説と地…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 4／45〜60</span></div>
-      </a>
+      <div class="brow" id="shinkatei-koryaku-nihonshi" style="--bc:#2F6E4F">
+        <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">教学社</span></div>
+        <b>共通テスト新課程攻略問題集 歴史総合，日本史探究</b>
+        <p>歴史総合、日本史探究に対応した共通テスト向けのオリジナル問題集（教学社）。</p>
+        <div class="bcard__foot"><span>難易度 4 / 10</span><span>ISBN 9784325254515</span></div>
+      </div>
       <a class="bcard" href="/social/books/kimeru-kyotest-nihonshi/" style="--bc:#2F6E4F">
         <div class="bcard__head">
           <span class="rt-cov" style="--cc:#2F6E4F"><span class="rt-cov__ph"><b>きめる!共テ日本史</b><em>Gakken</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4053051797.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4053051797.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4053051797.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4053051797.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4053051797.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4053051797.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784053051790.jpg|https://books.google.com/books/content?vid=ISBN9784053051790&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784053051790.jpg|https://www.gakusan.com/bookimage_s/9784053051790.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
@@ -3266,17 +3218,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>代々木ゼミナールによる共通テスト形式のオリジナル問題集（代々木ライブラリー）。同じ実戦系の共テ総合問題集や共テ実戦問題集と並ぶ一冊で、代ゼミ講…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 5／48〜62</span></div>
       </a>
-      <a class="bcard" href="/social/books/kyotest-jissen-moshi-nihonshi/" style="--bc:#2F6E4F">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#2F6E4F"><span class="rt-cov__ph"><b>2027年用共通テスト実戦模試 歴史総合，日本史探究</b><em>Z会</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4865317368.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4865317368.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4865317368.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4865317368.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4865317368.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4865317368.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784865317367.jpg|https://books.google.com/books/content?vid=ISBN9784865317367&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784865317367.jpg|https://www.gakusan.com/bookimage_s/9784865317367.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">Z会</span></div>
-            <b>2027年用共通テスト実戦模試 歴史総合，日本史探究</b>
-          </div>
-        </div>
-        <p>Z会が刊行する共通テスト形式のオリジナル予想問題集。実際の出題を集めた共テ過去問研究と違い、本番形式の新作問題を複数回分解ける。通史と共テ対策…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 5／50〜65</span></div>
-      </a>
+      <div class="brow" id="kyotest-jissen-moshi-nihonshi" style="--bc:#2F6E4F">
+        <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">Z会</span></div>
+        <b>2027年用共通テスト実戦模試 歴史総合，日本史探究</b>
+        <p>Z会が刊行する共通テスト形式のオリジナル予想問題集。</p>
+        <div class="bcard__foot"><span>難易度 5 / 10</span><span>ISBN 9784865317367</span></div>
+      </div>
       <a class="bcard" href="/social/books/kyotest-heno-michi-nihonshi/" style="--bc:#2F6E4F">
         <div class="bcard__head">
           <span class="rt-cov" style="--cc:#2F6E4F"><span class="rt-cov__ph"><b>共テへの道（日本史）</b><em>山川出版社</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4634012464.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4634012464.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4634012464.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4634012464.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4634012464.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4634012464.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784634012462.jpg|https://books.google.com/books/content?vid=ISBN9784634012462&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784634012462.jpg|https://www.gakusan.com/bookimage_s/9784634012462.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
@@ -3335,28 +3282,18 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>世界史選択者が取りこぼしやすい近現代の日本史知識に絞った歴史総合の一問一答。共通テストの配点の4分の1を占める歴史総合を対象とし、スマホで解け…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 3／共テ6割〜8割</span></div>
       </a>
-      <a class="bcard" href="/social/books/koretadake-sekaishi-1/" style="--bc:#2F6E4F">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#2F6E4F"><span class="rt-cov__ph"><b>共通テストはこれだけ! 世界史1 古代・中世・近世</b><em>文英堂</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4578242293.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4578242293.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4578242293.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4578242293.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4578242293.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4578242293.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784578242291.jpg|https://books.google.com/books/content?vid=ISBN9784578242291&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784578242291.jpg|https://www.gakusan.com/bookimage_s/9784578242291.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">文英堂</span></div>
-            <b>共通テストはこれだけ! 世界史1 古代・中世・近世</b>
-          </div>
-        </div>
-        <p>共通テストの世界史を範囲別に対策する講義本の前近代編（文英堂）。きめる!共通テストが一冊で全範囲を扱うのに対し、こちらは前近代と近現代で巻を分…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 4／45〜58</span></div>
-      </a>
-      <a class="bcard" href="/social/books/koretadake-sekaishi-2/" style="--bc:#2F6E4F">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#2F6E4F"><span class="rt-cov__ph"><b>共通テストはこれだけ! 世界史2 近現代+歴史総合</b><em>文英堂</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4578242307.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4578242307.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4578242307.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4578242307.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4578242307.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4578242307.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784578242307.jpg|https://books.google.com/books/content?vid=ISBN9784578242307&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784578242307.jpg|https://www.gakusan.com/bookimage_s/9784578242307.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">文英堂</span></div>
-            <b>共通テストはこれだけ! 世界史2 近現代+歴史総合</b>
-          </div>
-        </div>
-        <p>共通テストはこれだけ! 世界史1 古代・中世・近世の続巻で、近現代史と歴史総合に絞った講義本（文英堂）。配点比重が増えた範囲だけを一冊に集約し…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 4／45〜58</span></div>
-      </a>
+      <div class="brow" id="koretadake-sekaishi-1" style="--bc:#2F6E4F">
+        <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">文英堂</span></div>
+        <b>共通テストはこれだけ! 世界史1 古代・中世・近世</b>
+        <p>共通テストの世界史を範囲別に対策する講義本の前近代編（文英堂）。</p>
+        <div class="bcard__foot"><span>難易度 4 / 10</span><span>ISBN 9784578242291</span></div>
+      </div>
+      <div class="brow" id="koretadake-sekaishi-2" style="--bc:#2F6E4F">
+        <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">文英堂</span></div>
+        <b>共通テストはこれだけ! 世界史2 近現代+歴史総合</b>
+        <p>共通テストはこれだけ! 世界史1 古代・中世・近世の続巻で、近現代史と歴史総合に絞った講義本（文英堂）。</p>
+        <div class="bcard__foot"><span>難易度 4 / 10</span><span>ISBN 9784578242307</span></div>
+      </div>
       <a class="bcard" href="/social/books/omoshiroi-ichimonitto-sekaishi/" style="--bc:#2F6E4F">
         <div class="bcard__head">
           <span class="rt-cov" style="--cc:#2F6E4F"><span class="rt-cov__ph"><b>面白いほどとれる一問一答世界史</b><em>KADOKAWA</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4043301294.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4043301294.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4043301294.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4043301294.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4043301294.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4043301294.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784043301294.jpg|https://books.google.com/books/content?vid=ISBN9784043301294&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784043301294.jpg|https://www.gakusan.com/bookimage_s/9784043301294.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
@@ -3379,17 +3316,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>話し言葉で通史を語りながら共通テストで問われる箇所を示す講義本の改訂版（KADOKAWA）。同じ共テ帯のきめる!共通テストより説明が長く、その…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 4／共テ0〜9割</span></div>
       </a>
-      <a class="bcard" href="/social/books/yozemi-jissen-sekaishi/" style="--bc:#2F6E4F">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#2F6E4F"><span class="rt-cov__ph"><b>2027大学入学共通テスト実戦問題集 歴史総合，世界史探究</b><em>代々木ライブラリー</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4863469438.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4863469438.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4863469438.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4863469438.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4863469438.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4863469438.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784863469433.jpg|https://books.google.com/books/content?vid=ISBN9784863469433&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784863469433.jpg|https://www.gakusan.com/bookimage_s/9784863469433.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">代々木ライブラリー</span></div>
-            <b>2027大学入学共通テスト実戦問題集 歴史総合，世界史探究</b>
-          </div>
-        </div>
-        <p>代々木ライブラリーが出す共通テスト世界史のオリジナル実戦問題集。模試を再編集した河合 黒本と違い、本書は書き下ろしの予想問題で構成される。通史…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 5／48〜62</span></div>
-      </a>
+      <div class="brow" id="yozemi-jissen-sekaishi" style="--bc:#2F6E4F">
+        <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">代々木ライブラリー</span></div>
+        <b>2027大学入学共通テスト実戦問題集 歴史総合，世界史探究</b>
+        <p>代々木ライブラリーが出す共通テスト世界史のオリジナル実戦問題集。</p>
+        <div class="bcard__foot"><span>難易度 5 / 10</span><span>ISBN 9784863469433</span></div>
+      </div>
       <a class="bcard" href="/social/books/kyotest-jissen-moshi-sekaishi/" style="--bc:#2F6E4F">
         <div class="bcard__head">
           <span class="rt-cov" style="--cc:#2F6E4F"><span class="rt-cov__ph"><b>2027年用共通テスト実戦模試 歴史総合，世界史探究</b><em>Z会</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4865317376.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4865317376.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4865317376.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4865317376.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4865317376.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4865317376.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784865317374.jpg|https://books.google.com/books/content?vid=ISBN9784865317374&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784865317374.jpg|https://www.gakusan.com/bookimage_s/9784865317374.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
@@ -3503,17 +3435,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
       </div>
       <h3 class="grp">政治・経済<span>13冊</span></h3>
       <div class="bcards">
-      <a class="bcard" href="/social/books/koretadake-kokyoseikei/" style="--bc:#2F6E4F">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#2F6E4F"><span class="rt-cov__ph"><b>共通テストはこれだけ! 公共，政治・経済</b><em>文英堂</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4578242498.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4578242498.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4578242498.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4578242498.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4578242498.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4578242498.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784578242499.jpg|https://books.google.com/books/content?vid=ISBN9784578242499&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784578242499.jpg|https://www.gakusan.com/bookimage_s/9784578242499.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">文英堂</span></div>
-            <b>共通テストはこれだけ! 公共，政治・経済</b>
-          </div>
-        </div>
-        <p>共通テスト向けに公共・政治経済の要点を絞った講義と確認問題の一冊（文英堂）。同じ共テ帯のタイパテキストが解法技術を扱うのに対し、こちらは要点整…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 4／45〜58</span></div>
-      </a>
+      <div class="brow" id="koretadake-kokyoseikei" style="--bc:#2F6E4F">
+        <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">文英堂</span></div>
+        <b>共通テストはこれだけ! 公共，政治・経済</b>
+        <p>共通テスト向けに公共・政治経済の要点を絞った講義と確認問題の一冊（文英堂）。</p>
+        <div class="bcard__foot"><span>難易度 4 / 10</span><span>ISBN 9784578242499</span></div>
+      </div>
       <a class="bcard" href="/social/books/yozemi-jissen-kokyoseikei/" style="--bc:#2F6E4F">
         <div class="bcard__head">
           <span class="rt-cov" style="--cc:#2F6E4F"><span class="rt-cov__ph"><b>2027大学入学共通テスト実戦問題集 公共，政治・経済</b><em>代々木ライブラリー</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4863469462.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4863469462.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4863469462.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4863469462.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4863469462.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4863469462.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784863469464.jpg|https://books.google.com/books/content?vid=ISBN9784863469464&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784863469464.jpg|https://www.gakusan.com/bookimage_s/9784863469464.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
@@ -3635,53 +3562,32 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>駿台オリジナル5回に2026年の本試追試を加えた計7回分の実戦問題集（428頁）。黒本 総合問題集より難度が高めに作られ、9割超を狙う層の負荷…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 7／共テ8〜9.5割</span></div>
       </a>
-      <a class="bcard" href="/social/books/hatakeyama-kyotest-seikei/" style="--bc:#2F6E4F">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#2F6E4F"><span class="rt-cov__ph"><b>畠山の共通テスト 公共、政治・経済</b><em>山川出版社</em></span><img src="https://www.gakusan.com/bookimage/9784634050372.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://www.gakusan.com/bookimage/9784634050372.jpg|https://books.google.com/books/content?vid=ISBN9784634050372&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784634050372.jpg|https://www.gakusan.com/bookimage_s/9784634050372.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">山川出版社</span></div>
-            <b>畠山の共通テスト 公共、政治・経済</b>
-          </div>
-        </div>
-        <p>山川出版社 から刊行された新刊。評価は準備中です。</p>
-        <div class="bcard__foot"><span class="bcard__prov">新刊・評価準備中</span></div>
-      </a>
+      <div class="brow" id="hatakeyama-kyotest-seikei" style="--bc:#2F6E4F">
+        <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">山川出版社</span></div>
+        <b>畠山の共通テスト 公共、政治・経済</b>
+        <div class="bcard__foot"><span>ISBN 9784634050372</span></div>
+      </div>
       </div>
       <h3 class="grp">地理<span>13冊</span></h3>
       <div class="bcards">
-      <a class="bcard" href="/social/books/koretadake-chiri/" style="--bc:#2F6E4F">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#2F6E4F"><span class="rt-cov__ph"><b>共通テストはこれだけ! 地理 地理総合，地理探究</b><em>文英堂</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4578242285.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4578242285.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4578242285.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4578242285.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4578242285.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4578242285.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784578242284.jpg|https://books.google.com/books/content?vid=ISBN9784578242284&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784578242284.jpg|https://www.gakusan.com/bookimage_s/9784578242284.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">文英堂</span></div>
-            <b>共通テストはこれだけ! 地理 地理総合，地理探究</b>
-          </div>
-        </div>
-        <p>共通テストの範囲に絞った講義と確認問題の1冊完結型（文英堂）。同じ共通テスト帯の共テへの道 地理が過去問演習中心なのに対し、こちらは講義を読み…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 4／45〜58</span></div>
-      </a>
-      <a class="bcard" href="/social/books/shinkatei-koryaku-chiri/" style="--bc:#2F6E4F">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#2F6E4F"><span class="rt-cov__ph"><b>共通テスト新課程攻略問題集 地理総合，地理探究</b><em>教学社</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4325254536.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4325254536.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4325254536.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4325254536.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4325254536.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4325254536.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784325254539.jpg|https://books.google.com/books/content?vid=ISBN9784325254539&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784325254539.jpg|https://www.gakusan.com/bookimage_s/9784325254539.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">教学社</span></div>
-            <b>共通テスト新課程攻略問題集 地理総合，地理探究</b>
-          </div>
-        </div>
-        <p>新課程に合わせて作られた共通テスト向けのオリジナル問題集（教学社）。同じ共通テスト帯の黒本 共テ地理より薄く、赤本と同じ解説形式なので過去問演…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 4／45〜60</span></div>
-      </a>
-      <a class="bcard" href="/social/books/yozemi-jissen-chiri/" style="--bc:#2F6E4F">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#2F6E4F"><span class="rt-cov__ph"><b>2027大学入学共通テスト実戦問題集 地理総合，地理探究</b><em>代々木ライブラリー</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4863469446.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4863469446.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4863469446.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4863469446.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4863469446.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4863469446.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784863469440.jpg|https://books.google.com/books/content?vid=ISBN9784863469440&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784863469440.jpg|https://www.gakusan.com/bookimage_s/9784863469440.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">代々木ライブラリー</span></div>
-            <b>2027大学入学共通テスト実戦問題集 地理総合，地理探究</b>
-          </div>
-        </div>
-        <p>代々木ゼミナールが出す共通テスト地理のオリジナル実戦問題集。黒本 共テ地理や青本 共テ地理と同じ予想問題型で、新課程の科目区分に対応する。系統…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 5／48〜62</span></div>
-      </a>
+      <div class="brow" id="koretadake-chiri" style="--bc:#2F6E4F">
+        <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">文英堂</span></div>
+        <b>共通テストはこれだけ! 地理 地理総合，地理探究</b>
+        <p>共通テストの範囲に絞った講義と確認問題の1冊完結型（文英堂）。</p>
+        <div class="bcard__foot"><span>難易度 4 / 10</span><span>ISBN 9784578242284</span></div>
+      </div>
+      <div class="brow" id="shinkatei-koryaku-chiri" style="--bc:#2F6E4F">
+        <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">教学社</span></div>
+        <b>共通テスト新課程攻略問題集 地理総合，地理探究</b>
+        <p>新課程に合わせて作られた共通テスト向けのオリジナル問題集（教学社）。</p>
+        <div class="bcard__foot"><span>難易度 4 / 10</span><span>ISBN 9784325254539</span></div>
+      </div>
+      <div class="brow" id="yozemi-jissen-chiri" style="--bc:#2F6E4F">
+        <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">代々木ライブラリー</span></div>
+        <b>2027大学入学共通テスト実戦問題集 地理総合，地理探究</b>
+        <p>代々木ゼミナールが出す共通テスト地理のオリジナル実戦問題集。</p>
+        <div class="bcard__foot"><span>難易度 5 / 10</span><span>ISBN 9784863469440</span></div>
+      </div>
       <a class="bcard" href="/social/books/kyotest-jissen-moshi-chiri/" style="--bc:#2F6E4F">
         <div class="bcard__head">
           <span class="rt-cov" style="--cc:#2F6E4F"><span class="rt-cov__ph"><b>2027年用共通テスト実戦模試 地理総合，地理探究</b><em>Z会</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4865317384.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4865317384.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4865317384.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4865317384.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4865317384.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4865317384.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784865317381.jpg|https://books.google.com/books/content?vid=ISBN9784865317381&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784865317381.jpg|https://www.gakusan.com/bookimage_s/9784865317381.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
@@ -3861,17 +3767,11 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>駿台の共通テスト模試を再編集した予想問題集（駿台文庫）。同じ共テ対策の黒本 総合問題集より難度は硬めで、思考過程を追う長文解説が付く。過去問を…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 6／共テ8割〜</span></div>
       </a>
-      <a class="bcard" href="/social/books/hatakeyama-kyotest-rinri/" style="--bc:#2F6E4F">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#2F6E4F"><span class="rt-cov__ph"><b>畠山の共通テスト 公共、倫理</b><em>山川出版社</em></span><img src="https://www.gakusan.com/bookimage/9784634052345.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://www.gakusan.com/bookimage/9784634052345.jpg|https://books.google.com/books/content?vid=ISBN9784634052345&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784634052345.jpg|https://www.gakusan.com/bookimage_s/9784634052345.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">山川出版社</span></div>
-            <b>畠山の共通テスト 公共、倫理</b>
-          </div>
-        </div>
-        <p>山川出版社 から刊行された新刊。評価は準備中です。</p>
-        <div class="bcard__foot"><span class="bcard__prov">新刊・評価準備中</span></div>
-      </a>
+      <div class="brow" id="hatakeyama-kyotest-rinri" style="--bc:#2F6E4F">
+        <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">山川出版社</span></div>
+        <b>畠山の共通テスト 公共、倫理</b>
+        <div class="bcard__foot"><span>ISBN 9784634052345</span></div>
+      </div>
       </div>
     </section>
 
@@ -3880,17 +3780,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
       <h2 class="sec">過去問<span class="cnt">30冊</span></h2>
       <h3 class="grp">日本史<span>10冊</span></h3>
       <div class="bcards">
-      <a class="bcard" href="/social/books/kawai-kakomon-review-nihonshi/" style="--bc:#946200">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#946200"><span class="rt-cov__ph"><b>過去問レビュー 歴史総合，日本史探究</b><em>河合出版</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4777231100.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4777231100.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4777231100.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4777231100.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4777231100.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4777231100.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784777231102.jpg|https://books.google.com/books/content?vid=ISBN9784777231102&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784777231102.jpg|https://www.gakusan.com/bookimage_s/9784777231102.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">過去問</span><span class="bcard__pub">河合出版</span></div>
-            <b>過去問レビュー 歴史総合，日本史探究</b>
-          </div>
-        </div>
-        <p>共通テストの本試・追試を年度別に収めた河合出版の過去問集。同じ過去問集の共テ過去問研究とは解説の系統が異なり、資料読解や思考力型の設問を河合塾…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 5／48〜62</span></div>
-      </a>
+      <div class="brow" id="kawai-kakomon-review-nihonshi" style="--bc:#946200">
+        <div class="bcard__top"><span class="bcard__stage">過去問</span><span class="bcard__pub">河合出版</span></div>
+        <b>過去問レビュー 歴史総合，日本史探究</b>
+        <p>共通テストの本試・追試を年度別に収めた河合出版の過去問集。</p>
+        <div class="bcard__foot"><span>難易度 5 / 10</span><span>ISBN 9784777231102</span></div>
+      </div>
       <a class="bcard" href="/social/books/kyotest-kakomon-kenkyu-nihonshi/" style="--bc:#946200">
         <div class="bcard__head">
           <span class="rt-cov" style="--cc:#946200"><span class="rt-cov__ph"><b>共テ過去問研究（日本史）</b><em>教学社</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4325273409.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4325273409.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4325273409.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4325273409.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4325273409.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4325273409.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784325273400.jpg|https://books.google.com/books/content?vid=ISBN9784325273400&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784325273400.jpg|https://www.gakusan.com/bookimage_s/9784325273400.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
@@ -3957,17 +3852,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>早稲田の全学部から集めた問題をテーマ別に再配列した過去問集（教学社）。1年分を各大学から集める全国入試問題正解と違い、1大学を横断して頻出テー…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span>難易度 9／早慶合格レベル</span></div>
       </a>
-      <a class="bcard" href="/social/books/todai-nyushi-shokai-nihonshi/" style="--bc:#946200">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#946200"><span class="rt-cov__ph"><b>東大入試詳解25年 日本史＜第3版＞</b><em>駿台文庫</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4796124195.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4796124195.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4796124195.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4796124195.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4796124195.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4796124195.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784796124195.jpg|https://books.google.com/books/content?vid=ISBN9784796124195&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784796124195.jpg|https://www.gakusan.com/bookimage_s/9784796124195.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">過去問</span><span class="bcard__pub">駿台文庫</span></div>
-            <b>東大入試詳解25年 日本史＜第3版＞</b>
-          </div>
-        </div>
-        <p>東大の日本史25年分に駿台講師陣の解答例と解説を付けた過去問集（駿台文庫）。同じ25年分を扱う東大の日本史25カ年とは別系統の答案が読め、論述…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span>難易度 10／65〜80</span></div>
-      </a>
+      <div class="brow" id="todai-nyushi-shokai-nihonshi" style="--bc:#946200">
+        <div class="bcard__top"><span class="bcard__stage">過去問</span><span class="bcard__pub">駿台文庫</span></div>
+        <b>東大入試詳解25年 日本史＜第3版＞</b>
+        <p>東大の日本史25年分に駿台講師陣の解答例と解説を付けた過去問集（駿台文庫）。</p>
+        <div class="bcard__foot"><span>難易度 10 / 10</span><span>ISBN 9784796124195</span></div>
+      </div>
       <a class="bcard" href="/social/books/hitotsubashi-nihonshi-20/" style="--bc:#946200">
         <div class="bcard__head">
           <span class="rt-cov" style="--cc:#946200"><span class="rt-cov__ph"><b>一橋の日本史20カ年</b><em>教学社</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/432527314X.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/432527314X.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/432527314X.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/432527314X.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/432527314X.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/432527314X.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784325273141.jpg|https://books.google.com/books/content?vid=ISBN9784325273141&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784325273141.jpg|https://www.gakusan.com/bookimage_s/9784325273141.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
@@ -4040,28 +3930,18 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>共通テストとセンター試験の過去問を大量に収録した赤本（教学社）。同じ過去問集の過去問レビューと収録範囲は近いが、収録量を優先するならこちら。旧…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 6／共テ6割〜</span></div>
       </a>
-      <a class="bcard" href="/social/books/zenkoku-nyushi-seikai-chiri/" style="--bc:#946200">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#946200"><span class="rt-cov__ph"><b>2027年受験用 全国大学入試問題正解 16地理</b><em>旺文社</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4010367768.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4010367768.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4010367768.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4010367768.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4010367768.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4010367768.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784010367766.jpg|https://books.google.com/books/content?vid=ISBN9784010367766&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784010367766.jpg|https://www.gakusan.com/bookimage_s/9784010367766.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">過去問</span><span class="bcard__pub">旺文社</span></div>
-            <b>2027年受験用 全国大学入試問題正解 16地理</b>
-          </div>
-        </div>
-        <p>全国の大学の前年度入試地理問題を年度別に収録する年鑑型の過去問集（旺文社）。実力をつける100題のような編集済みの問題集と違い、志望校や併願校…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 7／55〜72</span></div>
-      </a>
-      <a class="bcard" href="/social/books/todai-nyushi-shokai-chiri/" style="--bc:#946200">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#946200"><span class="rt-cov__ph"><b>東大入試詳解25年 地理＜第3版＞</b><em>駿台文庫</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4796124217.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4796124217.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4796124217.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4796124217.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4796124217.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4796124217.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784796124218.jpg|https://books.google.com/books/content?vid=ISBN9784796124218&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784796124218.jpg|https://www.gakusan.com/bookimage_s/9784796124218.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">過去問</span><span class="bcard__pub">駿台文庫</span></div>
-            <b>東大入試詳解25年 地理＜第3版＞</b>
-          </div>
-        </div>
-        <p>東大地理の25年分を収めた過去問詳解集（駿台文庫）。東大の地理25カ年とは別系統の解答・解説で、答案構成や字数配分の説明が詳しい。両方を見比べ…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span>難易度 9／62〜78</span></div>
-      </a>
+      <div class="brow" id="zenkoku-nyushi-seikai-chiri" style="--bc:#946200">
+        <div class="bcard__top"><span class="bcard__stage">過去問</span><span class="bcard__pub">旺文社</span></div>
+        <b>2027年受験用 全国大学入試問題正解 16地理</b>
+        <p>全国の大学の前年度入試地理問題を年度別に収録する年鑑型の過去問集（旺文社）。</p>
+        <div class="bcard__foot"><span>難易度 7 / 10</span><span>ISBN 9784010367766</span></div>
+      </div>
+      <div class="brow" id="todai-nyushi-shokai-chiri" style="--bc:#946200">
+        <div class="bcard__top"><span class="bcard__stage">過去問</span><span class="bcard__pub">駿台文庫</span></div>
+        <b>東大入試詳解25年 地理＜第3版＞</b>
+        <p>東大地理の25年分を収めた過去問詳解集（駿台文庫）。</p>
+        <div class="bcard__foot"><span>難易度 9 / 10</span><span>ISBN 9784796124218</span></div>
+      </div>
       <a class="bcard" href="/social/books/chiri-hitotsubashi-akahon/" style="--bc:#946200">
         <div class="bcard__head">
           <span class="rt-cov" style="--cc:#946200"><span class="rt-cov__ph"><b>一橋大学 赤本</b><em>教学社</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4325274049.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4325274049.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4325274049.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4325274049.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4325274049.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4325274049.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784325274049.jpg|https://books.google.com/books/content?vid=ISBN9784325274049&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784325274049.jpg|https://www.gakusan.com/bookimage_s/9784325274049.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
@@ -4156,17 +4036,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>本試験と追試験に新課程対応の模擬問題を加えた計13回分を収める共通テスト赤本。予想問題が主体の河合 黒本と違い、実物の過去問を軸に据える。直前…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 6／共テ7〜9割</span></div>
       </a>
-      <a class="bcard" href="/social/books/zenkoku-nyushi-seikai-sekaishi/" style="--bc:#946200">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#946200"><span class="rt-cov__ph"><b>2027年受験用 全国大学入試問題正解 15世界史</b><em>旺文社</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/401036775X.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/401036775X.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/401036775X.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/401036775X.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/401036775X.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/401036775X.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784010367759.jpg|https://books.google.com/books/content?vid=ISBN9784010367759&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784010367759.jpg|https://www.gakusan.com/bookimage_s/9784010367759.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">過去問</span><span class="bcard__pub">旺文社</span></div>
-            <b>2027年受験用 全国大学入試問題正解 15世界史</b>
-          </div>
-        </div>
-        <p>全国の大学の前年度入試を年度別に集めた年鑑型の過去問集。一大学を深く掘る早稲田の世界史のような過去問集と違い、赤本の出ない大学・学部まで横断し…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 7／55〜72</span></div>
-      </a>
+      <div class="brow" id="zenkoku-nyushi-seikai-sekaishi" style="--bc:#946200">
+        <div class="bcard__top"><span class="bcard__stage">過去問</span><span class="bcard__pub">旺文社</span></div>
+        <b>2027年受験用 全国大学入試問題正解 15世界史</b>
+        <p>全国の大学の前年度入試を年度別に集めた年鑑型の過去問集。</p>
+        <div class="bcard__foot"><span>難易度 7 / 10</span><span>ISBN 9784010367759</span></div>
+      </div>
       <a class="bcard" href="/social/books/kyodai-sekaishi-20/" style="--bc:#946200">
         <div class="bcard__head">
           <span class="rt-cov" style="--cc:#946200"><span class="rt-cov__ph"><b>京大の世界史</b><em>教学社</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4325266682.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4325266682.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4325266682.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4325266682.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4325266682.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4325266682.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784325266686.jpg|https://books.google.com/books/content?vid=ISBN9784325266686&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784325266686.jpg|https://www.gakusan.com/bookimage_s/9784325266686.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
@@ -4189,17 +4064,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>早稲田の法・商・文・文化構想・教育から41題を選んだ学部横断の過去問集。テーマ別に編み直す早大対策 世界史と違い、こちらは実際の出題をそのまま…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span>難易度 9／68〜</span></div>
       </a>
-      <a class="bcard" href="/social/books/todai-nyushi-shokai-sekaishi/" style="--bc:#946200">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#946200"><span class="rt-cov__ph"><b>東大入試詳解25年 世界史＜第3版＞</b><em>駿台文庫</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4796124209.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4796124209.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4796124209.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4796124209.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4796124209.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4796124209.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784796124201.jpg|https://books.google.com/books/content?vid=ISBN9784796124201&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784796124201.jpg|https://www.gakusan.com/bookimage_s/9784796124201.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">過去問</span><span class="bcard__pub">駿台文庫</span></div>
-            <b>東大入試詳解25年 世界史＜第3版＞</b>
-          </div>
-        </div>
-        <p>駿台文庫が出す東大世界史25年分の詳解集。同じ25年分を扱う東大の世界史25カ年とは解答例と解説の系統が違い、併用すると論述を多角的に検討でき…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span>難易度 10／65〜80</span></div>
-      </a>
+      <div class="brow" id="todai-nyushi-shokai-sekaishi" style="--bc:#946200">
+        <div class="bcard__top"><span class="bcard__stage">過去問</span><span class="bcard__pub">駿台文庫</span></div>
+        <b>東大入試詳解25年 世界史＜第3版＞</b>
+        <p>駿台文庫が出す東大世界史25年分の詳解集。</p>
+        <div class="bcard__foot"><span>難易度 10 / 10</span><span>ISBN 9784796124201</span></div>
+      </div>
       <a class="bcard" href="/social/books/hitotsubashi-sekaishi-20/" style="--bc:#946200">
         <div class="bcard__head">
           <span class="rt-cov" style="--cc:#946200"><span class="rt-cov__ph"><b>一橋大の世界史</b><em>教学社</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4325273158.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4325273158.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4325273158.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4325273158.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4325273158.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4325273158.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784325273158.jpg|https://books.google.com/books/content?vid=ISBN9784325273158&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784325273158.jpg|https://www.gakusan.com/bookimage_s/9784325273158.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
@@ -4776,13 +4646,13 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
      "@type": "ListItem",
      "position": 72,
      "name": "東書 世界史探究",
-     "url": "https://route-taizen.com/social/books/text-tokyoshoseki-sekaishi/"
+     "url": "https://route-taizen.com/social/books/#text-tokyoshoseki-sekaishi"
     },
     {
      "@type": "ListItem",
      "position": 73,
      "name": "新詳世界史探究",
-     "url": "https://route-taizen.com/social/books/text-teikoku-shinsho-sekaishi/"
+     "url": "https://route-taizen.com/social/books/#text-teikoku-shinsho-sekaishi"
     },
     {
      "@type": "ListItem",
@@ -5952,13 +5822,13 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
      "@type": "ListItem",
      "position": 268,
      "name": "一度読んだら絶対に忘れない日本史の教科書",
-     "url": "https://route-taizen.com/social/books/ichidoyondara-nihonshi/"
+     "url": "https://route-taizen.com/social/books/#ichidoyondara-nihonshi"
     },
     {
      "@type": "ListItem",
      "position": 269,
      "name": "中学から使える 詳説日本史ガイドブック 上・下",
-     "url": "https://route-taizen.com/social/books/nihonshi-guidebook-jouge/"
+     "url": "https://route-taizen.com/social/books/#nihonshi-guidebook-jouge"
     },
     {
      "@type": "ListItem",
@@ -5976,43 +5846,43 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
      "@type": "ListItem",
      "position": 272,
      "name": "日本史〈記述式〉レベル別問題集(2) 記述・論述対策 標準編",
-     "url": "https://route-taizen.com/social/books/kijutsu-ronjutsu-level2/"
+     "url": "https://route-taizen.com/social/books/#kijutsu-ronjutsu-level2"
     },
     {
      "@type": "ListItem",
      "position": 273,
      "name": "共通テストはこれだけ! 世界史1 古代・中世・近世",
-     "url": "https://route-taizen.com/social/books/koretadake-sekaishi-1/"
+     "url": "https://route-taizen.com/social/books/#koretadake-sekaishi-1"
     },
     {
      "@type": "ListItem",
      "position": 274,
      "name": "共通テストはこれだけ! 世界史2 近現代+歴史総合",
-     "url": "https://route-taizen.com/social/books/koretadake-sekaishi-2/"
+     "url": "https://route-taizen.com/social/books/#koretadake-sekaishi-2"
     },
     {
      "@type": "ListItem",
      "position": 275,
      "name": "共通テストはこれだけ! 地理 地理総合，地理探究",
-     "url": "https://route-taizen.com/social/books/koretadake-chiri/"
+     "url": "https://route-taizen.com/social/books/#koretadake-chiri"
     },
     {
      "@type": "ListItem",
      "position": 276,
      "name": "共通テストはこれだけ! 公共，政治・経済",
-     "url": "https://route-taizen.com/social/books/koretadake-kokyoseikei/"
+     "url": "https://route-taizen.com/social/books/#koretadake-kokyoseikei"
     },
     {
      "@type": "ListItem",
      "position": 277,
      "name": "共通テスト新課程攻略問題集 歴史総合，日本史探究",
-     "url": "https://route-taizen.com/social/books/shinkatei-koryaku-nihonshi/"
+     "url": "https://route-taizen.com/social/books/#shinkatei-koryaku-nihonshi"
     },
     {
      "@type": "ListItem",
      "position": 278,
      "name": "共通テスト新課程攻略問題集 地理総合，地理探究",
-     "url": "https://route-taizen.com/social/books/shinkatei-koryaku-chiri/"
+     "url": "https://route-taizen.com/social/books/#shinkatei-koryaku-chiri"
     },
     {
      "@type": "ListItem",
@@ -6024,7 +5894,7 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
      "@type": "ListItem",
      "position": 280,
      "name": "2027年用共通テスト実戦模試 歴史総合，日本史探究",
-     "url": "https://route-taizen.com/social/books/kyotest-jissen-moshi-nihonshi/"
+     "url": "https://route-taizen.com/social/books/#kyotest-jissen-moshi-nihonshi"
     },
     {
      "@type": "ListItem",
@@ -6054,13 +5924,13 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
      "@type": "ListItem",
      "position": 285,
      "name": "2027大学入学共通テスト実戦問題集 歴史総合，世界史探究",
-     "url": "https://route-taizen.com/social/books/yozemi-jissen-sekaishi/"
+     "url": "https://route-taizen.com/social/books/#yozemi-jissen-sekaishi"
     },
     {
      "@type": "ListItem",
      "position": 286,
      "name": "2027大学入学共通テスト実戦問題集 地理総合，地理探究",
-     "url": "https://route-taizen.com/social/books/yozemi-jissen-chiri/"
+     "url": "https://route-taizen.com/social/books/#yozemi-jissen-chiri"
     },
     {
      "@type": "ListItem",
@@ -6072,67 +5942,67 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
      "@type": "ListItem",
      "position": 288,
      "name": "過去問レビュー 歴史総合，日本史探究",
-     "url": "https://route-taizen.com/social/books/kawai-kakomon-review-nihonshi/"
+     "url": "https://route-taizen.com/social/books/#kawai-kakomon-review-nihonshi"
     },
     {
      "@type": "ListItem",
      "position": 289,
      "name": "東大入試詳解25年 日本史＜第3版＞",
-     "url": "https://route-taizen.com/social/books/todai-nyushi-shokai-nihonshi/"
+     "url": "https://route-taizen.com/social/books/#todai-nyushi-shokai-nihonshi"
     },
     {
      "@type": "ListItem",
      "position": 290,
      "name": "東大入試詳解25年 世界史＜第3版＞",
-     "url": "https://route-taizen.com/social/books/todai-nyushi-shokai-sekaishi/"
+     "url": "https://route-taizen.com/social/books/#todai-nyushi-shokai-sekaishi"
     },
     {
      "@type": "ListItem",
      "position": 291,
      "name": "東大入試詳解25年 地理＜第3版＞",
-     "url": "https://route-taizen.com/social/books/todai-nyushi-shokai-chiri/"
+     "url": "https://route-taizen.com/social/books/#todai-nyushi-shokai-chiri"
     },
     {
      "@type": "ListItem",
      "position": 292,
      "name": "2027年受験用 全国大学入試問題正解 15世界史",
-     "url": "https://route-taizen.com/social/books/zenkoku-nyushi-seikai-sekaishi/"
+     "url": "https://route-taizen.com/social/books/#zenkoku-nyushi-seikai-sekaishi"
     },
     {
      "@type": "ListItem",
      "position": 293,
      "name": "2027年受験用 全国大学入試問題正解 16地理",
-     "url": "https://route-taizen.com/social/books/zenkoku-nyushi-seikai-chiri/"
+     "url": "https://route-taizen.com/social/books/#zenkoku-nyushi-seikai-chiri"
     },
     {
      "@type": "ListItem",
      "position": 294,
      "name": "加藤の世界史「なぜ」と「流れ」がわかる本①",
-     "url": "https://route-taizen.com/social/books/kato-sekaishi-1/"
+     "url": "https://route-taizen.com/social/books/#kato-sekaishi-1"
     },
     {
      "@type": "ListItem",
      "position": 295,
      "name": "金谷の日本史 テーマ史",
-     "url": "https://route-taizen.com/social/books/kanaya-nihonshi-themashi/"
+     "url": "https://route-taizen.com/social/books/#kanaya-nihonshi-themashi"
     },
     {
      "@type": "ListItem",
      "position": 296,
      "name": "蔭山克秀の世界一わかりやすい政治・経済",
-     "url": "https://route-taizen.com/social/books/kageyama-sekaiichi-seikei/"
+     "url": "https://route-taizen.com/social/books/#kageyama-sekaiichi-seikei"
     },
     {
      "@type": "ListItem",
      "position": 297,
      "name": "畠山の共通テスト 公共、政治・経済",
-     "url": "https://route-taizen.com/social/books/hatakeyama-kyotest-seikei/"
+     "url": "https://route-taizen.com/social/books/#hatakeyama-kyotest-seikei"
     },
     {
      "@type": "ListItem",
      "position": 298,
      "name": "畠山の共通テスト 公共、倫理",
-     "url": "https://route-taizen.com/social/books/hatakeyama-kyotest-rinri/"
+     "url": "https://route-taizen.com/social/books/#hatakeyama-kyotest-rinri"
     },
     {
      "@type": "ListItem",
@@ -6276,7 +6146,7 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
      "@type": "ListItem",
      "position": 322,
      "name": "史料から読み解く日本史",
-     "url": "https://route-taizen.com/social/books/shiryo-yomitoku-nihonshi/"
+     "url": "https://route-taizen.com/social/books/#shiryo-yomitoku-nihonshi"
     },
     {
      "@type": "ListItem",

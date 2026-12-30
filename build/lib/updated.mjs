@@ -119,13 +119,14 @@ export function fileDate(relPath) {
  * 新しい更新日が付く。このファイルの先頭に書いたとおり、それは検索向けの偽更新にあたる。
  *
  * そこで日付の根拠を「読者に見える中身」に揃える。
- *   - 科目 HTML から `<script>` を全部落としたもの（markup と <style>）
+ *   - 科目 HTML の body から `<script>`・`<style>`・タグを落とした文字（2026-12-30 まではタグと <style> 込み）
  *   - canonical な科目データ（BOOKS / ROUTES / TIERS / GUIDES / STAGES と大学の件数）
  *
  * 配信アセットのハッシュ（`?v=`）やマニフェストは `<script>` の中なので、
  * 再生成しただけでは日付が動かない。データや文面を直せば動く。
  *
- * 台帳のキーを `file:<科目>/index.html` から `subject/<科目>` へ移すとき、
+ * 台帳のキーを `file:<科目>/index.html` から `subject/<科目>` へ、さらに `subject-text/<科目>`（2026-12-30。
+ * タグを落とした文字で比べる）へ移すとき、
  * **前のキーの日付を引き継ぐ**（引き継がないと 7 科目すべてが「今日」になる）。
  */
 export function subjectContentDate(dir, data) {
@@ -137,12 +138,19 @@ export function subjectContentDate(dir, data) {
   /* <head>（書体・CSS の ?v= など配り方）と、全ページ共通の広告表記は勘定に入れない（2026-11-04〜）。
      サイト全体の版面を替えただけで 7 科目と派生ページ全部の日付が進むのを防ぐ */
   const body = (html.match(/<body[\s\S]*<\/body>/) || [html])[0];
+  /* markup はタグを落とした文字だけにする（2026-12-30〜）。それまではタグ込みで比べていたため、
+     学習ガイドのリンク先を /basics/01/ から /basics/#g01 へ替えただけ（読者に見える文字は同じ）で
+     5 科目と派生する一覧・おすすめ・ルートの全ページの日付が進んだ。書籍ページの mainText と同じ考え方 */
   const markup = stripManaged(body)
     .replace(/<aside class="pr-bar"[\s\S]*?<\/aside>/g, '')
     .replace(/<script[\s\S]*?<\/script>/g, '')
+    .replace(/<style[\s\S]*?<\/style>/g, '')
     // 読み込み状態の受け皿は、データを外へ出す仕組みが置く足場で、読者に見える中身ではない
     .replace(/<div id="rtLoadStatus"[^>]*><\/div>\s*/g, '')
-    .replace(/\d{4}-\d{2}-\d{2}/g, '');
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\d{4}-\d{2}-\d{2}/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
 
   const value = {
     markup,
@@ -150,9 +158,11 @@ export function subjectContentDate(dir, data) {
     guides: data.guides, stages: data.stages, unis: data.unis.length,
   };
 
-  const key = `subject/${dir}`;
+  /* キーを subject/<科目>（タグ込みで比べていた頃）から subject-text/<科目> へ移した。
+     下の引き継ぎで、切り替えの瞬間には前の日付を保つ（引き継がないと 7 科目すべてが「今日」になる） */
+  const key = `subject-text/${dir}`;
   if (!ledger.records[key]) {
-    const prev = ledger.records[`file:${rel}`];
+    const prev = ledger.records[`subject/${dir}`] || ledger.records[`file:${rel}`];
     if (prev) {
       // 求め方を変えただけ。**いまの中身のハッシュに前の日付を結び付ける**ので、
       // 切り替えの瞬間に日付が動かない。次に中身が変われば普通に進む

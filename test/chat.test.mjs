@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { ROOT } from './helpers.mjs';
+import { isRedirectStub } from '../build/lib/redirect-stub.mjs';
 
 const require = createRequire(import.meta.url);
 const E = require('../assets/js/chat-engine.js');
@@ -190,6 +191,8 @@ test('すべての HTML ページが相談チャットを読み込む', () => {
       if (e.isDirectory()) walk(p);
       else if (e.name.endsWith('.html')) {
         const h = fs.readFileSync(p, 'utf8');
+        // 転送だけのページ（build/lib/redirect-stub.mjs）は <script> を置かない決まり。読み込まなくてよい
+        if (isRedirectStub(h)) continue;
         if (/<html/i.test(h) && !h.includes('/assets/js/chat.js')) miss.push(path.relative(ROOT, p));
       }
     }
@@ -251,7 +254,7 @@ test('選択式の途中で文字で答えても進む（学力の段階で「�
 test('段階のおすすめ: 「日本史の一問一答」はその段階の本だけを、ルートでよく使う順に並べる', () => {
   const r = talk([null, { text: '日本史の一問一答おすすめ' }]);
   const h = r.messages.map(m => m.html).join('');
-  const ids = [...h.matchAll(/\/social\/books\/([^/]+)\//g)].map(m => m[1]);
+  const ids = [...h.matchAll(/\/social\/books\/#?([a-z0-9_-]+)/g)].map(m => m[1]);
   assert.ok(ids.length >= 3);
   const src = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/subjects/social/books.json'), 'utf8'));
   const list = src.books || src;
@@ -294,7 +297,8 @@ test('本のあとに「次は？」「何時間？」「もっと難しい本�
   const nx = talk([null, { text: 'ネクステ' }, { text: '次は？' }]);
   assert.match(plain(nx), /の次に来る本/);
   /* 挙げた本は、実際にルートでネクステの直後に置かれている */
-  const nextIds = [...nx.messages[0].html.matchAll(/\/english\/books\/([^/]+)\//g)].map(m => m[1]).filter(id => id !== 'nextstage');
+  // 本へのリンクは個別ページ（/english/books/<id>/）か、ページの無い本なら一覧の行（/english/books/#<id>）
+  const nextIds = [...nx.messages[0].html.matchAll(/\/english\/books\/#?([a-z0-9_-]+)/g)].map(m => m[1]).filter(id => id !== 'nextstage');
   const routes = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/subjects/english/routes.json'), 'utf8')).routes;
   const after = new Set();
   for (const t of Object.values(routes)) for (const tr of Object.values(t)) for (const pol of ['omni', 'quick']) {
@@ -305,7 +309,7 @@ test('本のあとに「次は？」「何時間？」「もっと難しい本�
   const hw = talk([null, { text: 'ネクステ' }, { text: '何時間かかる？' }]);
   assert.match(plain(hw), new RegExp(`約${kb.books[i][7]}時間`));
   const hd = talk([null, { text: 'ネクステ' }, { text: 'もっと難しい本' }]);
-  const ds = [...hd.messages[0].html.matchAll(/\/english\/books\/([^/]+)\//g)].map(m => m[1]).filter(id => id !== 'nextstage');
+  const ds = [...hd.messages[0].html.matchAll(/\/english\/books\/#?([a-z0-9_-]+)/g)].map(m => m[1]).filter(id => id !== 'nextstage');
   for (const id of ds) assert.ok(kb.books[bookIdx('english', id)][5] > kb.books[i][5], id);
 });
 
@@ -374,7 +378,7 @@ test('性質で絞る: 「音声付きの単語帳」は、説明・強みに音
   assert.match(h, /音声|アプリ/);
   const src = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/subjects/english/books.json'), 'utf8'));
   const list = src.books || src;
-  const ids = [...h.matchAll(/\/english\/books\/([^/]+)\//g)].map(m => m[1]);
+  const ids = [...h.matchAll(/\/english\/books\/#?([a-z0-9_-]+)/g)].map(m => m[1]);
   assert.ok(ids.length > 0);
   for (const id of ids) {
     const b = list.find(x => x.id === id);
@@ -443,7 +447,7 @@ test('2 校を並べ、科目ごとに当てているレベルを出す（どち
 
 test('出版社の名前で、その出版社の本をルートでよく使う順に出す', () => {
   const r = talk([null, { text: '旺文社の英語' }]);
-  const ids = [...r.messages[0].html.matchAll(/\/english\/books\/([^/]+)\//g)].map(m => m[1]);
+  const ids = [...r.messages[0].html.matchAll(/\/english\/books\/#?([a-z0-9_-]+)/g)].map(m => m[1]);
   assert.ok(ids.length > 0);
   for (const id of ids) assert.equal(kb.books[bookIdx('english', id)][3], '旺文社', id);
   assert.match(plain(talk([null, { text: '駿台' }])), /駿台文庫の本/);

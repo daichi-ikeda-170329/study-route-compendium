@@ -77,6 +77,11 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
 .stnav a{display:inline-flex;align-items:baseline;gap:7px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--nc);padding:10px 14px;font-size:12.5px;font-weight:700;color:var(--ink-2);transition:.15s;box-shadow:var(--sh-s)}
 .stnav a:hover{transform:translateY(-2px);box-shadow:var(--sh-m)}
 .stnav a b{font-family:var(--mono);font-size:11px;color:var(--muted);font-weight:600}
+.brow{background:var(--surface-2);border:1px solid var(--line-2);border-radius:4px;padding:13px 16px 12px;display:flex;flex-direction:column;scroll-margin-top:96px}
+.brow b{font-family:var(--serif);font-size:14.5px;font-weight:800;letter-spacing:.02em;line-height:1.5;color:var(--ink)}
+.brow p{font-size:11.8px;color:var(--muted);margin-top:9px;line-height:1.8;flex:1}
+.brow .bcard__foot{flex-wrap:wrap;row-gap:4px}
+.brow:target{border-color:var(--bc);box-shadow:0 0 0 2px var(--bc)}
 </style>
 </head>
 <body>
@@ -130,7 +135,7 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
   <div class="block" style="margin-top:26px">
     <div class="eyebrow">Catalog index</div>
     <h1 class="sec" style="font-size:29px">国語の参考書一覧　231冊</h1>
-    <p class="sec-lead">国語ルート大全に収録している国語の参考書231冊を、役割別・難易度順に並べた索引です。各冊のページで、レベル・到達目安・向いている人・強みと注意点・次に進む本を確認できます。対象は現代文・古文・漢文。</p>
+    <p class="sec-lead">国語ルート大全に収録している国語の参考書231冊を、役割別・難易度順に並べた索引です。書名から開く各冊のページで、レベル・到達目安・向いている人・強みと注意点・次に進む本を確認できます。対象は現代文・古文・漢文。</p>
     <p class="sec-lead">231冊は多すぎるという場合は、志望校ルートで実際に本線として選んだ本だけを集めた<a href="/japanese/osusume/">国語の参考書おすすめ</a>から見てください。</p>
     <p class="page-updated">最終更新: <time datetime="2026-12-06">2026-12-06</time></p>
     <details class="scale">
@@ -230,17 +235,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>東進の西原剛が現代文の読み方を超基礎から会話形式で講義する入門書（ナガセ、2026年）。動画で使い方も確認できる。同じ東進ブックスの入門でも会…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 2／〜52</span></div>
       </a>
-      <a class="bcard" href="/japanese/books/yagyu-koko-hajimeru-drill/" style="--bc:#2E7D9A">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#2E7D9A"><span class="rt-cov__ph"><b>柳生のここからはじめる現代文ドリル</b><em>Gakken</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4053056888.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4053056888.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4053056888.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4053056888.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4053056888.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4053056888.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784053056887.jpg|https://books.google.com/books/content?vid=ISBN9784053056887&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784053056887.jpg|https://www.gakusan.com/bookimage_s/9784053056887.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">導入</span><span class="bcard__pub">Gakken</span></div>
-            <b>柳生のここからはじめる現代文ドリル</b>
-          </div>
-        </div>
-        <p>指示語・接続語の把握など読解の基本動作を書き込み式で反復する入門ドリル（Gakken、2023年）。同帯の講義系と違い、1見開き完結の短文演習…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 2／35〜48</span></div>
-      </a>
+      <div class="brow" id="yagyu-koko-hajimeru-drill" style="--bc:#2E7D9A">
+        <div class="bcard__top"><span class="bcard__stage">導入</span><span class="bcard__pub">Gakken</span></div>
+        <b>柳生のここからはじめる現代文ドリル</b>
+        <p>指示語・接続語の把握など読解の基本動作を書き込み式で反復する入門ドリル（Gakken、2023年）。</p>
+        <div class="bcard__foot"><span>難易度 2 / 10</span><span>ISBN 9784053056887</span></div>
+      </div>
       <a class="bcard" href="/japanese/books/sou-4jikan-gendaibun/" style="--bc:#2E7D9A">
         <div class="bcard__head">
           <span class="rt-cov" style="--cc:#2E7D9A"><span class="rt-cov__ph"><b>ムビスタ 宗のたった4時間で現代文</b><em>Gakken</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4053058457.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4053058457.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4053058457.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4053058457.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4053058457.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4053058457.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784053058454.jpg|https://books.google.com/books/content?vid=ISBN9784053058454&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784053058454.jpg|https://www.gakusan.com/bookimage_s/9784053058454.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
@@ -252,17 +252,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>短時間の動画講義と連動して読み方・解き方の基本を学ぶ講義系入門書（Gakken、2024年）。同帯の田村のやさしく語る現代文などと違い、動画と…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 2／35〜50</span></div>
       </a>
-      <a class="bcard" href="/japanese/books/koshiba-gendaibun-1satsu/" style="--bc:#2E7D9A">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#2E7D9A"><span class="rt-cov__ph"><b>小柴大輔の 1冊読むだけで現代文の読み方&amp;解き方が面白いほど身</b><em>KADOKAWA（中経出版）</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4046022876.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4046022876.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4046022876.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4046022876.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4046022876.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4046022876.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784046022875.jpg|https://books.google.com/books/content?vid=ISBN9784046022875&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784046022875.jpg|https://www.gakusan.com/bookimage_s/9784046022875.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">導入</span><span class="bcard__pub">KADOKAWA（中経出版）</span></div>
-            <b>小柴大輔の 1冊読むだけで現代文の読み方&amp;解き方が面白いほど身</b>
-          </div>
-        </div>
-        <p>読み方編と解き方編の2部からなる会話形式の講義系入門書（KADOKAWA）。同帯の田村のやさしく語る現代文より分量があり、現代文用語や設問形式…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 2／35〜50</span></div>
-      </a>
+      <div class="brow" id="koshiba-gendaibun-1satsu" style="--bc:#2E7D9A">
+        <div class="bcard__top"><span class="bcard__stage">導入</span><span class="bcard__pub">KADOKAWA（中経出版）</span></div>
+        <b>小柴大輔の 1冊読むだけで現代文の読み方&amp;解き方が面白いほど身</b>
+        <p>読み方編と解き方編の2部からなる会話形式の講義系入門書（KADOKAWA）。</p>
+        <div class="bcard__foot"><span>難易度 2 / 10</span><span>ISBN 9784046022875</span></div>
+      </div>
       <a class="bcard" href="/japanese/books/smart-step-g/" style="--bc:#2E7D9A">
         <div class="bcard__head">
           <span class="rt-cov" style="--cc:#2E7D9A"><span class="rt-cov__ph"><b>スマートステップ現代文</b><em>Z会</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4865315225.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4865315225.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4865315225.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4865315225.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4865315225.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4865315225.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784865315226.jpg|https://books.google.com/books/content?vid=ISBN9784865315226&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784865315226.jpg|https://www.gakusan.com/bookimage_s/9784865315226.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
@@ -318,28 +313,17 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>テーマ別に評論20編を設問・解説付きで収めたアンソロジー型の入門書（筑摩書房）。同帯の講義系入門書と違い、読み方を講義せず、まとまった分量の評…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 3／40〜55</span></div>
       </a>
-      <a class="bcard" href="/japanese/books/deguchi-gendaibun-koshiki/" style="--bc:#2E7D9A">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#2E7D9A"><span class="rt-cov__ph"><b>出口のシステム現代文 解法公式集</b><em>水王舎</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4864700206.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4864700206.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4864700206.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4864700206.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4864700206.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4864700206.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784864700207.jpg|https://books.google.com/books/content?vid=ISBN9784864700207&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784864700207.jpg|https://www.gakusan.com/bookimage_s/9784864700207.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">導入</span><span class="bcard__pub">水王舎</span></div>
-            <b>出口のシステム現代文 解法公式集</b>
-          </div>
-        </div>
-        <p>システム現代文シリーズの解き方の公式だけを図解でまとめた副読本（水王舎、約120頁）。出口のシステム現代文 ベーシック編などと併用して要点を確…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 3／40〜55</span></div>
-      </a>
-      <a class="bcard" href="/japanese/books/basic-lecture-gendaibun/" style="--bc:#2E7D9A">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#2E7D9A"><span class="rt-cov__ph"><b>Basic Lecture 動画でわかる 現代文</b><em>旺文社</em></span><img src="https://www.gakusan.com/bookimage/9784010355411.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://www.gakusan.com/bookimage/9784010355411.jpg|https://books.google.com/books/content?vid=ISBN9784010355411&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784010355411.jpg|https://www.gakusan.com/bookimage_s/9784010355411.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">導入</span><span class="bcard__pub">旺文社</span></div>
-            <b>Basic Lecture 動画でわかる 現代文</b>
-          </div>
-        </div>
-        <p>旺文社 から刊行された新刊。評価は準備中です。</p>
-        <div class="bcard__foot"><span class="bcard__prov">新刊・評価準備中</span></div>
-      </a>
+      <div class="brow" id="deguchi-gendaibun-koshiki" style="--bc:#2E7D9A">
+        <div class="bcard__top"><span class="bcard__stage">導入</span><span class="bcard__pub">水王舎</span></div>
+        <b>出口のシステム現代文 解法公式集</b>
+        <p>システム現代文シリーズの解き方の公式だけを図解でまとめた副読本（水王舎、約120頁）。</p>
+        <div class="bcard__foot"><span>難易度 3 / 10</span><span>ISBN 9784864700207</span></div>
+      </div>
+      <div class="brow" id="basic-lecture-gendaibun" style="--bc:#2E7D9A">
+        <div class="bcard__top"><span class="bcard__stage">導入</span><span class="bcard__pub">旺文社</span></div>
+        <b>Basic Lecture 動画でわかる 現代文</b>
+        <div class="bcard__foot"><span>ISBN 9784010355411</span></div>
+      </div>
       </div>
       <h3 class="grp">古文<span>11冊</span></h3>
       <div class="bcards">
@@ -555,17 +539,11 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>三羽邦美の講義書の2025年新装改訂版（旺文社）。句法だけでなく語彙・読解・漢詩まで体系的に講義し、句法中心のヤマのヤマより一段深い。国公立二…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 3／45〜65</span></div>
       </a>
-      <a class="bcard" href="/japanese/books/okamoto-4jikan-kanbun-dokkai/" style="--bc:#2E7D9A">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#2E7D9A"><span class="rt-cov__ph"><b>岡本のたった4時間で漢文読解</b><em>Gakken</em></span><img src="https://www.gakusan.com/bookimage/9784053063687.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://www.gakusan.com/bookimage/9784053063687.jpg|https://books.google.com/books/content?vid=ISBN9784053063687&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784053063687.jpg|https://www.gakusan.com/bookimage_s/9784053063687.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">導入</span><span class="bcard__pub">Gakken</span></div>
-            <b>岡本のたった4時間で漢文読解</b>
-          </div>
-        </div>
-        <p>Gakken から刊行された新刊。評価は準備中です。</p>
-        <div class="bcard__foot"><span class="bcard__prov">新刊・評価準備中</span></div>
-      </a>
+      <div class="brow" id="okamoto-4jikan-kanbun-dokkai" style="--bc:#2E7D9A">
+        <div class="bcard__top"><span class="bcard__stage">導入</span><span class="bcard__pub">Gakken</span></div>
+        <b>岡本のたった4時間で漢文読解</b>
+        <div class="bcard__foot"><span>ISBN 9784053063687</span></div>
+      </div>
       </div>
     </section>
 
@@ -673,17 +651,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>句形と重要語を短い文章の中で学ぶ知識系参考書（Z会）。辞書型の漢文必携と違い、句形が文章でどう使われるかを押さえるので読解への橋渡しになる。句…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 4／48〜68</span></div>
       </a>
-      <a class="bcard" href="/japanese/books/kanbun-keyword-kogi-sanseido/" style="--bc:#8A6D2F">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#8A6D2F"><span class="rt-cov__ph"><b>漢文キーワード講義</b><em>三省堂</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4385227365.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4385227365.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4385227365.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4385227365.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4385227365.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4385227365.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784385227368.jpg|https://books.google.com/books/content?vid=ISBN9784385227368&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784385227368.jpg|https://www.gakusan.com/bookimage_s/9784385227368.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">知識</span><span class="bcard__pub">三省堂</span></div>
-            <b>漢文キーワード講義</b>
-          </div>
-        </div>
-        <p>漢文入門・句法・重要語句・漢文常識の4部で、頻出の句法を常識とともに学ぶ三省堂の講義書（2025年）。漢文必携（桐原書店）が要点集なのに対し、…</p>
-        <div class="bcard__foot"><span class="bcard__prov">新刊・評価準備中</span></div>
-      </a>
+      <div class="brow" id="kanbun-keyword-kogi-sanseido" style="--bc:#8A6D2F">
+        <div class="bcard__top"><span class="bcard__stage">知識</span><span class="bcard__pub">三省堂</span></div>
+        <b>漢文キーワード講義</b>
+        <p>漢文入門・句法・重要語句・漢文常識の4部で、頻出の句法を常識とともに学ぶ三省堂の講義書（2025年）。</p>
+        <div class="bcard__foot"><span>ISBN 9784385227368</span></div>
+      </div>
       </div>
       <h3 class="grp">古文<span>31冊</span></h3>
       <div class="bcards">
@@ -786,17 +759,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>語呂合わせとイラストで565語を覚える古文単語帳（スタディカンパニー、2020年）。重要古文単語315が語源から理解させるのに対し、覚えられる…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 2／40〜65<span class="bcard__series">全レベル（調べ先）</span></span></div>
       </a>
-      <a class="bcard" href="/japanese/books/okamoto-stream-kobunpo-kiso/" style="--bc:#8A6D2F">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#8A6D2F"><span class="rt-cov__ph"><b>岡本梨奈の読解のための古典文法 STREAM 基礎編</b><em>かんき出版</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/476123184X.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/476123184X.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/476123184X.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/476123184X.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/476123184X.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/476123184X.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784761231842.jpg|https://books.google.com/books/content?vid=ISBN9784761231842&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784761231842.jpg|https://www.gakusan.com/bookimage_s/9784761231842.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">知識</span><span class="bcard__pub">かんき出版</span></div>
-            <b>岡本梨奈の読解のための古典文法 STREAM 基礎編</b>
-          </div>
-        </div>
-        <p>岡本梨奈による新シリーズの基礎編で、暗記した文法を読解にどう使うかを講義+演習で示す（かんき出版、2026年）。岡本梨奈の古典文法が暗記法中心…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 3／40〜52</span></div>
-      </a>
+      <div class="brow" id="okamoto-stream-kobunpo-kiso" style="--bc:#8A6D2F">
+        <div class="bcard__top"><span class="bcard__stage">知識</span><span class="bcard__pub">かんき出版</span></div>
+        <b>岡本梨奈の読解のための古典文法 STREAM 基礎編</b>
+        <p>岡本梨奈による新シリーズの基礎編で、暗記した文法を読解にどう使うかを講義+演習で示す（かんき出版、2026年）。</p>
+        <div class="bcard__foot"><span>難易度 3 / 10</span><span>ISBN 9784761231842</span></div>
+      </div>
       <a class="bcard" href="/japanese/books/jump-up-note-kotenbunpo-enshu/" style="--bc:#8A6D2F">
         <div class="bcard__head">
           <span class="rt-cov" style="--cc:#8A6D2F"><span class="rt-cov__ph"><b>基礎からのジャンプアップノート 古典文法 演習ドリル 新装</b><em>旺文社</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4010354100.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4010354100.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4010354100.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4010354100.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4010354100.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4010354100.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784010354100.jpg|https://books.google.com/books/content?vid=ISBN9784010354100&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784010354100.jpg|https://www.gakusan.com/bookimage_s/9784010354100.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
@@ -830,17 +798,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>従来の古文単語ゴロゴを全面リニューアルした新装版で、語呂合わせとイラストで600語を覚える（アントロット出版、2025年）。古文単語ゴロゴ プ…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 3／42〜55</span></div>
       </a>
-      <a class="bcard" href="/japanese/books/sokudoku-kobun-tango/" style="--bc:#8A6D2F">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#8A6D2F"><span class="rt-cov__ph"><b>速読古文単語</b><em>Z会</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4860668375.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4860668375.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4860668375.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4860668375.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4860668375.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4860668375.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784860668372.jpg|https://books.google.com/books/content?vid=ISBN9784860668372&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784860668372.jpg|https://www.gakusan.com/bookimage_s/9784860668372.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">知識</span><span class="bcard__pub">Z会</span></div>
-            <b>速読古文単語</b>
-          </div>
-        </div>
-        <p>見出し語約340語を短い例文の中で覚えるZ会の古文単語集（2011年改訂版）。重要古文単語315が語源から理解させるのに対し、短文読解を通して…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 3／42〜55</span></div>
-      </a>
+      <div class="brow" id="sokudoku-kobun-tango" style="--bc:#8A6D2F">
+        <div class="bcard__top"><span class="bcard__stage">知識</span><span class="bcard__pub">Z会</span></div>
+        <b>速読古文単語</b>
+        <p>見出し語約340語を短い例文の中で覚えるZ会の古文単語集（2011年改訂版）。</p>
+        <div class="bcard__foot"><span>難易度 3 / 10</span><span>ISBN 9784860668372</span></div>
+      </div>
       <a class="bcard" href="/japanese/books/hikkei-kobun-tango345/" style="--bc:#8A6D2F">
         <div class="bcard__head">
           <span class="rt-cov" style="--cc:#8A6D2F"><span class="rt-cov__ph"><b>解いて身につく! 必携古文単語345</b><em>Z会</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4865316523.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4865316523.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4865316523.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4865316523.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4865316523.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4865316523.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784865316520.jpg|https://books.google.com/books/content?vid=ISBN9784865316520&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784865316520.jpg|https://www.gakusan.com/bookimage_s/9784865316520.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
@@ -995,39 +958,22 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>過去問の文章で読解に必要な408語句を学ぶ文章型単語帳（教学社、2025年、大野優）。同型の読み解き古文単語より新しく、古典常識の設問も収める…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 5／55〜70</span></div>
       </a>
-      <a class="bcard" href="/japanese/books/shin-kobutan/" style="--bc:#8A6D2F">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#8A6D2F"><span class="rt-cov__ph"><b>シン・コブタン</b><em>代々木ライブラリー</em></span><img src="https://www.gakusan.com/bookimage/9784863469501.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://www.gakusan.com/bookimage/9784863469501.jpg|https://books.google.com/books/content?vid=ISBN9784863469501&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784863469501.jpg|https://www.gakusan.com/bookimage_s/9784863469501.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">知識</span><span class="bcard__pub">代々木ライブラリー</span></div>
-            <b>シン・コブタン</b>
-          </div>
-        </div>
-        <p>代々木ライブラリー から刊行された新刊。評価は準備中です。</p>
-        <div class="bcard__foot"><span class="bcard__prov">新刊・評価準備中</span></div>
-      </a>
-      <a class="bcard" href="/japanese/books/zero-kakusei-koten-bunpo/" style="--bc:#8A6D2F">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#8A6D2F"><span class="rt-cov__ph"><b>ゼロから覚醒 はじめよう古典文法</b><em>かんき出版</em></span><img src="https://www.gakusan.com/bookimage/9784761231699.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://www.gakusan.com/bookimage/9784761231699.jpg|https://books.google.com/books/content?vid=ISBN9784761231699&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784761231699.jpg|https://www.gakusan.com/bookimage_s/9784761231699.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">知識</span><span class="bcard__pub">かんき出版</span></div>
-            <b>ゼロから覚醒 はじめよう古典文法</b>
-          </div>
-        </div>
-        <p>かんき出版 から刊行された新刊。評価は準備中です。</p>
-        <div class="bcard__foot"><span class="bcard__prov">新刊・評価準備中</span></div>
-      </a>
-      <a class="bcard" href="/japanese/books/chobun-kobun-joshiki-waka/" style="--bc:#8A6D2F">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#8A6D2F"><span class="rt-cov__ph"><b>長文読解の力をのばす 古文常識+和歌</b><em>河合出版</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4777231453.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4777231453.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4777231453.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4777231453.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4777231453.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4777231453.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784777231454.jpg|https://books.google.com/books/content?vid=ISBN9784777231454&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784777231454.jpg|https://www.gakusan.com/bookimage_s/9784777231454.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">知識</span><span class="bcard__pub">河合出版</span></div>
-            <b>長文読解の力をのばす 古文常識+和歌</b>
-          </div>
-        </div>
-        <p>古文常識と和歌の修辞法を、歴史上の人物や事件、文学作品のエピソードとともに解説する河合出版の知識書（2026年）。入試頻出語句のまとめや過去の…</p>
-        <div class="bcard__foot"><span class="bcard__prov">新刊・評価準備中</span></div>
-      </a>
+      <div class="brow" id="shin-kobutan" style="--bc:#8A6D2F">
+        <div class="bcard__top"><span class="bcard__stage">知識</span><span class="bcard__pub">代々木ライブラリー</span></div>
+        <b>シン・コブタン</b>
+        <div class="bcard__foot"><span>ISBN 9784863469501</span></div>
+      </div>
+      <div class="brow" id="zero-kakusei-koten-bunpo" style="--bc:#8A6D2F">
+        <div class="bcard__top"><span class="bcard__stage">知識</span><span class="bcard__pub">かんき出版</span></div>
+        <b>ゼロから覚醒 はじめよう古典文法</b>
+        <div class="bcard__foot"><span>ISBN 9784761231699</span></div>
+      </div>
+      <div class="brow" id="chobun-kobun-joshiki-waka" style="--bc:#8A6D2F">
+        <div class="bcard__top"><span class="bcard__stage">知識</span><span class="bcard__pub">河合出版</span></div>
+        <b>長文読解の力をのばす 古文常識+和歌</b>
+        <p>古文常識と和歌の修辞法を、歴史上の人物や事件、文学作品のエピソードとともに解説する河合出版の知識書（2026年）。</p>
+        <div class="bcard__foot"><span>ISBN 9784777231454</span></div>
+      </div>
       </div>
       <h3 class="grp">現代文<span>18冊</span></h3>
       <div class="bcards">
@@ -1196,39 +1142,23 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>標準的な漢字集を終えた人向けの上級漢字・語彙集（桐原書店）。早慶・難関国公立で出る難読漢字と語彙を集中的に扱う。全レベルを扱う入試漢字マスター…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 6／58〜72</span></div>
       </a>
-      <a class="bcard" href="/japanese/books/gendaibun-joshiki-sukima/" style="--bc:#8A6D2F">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#8A6D2F"><span class="rt-cov__ph"><b>スキマ時間の思考で差がつく 現代文常識</b><em>KADOKAWA</em></span><img src="https://www.gakusan.com/bookimage/9784046077585.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://www.gakusan.com/bookimage/9784046077585.jpg|https://books.google.com/books/content?vid=ISBN9784046077585&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784046077585.jpg|https://www.gakusan.com/bookimage_s/9784046077585.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">知識</span><span class="bcard__pub">KADOKAWA</span></div>
-            <b>スキマ時間の思考で差がつく 現代文常識</b>
-          </div>
-        </div>
-        <p>KADOKAWA から刊行された新刊。評価は準備中です。</p>
-        <div class="bcard__foot"><span class="bcard__prov">新刊・評価準備中</span></div>
-      </a>
-      <a class="bcard" href="/japanese/books/gendai-hyoron-theme-kogi/" style="--bc:#8A6D2F">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#8A6D2F"><span class="rt-cov__ph"><b>現代評論テーマ講義 言語・文化・社会編</b><em>三省堂</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4385227373.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4385227373.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4385227373.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4385227373.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4385227373.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4385227373.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784385227375.jpg|https://books.google.com/books/content?vid=ISBN9784385227375&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784385227375.jpg|https://www.gakusan.com/bookimage_s/9784385227375.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">知識</span><span class="bcard__pub">三省堂</span></div>
-            <b>現代評論テーマ講義 言語・文化・社会編</b>
-          </div>
-        </div>
-        <p>現代思想の基本概念を10講で読み、課題の読み方から考えの広げ方、書き方までつなげる三省堂の講義書（2026年）。評論の背景知識と小論文の準備を…</p>
-        <div class="bcard__foot"><span class="bcard__prov">新刊・評価準備中</span></div>
-      </a>
-      <a class="bcard" href="/japanese/books/sokusen-zemi-lite-gendai/" style="--bc:#8A6D2F">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#8A6D2F"><span class="rt-cov__ph"><b>即戦ゼミライト 入試頻出 現代文問題総演習</b><em>桐原書店</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/434230211X.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/434230211X.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/434230211X.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/434230211X.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/434230211X.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/434230211X.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784342302114.jpg|https://books.google.com/books/content?vid=ISBN9784342302114&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784342302114.jpg|https://www.gakusan.com/bookimage_s/9784342302114.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">知識</span><span class="bcard__pub">桐原書店</span></div>
-            <b>即戦ゼミライト 入試頻出 現代文問題総演習</b>
-          </div>
-        </div>
-        <p>現代文分野の知識（漢字・慣用表現と常識語・重要語彙・文学史）に絞った桐原書店の問題集（2026年）。年内入試を意識して志望理由書や面接の要素も…</p>
-        <div class="bcard__foot"><span class="bcard__prov">新刊・評価準備中</span></div>
-      </a>
+      <div class="brow" id="gendaibun-joshiki-sukima" style="--bc:#8A6D2F">
+        <div class="bcard__top"><span class="bcard__stage">知識</span><span class="bcard__pub">KADOKAWA</span></div>
+        <b>スキマ時間の思考で差がつく 現代文常識</b>
+        <div class="bcard__foot"><span>ISBN 9784046077585</span></div>
+      </div>
+      <div class="brow" id="gendai-hyoron-theme-kogi" style="--bc:#8A6D2F">
+        <div class="bcard__top"><span class="bcard__stage">知識</span><span class="bcard__pub">三省堂</span></div>
+        <b>現代評論テーマ講義 言語・文化・社会編</b>
+        <p>現代思想の基本概念を10講で読み、課題の読み方から考えの広げ方、書き方までつなげる三省堂の講義書（2026年）。</p>
+        <div class="bcard__foot"><span>ISBN 9784385227375</span></div>
+      </div>
+      <div class="brow" id="sokusen-zemi-lite-gendai" style="--bc:#8A6D2F">
+        <div class="bcard__top"><span class="bcard__stage">知識</span><span class="bcard__pub">桐原書店</span></div>
+        <b>即戦ゼミライト 入試頻出 現代文問題総演習</b>
+        <p>現代文分野の知識（漢字・慣用表現と常識語・重要語彙・文学史）に絞った桐原書店の問題集（2026年）。</p>
+        <div class="bcard__foot"><span>ISBN 9784342302114</span></div>
+      </div>
       </div>
       <h3 class="grp">総合<span>2冊</span></h3>
       <div class="bcards">
@@ -1243,17 +1173,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>入試で狙われる文学史を時代別・ジャンル別・近現代の3つの切り口で整理した文英堂の薄い知識書（2026年）。46の最重要ポイントに練習問題を付け…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 3／40〜60</span></div>
       </a>
-      <a class="bcard" href="/japanese/books/hinshutsu-bungakushi/" style="--bc:#8A6D2F">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#8A6D2F"><span class="rt-cov__ph"><b>頻出 現代文・古文・漢文 文学史</b><em>河合出版</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4777231534.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4777231534.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4777231534.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4777231534.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4777231534.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4777231534.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784777231539.jpg|https://books.google.com/books/content?vid=ISBN9784777231539&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784777231539.jpg|https://www.gakusan.com/bookimage_s/9784777231539.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">知識</span><span class="bcard__pub">河合出版</span></div>
-            <b>頻出 現代文・古文・漢文 文学史</b>
-          </div>
-        </div>
-        <p>現代文・古文・漢文の3分野の文学史を1冊にまとめた河合出版の知識書（2026年）。直近10年の入試を調べて頻度の高い作品と人物を中心に掲載する…</p>
-        <div class="bcard__foot"><span class="bcard__prov">新刊・評価準備中</span></div>
-      </a>
+      <div class="brow" id="hinshutsu-bungakushi" style="--bc:#8A6D2F">
+        <div class="bcard__top"><span class="bcard__stage">知識</span><span class="bcard__pub">河合出版</span></div>
+        <b>頻出 現代文・古文・漢文 文学史</b>
+        <p>現代文・古文・漢文の3分野の文学史を1冊にまとめた河合出版の知識書（2026年）。</p>
+        <div class="bcard__foot"><span>ISBN 9784777231539</span></div>
+      </div>
       </div>
     </section>
 
@@ -1361,17 +1286,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>柳生好之が傍線部説明・理由説明・空欄補充など設問形式8種ごとの解き方をルールとして整理した解法講義書（KADOKAWA）。現代文ポラリス 1 …</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 3／45〜60</span></div>
       </a>
-      <a class="bcard" href="/japanese/books/sou-ryomon-tokkun-1-basic/" style="--bc:#24427C">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#24427C"><span class="rt-cov__ph"><b>ムビスタ 宗の良問特訓 1 ベーシック現代文</b><em>Gakken</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/405306046X.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/405306046X.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/405306046X.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/405306046X.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/405306046X.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/405306046X.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784053060464.jpg|https://books.google.com/books/content?vid=ISBN9784053060464&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784053060464.jpg|https://www.gakusan.com/bookimage_s/9784053060464.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">基礎</span><span class="bcard__pub">Gakken</span></div>
-            <b>ムビスタ 宗の良問特訓 1 ベーシック現代文</b>
-          </div>
-        </div>
-        <p>ムビスタシリーズの現代文基礎演習ドリル（Gakken、2025年刊）。動画講義と連動し基本の解き方を反復する。同帯の現代文ポラリス 1 基礎レ…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 4／42〜55</span></div>
-      </a>
+      <div class="brow" id="sou-ryomon-tokkun-1-basic" style="--bc:#24427C">
+        <div class="bcard__top"><span class="bcard__stage">基礎</span><span class="bcard__pub">Gakken</span></div>
+        <b>ムビスタ 宗の良問特訓 1 ベーシック現代文</b>
+        <p>ムビスタシリーズの現代文基礎演習ドリル（Gakken、2025年刊）。</p>
+        <div class="bcard__foot"><span>難易度 4 / 10</span><span>ISBN 9784053060464</span></div>
+      </div>
       <a class="bcard" href="/japanese/books/gendaibun-training-nyumon/" style="--bc:#24427C">
         <div class="bcard__head">
           <span class="rt-cov" style="--cc:#24427C"><span class="rt-cov__ph"><b>入門編 現代文のトレーニング</b><em>Z会</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4860661249.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4860661249.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4860661249.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4860661249.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4860661249.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4860661249.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784860661243.jpg|https://books.google.com/books/content?vid=ISBN9784860661243&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784860661243.jpg|https://www.gakusan.com/bookimage_s/9784860661243.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
@@ -1427,17 +1347,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>ちくま評論入門の発展版にあたる評論アンソロジー（筑摩書房、2024年三訂版）。AI・ジェンダーなど現代的テーマの評論34編に設問・解説が付く。…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 5／48〜58</span></div>
       </a>
-      <a class="bcard" href="/japanese/books/gendai-kiso-drill-suntai/" style="--bc:#24427C">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#24427C"><span class="rt-cov__ph"><b>現代文読解 基礎ドリル</b><em>駿台文庫</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4796114645.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4796114645.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4796114645.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4796114645.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4796114645.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4796114645.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784796114646.jpg|https://books.google.com/books/content?vid=ISBN9784796114646&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784796114646.jpg|https://www.gakusan.com/bookimage_s/9784796114646.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">基礎</span><span class="bcard__pub">駿台文庫</span></div>
-            <b>現代文読解 基礎ドリル</b>
-          </div>
-        </div>
-        <p>駿台文庫の現代文読解ドリル（基礎編）の三訂版（2026年）。同じ著者の標準ドリルと2冊で段階を分ける。内容紹介が公開されておらず、評価は未了と…</p>
-        <div class="bcard__foot"><span class="bcard__prov">新刊・評価準備中</span></div>
-      </a>
+      <div class="brow" id="gendai-kiso-drill-suntai" style="--bc:#24427C">
+        <div class="bcard__top"><span class="bcard__stage">基礎</span><span class="bcard__pub">駿台文庫</span></div>
+        <b>現代文読解 基礎ドリル</b>
+        <p>駿台文庫の現代文読解ドリル（基礎編）の三訂版（2026年）。</p>
+        <div class="bcard__foot"><span>ISBN 9784796114646</span></div>
+      </div>
       </div>
       <h3 class="grp">漢文<span>4冊</span></h3>
       <div class="bcards">
@@ -1598,17 +1513,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>岡本梨奈による読解のための古典文法 STREAMの応用編（かんき出版、2026年）。基礎編で学んだ文法の運用を、より長い文章と複雑な文脈の中で…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 5／48〜60</span></div>
       </a>
-      <a class="bcard" href="/japanese/books/bunpo-10drill-jissen/" style="--bc:#24427C">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#24427C"><span class="rt-cov__ph"><b>古典文法10題ドリル 古文実戦編</b><em>駿台文庫</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4796115242.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4796115242.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4796115242.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4796115242.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4796115242.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4796115242.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784796115247.jpg|https://books.google.com/books/content?vid=ISBN9784796115247&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784796115247.jpg|https://www.gakusan.com/bookimage_s/9784796115247.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">基礎</span><span class="bcard__pub">駿台文庫</span></div>
-            <b>古典文法10題ドリル 古文実戦編</b>
-          </div>
-        </div>
-        <p>古典文法10題ドリル（古文基礎編）に続く実戦編で、文法を読解問題の中で確認する駿台文庫の問題集（四訂版・2026年）。基礎編が文法の確認中心な…</p>
-        <div class="bcard__foot"><span class="bcard__prov">新刊・評価準備中</span></div>
-      </a>
+      <div class="brow" id="bunpo-10drill-jissen" style="--bc:#24427C">
+        <div class="bcard__top"><span class="bcard__stage">基礎</span><span class="bcard__pub">駿台文庫</span></div>
+        <b>古典文法10題ドリル 古文実戦編</b>
+        <p>古典文法10題ドリル（古文基礎編）に続く実戦編で、文法を読解問題の中で確認する駿台文庫の問題集（四訂版・2026年）。</p>
+        <div class="bcard__foot"><span>ISBN 9784796115247</span></div>
+      </div>
       </div>
     </section>
 
@@ -1719,17 +1629,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>柳生好之による講義形式の解法書（文英堂）。読解編と対をなし、設問タイプ別の解き方を扱う。同帯の読解の基礎講義が読みと解きを一冊で扱うのに対し、…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 5／50〜62</span></div>
       </a>
-      <a class="bcard" href="/japanese/books/yagyu-cross-lecture-dokkai/" style="--bc:#5B4E9E">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#5B4E9E"><span class="rt-cov__ph"><b>柳生好之の現代文クロスレクチャー 大学入試読解編</b><em>文英堂</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/457824508X.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/457824508X.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/457824508X.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/457824508X.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/457824508X.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/457824508X.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784578245087.jpg|https://books.google.com/books/content?vid=ISBN9784578245087&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784578245087.jpg|https://www.gakusan.com/bookimage_s/9784578245087.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">標準</span><span class="bcard__pub">文英堂</span></div>
-            <b>柳生好之の現代文クロスレクチャー 大学入試読解編</b>
-          </div>
-        </div>
-        <p>柳生好之による講義形式の読解書（文英堂）。解法編と対をなし、評論・小説の文章構造（対比・因果など）の読み取り方を扱う。同じ著者の現代文プラチナ…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 5／50〜62</span></div>
-      </a>
+      <div class="brow" id="yagyu-cross-lecture-dokkai" style="--bc:#5B4E9E">
+        <div class="bcard__top"><span class="bcard__stage">標準</span><span class="bcard__pub">文英堂</span></div>
+        <b>柳生好之の現代文クロスレクチャー 大学入試読解編</b>
+        <p>柳生好之による講義形式の読解書（文英堂）。</p>
+        <div class="bcard__foot"><span>難易度 5 / 10</span><span>ISBN 9784578245087</span></div>
+      </div>
       <a class="bcard" href="/japanese/books/codex-gendai-seisen/" style="--bc:#5B4E9E">
         <div class="bcard__head">
           <span class="rt-cov" style="--cc:#5B4E9E"><span class="rt-cov__ph"><b>CODEX 現代文精選問題集</b><em>Gakken</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4053061814.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4053061814.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4053061814.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4053061814.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4053061814.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4053061814.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784053061812.jpg|https://books.google.com/books/content?vid=ISBN9784053061812&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784053061812.jpg|https://www.gakusan.com/bookimage_s/9784053061812.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
@@ -1840,17 +1745,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>記述答案の作り方を初歩から講義する本（かんき出版）。「何を」「どの順で」書くかをメソッド化し、部分点を積む答案の骨格を解説する。同帯の船口の最…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 5／52〜65</span></div>
       </a>
-      <a class="bcard" href="/japanese/books/gendaibun-training-hisshu/" style="--bc:#5B4E9E">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#5B4E9E"><span class="rt-cov__ph"><b>必修編 現代文のトレーニング</b><em>Z会</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4860661044.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4860661044.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4860661044.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4860661044.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4860661044.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4860661044.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784860661045.jpg|https://books.google.com/books/content?vid=ISBN9784860661045&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784860661045.jpg|https://www.gakusan.com/bookimage_s/9784860661045.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">標準</span><span class="bcard__pub">Z会</span></div>
-            <b>必修編 現代文のトレーニング</b>
-          </div>
-        </div>
-        <p>現代文のトレーニングシリーズの中核巻（Z会）。設問タイプ別・頻出テーマ別の構成で評論文の読解と解答の型を鍛える。同帯の正読現代文 入試突破編も…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 6／52〜62</span></div>
-      </a>
+      <div class="brow" id="gendaibun-training-hisshu" style="--bc:#5B4E9E">
+        <div class="bcard__top"><span class="bcard__stage">標準</span><span class="bcard__pub">Z会</span></div>
+        <b>必修編 現代文のトレーニング</b>
+        <p>現代文のトレーニングシリーズの中核巻（Z会）。</p>
+        <div class="bcard__foot"><span>難易度 6 / 10</span><span>ISBN 9784860661045</span></div>
+      </div>
       <a class="bcard" href="/japanese/books/adachi-mieru-gendai/" style="--bc:#5B4E9E">
         <div class="bcard__head">
           <span class="rt-cov" style="--cc:#5B4E9E"><span class="rt-cov__ph"><b>安達の視える現代文</b><em>KADOKAWA</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4046069783.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4046069783.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4046069783.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4046069783.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4046069783.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4046069783.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784046069788.jpg|https://books.google.com/books/content?vid=ISBN9784046069788&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784046069788.jpg|https://www.gakusan.com/bookimage_s/9784046069788.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
@@ -1884,17 +1784,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>要約を軸にした駿台文庫の読解講義書。全10題に要約演習が付き、主張を自分の言葉で再構成する訓練で読解力を上げる。同帯の解答力の開発講座が設問の…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 6／55〜68</span></div>
       </a>
-      <a class="bcard" href="/japanese/books/gendai-hyojun-drill-suntai/" style="--bc:#5B4E9E">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#5B4E9E"><span class="rt-cov__ph"><b>現代文読解 標準ドリル</b><em>駿台文庫</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4796114653.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4796114653.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4796114653.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4796114653.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4796114653.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4796114653.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784796114653.jpg|https://books.google.com/books/content?vid=ISBN9784796114653&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784796114653.jpg|https://www.gakusan.com/bookimage_s/9784796114653.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">標準</span><span class="bcard__pub">駿台文庫</span></div>
-            <b>現代文読解 標準ドリル</b>
-          </div>
-        </div>
-        <p>駿台文庫の現代文読解ドリル（標準編）の改訂版（2026年）。基礎ドリルの次の段階にあたる。内容紹介が公開されておらず、評価は未了とした。</p>
-        <div class="bcard__foot"><span class="bcard__prov">新刊・評価準備中</span></div>
-      </a>
+      <div class="brow" id="gendai-hyojun-drill-suntai" style="--bc:#5B4E9E">
+        <div class="bcard__top"><span class="bcard__stage">標準</span><span class="bcard__pub">駿台文庫</span></div>
+        <b>現代文読解 標準ドリル</b>
+        <p>駿台文庫の現代文読解ドリル（標準編）の改訂版（2026年）。</p>
+        <div class="bcard__foot"><span>ISBN 9784796114653</span></div>
+      </div>
       </div>
       <h3 class="grp">漢文<span>2冊</span></h3>
       <div class="bcards">
@@ -2231,17 +2126,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>共通テスト現代文の第1問（論理的文章）と第2問（文学的文章）を対象に、基礎編と発展編で段階的に演習する河合出版の問題集（2024年）。同シリー…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 4／40〜58</span></div>
       </a>
-      <a class="bcard" href="/japanese/books/highscore-kyotsu-gendaibun/" style="--bc:#2F6E4F">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#2F6E4F"><span class="rt-cov__ph"><b>ハイスコア!共通テスト攻略 国語 現代文</b><em>Z会</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4865313176.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4865313176.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4865313176.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4865313176.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4865313176.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4865313176.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784865313178.jpg|https://books.google.com/books/content?vid=ISBN9784865313178&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784865313178.jpg|https://www.gakusan.com/bookimage_s/9784865313178.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">Z会</span></div>
-            <b>ハイスコア!共通テスト攻略 国語 現代文</b>
-          </div>
-        </div>
-        <p>共テ現代文の設問形式（複数テクスト・実用文を含む）に慣れる実戦演習書（Z会）。同帯のマーク式基礎問題集 現代文と役割は近いが、解説が自己採点後…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 4／45〜58</span></div>
-      </a>
+      <div class="brow" id="highscore-kyotsu-gendaibun" style="--bc:#2F6E4F">
+        <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">Z会</span></div>
+        <b>ハイスコア!共通テスト攻略 国語 現代文</b>
+        <p>共テ現代文の設問形式（複数テクスト・実用文を含む）に慣れる実戦演習書（Z会）。</p>
+        <div class="bcard__foot"><span>難易度 4 / 10</span><span>ISBN 9784865313178</span></div>
+      </div>
       <a class="bcard" href="/japanese/books/mark-kiso-g/" style="--bc:#2F6E4F">
         <div class="bcard__head">
           <span class="rt-cov" style="--cc:#2F6E4F"><span class="rt-cov__ph"><b>マーク式基礎問題集 現代文</b><em>河合出版</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4777228673.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4777228673.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4777228673.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4777228673.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4777228673.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4777228673.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784777228676.jpg|https://books.google.com/books/content?vid=ISBN9784777228676&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784777228676.jpg|https://www.gakusan.com/bookimage_s/9784777228676.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
@@ -2341,28 +2231,17 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>駿台の短期攻略シリーズの共テ現代文（2024年改訂版）。論理的文章4・文学的文章4・複数資料4の12題で1か月で本番レベルまで仕上げる。同帯の…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 5／50〜65</span></div>
       </a>
-      <a class="bcard" href="/japanese/books/access-kyotest-hyoron/" style="--bc:#2F6E4F">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#2F6E4F"><span class="rt-cov__ph"><b>入試現代文へのアクセス 共通テスト第1問型 評論編</b><em>河合出版</em></span><img src="https://www.gakusan.com/bookimage/9784777231560.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://www.gakusan.com/bookimage/9784777231560.jpg|https://books.google.com/books/content?vid=ISBN9784777231560&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784777231560.jpg|https://www.gakusan.com/bookimage_s/9784777231560.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">河合出版</span></div>
-            <b>入試現代文へのアクセス 共通テスト第1問型 評論編</b>
-          </div>
-        </div>
-        <p>河合出版 から刊行された新刊。評価は準備中です。</p>
-        <div class="bcard__foot"><span class="bcard__prov">新刊・評価準備中</span></div>
-      </a>
-      <a class="bcard" href="/japanese/books/access-kyotest-shosetsu/" style="--bc:#2F6E4F">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#2F6E4F"><span class="rt-cov__ph"><b>入試現代文へのアクセス 共通テスト第2問型 小説編</b><em>河合出版</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4777231577.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4777231577.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4777231577.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4777231577.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4777231577.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4777231577.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784777231577.jpg|https://books.google.com/books/content?vid=ISBN9784777231577&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784777231577.jpg|https://www.gakusan.com/bookimage_s/9784777231577.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">河合出版</span></div>
-            <b>入試現代文へのアクセス 共通テスト第2問型 小説編</b>
-          </div>
-        </div>
-        <p>共通テスト国語の第2問（文学的文章）の形式に沿って小説を演習する河合出版の問題集（2026年）。同時刊行の評論編と対で、読み方の指針と設問の指…</p>
-        <div class="bcard__foot"><span class="bcard__prov">新刊・評価準備中</span></div>
-      </a>
+      <div class="brow" id="access-kyotest-hyoron" style="--bc:#2F6E4F">
+        <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">河合出版</span></div>
+        <b>入試現代文へのアクセス 共通テスト第1問型 評論編</b>
+        <div class="bcard__foot"><span>ISBN 9784777231560</span></div>
+      </div>
+      <div class="brow" id="access-kyotest-shosetsu" style="--bc:#2F6E4F">
+        <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">河合出版</span></div>
+        <b>入試現代文へのアクセス 共通テスト第2問型 小説編</b>
+        <p>共通テスト国語の第2問（文学的文章）の形式に沿って小説を演習する河合出版の問題集（2026年）。</p>
+        <div class="bcard__foot"><span>ISBN 9784777231577</span></div>
+      </div>
       </div>
       <h3 class="grp">古文<span>5冊</span></h3>
       <div class="bcards">
@@ -2457,17 +2336,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>代々木ゼミナールが年度ごとに刊行する共通テスト国語の予想問題集。黒本・青本と同じ帯の実戦問題集で、現代文・古文・漢文をセットで複数回分演習でき…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 5／50〜65</span></div>
       </a>
-      <a class="bcard" href="/japanese/books/obunsha-honban-moshi-kokugo/" style="--bc:#2F6E4F">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#2F6E4F"><span class="rt-cov__ph"><b>本番模試 国語</b><em>旺文社</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4010354216.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4010354216.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4010354216.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4010354216.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4010354216.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4010354216.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784010354216.jpg|https://books.google.com/books/content?vid=ISBN9784010354216&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784010354216.jpg|https://www.gakusan.com/bookimage_s/9784010354216.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">旺文社</span></div>
-            <b>本番模試 国語</b>
-          </div>
-        </div>
-        <p>旺文社「本番模試」シリーズの国語編。本番と同形式・同分量の予想問題を複数回分収録する。黒本・青本と同帯だが、年度版ではなく2024年刊の予想問…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 5／50〜65</span></div>
-      </a>
+      <div class="brow" id="obunsha-honban-moshi-kokugo" style="--bc:#2F6E4F">
+        <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">旺文社</span></div>
+        <b>本番模試 国語</b>
+        <p>旺文社「本番模試」シリーズの国語編。</p>
+        <div class="bcard__foot"><span>難易度 5 / 10</span><span>ISBN 9784010354216</span></div>
+      </div>
       <a class="bcard" href="/japanese/books/midori-hon-kokugo/" style="--bc:#2F6E4F">
         <div class="bcard__head">
           <span class="rt-cov" style="--cc:#2F6E4F"><span class="rt-cov__ph"><b>2027年用 共通テスト実戦模試(5)国語</b><em>Z会</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4865317309.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4865317309.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4865317309.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4865317309.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4865317309.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4865317309.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784865317305.jpg|https://books.google.com/books/content?vid=ISBN9784865317305&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784865317305.jpg|https://www.gakusan.com/bookimage_s/9784865317305.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
@@ -2490,17 +2364,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>駿台模試ベースのオリジナル5回に直近の本試・追試を加えた実戦問題集（通称青本）。同帯の黒本よりやや難で、高得点層がもう一段負荷をかける用途に向…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 6／52〜68</span></div>
       </a>
-      <a class="bcard" href="/japanese/books/alc-1kagetsu-kyotest-kokugo/" style="--bc:#2F6E4F">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#2F6E4F"><span class="rt-cov__ph"><b>1カ月で攻略! 大学入学共通テスト国語 現代文・古文・漢文</b><em>アルク</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4757444230.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4757444230.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4757444230.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4757444230.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4757444230.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4757444230.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784757444232.jpg|https://books.google.com/books/content?vid=ISBN9784757444232&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784757444232.jpg|https://www.gakusan.com/bookimage_s/9784757444232.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">アルク</span></div>
-            <b>1カ月で攻略! 大学入学共通テスト国語 現代文・古文・漢文</b>
-          </div>
-        </div>
-        <p>現代文・古文・漢文の共通テスト対策を、読み方の型と解き方の型に分けて1か月で通す独学向けのアルクの対策書（2025年）。元科学研究者の国語講師…</p>
-        <div class="bcard__foot"><span class="bcard__prov">新刊・評価準備中</span></div>
-      </a>
+      <div class="brow" id="alc-1kagetsu-kyotest-kokugo" style="--bc:#2F6E4F">
+        <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">アルク</span></div>
+        <b>1カ月で攻略! 大学入学共通テスト国語 現代文・古文・漢文</b>
+        <p>現代文・古文・漢文の共通テスト対策を、読み方の型と解き方の型に分けて1か月で通す独学向けのアルクの対策書（2025年）。</p>
+        <div class="bcard__foot"><span>ISBN 9784757444232</span></div>
+      </div>
       </div>
       <h3 class="grp">漢文<span>5冊</span></h3>
       <div class="bcards">
@@ -2548,17 +2417,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>厳選8題で共テ漢文を本番レベルに仕上げる駿台の共テ演習書の2024年改訂版。本番より易しいマーク式基礎問題集と違い、本番に近い難度で高得点層の…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 5／50〜65</span></div>
       </a>
-      <a class="bcard" href="/japanese/books/toshin-kyotsu-jissen-kanbun/" style="--bc:#2F6E4F">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#2F6E4F"><span class="rt-cov__ph"><b>東進 共通テスト実戦問題集 国語〔漢文〕</b><em>ナガセ（東進ブックス）</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4890858792.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4890858792.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4890858792.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4890858792.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4890858792.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4890858792.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784890858798.jpg|https://books.google.com/books/content?vid=ISBN9784890858798&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784890858798.jpg|https://www.gakusan.com/bookimage_s/9784890858798.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">ナガセ（東進ブックス）</span></div>
-            <b>東進 共通テスト実戦問題集 国語〔漢文〕</b>
-          </div>
-        </div>
-        <p>東進の共通テスト対策シリーズの漢文編（ナガセ）。本番形式の実戦問題で句法の運用と得点力を鍛える。8題を厳選した短期攻略と同帯で、現代文・古文の…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 5／50〜65</span></div>
-      </a>
+      <div class="brow" id="toshin-kyotsu-jissen-kanbun" style="--bc:#2F6E4F">
+        <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">ナガセ（東進ブックス）</span></div>
+        <b>東進 共通テスト実戦問題集 国語〔漢文〕</b>
+        <p>東進の共通テスト対策シリーズの漢文編（ナガセ）。</p>
+        <div class="bcard__foot"><span>難易度 5 / 10</span><span>ISBN 9784890858798</span></div>
+      </div>
       </div>
       <h3 class="grp">古文<span>3冊</span></h3>
       <div class="bcards">
@@ -2625,17 +2489,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>共通テスト国語の本試・追試13回分を収録した教学社の過去問集（赤本）。同じ過去問集の過去問レビューが解説重視なのに対し、傾向分析を付けて形式・…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 5／48〜68</span></div>
       </a>
-      <a class="bcard" href="/japanese/books/meijidai-kokugo-3/" style="--bc:#3D4657">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#3D4657"><span class="rt-cov__ph"><b>明治大の国語</b><em>教学社</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4325273271.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4325273271.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4325273271.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4325273271.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4325273271.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4325273271.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784325273271.jpg|https://books.google.com/books/content?vid=ISBN9784325273271&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784325273271.jpg|https://www.gakusan.com/bookimage_s/9784325273271.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">過去問</span><span class="bcard__pub">教学社</span></div>
-            <b>明治大の国語</b>
-          </div>
-        </div>
-        <p>難関校過去問シリーズの私大編で、明治大学の国語（現代文・古文）を学部横断で収録する（中林智人）。同シリーズの早稲田の国語より一段手前の帯で、選…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 6／55〜65</span></div>
-      </a>
+      <div class="brow" id="meijidai-kokugo-3" style="--bc:#3D4657">
+        <div class="bcard__top"><span class="bcard__stage">過去問</span><span class="bcard__pub">教学社</span></div>
+        <b>明治大の国語</b>
+        <p>難関校過去問シリーズの私大編で、明治大学の国語（現代文・古文）を学部横断で収録する（中林智人）。</p>
+        <div class="bcard__foot"><span>難易度 6 / 10</span><span>ISBN 9784325273271</span></div>
+      </div>
       <a class="bcard" href="/japanese/books/akahon/" style="--bc:#3D4657">
         <div class="bcard__head">
           <span class="rt-cov" style="--cc:#3D4657"><span class="rt-cov__ph"><b>志望校の大学別過去問題集</b><em>教学社ほか</em></span><img src="https://m.media-amazon.com/images/P/4325273948.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://m.media-amazon.com/images/P/4325273948.09.LZZZZZZZ.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
@@ -2658,17 +2517,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>難関校過去問シリーズの一冊で、大阪大学の国語（現代文・古文・漢文）15年分を収録する。同帯の神戸大の国語15カ年と同じ構成で、収録大学が阪大で…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span>難易度 8／60〜72</span></div>
       </a>
-      <a class="bcard" href="/japanese/books/kobedai-kokugo-15kanen-4/" style="--bc:#3D4657">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#3D4657"><span class="rt-cov__ph"><b>神戸大の国語15カ年</b><em>教学社</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/432526695X.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/432526695X.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/432526695X.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/432526695X.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/432526695X.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/432526695X.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784325266952.jpg|https://books.google.com/books/content?vid=ISBN9784325266952&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784325266952.jpg|https://www.gakusan.com/bookimage_s/9784325266952.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">過去問</span><span class="bcard__pub">教学社</span></div>
-            <b>神戸大の国語15カ年</b>
-          </div>
-        </div>
-        <p>難関校過去問シリーズの一冊で、神戸大学の国語（現代文・古文・漢文）15年分を収録する。同帯の阪大の国語15カ年と同じ構成で、収録大学が神戸大で…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span>難易度 8／60〜72</span></div>
-      </a>
+      <div class="brow" id="kobedai-kokugo-15kanen-4" style="--bc:#3D4657">
+        <div class="bcard__top"><span class="bcard__stage">過去問</span><span class="bcard__pub">教学社</span></div>
+        <b>神戸大の国語15カ年</b>
+        <p>難関校過去問シリーズの一冊で、神戸大学の国語（現代文・古文・漢文）15年分を収録する。</p>
+        <div class="bcard__foot"><span>難易度 8 / 10</span><span>ISBN 9784325266952</span></div>
+      </div>
       <a class="bcard" href="/japanese/books/sekaiichi-kyodai-kokugo/" style="--bc:#3D4657">
         <div class="bcard__head">
           <span class="rt-cov" style="--cc:#3D4657"><span class="rt-cov__ph"><b>世界一わかりやすい 京大の国語 合格講座</b><em>KADOKAWA</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4046072377.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4046072377.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4046072377.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4046072377.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4046072377.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4046072377.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784046072375.jpg|https://books.google.com/books/content?vid=ISBN9784046072375&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784046072375.jpg|https://www.gakusan.com/bookimage_s/9784046072375.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
@@ -2702,17 +2556,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>一橋大学の国語20年分を収録した難関校過去問シリーズ（田中淳一、第7版）。阪大・神戸大の15カ年より収録年数が多く、近代文語文と200字要約と…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span>難易度 9／63〜72</span></div>
       </a>
-      <a class="bcard" href="/japanese/books/daizemi-todai-pre-kokugo/" style="--bc:#3D4657">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#3D4657"><span class="rt-cov__ph"><b>2026東大入試プレ問題集 国語</b><em>代々木ライブラリー</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4863469225.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4863469225.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4863469225.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4863469225.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4863469225.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4863469225.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784863469228.jpg|https://books.google.com/books/content?vid=ISBN9784863469228&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784863469228.jpg|https://www.gakusan.com/bookimage_s/9784863469228.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">過去問</span><span class="bcard__pub">代々木ライブラリー</span></div>
-            <b>2026東大入試プレ問題集 国語</b>
-          </div>
-        </div>
-        <p>代々木ゼミナールが東大入試の傾向を分析して作ったオリジナル予想問題集。東大形式の問題を複数セット収録し、現代文・古典を1冊で演習できる。大学赤…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span>難易度 9／63〜78</span></div>
-      </a>
+      <div class="brow" id="daizemi-todai-pre-kokugo" style="--bc:#3D4657">
+        <div class="bcard__top"><span class="bcard__stage">過去問</span><span class="bcard__pub">代々木ライブラリー</span></div>
+        <b>2026東大入試プレ問題集 国語</b>
+        <p>代々木ゼミナールが東大入試の傾向を分析して作ったオリジナル予想問題集。</p>
+        <div class="bcard__foot"><span>難易度 9 / 10</span><span>ISBN 9784863469228</span></div>
+      </div>
       </div>
       <h3 class="grp">現代文<span>6冊</span></h3>
       <div class="bcards">
@@ -2727,17 +2576,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>東大現代文の過去問7題を講義形式で解説する過去問講義書（KADOKAWA）。何を書けば点になるかを講義口調で示し、独学でも東大記述の採点感覚を…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span>難易度 8／63〜73</span></div>
       </a>
-      <a class="bcard" href="/japanese/books/kyodai-nyushi-shokai-25-gendaibun-3/" style="--bc:#3D4657">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#3D4657"><span class="rt-cov__ph"><b>京大入試詳解25年 現代文〈第3版〉</b><em>駿台文庫</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/479612425X.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/479612425X.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/479612425X.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/479612425X.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/479612425X.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/479612425X.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784796124256.jpg|https://books.google.com/books/content?vid=ISBN9784796124256&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784796124256.jpg|https://www.gakusan.com/bookimage_s/9784796124256.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">過去問</span><span class="bcard__pub">駿台文庫</span></div>
-            <b>京大入試詳解25年 現代文〈第3版〉</b>
-          </div>
-        </div>
-        <p>京大現代文の過去25年分を収録した駿台文庫の詳解シリーズ（2025年第3版）。記述式解答の作成過程の解説が詳しい。同じ25年分を収録する京大の…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span>難易度 9／62〜78</span></div>
-      </a>
+      <div class="brow" id="kyodai-nyushi-shokai-25-gendaibun-3" style="--bc:#3D4657">
+        <div class="bcard__top"><span class="bcard__stage">過去問</span><span class="bcard__pub">駿台文庫</span></div>
+        <b>京大入試詳解25年 現代文〈第3版〉</b>
+        <p>京大現代文の過去25年分を収録した駿台文庫の詳解シリーズ（2025年第3版）。</p>
+        <div class="bcard__foot"><span>難易度 9 / 10</span><span>ISBN 9784796124256</span></div>
+      </div>
       <a class="bcard" href="/japanese/books/kyodai-gendai25/" style="--bc:#3D4657">
         <div class="bcard__head">
           <span class="rt-cov" style="--cc:#3D4657"><span class="rt-cov__ph"><b>京大の現代文25カ年</b><em>教学社</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4325266658.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4325266658.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4325266658.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4325266658.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4325266658.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4325266658.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784325266655.jpg|https://books.google.com/books/content?vid=ISBN9784325266655&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784325266655.jpg|https://www.gakusan.com/bookimage_s/9784325266655.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
@@ -2771,17 +2615,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>東大現代文の過去問を精選し1題ごとの解説を厚くした教学社の研究書（古川大悟・松本孝子）。答案の作成過程を段階的に示す。同じ東大過去問の東大の現…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span>難易度 9／65〜75</span></div>
       </a>
-      <a class="bcard" href="/japanese/books/todai-nyushi-shokai-25-gendaibun-3/" style="--bc:#3D4657">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#3D4657"><span class="rt-cov__ph"><b>東大入試詳解25年 現代文〈第4版〉</b><em>駿台文庫</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4796124403.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4796124403.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4796124403.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4796124403.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4796124403.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4796124403.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784796124409.jpg|https://books.google.com/books/content?vid=ISBN9784796124409&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784796124409.jpg|https://www.gakusan.com/bookimage_s/9784796124409.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">過去問</span><span class="bcard__pub">駿台文庫</span></div>
-            <b>東大入試詳解25年 現代文〈第4版〉</b>
-          </div>
-        </div>
-        <p>東大現代文の過去25年分を収録した駿台文庫の詳解シリーズ（2026年第4版）。解答へのアプローチを詳しく解説する。同じ25年分を収録する東大の…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span>難易度 10／65〜80</span></div>
-      </a>
+      <div class="brow" id="todai-nyushi-shokai-25-gendaibun-3" style="--bc:#3D4657">
+        <div class="bcard__top"><span class="bcard__stage">過去問</span><span class="bcard__pub">駿台文庫</span></div>
+        <b>東大入試詳解25年 現代文〈第4版〉</b>
+        <p>東大現代文の過去25年分を収録した駿台文庫の詳解シリーズ（2026年第4版）。</p>
+        <div class="bcard__foot"><span>難易度 10 / 10</span><span>ISBN 9784796124409</span></div>
+      </div>
       </div>
       <h3 class="grp">古文<span>5冊</span></h3>
       <div class="bcards">
@@ -2796,17 +2635,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>東大の古文・漢文25年分を収めた過去問集（教学社、2026年）。標準的な文章を正確に逐語訳する力が問われる東大古典を、25年分で現代語訳・説明…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span>難易度 8／63〜73</span></div>
       </a>
-      <a class="bcard" href="/japanese/books/kyodai-nyushi-shokai-25-koten-3/" style="--bc:#3D4657">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#3D4657"><span class="rt-cov__ph"><b>京大入試詳解25年 古典〈第3版〉</b><em>駿台文庫</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4796124268.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4796124268.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4796124268.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4796124268.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4796124268.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4796124268.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784796124263.jpg|https://books.google.com/books/content?vid=ISBN9784796124263&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784796124263.jpg|https://www.gakusan.com/bookimage_s/9784796124263.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">過去問</span><span class="bcard__pub">駿台文庫</span></div>
-            <b>京大入試詳解25年 古典〈第3版〉</b>
-          </div>
-        </div>
-        <p>京大の古文・漢文25年分を収めた駿台の入試詳解シリーズ（2025年、第3版）。記述解答を作るプロセスを詳しく解説し、現代語訳・文法・句法まで踏…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span>難易度 9／62〜78</span></div>
-      </a>
+      <div class="brow" id="kyodai-nyushi-shokai-25-koten-3" style="--bc:#3D4657">
+        <div class="bcard__top"><span class="bcard__stage">過去問</span><span class="bcard__pub">駿台文庫</span></div>
+        <b>京大入試詳解25年 古典〈第3版〉</b>
+        <p>京大の古文・漢文25年分を収めた駿台の入試詳解シリーズ（2025年、第3版）。</p>
+        <div class="bcard__foot"><span>難易度 9 / 10</span><span>ISBN 9784796124263</span></div>
+      </div>
       <a class="bcard" href="/japanese/books/kyodai-koten25/" style="--bc:#3D4657">
         <div class="bcard__head">
           <span class="rt-cov" style="--cc:#3D4657"><span class="rt-cov__ph"><b>京大の古典25カ年</b><em>教学社</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4325266666.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4325266666.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4325266666.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4325266666.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4325266666.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4325266666.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784325266662.jpg|https://books.google.com/books/content?vid=ISBN9784325266662&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784325266662.jpg|https://www.gakusan.com/bookimage_s/9784325266662.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
@@ -3880,13 +3714,13 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
      "@type": "ListItem",
      "position": 153,
      "name": "出口のシステム現代文 解法公式集",
-     "url": "https://route-taizen.com/japanese/books/deguchi-gendaibun-koshiki/"
+     "url": "https://route-taizen.com/japanese/books/#deguchi-gendaibun-koshiki"
     },
     {
      "@type": "ListItem",
      "position": 154,
      "name": "小柴大輔の 1冊読むだけで現代文の読み方&解き方が面白いほど身",
-     "url": "https://route-taizen.com/japanese/books/koshiba-gendaibun-1satsu/"
+     "url": "https://route-taizen.com/japanese/books/#koshiba-gendaibun-1satsu"
     },
     {
      "@type": "ListItem",
@@ -3910,7 +3744,7 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
      "@type": "ListItem",
      "position": 158,
      "name": "速読古文単語",
-     "url": "https://route-taizen.com/japanese/books/sokudoku-kobun-tango/"
+     "url": "https://route-taizen.com/japanese/books/#sokudoku-kobun-tango"
     },
     {
      "@type": "ListItem",
@@ -3952,7 +3786,7 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
      "@type": "ListItem",
      "position": 165,
      "name": "必修編 現代文のトレーニング",
-     "url": "https://route-taizen.com/japanese/books/gendaibun-training-hisshu/"
+     "url": "https://route-taizen.com/japanese/books/#gendaibun-training-hisshu"
     },
     {
      "@type": "ListItem",
@@ -3976,7 +3810,7 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
      "@type": "ListItem",
      "position": 169,
      "name": "東進 共通テスト実戦問題集 国語〔漢文〕",
-     "url": "https://route-taizen.com/japanese/books/toshin-kyotsu-jissen-kanbun/"
+     "url": "https://route-taizen.com/japanese/books/#toshin-kyotsu-jissen-kanbun"
     },
     {
      "@type": "ListItem",
@@ -3988,7 +3822,7 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
      "@type": "ListItem",
      "position": 171,
      "name": "ハイスコア!共通テスト攻略 国語 現代文",
-     "url": "https://route-taizen.com/japanese/books/highscore-kyotsu-gendaibun/"
+     "url": "https://route-taizen.com/japanese/books/#highscore-kyotsu-gendaibun"
     },
     {
      "@type": "ListItem",
@@ -4000,13 +3834,13 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
      "@type": "ListItem",
      "position": 173,
      "name": "本番模試 国語",
-     "url": "https://route-taizen.com/japanese/books/obunsha-honban-moshi-kokugo/"
+     "url": "https://route-taizen.com/japanese/books/#obunsha-honban-moshi-kokugo"
     },
     {
      "@type": "ListItem",
      "position": 174,
      "name": "東大入試詳解25年 現代文〈第4版〉",
-     "url": "https://route-taizen.com/japanese/books/todai-nyushi-shokai-25-gendaibun-3/"
+     "url": "https://route-taizen.com/japanese/books/#todai-nyushi-shokai-25-gendaibun-3"
     },
     {
      "@type": "ListItem",
@@ -4018,13 +3852,13 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
      "@type": "ListItem",
      "position": 176,
      "name": "京大入試詳解25年 現代文〈第3版〉",
-     "url": "https://route-taizen.com/japanese/books/kyodai-nyushi-shokai-25-gendaibun-3/"
+     "url": "https://route-taizen.com/japanese/books/#kyodai-nyushi-shokai-25-gendaibun-3"
     },
     {
      "@type": "ListItem",
      "position": 177,
      "name": "京大入試詳解25年 古典〈第3版〉",
-     "url": "https://route-taizen.com/japanese/books/kyodai-nyushi-shokai-25-koten-3/"
+     "url": "https://route-taizen.com/japanese/books/#kyodai-nyushi-shokai-25-koten-3"
     },
     {
      "@type": "ListItem",
@@ -4036,19 +3870,19 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
      "@type": "ListItem",
      "position": 179,
      "name": "神戸大の国語15カ年",
-     "url": "https://route-taizen.com/japanese/books/kobedai-kokugo-15kanen-4/"
+     "url": "https://route-taizen.com/japanese/books/#kobedai-kokugo-15kanen-4"
     },
     {
      "@type": "ListItem",
      "position": 180,
      "name": "明治大の国語",
-     "url": "https://route-taizen.com/japanese/books/meijidai-kokugo-3/"
+     "url": "https://route-taizen.com/japanese/books/#meijidai-kokugo-3"
     },
     {
      "@type": "ListItem",
      "position": 181,
      "name": "2026東大入試プレ問題集 国語",
-     "url": "https://route-taizen.com/japanese/books/daizemi-todai-pre-kokugo/"
+     "url": "https://route-taizen.com/japanese/books/#daizemi-todai-pre-kokugo"
     },
     {
      "@type": "ListItem",
@@ -4060,13 +3894,13 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
      "@type": "ListItem",
      "position": 183,
      "name": "柳生好之の現代文クロスレクチャー 大学入試読解編",
-     "url": "https://route-taizen.com/japanese/books/yagyu-cross-lecture-dokkai/"
+     "url": "https://route-taizen.com/japanese/books/#yagyu-cross-lecture-dokkai"
     },
     {
      "@type": "ListItem",
      "position": 184,
      "name": "柳生のここからはじめる現代文ドリル",
-     "url": "https://route-taizen.com/japanese/books/yagyu-koko-hajimeru-drill/"
+     "url": "https://route-taizen.com/japanese/books/#yagyu-koko-hajimeru-drill"
     },
     {
      "@type": "ListItem",
@@ -4084,7 +3918,7 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
      "@type": "ListItem",
      "position": 187,
      "name": "ムビスタ 宗の良問特訓 1 ベーシック現代文",
-     "url": "https://route-taizen.com/japanese/books/sou-ryomon-tokkun-1-basic/"
+     "url": "https://route-taizen.com/japanese/books/#sou-ryomon-tokkun-1-basic"
     },
     {
      "@type": "ListItem",
@@ -4108,7 +3942,7 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
      "@type": "ListItem",
      "position": 191,
      "name": "岡本梨奈の読解のための古典文法 STREAM 基礎編",
-     "url": "https://route-taizen.com/japanese/books/okamoto-stream-kobunpo-kiso/"
+     "url": "https://route-taizen.com/japanese/books/#okamoto-stream-kobunpo-kiso"
     },
     {
      "@type": "ListItem",
@@ -4120,43 +3954,43 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
      "@type": "ListItem",
      "position": 193,
      "name": "Basic Lecture 動画でわかる 現代文",
-     "url": "https://route-taizen.com/japanese/books/basic-lecture-gendaibun/"
+     "url": "https://route-taizen.com/japanese/books/#basic-lecture-gendaibun"
     },
     {
      "@type": "ListItem",
      "position": 194,
      "name": "スキマ時間の思考で差がつく 現代文常識",
-     "url": "https://route-taizen.com/japanese/books/gendaibun-joshiki-sukima/"
+     "url": "https://route-taizen.com/japanese/books/#gendaibun-joshiki-sukima"
     },
     {
      "@type": "ListItem",
      "position": 195,
      "name": "岡本のたった4時間で漢文読解",
-     "url": "https://route-taizen.com/japanese/books/okamoto-4jikan-kanbun-dokkai/"
+     "url": "https://route-taizen.com/japanese/books/#okamoto-4jikan-kanbun-dokkai"
     },
     {
      "@type": "ListItem",
      "position": 196,
      "name": "入試現代文へのアクセス 共通テスト第1問型 評論編",
-     "url": "https://route-taizen.com/japanese/books/access-kyotest-hyoron/"
+     "url": "https://route-taizen.com/japanese/books/#access-kyotest-hyoron"
     },
     {
      "@type": "ListItem",
      "position": 197,
      "name": "ゼロから覚醒 はじめよう古典文法",
-     "url": "https://route-taizen.com/japanese/books/zero-kakusei-koten-bunpo/"
+     "url": "https://route-taizen.com/japanese/books/#zero-kakusei-koten-bunpo"
     },
     {
      "@type": "ListItem",
      "position": 198,
      "name": "シン・コブタン",
-     "url": "https://route-taizen.com/japanese/books/shin-kobutan/"
+     "url": "https://route-taizen.com/japanese/books/#shin-kobutan"
     },
     {
      "@type": "ListItem",
      "position": 199,
      "name": "入試現代文へのアクセス 共通テスト第2問型 小説編",
-     "url": "https://route-taizen.com/japanese/books/access-kyotest-shosetsu/"
+     "url": "https://route-taizen.com/japanese/books/#access-kyotest-shosetsu"
     },
     {
      "@type": "ListItem",
@@ -4174,7 +4008,7 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
      "@type": "ListItem",
      "position": 202,
      "name": "頻出 現代文・古文・漢文 文学史",
-     "url": "https://route-taizen.com/japanese/books/hinshutsu-bungakushi/"
+     "url": "https://route-taizen.com/japanese/books/#hinshutsu-bungakushi"
     },
     {
      "@type": "ListItem",
@@ -4204,19 +4038,19 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
      "@type": "ListItem",
      "position": 207,
      "name": "現代評論テーマ講義 言語・文化・社会編",
-     "url": "https://route-taizen.com/japanese/books/gendai-hyoron-theme-kogi/"
+     "url": "https://route-taizen.com/japanese/books/#gendai-hyoron-theme-kogi"
     },
     {
      "@type": "ListItem",
      "position": 208,
      "name": "即戦ゼミライト 入試頻出 現代文問題総演習",
-     "url": "https://route-taizen.com/japanese/books/sokusen-zemi-lite-gendai/"
+     "url": "https://route-taizen.com/japanese/books/#sokusen-zemi-lite-gendai"
     },
     {
      "@type": "ListItem",
      "position": 209,
      "name": "古典文法10題ドリル 古文実戦編",
-     "url": "https://route-taizen.com/japanese/books/bunpo-10drill-jissen/"
+     "url": "https://route-taizen.com/japanese/books/#bunpo-10drill-jissen"
     },
     {
      "@type": "ListItem",
@@ -4228,19 +4062,19 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
      "@type": "ListItem",
      "position": 211,
      "name": "現代文読解 基礎ドリル",
-     "url": "https://route-taizen.com/japanese/books/gendai-kiso-drill-suntai/"
+     "url": "https://route-taizen.com/japanese/books/#gendai-kiso-drill-suntai"
     },
     {
      "@type": "ListItem",
      "position": 212,
      "name": "現代文読解 標準ドリル",
-     "url": "https://route-taizen.com/japanese/books/gendai-hyojun-drill-suntai/"
+     "url": "https://route-taizen.com/japanese/books/#gendai-hyojun-drill-suntai"
     },
     {
      "@type": "ListItem",
      "position": 213,
      "name": "長文読解の力をのばす 古文常識+和歌",
-     "url": "https://route-taizen.com/japanese/books/chobun-kobun-joshiki-waka/"
+     "url": "https://route-taizen.com/japanese/books/#chobun-kobun-joshiki-waka"
     },
     {
      "@type": "ListItem",
@@ -4258,7 +4092,7 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
      "@type": "ListItem",
      "position": 216,
      "name": "1カ月で攻略! 大学入学共通テスト国語 現代文・古文・漢文",
-     "url": "https://route-taizen.com/japanese/books/alc-1kagetsu-kyotest-kokugo/"
+     "url": "https://route-taizen.com/japanese/books/#alc-1kagetsu-kyotest-kokugo"
     },
     {
      "@type": "ListItem",
@@ -4276,7 +4110,7 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
      "@type": "ListItem",
      "position": 219,
      "name": "漢文キーワード講義",
-     "url": "https://route-taizen.com/japanese/books/kanbun-keyword-kogi-sanseido/"
+     "url": "https://route-taizen.com/japanese/books/#kanbun-keyword-kogi-sanseido"
     },
     {
      "@type": "ListItem",

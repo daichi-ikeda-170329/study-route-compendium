@@ -22,6 +22,8 @@ const { compareNote, cardNote } = await import('../build/lib/compare-note.mjs');
 const { pacePlan, totalHours } = await import('../build/lib/pace.mjs');
 const { SUBJECTS } = await import('../build/lib/extract.mjs');
 const { loadSubjectData } = await import('../build/lib/load-subject-data.mjs');
+const { hasBookPage } = await import('../build/lib/book-page.mjs');
+const { isRedirectStub } = await import('../build/lib/redirect-stub.mjs');
 
 /* ============================================================
    関連書カードの差分（compare-note.mjs）
@@ -87,8 +89,9 @@ test('重い本ほど「1 日何時間」の刻みを多く出す', () => {
 });
 
 test('1 周の期間を出せない本には節ごと出さない', () => {
+  // 個別ページを作らない本（build/lib/book-page.mjs）の URL は転送ページなので、ページのある本だけを見る
   const noPace = SUBJECTS.flatMap(s => loadSubjectData(ROOT, s.dir).books
-    .filter(b => !totalHours(b)).map(b => ({ dir: s.dir, id: b.id })));
+    .filter(b => !totalHours(b) && hasBookPage(s.dir, b)).map(b => ({ dir: s.dir, id: b.id })));
   assert.ok(noPace.length, '総時間で書いていない本が 1 冊も無いなら、この検査は意味を失っている');
   for (const b of noPace.slice(0, 20)) {
     const html = fs.readFileSync(path.join(ROOT, b.dir, 'books', b.id, 'index.html'), 'utf8');
@@ -115,9 +118,11 @@ function sentences(file) {
 }
 
 test('書籍ページ本文の共通率が、AdSense に却下された当時（78%）まで戻っていない', () => {
+  /* 転送だけのページ（個別ページを作らない本の古い URL。build/lib/redirect-stub.mjs）は書籍ページではない。
+     本ごとに違う 1 行しか持たないので、母数に入れると固有率が水増しされる */
   const files = SUBJECTS.flatMap(s => loadSubjectData(ROOT, s.dir).books
     .map(b => path.join(ROOT, s.dir, 'books', b.id, 'index.html')))
-    .filter(f => fs.existsSync(f));
+    .filter(f => fs.existsSync(f) && !isRedirectStub(fs.readFileSync(f, 'utf8')));
   assert.ok(files.length > 1000, `書籍ページが ${files.length} 枚しか無い。生成してから流す`);
 
   const freq = new Map();

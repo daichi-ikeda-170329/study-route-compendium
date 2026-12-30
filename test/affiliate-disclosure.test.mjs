@@ -30,6 +30,7 @@ import { SUBJECTS } from '../build/lib/extract.mjs';
 import os from 'node:os';
 import { loadSubjectData, affiliateEnabled, amazonEnabled, clearSubjectCache } from '../build/lib/load-subject-data.mjs';
 import { AMAZON_NAME } from '../build/lib/parts.mjs';
+import { isRedirectStub } from '../build/lib/redirect-stub.mjs';
 
 /** 開示文。build/lib/parts.mjs が実際に書き出す文言と揃える */
 const AFF_TEXT = '当サイトはアフィリエイト広告を利用しています。';
@@ -43,7 +44,8 @@ function stripComments(src) {
   return src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^[ \t]*\/\/.*$/gm, '');
 }
 
-/** 生成された書籍ページを何枚か拾う。全 1,390 枚を読むと遅いので代表を見る */
+/** 生成された書籍ページを何枚か拾う。全 1,390 枚を読むと遅いので代表を見る。
+    個別ページを作らない本の転送ページ（build/lib/redirect-stub.mjs。広告・購入リンクを置かない）は書籍ページではないので外す */
 function sampleBookPages(perSubject = 3) {
   const out = [];
   for (const s of SUBJECTS) {
@@ -51,9 +53,15 @@ function sampleBookPages(perSubject = 3) {
     if (!fs.existsSync(dir)) continue;
     const slugs = fs.readdirSync(dir, { withFileTypes: true })
       .filter(e => e.isDirectory()).map(e => e.name).sort();
-    for (const slug of slugs.slice(0, perSubject)) {
+    let n = 0;
+    for (const slug of slugs) {
+      if (n >= perSubject) break;
       const f = path.join(dir, slug, 'index.html');
-      if (fs.existsSync(f)) out.push({ rel: `${s.dir}/books/${slug}/index.html`, src: fs.readFileSync(f, 'utf8') });
+      if (!fs.existsSync(f)) continue;
+      const src = fs.readFileSync(f, 'utf8');
+      if (isRedirectStub(src)) continue;
+      out.push({ rel: `${s.dir}/books/${slug}/index.html`, src });
+      n++;
     }
     const idx = path.join(dir, 'index.html');
     if (fs.existsSync(idx)) out.push({ rel: `${s.dir}/books/index.html`, src: fs.readFileSync(idx, 'utf8') });
@@ -154,8 +162,10 @@ test('ID があるときは、生成された全書籍ページに開示が出�
       if (!e.isDirectory()) continue;
       const f = path.join(dir, e.name, 'index.html');
       if (!fs.existsSync(f)) continue;
-      checked++;
       const src = fs.readFileSync(f, 'utf8');
+      // 転送ページ（個別ページを作らない本の古い URL）は書籍ページではない。広告の開示を置かない決まり
+      if (isRedirectStub(src)) continue;
+      checked++;
       if (!src.includes(AFF_TEXT)) missing.push(`${s.dir}/books/${e.name}/ — アフィリエイト開示`);
       if (AZ && !src.includes(AZ_TEXT)) missing.push(`${s.dir}/books/${e.name}/ — Amazon 必須表記`);
     }

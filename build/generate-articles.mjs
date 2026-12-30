@@ -29,7 +29,8 @@ import { CATEGORIES, categoryOf } from './content/article-categories.mjs';
 import { adUnit } from './lib/ads.mjs';
 import { articleContentDate, saveDates } from './lib/updated.mjs';
 import { COMBOS, POLICIES, comboTotal, routeTotal, tracksOf, monthsAt } from './lib/route-hours.mjs';
-import { guidePath } from './lib/subject-guides.mjs';
+import { guidesIndexPath } from './lib/subject-guides.mjs';
+import { bookHref } from './lib/book-page.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -47,9 +48,11 @@ function lookup(dir, id, ctxLabel) {
   return b;
 }
 
+/* 本へのリンク先は bookHref を通す（個別ページの無い本は図鑑の一覧の行へ。build/lib/book-page.mjs）。
+   記事が参照する本は原則として個別ページが残るが、判定を 1 か所に寄せるためここでも通す */
 function bookLink(dir, id, label) {
   const b = lookup(dir, id, 'bookLink');
-  return `<a href="/${dir}/books/${b.id}/">${esc(label || displayName(b, dir))}</a>`;
+  return `<a href="${bookHref(dir, b)}">${esc(label || displayName(b, dir))}</a>`;
 }
 
 /**
@@ -66,7 +69,7 @@ function bookCover(dir, book) {
   const sub = SUBJECTS.find(s => s.dir === dir);
   if (!sub) throw new Error(`bookCover: 知らない科目 ${dir}`);
   const color = (data[dir].stages[book.stage] || {}).color || sub.color;
-  return `<a class="bref__cov" href="/${dir}/books/${book.id}/" tabindex="-1" aria-hidden="true">`
+  return `<a class="bref__cov" href="${bookHref(dir, book)}" tabindex="-1" aria-hidden="true">`
     + `${coverBox(book, { color })}</a>`;
 }
 
@@ -547,9 +550,12 @@ function render(a) {
   crumbItems.push({ name: '解説記事', url: sub ? `/${sub.dir}/guides/` : '/guides/', absUrl: `${ORIGIN}${sub ? `/${sub.dir}` : ''}/guides/` });
   crumbItems.push({ name: a.h1 || a.title, url: base, absUrl: url });
 
-  const toc = a.sections.map((s, i) => `        <li><a href="#s${i + 1}">${esc(s.h2)}</a></li>`).join('\n');
+  /* 節のアンカーは既定で s1・s2…。学習ガイドをまとめたページは g01・g02…を自分で持つ
+     （科目トップと古い URL の転送が #g<nn> で張るため。build/lib/subject-guides.mjs） */
+  const secId = (s, i) => s.id || `s${i + 1}`;
+  const toc = a.sections.map((s, i) => `        <li><a href="#${secId(s, i)}">${esc(s.h2)}</a></li>`).join('\n');
 
-  const body = a.sections.map((s, i) => `    <section class="block prose" id="s${i + 1}">
+  const body = a.sections.map((s, i) => `    <section class="block prose" id="${secId(s, i)}">
       <h2 class="sec">${esc(s.h2)}</h2>
 ${s.body.map(bl => renderBlock(bl, a.subject)).join('\n')}
     </section>`).join('\n\n');
@@ -677,7 +683,10 @@ table.cmp td.rk__why{min-width:230px;color:var(--ink-2)}
 .hbar{display:block;height:9px;min-width:1px;width:var(--w);background:var(--sc);opacity:.55}${a.sections.some(sec => sec.body.some(bl => bl.html && bl.html.includes('g-quote'))) ? `
 /* 学習ガイド（guides.json の本文）の引用。科目トップの .g-quote と同じ役割。
    使うページにだけ出す（全記事に足すと、記事ページの sitemap の更新日まで動く） */
-.g-quote{margin:22px 0;padding:14px 18px;border-left:3px solid var(--sc);background:var(--surface);font-family:var(--serif);font-weight:700;font-size:15px;line-height:1.9;color:var(--ink)}` : ''}
+.g-quote{margin:22px 0;padding:14px 18px;border-left:3px solid var(--sc);background:var(--surface);font-family:var(--serif);font-weight:700;font-size:15px;line-height:1.9;color:var(--ink)}` : ''}${a.sections.some(sec => sec.body.some(bl => bl.html && bl.html.includes('g-sum'))) ? `
+/* 学習ガイドをまとめたページ。節の頭の副題と、節の末尾の「目次へ戻る」 */
+.prose .g-sum{font-size:14px;color:var(--muted);margin-top:8px}
+.prose .g-back{margin-top:20px;font-size:12.5px}` : ''}
 </style>
 </head>
 <body>
@@ -702,8 +711,8 @@ ${sub ? header(sub) : portalHeader()}
       <p class="art-lead">${inline(a.lead, a.subject)}</p>
     </div>
 
-    <nav class="toc" aria-label="目次">
-      <h2>この記事の内容</h2>
+    <nav class="toc" aria-label="目次"${a.tocId ? ` id="${esc(a.tocId)}"` : ''}>
+      <h2>${esc(a.tocTitle || 'この記事の内容')}</h2>
       <ol>
 ${toc}
       </ol>
@@ -745,17 +754,52 @@ ${jsonLd(ld)}
    1 か所にまとめてある。ジャンルごとに書き写さない。
    ============================================================ */
 
+/** 文に分ける。「」『』（）() の中の句点では切らない。終わりの句点が無い残りも 1 文として返す */
+function splitSentences(text) {
+  const out = [];
+  let depth = 0;
+  let cur = '';
+  for (const ch of String(text ?? '').replace(/\s+/g, ' ').trim()) {
+    cur += ch;
+    if ('「『（('.includes(ch)) depth++;
+    else if ('」』）)'.includes(ch)) depth = Math.max(0, depth - 1);
+    else if (depth === 0 && '。！？'.includes(ch)) { out.push(cur.trim()); cur = ''; }
+  }
+  if (cur.trim()) out.push(cur.trim());
+  return out;
+}
+
+/** これより短い最初の文は見出しの言い換えとみなし、次の文を使う（cardSummary） */
+const SUMMARY_MIN_CHARS = 20;
+
+/**
+ * 一覧カードに出す 1 文。**記事が持っている desc（meta description）の文をそのまま使い、
+ * 新しく書き起こさない。**文の途中では切らない。
+ *
+ * 2026-12-30 まで、lead を 96 字で切って「…」で終えていた。途中で切れた抜粋が並ぶ一覧は
+ * 中身の薄いページに見える（AdSense「有用性の低いコンテンツ」への対応）。lead ではなく desc を
+ * 使うのは、lead の頭の文が「単語も覚えた、文法問題も解ける。」のような書き出しで、
+ * 記事が何を扱うかを言っていないため。desc は 120 字以内の要約なので、どの文も 1 行に収まる。
+ *
+ * desc の最初の文が 20 字未満のとき（「物理の参考書の組み方。」など 2026-12-30 時点で 7 本）は、
+ * カードの見出し（h1）を言い換えただけなので、次の文を使う。
+ */
+export function cardSummary(a) {
+  const sentences = splitSentences(plain(a.desc));
+  if (!sentences.length) throw new Error(`${a.slug}: desc が空で、一覧カードに出す文が無い`);
+  const [first, second] = sentences;
+  return [...first].length < SUMMARY_MIN_CHARS && second ? second : first;
+}
+
 /** 一覧カード 1 枚。科目をまたぐ一覧では科目名も出す */
 function guideCard(a, { showSubject = false } = {}) {
   const sub = a.subject ? SUBJECTS.find(s => s.dir === a.subject) : null;
   const href = `${sub ? `/${sub.dir}` : ''}/guides/${a.slug}/`;
   const cat = categoryOf(a.category);
-  // リード文は記法を落として素の文にする（表示名が無い [[…]] は id を出さず落とす）
-  const lead = clip(plain(a.lead), 96);
   return `      <a class="gcard" href="${href}"${sub ? ` style="--gs:${sub.color}"` : ''}>
         <div class="gcard__no">${esc(cat.en)}${showSubject ? `<span class="gcard__sub">${esc(sub ? sub.ja : '全科目')}</span>` : ''}</div>
         <b>${esc(a.h1 || a.title)}</b>
-        <p>${esc(lead)}</p>
+        <p>${esc(cardSummary(a))}</p>
         <span class="gcard__foot">${esc(a.published)}</span>
       </a>`;
 }
@@ -943,17 +987,22 @@ ${items.map(a => guideCard(a)).join('\n')}
     </div>
   </div>`).join('\n\n');
 
-  /* 科目トップの学習ガイドを 1 本 1 ページにしたもの（build/generate-guides-static.mjs） */
+  /* 科目トップの学習ガイドを科目ごとに 1 ページへまとめたもの（build/generate-guides-static.mjs）。
+     2026-12-30 まで 1 本ずつカードを並べていた。ページが 1 枚になったので、案内も 1 枚にする。
+     カードには頭から 3 本の見出しを丸ごと出す（見出しの途中で切らない） */
   const guides = (data[dir] && data[dir].guides) || [];
+  const preview = guides.slice(0, 3).map(g => g.t).join('／')
+    + (guides.length > 3 ? `／ほか ${guides.length - 3} 節` : '');
   const guideSec = guides.length ? `  <div class="block gsec" id="study-basics">
-    <div class="gsec__h"><h2>学習の進め方</h2><span>Study — ${guides.length}本</span></div>
-    <p class="gsec__lead">${esc(sub.full)}のトップで読める学習ガイドを、1 本ずつ 1 ページにまとめたものです。参考書を選ぶ前に、進め方の土台を決めておくための話です。</p>
+    <div class="gsec__h"><h2>学習の進め方</h2><span>Study — ${guides.length}節</span></div>
+    <p class="gsec__lead">${esc(sub.full)}のトップで読める学習ガイド ${guides.length} 本を、1 ページにまとめたものです。参考書を選ぶ前に、進め方の土台を決めておくための話です。</p>
     <div class="ggrid">
-${guides.map((g, i) => `      <a class="gcard" href="${guidePath(dir, i)}">
-        <div class="gcard__no">Study ${String(i + 1).padStart(2, '0')}</div>
-        <b>${esc(g.t)}</b>
-        <p>${esc(g.s)}</p>
-      </a>`).join('\n')}
+      <a class="gcard" href="${guidesIndexPath(dir)}">
+        <div class="gcard__no">Study</div>
+        <b>${esc(sub.ja)}の学習ガイド — 参考書の進め方の基本</b>
+        <p>${esc(preview)}</p>
+        <span class="gcard__foot">${guides.length} 節・目次から各節へ</span>
+      </a>
     </div>
   </div>
 

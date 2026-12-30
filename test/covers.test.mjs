@@ -20,6 +20,7 @@ import { ROOT } from './helpers.mjs';
 import { SUBJECTS } from '../build/lib/extract.mjs';
 import { loadSubjectData } from '../build/lib/load-subject-data.mjs';
 import { coverSrcs, providerOf, COVER_POLICIES } from '../build/lib/cover.mjs';
+import { isRedirectStub } from '../build/lib/redirect-stub.mjs';
 
 const require = createRequire(import.meta.url);
 const resolver = require(path.join(ROOT, 'assets/js/cover-resolver.js'));
@@ -228,7 +229,9 @@ test('台帳の availability が決まった語彙だけを使う', () => {
 
 test('公開する書影の img が、読み込む前から場所の決まる形で出る', () => {
   const dir = path.join(ROOT, 'math', 'books');
-  const slug = fs.readdirSync(dir, { withFileTypes: true }).find(e => e.isDirectory()).name;
+  // 個別ページを作らない本の転送ページ（build/lib/redirect-stub.mjs）は書影を持たないので見本にしない
+  const slug = fs.readdirSync(dir, { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name)
+    .find(n => !isRedirectStub(fs.readFileSync(path.join(dir, n, 'index.html'), 'utf8')));
   const html = fs.readFileSync(path.join(dir, slug, 'index.html'), 'utf8');
   const imgs = [...html.matchAll(/<img\b[^>]*data-srcs[^>]*>/g)].map(m => m[0]);
   assert.ok(imgs.length, '書影の img が無い');

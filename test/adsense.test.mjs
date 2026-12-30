@@ -28,10 +28,14 @@ const AD_CLAIMS = [
 ];
 const claimsIn = text => AD_CLAIMS.filter(re => re.test(text)).map(String);
 
-/** 信頼性ページの本文を組む値。ID は書かない（真偽値だけ） */
+/** 信頼性ページの本文を組む値。ID は書かない（真偽値だけ）。stats は /about/ の件数（値はダミー） */
 const legalCtx = adsenseServing => ({
   total: 1000, unis: 100, subjects: {}, affAz: true, affRk: true,
   adsense: true, adsenseServing, ga: 'G-TEST', xHandle: 'route_taizen', amazonName: 'ルート大全',
+  stats: {
+    books: 1000, rated: 900, provisional: 96, verified: 800, partial: 150, unverified: 46, notApplicable: 4,
+    uniPages: 100, uniSourced: 90, facultyRows: 500, examUnis: 50, examSubjects: 120,
+  },
 });
 const pageText = (pages, slug) => JSON.stringify(pages.find(p => p.slug === slug));
 

@@ -14,6 +14,12 @@
  *
  *   ERROR … 落とす。事実が間違っている・リンクが切れている・規約の必須表記が無い
  *   WARN  … 落とさない。書き換えの候補（誇張語など）。--warn-ok で無視できる
+ *
+ * **転送だけのページ（build/lib/redirect-stub.mjs の isRedirectStub）は、通常のページの検査
+ * （見出し・title・description・ナビ・定型段落・孤立ページ・sitemap の漏れ）から外し、
+ * 転送ページ用の検査（checkStubs）だけを課す。** 個別ページを作らない本の古い URL
+ * （/<科目>/books/<id>/。build/lib/book-page.mjs）と、1 ページへまとめたページの古い節が対象。
+ * サイト内のリンク・構造化データ・配信データは転送ページを経由させない（行き先へ直接張る）。
  */
 import fs from 'fs';
 import path from 'path';
@@ -28,6 +34,8 @@ import { bookIndexable } from './lib/indexing.mjs';
 import { BANNED_WORDS, BANNED_PHRASES, BANNED_ALLOW } from './lib/words.mjs';
 import { displayName } from './lib/booktitle.mjs';
 import { findEscapedTags } from './lib/escaped-tags.mjs';
+import { isRedirectStub, redirectTarget } from './lib/redirect-stub.mjs';
+import { hasBookPage, bookListAnchor } from './lib/book-page.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const WARN_OK = process.argv.includes('--warn-ok');
@@ -61,6 +69,37 @@ function htmlFiles(dir = ROOT, out = []) {
 }
 
 const rel = p => path.relative(ROOT, p);
+/** ファイルが表すサイト内パス（index.html → /、english/books/x/index.html → /english/books/x/） */
+const pagePath = r => (r === 'index.html' ? '/' : `/${path.dirname(r)}/`);
+
+/**
+ * ソースの中に引用符で書かれたサイト内パス（相対・自サイトの絶対 URL のどちらも）。
+ * href・content・JSON-LD の "url"・配信データの文字列を区別せずに拾う。
+ * 戻り値はパス（断片・クエリを除き、末尾スラッシュ付きのもの）の並び。
+ */
+function quotedSitePaths(src) {
+  const out = [];
+  for (const m of String(src).matchAll(/["'](?:https:\/\/route-taizen\.com)?(\/[a-z0-9][a-z0-9_\/-]*\/)(?:[#?][^"']*)?["']/gi)) out.push(m[1]);
+  return out;
+}
+
+/** 個別ページの無い本（build/lib/book-page.mjs）。キーは `<科目>/<id>` */
+function noPageBooks() {
+  const out = new Map();
+  for (const s of SUBJECTS) {
+    for (const b of data[s.dir].books) if (!hasBookPage(s.dir, b)) out.set(`${s.dir}/${b.id}`, b);
+  }
+  return out;
+}
+
+/** 科目の参考書一覧（/<科目>/books/）の要素 id。重複も数える */
+function listPageIds(dir) {
+  const f = path.join(ROOT, dir, 'books', 'index.html');
+  if (!fs.existsSync(f)) return null;
+  const ids = new Map();
+  for (const m of fs.readFileSync(f, 'utf8').matchAll(/\sid="([^"]+)"/g)) ids.set(m[1], (ids.get(m[1]) || 0) + 1);
+  return ids;
+}
 
 /** 属性値に入っている実体参照を戻す。文字数を数えるときに使う */
 const unescapeHtml = s => String(s)
@@ -361,14 +400,11 @@ function checkText() {
    3. HTML 検査
    ============================================================ */
 
-function checkHtml(files) {
+function checkHtml(files, stubPaths, listIds) {
   const legalSlugs = LEGAL_PAGES.map(p => p.slug);
   const amazon = amazonDisclosure();
   const allPaths = new Set();
-  for (const f of files) {
-    const r = rel(f);
-    allPaths.add(r === 'index.html' ? '/' : `/${path.dirname(r)}/`);
-  }
+  for (const f of files) allPaths.add(pagePath(rel(f)));
 
   // 定型段落の検出用。書籍ページの本文段落を集めて、何ページに出るかを数える
   const paraCount = new Map();
@@ -499,8 +535,27 @@ function checkHtml(files) {
       const href = m[1];
       if (href.startsWith('/assets/') || /\.[a-z0-9]+$/i.test(href)) continue;
       const target = href.endsWith('/') ? href : `${href}/`;
+      // 転送ページは実在するが、サイト内からは行き先へ直接張る（個別ページの無い本は bookHref が一覧の行を返す）
+      if (stubPaths.has(target)) { err(at, `転送ページを経由するリンク（行き先へ直接張る）: ${href}`); continue; }
       if (!allPaths.has(target)) { err(at, `内部リンク切れ: ${href}`); continue; }
       if (!href.endsWith('/')) err(at, `内部リンクに末尾スラッシュが無い（本番で 301 になる）: ${href}`);
+    }
+
+    // 一覧の行へのリンク（/<科目>/books/#<id>。build/lib/book-page.mjs の bookListAnchor）は、
+    // 一覧にその id の行があること。個別ページのある本はカードに id を持たないので、ここでも落ちる
+    for (const m of markup.matchAll(/href="\/([a-z]+)\/books\/#([^"]+)"/g)) {
+      const ids = listIds.get(m[1]);
+      if (!ids || !ids.has(m[2])) err(at, `参考書一覧に無い行へのリンク: /${m[1]}/books/#${m[2]}`);
+    }
+
+    // 構造化データ・meta・data 属性も含めて、転送ページの URL を指していないか（リンク以外の取りこぼし）
+    {
+      const seenStub = new Set();
+      for (const p of quotedSitePaths(src)) {
+        if (!stubPaths.has(p) || seenStub.has(p)) continue;
+        seenStub.add(p);
+        if (!markup.includes(`href="${p}"`)) err(at, `転送ページの URL を書いている（構造化データ・meta など。行き先を書く）: ${p}`);
+      }
     }
 
     // 自サイトを絶対 URL で指すとき（canonical・og:url・JSON-LD・本文のリンク）も同じ。
@@ -579,7 +634,7 @@ function checkHtml(files) {
    4. 孤立ページ
    ============================================================ */
 
-function checkOrphans(files) {
+function checkOrphans(files, listIds) {
   const linked = new Set();
   for (const f of files) {
     const src = fs.readFileSync(f, 'utf8');
@@ -590,8 +645,23 @@ function checkOrphans(files) {
   const sitemap = fs.existsSync(path.join(ROOT, 'sitemap.xml'))
     ? fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8') : '';
   for (const s of SUBJECTS) {
+    const anchors = listIds.get(s.dir);
+    if (!anchors) { err(`${s.dir}/books/index.html`, '参考書一覧が無い'); continue; }
+    // 一覧の要素 id は一意であること（本の id を行のアンカーに使うので、ページの他の id と重なると行き先がずれる）
+    for (const [id, n] of anchors) if (n > 1) err(`${s.dir}/books/index.html`, `id="${id}" が ${n} 回ある（行のアンカーが一意にならない）`);
     for (const b of data[s.dir].books) {
       const key = `${s.dir}/${b.id}`;
+      /* 個別ページの無い本（build/lib/book-page.mjs）は、一覧の行が受け皿。
+         孤立ページの代わりに「一覧に id の行がある」「古い URL に転送ページがある」「sitemap に載っていない」を見る */
+      if (!hasBookPage(s.dir, b)) {
+        if (!anchors.has(b.id)) err(key, `個別ページが無いのに、参考書一覧（/${s.dir}/books/）に id="${b.id}" の行が無い`);
+        const stub = path.join(ROOT, s.dir, 'books', b.id, 'index.html');
+        if (!fs.existsSync(stub) || !isRedirectStub(fs.readFileSync(stub, 'utf8'))) {
+          err(key, '個別ページが無いのに、古い URL に転送ページが無い（node build/generate-books.mjs を流す）');
+        }
+        if (sitemap.includes(`<loc>${ORIGIN}/${s.dir}/books/${b.id}/</loc>`)) err(key, '個別ページが無いのに sitemap.xml に載っている');
+        continue;
+      }
       if (!linked.has(key)) err(key, 'どのページからもリンクされていない（孤立ページ）');
       // noindex の本（評価準備中の新刊）は sitemap に載せない設計（build/lib/indexing.mjs）
       if (sitemap && bookIndexable(b).indexable && !sitemap.includes(`${ORIGIN}/${s.dir}/books/${b.id}/`)) {
@@ -638,7 +708,9 @@ function checkSitemap(files) {
     if (!u.startsWith(`${ORIGIN}/`)) { err(at, `正規のホストで書かれていない（本番で 301 になる）: ${u}`); continue; }
     const p = u.slice(ORIGIN.length);
     if (!p.endsWith('/')) { err(at, `末尾スラッシュが無い（本番で 301 になる）: ${u}`); continue; }
-    if (!fs.existsSync(path.join(ROOT, p, 'index.html'))) err(at, `指しているページが無い（本番で 404 になる）: ${u}`);
+    const f = path.join(ROOT, p, 'index.html');
+    if (!fs.existsSync(f)) { err(at, `指しているページが無い（本番で 404 になる）: ${u}`); continue; }
+    if (isRedirectStub(fs.readFileSync(f, 'utf8'))) err(at, `転送ページが載っている（行き先だけを載せる）: ${u}`);
   }
 
   // 逆向き。noindex でないページは載っているはず
@@ -652,18 +724,164 @@ function checkSitemap(files) {
 }
 
 /* ============================================================
+   6. 転送ページ
+   ============================================================ */
+
+/** 転送ページに置いてよい meta（build/lib/redirect-stub.mjs の決まり）。AdSense はサイト確認タグだけ */
+const STUB_META_OK = [
+  /^<meta charset="UTF-8">$/,
+  /^<meta name="viewport" content="[^"]*">$/,
+  /^<meta name="rt-redirect" content="1">$/,
+  /^<meta http-equiv="refresh" content="0; url=\/[^"]*">$/,
+  /^<meta name="google-adsense-account" content="ca-pub-\d+">$/,
+];
+
+/**
+ * 転送ページが「意図した転送」になっているか。
+ *   - 行き先のページが実在し、転送ページではない（多段の転送にしない）。断片 #id はそのページに実在する
+ *   - canonical は行き先の断片なしパス（1 本だけ）
+ *   - <script>・広告・アフィリエイトのリンクを持たない（AdSense のサイト確認タグの meta だけ可）
+ *   - 本文のリンクは行き先 1 本だけ
+ *   - 個別ページの無い本の古い URL（/<科目>/books/<id>/）は、その本の一覧の行へ送る。
+ *     個別ページがあるはずの本・BOOKS に無い本の転送ページは落とす
+ * sitemap に載っていないことは checkSitemap が見る。
+ */
+function checkStubs(stubFiles, listIds) {
+  for (const f of stubFiles) {
+    const at = rel(f);
+    const src = fs.readFileSync(f, 'utf8');
+    const to = redirectTarget(src);
+    const [toPath, frag] = to.split('#');
+    if (!toPath.endsWith('/')) { err(at, `転送先に末尾スラッシュが無い: ${to}`); continue; }
+    const target = path.join(ROOT, toPath, 'index.html');
+    if (!fs.existsSync(target)) { err(at, `転送先のページが無い: ${to}`); continue; }
+    const tsrc = fs.readFileSync(target, 'utf8');
+    if (isRedirectStub(tsrc)) err(at, `転送先がまた転送ページ（多段の転送）: ${to}`);
+    if (frag !== undefined && !new RegExp(`\\sid="${frag.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`).test(tsrc)) {
+      err(at, `転送先のページに id="${frag}" が無い: ${to}`);
+    }
+    const canon = [...src.matchAll(/<link rel="canonical" href="([^"]*)">/g)].map(m => m[1]);
+    if (canon.length !== 1 || canon[0] !== `${ORIGIN}${toPath}`) {
+      err(at, `canonical が転送先の断片なしパスでない（${canon.join(', ') || '無い'} / 期待 ${ORIGIN}${toPath}）`);
+    }
+    if (/<script\b/i.test(src)) err(at, '転送ページに <script> がある');
+    if (/adsbygoogle|googlesyndication|googletagmanager|data-rt-buy|amazon\.co\.jp|amzn\.to|rakuten\.co\.jp/i.test(src)) {
+      err(at, '転送ページに広告・解析・アフィリエイトのリンクがある');
+    }
+    for (const m of src.matchAll(/<meta\b[^>]*>/g)) {
+      if (!STUB_META_OK.some(re => re.test(m[0]))) err(at, `転送ページに置かない meta: ${m[0].slice(0, 80)}`);
+    }
+    const links = [...src.matchAll(/<a\b[^>]*href="([^"]*)"/g)].map(m => m[1].replace(/&amp;/g, '&'));
+    if (links.length !== 1 || links[0] !== to) err(at, `本文のリンクが転送先 1 本になっていない（${links.join(', ')}）`);
+
+    /* 意図した転送だけを許す。置いてよいのは、集約した書籍の古い URL と、まとめた学習ガイドの古い URL だけ。
+       ほかの場所に転送ページが現れたら、行き先が正しくても落とす（どこからもリンクされない転送の置き忘れを拾う） */
+    const book = at.match(/^([a-z]+)\/books\/([^/]+)\/index\.html$/);
+    const guide = at.match(/^([a-z]+)\/guides\/basics\/(\d{2})\/index\.html$/);
+    if (!book && !guide) { err(at, '転送ページを置いてよい場所ではない（/<科目>/books/<id>/ と /<科目>/guides/basics/<nn>/ だけ）'); continue; }
+    if (guide && to !== `/${guide[1]}/guides/basics/#g${guide[2]}`) {
+      err(at, `転送先がまとめた学習ガイドの該当の節でない: ${to}（期待 /${guide[1]}/guides/basics/#g${guide[2]}）`);
+    }
+    if (book) {
+      const b = (data[book[1]]?.books || []).find(x => x.id === book[2]);
+      if (!b) continue;   // BOOKS に無いディレクトリは checkOrphans が孤児ページとして落とす
+      if (hasBookPage(book[1], b)) err(at, '個別ページがあるはずの本が転送ページになっている（node build/generate-books.mjs を流す）');
+      else if (to !== bookListAnchor(book[1], b.id)) err(at, `転送先がこの本の一覧の行でない: ${to}（期待 ${bookListAnchor(book[1], b.id)}）`);
+      else if (!listIds.get(book[1])?.has(b.id)) err(at, `転送先の一覧に id="${b.id}" の行が無い`);
+    }
+  }
+}
+
+/* ============================================================
+   7. 配信データ（画面の JS が読む）
+   ============================================================ */
+
+/**
+ * 画面の JS は判定を持たず、配信データの「個別ページが無い」印だけを見てリンク先を決める
+ * （build/lib/book-page.mjs）。印が判定とずれていると、転送ページへのリンクや、ページのある本を
+ * 一覧の行へ送るリンクが画面に出る。4 つの配信データの印を判定と突き合わせ、
+ * 配信データの中に転送ページの URL が書かれていないことも見る。
+ */
+function checkDeliveredData(stubPaths) {
+  const truth = new Map();
+  for (const s of SUBJECTS) for (const b of data[s.dir].books) truth.set(`${s.dir}/${b.id}`, !hasBookPage(s.dir, b));
+  const mismatch = (where, key, flagged) => {
+    if (!truth.has(key)) return;
+    if (truth.get(key) !== flagged) err(where, `${key}: 個別ページが無い印が判定とずれている（印 ${flagged ? 'あり' : 'なし'}）`);
+  };
+  const readJson = (r) => {
+    const f = path.join(ROOT, r);
+    return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null;
+  };
+
+  for (const s of SUBJECTS) {
+    const r = `assets/generated/subjects/${s.dir}.books.json`;
+    const j = readJson(r);
+    if (!j) continue;
+    for (const b of j.books || []) mismatch(r, `${s.dir}/${b.id}`, b.noPage === true);
+  }
+  {
+    const r = 'assets/js/book-index.js';
+    const f = path.join(ROOT, r);
+    if (fs.existsSync(f)) {
+      const m = fs.readFileSync(f, 'utf8').match(/window\.RT_BOOK_INDEX = (\{[\s\S]*\});/);
+      if (!m) err(r, '索引を読み取れない');
+      else {
+        const idx = JSON.parse(m[1]);
+        for (const row of idx.books) mismatch(r, `${idx.subjects[row[0]][0]}/${row[1]}`, row[6] === 1);
+      }
+    }
+  }
+  {
+    const r = 'assets/generated/search-facets.json';
+    const j = readJson(r);
+    if (j) for (const b of j.books) mismatch(r, `${j.subjects[b.s].id}/${b.id}`, b.np === 1);
+  }
+  {
+    const r = 'assets/generated/chat-kb.json';
+    const j = readJson(r);
+    if (j) for (const row of j.books) mismatch(r, `${j.subjects[row[0]].id}/${row[1]}`, row[12] === 1);
+  }
+
+  // 配信データの文字列に転送ページの URL が無いこと
+  const walk = (dir, out = []) => {
+    if (!fs.existsSync(dir)) return out;
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) walk(p, out);
+      else if (e.name.endsWith('.json')) out.push(p);
+    }
+    return out;
+  };
+  for (const f of [...walk(path.join(ROOT, 'assets', 'generated')), path.join(ROOT, 'assets', 'js', 'book-index.js')]) {
+    if (!fs.existsSync(f)) continue;
+    const hit = quotedSitePaths(fs.readFileSync(f, 'utf8')).find(p => stubPaths.has(p));
+    if (hit) err(rel(f), `配信データに転送ページの URL がある（行き先を書く）: ${hit}`);
+  }
+}
+
+/* ============================================================
    実行
    ============================================================ */
 
-const files = htmlFiles();
-console.log(`HTML ${files.length} 枚・書籍 ${SUBJECTS.reduce((a, s) => a + data[s.dir].books.length, 0)} 冊を検査する`);
+const allHtml = htmlFiles();
+// 転送ページは通常のページの検査から外し、checkStubs だけを課す
+const stubFiles = allHtml.filter(f => isRedirectStub(fs.readFileSync(f, 'utf8')));
+const stubSet = new Set(stubFiles);
+const files = allHtml.filter(f => !stubSet.has(f));
+const stubPaths = new Set(stubFiles.map(f => pagePath(rel(f))));
+const listIds = new Map(SUBJECTS.map(s => [s.dir, listPageIds(s.dir)]).filter(([, v]) => v));
+const noPage = noPageBooks();
+console.log(`HTML ${files.length} 枚（ほかに転送ページ ${stubFiles.length} 枚）・書籍 ${SUBJECTS.reduce((a, s) => a + data[s.dir].books.length, 0)} 冊（うち個別ページの無い本 ${noPage.size} 冊）を検査する`);
 
 checkData();
 checkHours();
 checkText();
-checkHtml(files);
-checkOrphans(files);
+checkHtml(files, stubPaths, listIds);
+checkOrphans(files, listIds);
 checkSitemap(files);
+checkStubs(stubFiles, listIds);
+checkDeliveredData(stubPaths);
 
 if (warns.length) {
   console.log(`\n警告 ${warns.length} 件（落とさない）`);

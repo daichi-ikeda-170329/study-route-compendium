@@ -42,6 +42,7 @@ import { authorsOf, searchName } from './lib/booktitle.mjs';
 import { seriesOf } from './lib/series.mjs';
 import { hensachiRange } from './lib/rank.mjs';
 import { recordType } from './lib/record-type.mjs';
+import { hasBookPage } from './lib/book-page.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ALIASES = JSON.parse(fs.readFileSync(path.join(ROOT, 'build/data/aliases.json'), 'utf8')).aliases || {};
@@ -163,6 +164,9 @@ function build() {
         rt: recordType(b),
         // あだ名（「ネクステ」「シス単」）。書名に無い呼び名でも検索で引けるように。無ければ持たない
         ...(ALIASES[`${s.dir}:${b.id}`] ? { al: ALIASES[`${s.dir}:${b.id}`].join(' ') } : {}),
+        /* 個別ページ（/<科目>/books/<id>/）が無い本の印（判定の正本は build/lib/book-page.mjs）。
+           画面（assets/js/search-page.js）は、印のある本を科目の参考書一覧の行へ張る */
+        ...(hasBookPage(s.dir, b) ? {} : { np: 1 }),
       });
     }
   }

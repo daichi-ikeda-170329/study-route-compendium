@@ -16,7 +16,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT } from './helpers.mjs';
 import { SUBJECTS } from '../build/lib/extract.mjs';
+import { isRedirectStub } from '../build/lib/redirect-stub.mjs';
 
+/** 生成済みの書籍ページ。個別ページを作らない本の転送ページ（購入リンクを置かない。test/book-page.test.mjs が見る）は外す */
 function bookPages() {
   const out = [];
   for (const s of SUBJECTS) {
@@ -25,7 +27,9 @@ function bookPages() {
     for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
       if (!e.isDirectory()) continue;
       const f = path.join(dir, e.name, 'index.html');
-      if (fs.existsSync(f)) out.push({ rel: `${s.dir}/books/${e.name}/`, src: fs.readFileSync(f, 'utf8') });
+      if (!fs.existsSync(f)) continue;
+      const src = fs.readFileSync(f, 'utf8');
+      if (!isRedirectStub(src)) out.push({ rel: `${s.dir}/books/${e.name}/`, src });
     }
   }
   return out;

@@ -11,6 +11,7 @@ import { coverBox } from './cover.mjs';
 import { displayName } from './booktitle.mjs';
 import { isProvisional, PROVISIONAL_LABEL } from './newbooks.mjs';
 import { seriesOf, hensachiPlain } from './series.mjs';
+import { bookHref, hasBookPage } from './book-page.mjs';
 
 /**
  * @param {object} b      BOOKS の 1 冊
@@ -44,7 +45,9 @@ export function bookCard(b, sub, stages, opts = {}) {
      台帳（build/data/verification.json）と、確かめた値だけを構造化データに出す
      出し分けは残っている（docs/data-verification.md）。 */
 
-  return `      <a class="bcard" href="/${sub.dir}/books/${b.id}/" style="--bc:${color}">
+  /* 個別ページの無い本（build/lib/book-page.mjs）は一覧の行（/<科目>/books/#<id>）へ張る。
+     転送ページ（/<科目>/books/<id>/）を経由させない */
+  return `      <a class="bcard" href="${bookHref(sub.dir, b)}" style="--bc:${color}">
         <div class="bcard__head">
           ${coverBox(b, { color })}
           <div class="bcard__meta">
@@ -55,6 +58,61 @@ export function bookCard(b, sub, stages, opts = {}) {
         <p>${esc(opts.note || clip(b.desc || `${b.pub} から刊行された新刊。評価は準備中です。`, 72))}</p>
         <div class="bcard__foot">${foot}</div>
       </a>`;
+}
+
+/**
+ * 個別ページの無い本を一覧（/<科目>/books/）に載せる行。リンクは持たず、
+ * `id="<本の id>"` でサイト内のリンク（build/lib/book-page.mjs の bookListAnchor）を受ける。
+ *
+ * 出すのは分かっている書誌だけ（書名・出版社・役割・難易度・ひとこと説明・ISBN）。ひとこと説明は
+ * 説明文の最初の 1 文（firstSentence）で、文の途中で切らない。
+ * 値の無い項目は出さない。評価を書いていない本に「準備中」の札を並べない。
+ * 購入ボタンは付けない（2026-12-30。AdSense の「有用性の低いコンテンツ」への対応）。
+ * 見た目は build/generate-index.mjs の .brow が持つ。
+ */
+/**
+ * 説明文の最初の 1 文（括弧の中の句点では切らない）。一覧の行の「ひとこと説明」に使う。
+ * 文字数で切って「…」を付けると文の途中で終わる（記事の一覧の抜粋で直したのと同じ弱さ）ので、
+ * 文の切れ目で取る。個別ページの無い本の 1 文目は 2026-12-30 時点で最長 74 字。
+ */
+export function firstSentence(text) {
+  const t = String(text ?? '').replace(/\s+/g, ' ').trim();
+  let depth = 0;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if ('（(「『【'.includes(c)) depth++;
+    else if ('）)」』】'.includes(c)) depth = Math.max(0, depth - 1);
+    else if (c === '。' && depth === 0) return t.slice(0, i + 1);
+  }
+  return t;
+}
+
+export function bookRow(b, sub, stages) {
+  const st = stages[b.stage] || {};
+  const color = st.color || sub.color;
+  const prov = isProvisional(b);
+  const hasDiff = !prov && Number.isInteger(b.diff);
+  const series = hasDiff ? seriesOf(b) : null;
+  const facts = [
+    hasDiff ? `<span>難易度 ${b.diff} / 10${series ? `<span class="bcard__series">${esc(series.label)}</span>` : ''}</span>` : '',
+    b.isbn13 ? `<span>ISBN ${esc(b.isbn13)}</span>` : '',
+  ].filter(Boolean);
+  return `      <div class="brow" id="${esc(b.id)}" style="--bc:${color}">
+        <div class="bcard__top"><span class="bcard__stage">${esc(st.short || st.label || '')}</span>${b.pub ? `<span class="bcard__pub">${esc(b.pub)}</span>` : ''}</div>
+        <b>${esc(displayName(b, sub.dir))}</b>${b.desc ? `
+        <p>${esc(firstSentence(b.desc))}</p>` : ''}${facts.length ? `
+        <div class="bcard__foot">${facts.join('')}</div>` : ''}
+      </div>`;
+}
+
+/**
+ * 一覧（/<科目>/books/）のグリッド。個別ページのある本はカード、無い本は bookRow の行にする。
+ * 並び・冊数は渡された list のまま。
+ */
+export function catalogCards(list, sub, stages) {
+  return `      <div class="bcards">
+${list.map(b => (hasBookPage(sub.dir, b) ? bookCard(b, sub, stages) : bookRow(b, sub, stages))).join('\n')}
+      </div>`;
 }
 
 /**

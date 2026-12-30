@@ -11,6 +11,7 @@ import { ROOT } from './helpers.mjs';
 const { loadSubjectData } = await import('../build/lib/load-subject-data.mjs');
 const { validateSubjectData, MEDIA_VALUES, HOWTO_PHASES } = await import('../build/lib/validate-subject-data.mjs');
 const { pickPrev } = await import('../build/lib/book-links.mjs');
+const { hasBookPage } = await import('../build/lib/book-page.mjs');
 
 const en = loadSubjectData(ROOT, 'english');
 const withBook = (patch) => ({ ...en, books: en.books.map(b => (b.id === 'rules4' ? { ...b, ...patch } : b)) });
@@ -62,7 +63,8 @@ test('ルートに載っていない本には「この本の前に置く本」�
     if (!v || Array.isArray(v) || k === 'para' || k === 'final') continue;
     for (const p of ['omni', 'quick']) (v[p] || []).forEach(s => inRoute.add(s.id));
   }
-  const outside = en.books.find(b => !inRoute.has(b.id) && b.recordType !== 'routePlaceholder');
+  // 生成済みのページを読むので、個別ページのある本から選ぶ（無い本の URL は転送ページ。build/lib/book-page.mjs）
+  const outside = en.books.find(b => !inRoute.has(b.id) && b.recordType !== 'routePlaceholder' && hasBookPage('english', b));
   assert.ok(outside, 'ルート外の本が見つからない');
   assert.deepEqual(pickPrev(outside, en.books, en.routes, en.tiers), []);
   const html = fs.readFileSync(path.join(ROOT, `english/books/${outside.id}/index.html`), 'utf8');
@@ -80,7 +82,8 @@ test('任意項目を持つ本には新しい節が出て、持たない本に�
     if (typeof b.pages === 'number') assert.match(html, /<dt>ページ数<\/dt>/, `${id}: ページ数が無い`);
     if (b.toc && b.howto) assert.doesNotMatch(html, /には \d+ 冊を収録しています/, `${id}: 定型の位置づけ文が残っている`);
   }
-  const plain = en.books.find(b => !b.toc && !b.howto && !b.finish && !b.editions && b.pages === undefined && !b.media && !b.provisional);
+  const plain = en.books.find(b => !b.toc && !b.howto && !b.finish && !b.editions && b.pages === undefined && !b.media && !b.provisional
+    && hasBookPage('english', b));
   const html = fs.readFileSync(path.join(ROOT, `english/books/${plain.id}/index.html`), 'utf8');
   for (const h of ['構成', '使い方の手順', '終わりの基準', '改訂の履歴']) assert.doesNotMatch(html, new RegExp(`<h2 class="sec"[^>]*>${h}</h2>`));
   assert.doesNotMatch(html, /<dt>ページ数<\/dt>|<dt>付属<\/dt>/);

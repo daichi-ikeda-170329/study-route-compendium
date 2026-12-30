@@ -517,7 +517,8 @@ function openModal(id){
   }).join("");
   const az = amazonURL(b), rk = rakutenURL(b);
   const ext = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M14 4h6v6M20 4 10 14M9 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`;
-  const detail = `<div class="mb-block"><h6>この参考書をもっと詳しく</h6>
+  /* 個別ページの無い本（配信データの noPage。判定は build/lib/book-page.mjs）には詳細ページへのボタンを出さない */
+  const detail = b.noPage ? "" : `<div class="mb-block"><h6>この参考書をもっと詳しく</h6>
     <a class="detail-btn" href="/math/books/${b.id}/">
       <span>「${bookName(b)}」の詳細ページ<small>${isProv(b) ? "書誌情報と役割（評価は準備中）" : "レベル・向いている人・同じレベルの他の選択肢・次に進む本"}</small></span>
       <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1005,9 +1006,10 @@ function applyQuiz(tier,bunri,policy,level){
    ============================================================ */
 /* 学習ガイド。**本文は開いたときに入れる。** 事前描画（build/prerender-tops.mjs）もこの関数を
    使うので、HTML には見出しだけが載る（本文 13 本ぶんを科目トップに持たない）。
-   本文を 1 本 1 ページで読める静的な置き場は /<科目>/guides/basics/<nn>/
+   本文は科目ごとに 1 ページへまとめた /<科目>/guides/basics/ に置き、1 本ずつ #g<nn> の節で読める
+   （2026-12-30 まで 1 本 1 ページ。古い /<科目>/guides/basics/<nn>/ は転送だけのページ）
    （build/generate-guides-static.mjs。パスの組み方は build/lib/subject-guides.mjs の guidePath と同じ） */
-function guidePagePath(i){ return "/"+SUBJ_DIR+"/guides/basics/"+String(i+1).padStart(2,"0")+"/"; }
+function guidePagePath(i){ return "/"+SUBJ_DIR+"/guides/basics/#g"+String(i+1).padStart(2,"0"); }
 function renderGuide(){
   document.getElementById("guideList").innerHTML = GUIDES.map((g,i)=>`
     <article class="g-card" id="g${i}">

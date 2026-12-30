@@ -77,6 +77,11 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
 .stnav a{display:inline-flex;align-items:baseline;gap:7px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--nc);padding:10px 14px;font-size:12.5px;font-weight:700;color:var(--ink-2);transition:.15s;box-shadow:var(--sh-s)}
 .stnav a:hover{transform:translateY(-2px);box-shadow:var(--sh-m)}
 .stnav a b{font-family:var(--mono);font-size:11px;color:var(--muted);font-weight:600}
+.brow{background:var(--surface-2);border:1px solid var(--line-2);border-radius:4px;padding:13px 16px 12px;display:flex;flex-direction:column;scroll-margin-top:96px}
+.brow b{font-family:var(--serif);font-size:14.5px;font-weight:800;letter-spacing:.02em;line-height:1.5;color:var(--ink)}
+.brow p{font-size:11.8px;color:var(--muted);margin-top:9px;line-height:1.8;flex:1}
+.brow .bcard__foot{flex-wrap:wrap;row-gap:4px}
+.brow:target{border-color:var(--bc);box-shadow:0 0 0 2px var(--bc)}
 </style>
 </head>
 <body>
@@ -130,7 +135,7 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
   <div class="block" style="margin-top:26px">
     <div class="eyebrow">Catalog index</div>
     <h1 class="sec" style="font-size:29px">理科の参考書一覧　411冊</h1>
-    <p class="sec-lead">理科ルート大全に収録している理科の参考書411冊を、役割別・難易度順に並べた索引です。各冊のページで、レベル・到達目安・向いている人・強みと注意点・次に進む本を確認できます。対象は物理・化学・生物・地学。</p>
+    <p class="sec-lead">理科ルート大全に収録している理科の参考書411冊を、役割別・難易度順に並べた索引です。書名から開く各冊のページで、レベル・到達目安・向いている人・強みと注意点・次に進む本を確認できます。対象は物理・化学・生物・地学。</p>
     <p class="sec-lead">411冊は多すぎるという場合は、志望校ルートで実際に本線として選んだ本だけを集めた<a href="/science/osusume/">理科の参考書おすすめ</a>から見てください。</p>
     <p class="page-updated">最終更新: <time datetime="2026-12-21">2026-12-21</time></p>
     <details class="scale">
@@ -450,17 +455,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>河合出版の網羅型講義本（2013年四訂版）。教科書より詳しく全範囲を解説し、項目を重要度4段階で整理している。同帯のエッセンスに対し、こちらは…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 5／50〜65</span></div>
       </a>
-      <a class="bcard" href="/science/books/doshutsu-butsuri-kiso-6/" style="--bc:#2E7D9A">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#2E7D9A"><span class="rt-cov__ph"><b>導出物理基礎 第6版</b><em>微風出版</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4434383779.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4434383779.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4434383779.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4434383779.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4434383779.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4434383779.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784434383779.jpg|https://books.google.com/books/content?vid=ISBN9784434383779&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784434383779.jpg|https://www.gakusan.com/bookimage_s/9784434383779.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">導入</span><span class="bcard__pub">微風出版</span></div>
-            <b>導出物理基礎 第6版</b>
-          </div>
-        </div>
-        <p>物理基礎の教科書準拠の参考書兼問題集で、ベクトル・三角比・微積分・複素数・対数の数学の準備まで丁寧に扱う（微風出版、2026年9月の第6版）。…</p>
-        <div class="bcard__foot"><span class="bcard__prov">新刊・評価準備中</span></div>
-      </a>
+      <div class="brow" id="doshutsu-butsuri-kiso-6" style="--bc:#2E7D9A">
+        <div class="bcard__top"><span class="bcard__stage">導入</span><span class="bcard__pub">微風出版</span></div>
+        <b>導出物理基礎 第6版</b>
+        <p>物理基礎の教科書準拠の参考書兼問題集で、ベクトル・三角比・微積分・複素数・対数の数学の準備まで丁寧に扱う（微風出版、2026年9月の第6版）。</p>
+        <div class="bcard__foot"><span>ISBN 9784434383779</span></div>
+      </div>
       </div>
       <h3 class="grp">化学<span>36冊</span></h3>
       <div class="bcards">
@@ -673,28 +673,18 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>理論化学の計算解法を扱う講義書（KADOKAWA、改訂版）。例題と演習で約150題を収め、途中式を省かずに書き下す。橋爪のゼロから劇的にわかる…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 3／40〜55</span></div>
       </a>
-      <a class="bcard" href="/science/books/kameda-yuki/" style="--bc:#2E7D9A">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#2E7D9A"><span class="rt-cov__ph"><b>亀田和久の化学［有機］が面白いほどわかる本</b><em>KADOKAWA</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4046052287.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4046052287.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4046052287.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4046052287.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4046052287.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4046052287.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784046052285.jpg|https://books.google.com/books/content?vid=ISBN9784046052285&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784046052285.jpg|https://www.gakusan.com/bookimage_s/9784046052285.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">導入</span><span class="bcard__pub">KADOKAWA</span></div>
-            <b>亀田和久の化学［有機］が面白いほどわかる本</b>
-          </div>
-        </div>
-        <p>板書風の紙面で進む講義書の有機編（KADOKAWA、2023年、約40テーマ）。官能基ごとの反応を図で整理し、構造決定の考え方や高分子まで扱う…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 4／45〜60</span></div>
-      </a>
-      <a class="bcard" href="/science/books/kameda-rironmuki/" style="--bc:#2E7D9A">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#2E7D9A"><span class="rt-cov__ph"><b>亀田和久の化学［理論・無機］が面白いほどわかる本</b><em>KADOKAWA</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4046052279.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4046052279.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4046052279.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4046052279.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4046052279.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4046052279.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784046052278.jpg|https://books.google.com/books/content?vid=ISBN9784046052278&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784046052278.jpg|https://www.gakusan.com/bookimage_s/9784046052278.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">導入</span><span class="bcard__pub">KADOKAWA</span></div>
-            <b>亀田和久の化学［理論・無機］が面白いほどわかる本</b>
-          </div>
-        </div>
-        <p>理論と無機を1冊にまとめた講義書（KADOKAWA、2024年、約50テーマ）。板書風のカラフルな紙面で、暗記に頼らず理由から説明する。鎌田の…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 4／45〜60</span></div>
-      </a>
+      <div class="brow" id="kameda-yuki" style="--bc:#2E7D9A">
+        <div class="bcard__top"><span class="bcard__stage">導入</span><span class="bcard__pub">KADOKAWA</span></div>
+        <b>亀田和久の化学［有機］が面白いほどわかる本</b>
+        <p>板書風の紙面で進む講義書の有機編（KADOKAWA、2023年、約40テーマ）。</p>
+        <div class="bcard__foot"><span>難易度 4 / 10</span><span>ISBN 9784046052285</span></div>
+      </div>
+      <div class="brow" id="kameda-rironmuki" style="--bc:#2E7D9A">
+        <div class="bcard__top"><span class="bcard__stage">導入</span><span class="bcard__pub">KADOKAWA</span></div>
+        <b>亀田和久の化学［理論・無機］が面白いほどわかる本</b>
+        <p>理論と無機を1冊にまとめた講義書（KADOKAWA、2024年、約50テーマ）。</p>
+        <div class="bcard__foot"><span>難易度 4 / 10</span><span>ISBN 9784046052278</span></div>
+      </div>
       <a class="bcard" href="/science/books/sakata-kaoru-muki/" style="--bc:#2E7D9A">
         <div class="bcard__head">
           <span class="rt-cov" style="--cc:#2E7D9A"><span class="rt-cov__ph"><b>坂田薫のスタンダード化学 無機化学編</b><em>技術評論社</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4297141523.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4297141523.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4297141523.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4297141523.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4297141523.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4297141523.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784297141523.jpg|https://books.google.com/books/content?vid=ISBN9784297141523&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784297141523.jpg|https://www.gakusan.com/bookimage_s/9784297141523.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
@@ -827,39 +817,21 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>無機化学を約20章の講義で体系化するDoシリーズの一冊（旺文社）。照井式解法カード 無機化学の最重点より網羅性があり、反応式の作り方を酸化還元…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 5／50〜65</span></div>
       </a>
-      <a class="bcard" href="/science/books/setsuda-muki/" style="--bc:#2E7D9A">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#2E7D9A"><span class="rt-cov__ph"><b>節田の絶対つまずかない無機化学</b><em>Gakken</em></span><img src="https://www.gakusan.com/bookimage/9784053064240.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://www.gakusan.com/bookimage/9784053064240.jpg|https://books.google.com/books/content?vid=ISBN9784053064240&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784053064240.jpg|https://www.gakusan.com/bookimage_s/9784053064240.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">導入</span><span class="bcard__pub">Gakken</span></div>
-            <b>節田の絶対つまずかない無機化学</b>
-          </div>
-        </div>
-        <p>Gakken から刊行された新刊。評価は準備中です。</p>
-        <div class="bcard__foot"><span class="bcard__prov">新刊・評価準備中</span></div>
-      </a>
-      <a class="bcard" href="/science/books/setsuda-yuki/" style="--bc:#2E7D9A">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#2E7D9A"><span class="rt-cov__ph"><b>節田の絶対つまずかない有機化学</b><em>Gakken</em></span><img src="https://www.gakusan.com/bookimage/9784053064233.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://www.gakusan.com/bookimage/9784053064233.jpg|https://books.google.com/books/content?vid=ISBN9784053064233&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784053064233.jpg|https://www.gakusan.com/bookimage_s/9784053064233.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">導入</span><span class="bcard__pub">Gakken</span></div>
-            <b>節田の絶対つまずかない有機化学</b>
-          </div>
-        </div>
-        <p>Gakken から刊行された新刊。評価は準備中です。</p>
-        <div class="bcard__foot"><span class="bcard__prov">新刊・評価準備中</span></div>
-      </a>
-      <a class="bcard" href="/science/books/setsuda-riron/" style="--bc:#2E7D9A">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#2E7D9A"><span class="rt-cov__ph"><b>節田の絶対つまずかない理論化学</b><em>Gakken</em></span><img src="https://www.gakusan.com/bookimage/9784053064189.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://www.gakusan.com/bookimage/9784053064189.jpg|https://books.google.com/books/content?vid=ISBN9784053064189&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784053064189.jpg|https://www.gakusan.com/bookimage_s/9784053064189.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">導入</span><span class="bcard__pub">Gakken</span></div>
-            <b>節田の絶対つまずかない理論化学</b>
-          </div>
-        </div>
-        <p>Gakken から刊行された新刊。評価は準備中です。</p>
-        <div class="bcard__foot"><span class="bcard__prov">新刊・評価準備中</span></div>
-      </a>
+      <div class="brow" id="setsuda-muki" style="--bc:#2E7D9A">
+        <div class="bcard__top"><span class="bcard__stage">導入</span><span class="bcard__pub">Gakken</span></div>
+        <b>節田の絶対つまずかない無機化学</b>
+        <div class="bcard__foot"><span>ISBN 9784053064240</span></div>
+      </div>
+      <div class="brow" id="setsuda-yuki" style="--bc:#2E7D9A">
+        <div class="bcard__top"><span class="bcard__stage">導入</span><span class="bcard__pub">Gakken</span></div>
+        <b>節田の絶対つまずかない有機化学</b>
+        <div class="bcard__foot"><span>ISBN 9784053064233</span></div>
+      </div>
+      <div class="brow" id="setsuda-riron" style="--bc:#2E7D9A">
+        <div class="bcard__top"><span class="bcard__stage">導入</span><span class="bcard__pub">Gakken</span></div>
+        <b>節田の絶対つまずかない理論化学</b>
+        <div class="bcard__foot"><span>ISBN 9784053064189</span></div>
+      </div>
       </div>
       <h3 class="grp">生物<span>16冊</span></h3>
       <div class="bcards">
@@ -995,17 +967,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>大森徹による生物基礎・生物の全範囲講義（旺文社）。同著者の大森徹の最強講義126講より分量を抑え、入試で問われる水準に絞る。新課程に対応。12…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 4／48〜65</span></div>
       </a>
-      <a class="bcard" href="/science/books/suzukawa-theme200/" style="--bc:#2E7D9A">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#2E7D9A"><span class="rt-cov__ph"><b>鈴川のとにかく伝えたい生物テーマ200</b><em>代々木ライブラリー</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/486346780X.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/486346780X.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/486346780X.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/486346780X.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/486346780X.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/486346780X.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784863467804.jpg|https://books.google.com/books/content?vid=ISBN9784863467804&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784863467804.jpg|https://www.gakusan.com/bookimage_s/9784863467804.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">導入</span><span class="bcard__pub">代々木ライブラリー</span></div>
-            <b>鈴川のとにかく伝えたい生物テーマ200</b>
-          </div>
-        </div>
-        <p>入試で差がつく200テーマに絞って講義する参考書（代々木ライブラリー）。全範囲を順に追う生物合格77講と違い、1テーマが見開きから数ページで完…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 5／50〜68</span></div>
-      </a>
+      <div class="brow" id="suzukawa-theme200" style="--bc:#2E7D9A">
+        <div class="bcard__top"><span class="bcard__stage">導入</span><span class="bcard__pub">代々木ライブラリー</span></div>
+        <b>鈴川のとにかく伝えたい生物テーマ200</b>
+        <p>入試で差がつく200テーマに絞って講義する参考書（代々木ライブラリー）。</p>
+        <div class="bcard__foot"><span>難易度 5 / 10</span><span>ISBN 9784863467804</span></div>
+      </div>
       <a class="bcard" href="/science/books/tabe-77ko/" style="--bc:#2E7D9A">
         <div class="bcard__head">
           <span class="rt-cov" style="--cc:#2E7D9A"><span class="rt-cov__ph"><b>生物合格77講</b><em>ナガセ(東進ブックス)</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4890858466.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4890858466.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4890858466.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4890858466.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4890858466.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4890858466.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784890858460.jpg|https://books.google.com/books/content?vid=ISBN9784890858460&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784890858460.jpg|https://www.gakusan.com/bookimage_s/9784890858460.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
@@ -1028,17 +995,11 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>生物基礎・生物の全範囲を126講に分けた大森徹の講義参考書。同じ帯の生物合格77講より収録量が多く、848ページを辞書として引く使い方が現実的…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 6／55〜72</span></div>
       </a>
-      <a class="bcard" href="/science/books/level0-seibutsu-1/" style="--bc:#2E7D9A">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#2E7D9A"><span class="rt-cov__ph"><b>レベル0からはじめる生物 Part 1</b><em>ナガセ(東進ブックス)</em></span><img src="https://www.gakusan.com/bookimage/9784868270133.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://www.gakusan.com/bookimage/9784868270133.jpg|https://books.google.com/books/content?vid=ISBN9784868270133&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784868270133.jpg|https://www.gakusan.com/bookimage_s/9784868270133.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">導入</span><span class="bcard__pub">ナガセ(東進ブックス)</span></div>
-            <b>レベル0からはじめる生物 Part 1</b>
-          </div>
-        </div>
-        <p>ナガセ(東進ブックス) から刊行された新刊。評価は準備中です。</p>
-        <div class="bcard__foot"><span class="bcard__prov">新刊・評価準備中</span></div>
-      </a>
+      <div class="brow" id="level0-seibutsu-1" style="--bc:#2E7D9A">
+        <div class="bcard__top"><span class="bcard__stage">導入</span><span class="bcard__pub">ナガセ(東進ブックス)</span></div>
+        <b>レベル0からはじめる生物 Part 1</b>
+        <div class="bcard__foot"><span>ISBN 9784868270133</span></div>
+      </div>
       </div>
       <h3 class="grp">地学<span>8冊</span></h3>
       <div class="bcards">
@@ -1705,17 +1666,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>数研出版の傍用問題集（2023年改訂版）。要項→基本→標準→発展の段階配列で約600題を解く。同規模のセミナー物理基礎+物理と違い、学校採用専…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 3／42〜58</span></div>
       </a>
-      <a class="bcard" href="/science/books/rakumasu-butsuri/" style="--bc:#24427C">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#24427C"><span class="rt-cov__ph"><b>らくらくマスター物理基礎・物理</b><em>河合出版</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4777225976.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4777225976.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4777225976.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4777225976.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4777225976.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4777225976.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784777225972.jpg|https://books.google.com/books/content?vid=ISBN9784777225972&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784777225972.jpg|https://www.gakusan.com/bookimage_s/9784777225972.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">基礎</span><span class="bcard__pub">河合出版</span></div>
-            <b>らくらくマスター物理基礎・物理</b>
-          </div>
-        </div>
-        <p>河合出版の分野別基礎問題集（2023年六訂版）。例題158問で公式の使い方を学び、基本問題141問で定着させる。同じ基礎固めでもセミナー物理基…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 4／42〜55</span></div>
-      </a>
+      <div class="brow" id="rakumasu-butsuri" style="--bc:#24427C">
+        <div class="bcard__top"><span class="bcard__stage">基礎</span><span class="bcard__pub">河合出版</span></div>
+        <b>らくらくマスター物理基礎・物理</b>
+        <p>河合出版の分野別基礎問題集（2023年六訂版）。</p>
+        <div class="bcard__foot"><span>難易度 4 / 10</span><span>ISBN 9784777225972</span></div>
+      </div>
       <a class="bcard" href="/science/books/essence-netsu/" style="--bc:#24427C">
         <div class="bcard__head">
           <span class="rt-cov" style="--cc:#24427C"><span class="rt-cov__ph"><b>物理のエッセンス 熱・電磁気・原子</b><em>河合出版</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4777227243.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4777227243.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4777227243.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4777227243.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4777227243.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4777227243.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784777227242.jpg|https://books.google.com/books/content?vid=ISBN9784777227242&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784777227242.jpg|https://www.gakusan.com/bookimage_s/9784777227242.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
@@ -2239,17 +2195,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>数研出版の書き込み式問題集の生物版（改訂版）。要点を空欄補充で整理してから基本問題に進む。同社のリードα生物基礎+生物より題数を絞り、市販で解…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 3／42〜58</span></div>
       </a>
-      <a class="bcard" href="/science/books/kango-mondaishu/" style="--bc:#24427C">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#24427C"><span class="rt-cov__ph"><b>看護系受験問題集 生物基礎+生物</b><em>数研出版</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4410282050.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4410282050.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4410282050.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4410282050.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4410282050.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4410282050.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784410282058.jpg|https://books.google.com/books/content?vid=ISBN9784410282058&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784410282058.jpg|https://www.gakusan.com/bookimage_s/9784410282058.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">基礎</span><span class="bcard__pub">数研出版</span></div>
-            <b>看護系受験問題集 生物基礎+生物</b>
-          </div>
-        </div>
-        <p>数研出版の看護医療系入試向け問題集（新課程）。生物の問題集の中では珍しく、看護・医療系で問われる範囲に収録を絞り、基本問題から入試実戦問題まで…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 3／42〜58</span></div>
-      </a>
+      <div class="brow" id="kango-mondaishu" style="--bc:#24427C">
+        <div class="bcard__top"><span class="bcard__stage">基礎</span><span class="bcard__pub">数研出版</span></div>
+        <b>看護系受験問題集 生物基礎+生物</b>
+        <p>数研出版の看護医療系入試向け問題集（新課程）。</p>
+        <div class="bcard__foot"><span>難易度 3 / 10</span><span>ISBN 9784410282058</span></div>
+      </div>
       <a class="bcard" href="/science/books/nyumon-mondai-seiko/" style="--bc:#24427C">
         <div class="bcard__head">
           <span class="rt-cov" style="--cc:#24427C"><span class="rt-cov__ph"><b>生物 入門問題精講</b><em>旺文社</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/401035254X.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/401035254X.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/401035254X.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/401035254X.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/401035254X.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/401035254X.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784010352540.jpg|https://books.google.com/books/content?vid=ISBN9784010352540&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784010352540.jpg|https://www.gakusan.com/bookimage_s/9784010352540.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
@@ -2429,28 +2380,18 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>要点整理、基本問題、発展問題に加えて共通テスト対策問題を収める傍用問題集。セミナー地学基礎と同じ帯だが、共テ形式の演習が本体に含まれる。啓林館…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 3／42〜60</span></div>
       </a>
-      <a class="bcard" href="/science/books/lead-alpha-chigaku-kiso/" style="--bc:#24427C">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#24427C"><span class="rt-cov__ph"><b>リードα地学基礎</b><em>数研出版</em></span><img src="https://www.chart.co.jp/wp_item/wp-content/uploads/2021/10/28718.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://www.chart.co.jp/wp_item/wp-content/uploads/2021/10/28718.jpg|https://images-fe.ssl-images-amazon.com/images/P/4410287184.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4410287184.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4410287184.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4410287184.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4410287184.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784410287183.jpg|https://books.google.com/books/content?vid=ISBN9784410287183&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784410287183.jpg|https://www.gakusan.com/bookimage_s/9784410287183.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">基礎</span><span class="bcard__pub">数研出版</span></div>
-            <b>リードα地学基礎</b>
-          </div>
-        </div>
-        <p>数研の傍用問題集で、リードLightノート地学基礎より発展問題が厚い。要項整理から入試レベルの発展問題まで段階的に進む。学校で配られた人や、二…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 4／45〜60</span></div>
-      </a>
-      <a class="bcard" href="/science/books/kuwashikute-chigaku-kiso/" style="--bc:#24427C">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#24427C"><span class="rt-cov__ph"><b>くわしくてわかりやすい地学基礎問題集</b><em>河合出版</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4777219437.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4777219437.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4777219437.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4777219437.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4777219437.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4777219437.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784777219438.jpg|https://books.google.com/books/content?vid=ISBN9784777219438&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784777219438.jpg|https://www.gakusan.com/bookimage_s/9784777219438.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">基礎</span><span class="bcard__pub">河合出版</span></div>
-            <b>くわしくてわかりやすい地学基礎問題集</b>
-          </div>
-        </div>
-        <p>分野別に約150題を並べた地学基礎の問題集で、1問ごとに周辺知識や図の読み方まで解説する。マーク式基礎問題集 地学基礎より解説が長く、問題数は…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 4／48〜62</span></div>
-      </a>
+      <div class="brow" id="lead-alpha-chigaku-kiso" style="--bc:#24427C">
+        <div class="bcard__top"><span class="bcard__stage">基礎</span><span class="bcard__pub">数研出版</span></div>
+        <b>リードα地学基礎</b>
+        <p>数研の傍用問題集で、リードLightノート地学基礎より発展問題が厚い。</p>
+        <div class="bcard__foot"><span>難易度 4 / 10</span><span>ISBN 9784410287183</span></div>
+      </div>
+      <div class="brow" id="kuwashikute-chigaku-kiso" style="--bc:#24427C">
+        <div class="bcard__top"><span class="bcard__stage">基礎</span><span class="bcard__pub">河合出版</span></div>
+        <b>くわしくてわかりやすい地学基礎問題集</b>
+        <p>分野別に約150題を並べた地学基礎の問題集で、1問ごとに周辺知識や図の読み方まで解説する。</p>
+        <div class="bcard__foot"><span>難易度 4 / 10</span><span>ISBN 9784777219438</span></div>
+      </div>
       </div>
     </section>
 
@@ -2558,17 +2499,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>入試問題から選んだ良問を標準的なA問題と応用のB問題に分けて収める数研出版の演習書。毎年改訂される点が理系標準問題集 生物との違い。生物 基礎…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 6／55〜70</span></div>
       </a>
-      <a class="bcard" href="/science/books/seibutsu-sogo-40/" style="--bc:#5B4E9E">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#5B4E9E"><span class="rt-cov__ph"><b>生物総合40題</b><em>駿台文庫</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4796117733.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4796117733.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4796117733.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4796117733.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4796117733.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4796117733.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784796117739.jpg|https://books.google.com/books/content?vid=ISBN9784796117739&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784796117739.jpg|https://www.gakusan.com/bookimage_s/9784796117739.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">標準</span><span class="bcard__pub">駿台文庫</span></div>
-            <b>生物総合40題</b>
-          </div>
-        </div>
-        <p>複数分野にまたがる融合問題40題を集めた駿台文庫の総合演習書。分野別に並ぶ生物 重要問題集と違い、本番同様に単元をまたぐ問題で通す。分野別演習…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 6／55〜70</span></div>
-      </a>
+      <div class="brow" id="seibutsu-sogo-40" style="--bc:#5B4E9E">
+        <div class="bcard__top"><span class="bcard__stage">標準</span><span class="bcard__pub">駿台文庫</span></div>
+        <b>生物総合40題</b>
+        <p>複数分野にまたがる融合問題40題を集めた駿台文庫の総合演習書。</p>
+        <div class="bcard__foot"><span>難易度 6 / 10</span><span>ISBN 9784796117739</span></div>
+      </div>
       <a class="bcard" href="/science/books/rikei-hyojun-seibutsu/" style="--bc:#5B4E9E">
         <div class="bcard__head">
           <span class="rt-cov" style="--cc:#5B4E9E"><span class="rt-cov__ph"><b>理系標準問題集 生物</b><em>駿台文庫</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4796117857.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4796117857.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4796117857.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4796117857.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4796117857.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4796117857.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784796117852.jpg|https://books.google.com/books/content?vid=ISBN9784796117852&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784796117852.jpg|https://www.gakusan.com/bookimage_s/9784796117852.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
@@ -2583,17 +2519,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
       </div>
       <h3 class="grp">物理<span>18冊</span></h3>
       <div class="bcards">
-      <a class="bcard" href="/science/books/tamechika-all-in-one/" style="--bc:#5B4E9E">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#5B4E9E"><span class="rt-cov__ph"><b>為近の物理基礎&amp;物理 物理問題集 All in ONE</b><em>学研プラス</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4053043271.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4053043271.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4053043271.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4053043271.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4053043271.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4053043271.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784053043276.jpg|https://books.google.com/books/content?vid=ISBN9784053043276&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784053043276.jpg|https://www.gakusan.com/bookimage_s/9784053043276.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">標準</span><span class="bcard__pub">学研プラス</span></div>
-            <b>為近の物理基礎&amp;物理 物理問題集 All in ONE</b>
-          </div>
-        </div>
-        <p>入試基礎から難関大までをLevel1〜3の3段階で並べた網羅型問題集（学研プラス・2015年）。5分野を1冊に収める。良問の風より難度の幅が広…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 5／45〜65</span></div>
-      </a>
+      <div class="brow" id="tamechika-all-in-one" style="--bc:#5B4E9E">
+        <div class="bcard__top"><span class="bcard__stage">標準</span><span class="bcard__pub">学研プラス</span></div>
+        <b>為近の物理基礎&amp;物理 物理問題集 All in ONE</b>
+        <p>入試基礎から難関大までをLevel1〜3の3段階で並べた網羅型問題集（学研プラス・2015年）。</p>
+        <div class="bcard__foot"><span>難易度 5 / 10</span><span>ISBN 9784053043276</span></div>
+      </div>
       <a class="bcard" href="/science/books/golden-route-butsuri-hyojun/" style="--bc:#5B4E9E">
         <div class="bcard__head">
           <span class="rt-cov" style="--cc:#5B4E9E"><span class="rt-cov__ph"><b>ゴールデンルート 物理 標準編</b><em>KADOKAWA</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4046044756.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4046044756.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4046044756.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4046044756.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4046044756.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4046044756.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784046044754.jpg|https://books.google.com/books/content?vid=ISBN9784046044754&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784046044754.jpg|https://www.gakusan.com/bookimage_s/9784046044754.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
@@ -2616,17 +2547,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>駿台講師の三幣剛史による入試標準レベルの典型問題集（文英堂、2024年）。問題編176ページに取り外し式の解答・解説編が付く。物理重要問題集よ…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 5／50〜62</span></div>
       </a>
-      <a class="bcard" href="/science/books/ryomon-butsuri-kiso/" style="--bc:#5B4E9E">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#5B4E9E"><span class="rt-cov__ph"><b>物理の良問問題集 物理基礎・物理</b><em>旺文社</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4010354763.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4010354763.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4010354763.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4010354763.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4010354763.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4010354763.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784010354766.jpg|https://books.google.com/books/content?vid=ISBN9784010354766&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784010354766.jpg|https://www.gakusan.com/bookimage_s/9784010354766.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">標準</span><span class="bcard__pub">旺文社</span></div>
-            <b>物理の良問問題集 物理基礎・物理</b>
-          </div>
-        </div>
-        <p>中川雅夫による網羅型問題集（旺文社・2025年改訂版）。確認問題・必須問題・レベルアップ問題の3段階で256問を並べる。良問の風より段階の刻み…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 5／50〜62</span></div>
-      </a>
+      <div class="brow" id="ryomon-butsuri-kiso" style="--bc:#5B4E9E">
+        <div class="bcard__top"><span class="bcard__stage">標準</span><span class="bcard__pub">旺文社</span></div>
+        <b>物理の良問問題集 物理基礎・物理</b>
+        <p>中川雅夫による網羅型問題集（旺文社・2025年改訂版）。</p>
+        <div class="bcard__foot"><span>難易度 5 / 10</span><span>ISBN 9784010354766</span></div>
+      </div>
       <a class="bcard" href="/science/books/hiden-butsuri-high/" style="--bc:#5B4E9E">
         <div class="bcard__head">
           <span class="rt-cov" style="--cc:#5B4E9E"><span class="rt-cov__ph"><b>秘伝の物理問題集High 力学・熱・波動・電磁気・原子</b><em>学研プラス（Gakken）</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4053045622.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4053045622.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4053045622.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4053045622.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4053045622.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4053045622.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784053045621.jpg|https://books.google.com/books/content?vid=ISBN9784053045621&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784053045621.jpg|https://www.gakusan.com/bookimage_s/9784053045621.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
@@ -2748,39 +2674,21 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>駿台受験シリーズの物理の標準問題集で、2026年1月に四訂版が出た。同じ駿台の化学版と並ぶ入試標準の演習書で、物理重要問題集と近い帯。基礎を終…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 6／55〜68</span></div>
       </a>
-      <a class="bcard" href="/science/books/tamechika-miyaburu-denjiki/" style="--bc:#5B4E9E">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#5B4E9E"><span class="rt-cov__ph"><b>為近の解法を見抜く物理 電磁気・熱・原子</b><em>Gakken</em></span><img src="https://www.gakusan.com/bookimage/9784053064479.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://www.gakusan.com/bookimage/9784053064479.jpg|https://books.google.com/books/content?vid=ISBN9784053064479&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784053064479.jpg|https://www.gakusan.com/bookimage_s/9784053064479.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">標準</span><span class="bcard__pub">Gakken</span></div>
-            <b>為近の解法を見抜く物理 電磁気・熱・原子</b>
-          </div>
-        </div>
-        <p>Gakken から刊行された新刊。評価は準備中です。</p>
-        <div class="bcard__foot"><span class="bcard__prov">新刊・評価準備中</span></div>
-      </a>
-      <a class="bcard" href="/science/books/tamechika-miyaburu-rikigaku-hadou/" style="--bc:#5B4E9E">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#5B4E9E"><span class="rt-cov__ph"><b>為近の解法を見抜く物理 力学・波動</b><em>Gakken</em></span><img src="https://www.gakusan.com/bookimage/9784053064462.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://www.gakusan.com/bookimage/9784053064462.jpg|https://books.google.com/books/content?vid=ISBN9784053064462&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784053064462.jpg|https://www.gakusan.com/bookimage_s/9784053064462.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">標準</span><span class="bcard__pub">Gakken</span></div>
-            <b>為近の解法を見抜く物理 力学・波動</b>
-          </div>
-        </div>
-        <p>Gakken から刊行された新刊。評価は準備中です。</p>
-        <div class="bcard__foot"><span class="bcard__prov">新刊・評価準備中</span></div>
-      </a>
-      <a class="bcard" href="/science/books/teppan100-butsuri/" style="--bc:#5B4E9E">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#5B4E9E"><span class="rt-cov__ph"><b>物理 鉄板の100題</b><em>KADOKAWA</em></span><img src="https://www.gakusan.com/bookimage/9784046074454.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://www.gakusan.com/bookimage/9784046074454.jpg|https://books.google.com/books/content?vid=ISBN9784046074454&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784046074454.jpg|https://www.gakusan.com/bookimage_s/9784046074454.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">標準</span><span class="bcard__pub">KADOKAWA</span></div>
-            <b>物理 鉄板の100題</b>
-          </div>
-        </div>
-        <p>KADOKAWA から刊行された新刊。評価は準備中です。</p>
-        <div class="bcard__foot"><span class="bcard__prov">新刊・評価準備中</span></div>
-      </a>
+      <div class="brow" id="tamechika-miyaburu-denjiki" style="--bc:#5B4E9E">
+        <div class="bcard__top"><span class="bcard__stage">標準</span><span class="bcard__pub">Gakken</span></div>
+        <b>為近の解法を見抜く物理 電磁気・熱・原子</b>
+        <div class="bcard__foot"><span>ISBN 9784053064479</span></div>
+      </div>
+      <div class="brow" id="tamechika-miyaburu-rikigaku-hadou" style="--bc:#5B4E9E">
+        <div class="bcard__top"><span class="bcard__stage">標準</span><span class="bcard__pub">Gakken</span></div>
+        <b>為近の解法を見抜く物理 力学・波動</b>
+        <div class="bcard__foot"><span>ISBN 9784053064462</span></div>
+      </div>
+      <div class="brow" id="teppan100-butsuri" style="--bc:#5B4E9E">
+        <div class="bcard__top"><span class="bcard__stage">標準</span><span class="bcard__pub">KADOKAWA</span></div>
+        <b>物理 鉄板の100題</b>
+        <div class="bcard__foot"><span>ISBN 9784046074454</span></div>
+      </div>
       </div>
       <h3 class="grp">化学<span>14冊</span></h3>
       <div class="bcards">
@@ -2916,28 +2824,16 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>入試の良問を基本からハイレベルまで段階的に収め、全分野を網羅する問題集（駿台文庫、五訂版・2024年、392ページ）。解答・解説は別冊で、現行…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 6／55〜68</span></div>
       </a>
-      <a class="bcard" href="/science/books/ryomon-kaze-kagaku-muki-yuki/" style="--bc:#5B4E9E">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#5B4E9E"><span class="rt-cov__ph"><b>良問の風 化学 無機・有機</b><em>河合出版</em></span><img src="https://www.gakusan.com/bookimage/9784777231553.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://www.gakusan.com/bookimage/9784777231553.jpg|https://books.google.com/books/content?vid=ISBN9784777231553&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784777231553.jpg|https://www.gakusan.com/bookimage_s/9784777231553.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">標準</span><span class="bcard__pub">河合出版</span></div>
-            <b>良問の風 化学 無機・有機</b>
-          </div>
-        </div>
-        <p>河合出版 から刊行された新刊。評価は準備中です。</p>
-        <div class="bcard__foot"><span class="bcard__prov">新刊・評価準備中</span></div>
-      </a>
-      <a class="bcard" href="/science/books/ryomon-kaze-kagaku-riron/" style="--bc:#5B4E9E">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#5B4E9E"><span class="rt-cov__ph"><b>良問の風 化学 理論</b><em>河合出版</em></span><img src="https://www.gakusan.com/bookimage/9784777231546.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://www.gakusan.com/bookimage/9784777231546.jpg|https://books.google.com/books/content?vid=ISBN9784777231546&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784777231546.jpg|https://www.gakusan.com/bookimage_s/9784777231546.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">標準</span><span class="bcard__pub">河合出版</span></div>
-            <b>良問の風 化学 理論</b>
-          </div>
-        </div>
-        <p>河合出版 から刊行された新刊。評価は準備中です。</p>
-        <div class="bcard__foot"><span class="bcard__prov">新刊・評価準備中</span></div>
-      </a>
+      <div class="brow" id="ryomon-kaze-kagaku-muki-yuki" style="--bc:#5B4E9E">
+        <div class="bcard__top"><span class="bcard__stage">標準</span><span class="bcard__pub">河合出版</span></div>
+        <b>良問の風 化学 無機・有機</b>
+        <div class="bcard__foot"><span>ISBN 9784777231553</span></div>
+      </div>
+      <div class="brow" id="ryomon-kaze-kagaku-riron" style="--bc:#5B4E9E">
+        <div class="bcard__top"><span class="bcard__stage">標準</span><span class="bcard__pub">河合出版</span></div>
+        <b>良問の風 化学 理論</b>
+        <div class="bcard__foot"><span>ISBN 9784777231546</span></div>
+      </div>
       </div>
       <h3 class="grp">地学<span>1冊</span></h3>
       <div class="bcards">
@@ -3191,28 +3087,17 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>杉山忠男による微積を用いた理論的な物理参考書の上巻、力学・熱学・力学的波動（河合出版、三訂版）。新・物理入門と並ぶ微積物理の本だが、演習編に入…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span>難易度 9／68〜78</span></div>
       </a>
-      <a class="bcard" href="/science/books/tetsuryokukai-toryumon-hado/" style="--bc:#B5432A">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#B5432A"><span class="rt-cov__ph"><b>鉄緑会 物理問題集 登竜門 波動・電磁気・原子篇</b><em>KADOKAWA</em></span><img src="https://www.gakusan.com/bookimage/9784046080202.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://www.gakusan.com/bookimage/9784046080202.jpg|https://books.google.com/books/content?vid=ISBN9784046080202&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784046080202.jpg|https://www.gakusan.com/bookimage_s/9784046080202.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">応用</span><span class="bcard__pub">KADOKAWA</span></div>
-            <b>鉄緑会 物理問題集 登竜門 波動・電磁気・原子篇</b>
-          </div>
-        </div>
-        <p>KADOKAWA から刊行された新刊。評価は準備中です。</p>
-        <div class="bcard__foot"><span class="bcard__prov">新刊・評価準備中</span></div>
-      </a>
-      <a class="bcard" href="/science/books/tetsuryokukai-toryumon-rikigaku/" style="--bc:#B5432A">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#B5432A"><span class="rt-cov__ph"><b>鉄緑会 物理問題集 登竜門 力学・熱力学篇</b><em>KADOKAWA</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4046078367.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4046078367.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4046078367.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4046078367.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4046078367.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4046078367.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784046078360.jpg|https://books.google.com/books/content?vid=ISBN9784046078360&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784046078360.jpg|https://www.gakusan.com/bookimage_s/9784046078360.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">応用</span><span class="bcard__pub">KADOKAWA</span></div>
-            <b>鉄緑会 物理問題集 登竜門 力学・熱力学篇</b>
-          </div>
-        </div>
-        <p>東大・京大受験を専門にする鉄緑会の物理科が編んだ問題集の力学・熱力学篇（2025年12月）。基礎レベルから難問まで3段階に分けた構成で、続刊の…</p>
-        <div class="bcard__foot"><span class="bcard__prov">新刊・評価準備中</span></div>
-      </a>
+      <div class="brow" id="tetsuryokukai-toryumon-hado" style="--bc:#B5432A">
+        <div class="bcard__top"><span class="bcard__stage">応用</span><span class="bcard__pub">KADOKAWA</span></div>
+        <b>鉄緑会 物理問題集 登竜門 波動・電磁気・原子篇</b>
+        <div class="bcard__foot"><span>ISBN 9784046080202</span></div>
+      </div>
+      <div class="brow" id="tetsuryokukai-toryumon-rikigaku" style="--bc:#B5432A">
+        <div class="bcard__top"><span class="bcard__stage">応用</span><span class="bcard__pub">KADOKAWA</span></div>
+        <b>鉄緑会 物理問題集 登竜門 力学・熱力学篇</b>
+        <p>東大・京大受験を専門にする鉄緑会の物理科が編んだ問題集の力学・熱力学篇（2025年12月）。</p>
+        <div class="bcard__foot"><span>ISBN 9784046078360</span></div>
+      </div>
       </div>
       <h3 class="grp">生物<span>12冊</span></h3>
       <div class="bcards">
@@ -3824,28 +3709,18 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>駿台模試とオリジナル問題を約6回分収めた化学基礎の実戦問題集（駿台文庫）。共通テスト総合問題集 化学基礎 (河合・黒本)よりやや難しめの設定で…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 3／42〜56</span></div>
       </a>
-      <a class="bcard" href="/science/books/toshin-jissen-kagakukiso/" style="--bc:#2F6E4F">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#2F6E4F"><span class="rt-cov__ph"><b>東進 共通テスト実戦問題集 化学基礎</b><em>ナガセ（東進ブックス）</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4890858938.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4890858938.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4890858938.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4890858938.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4890858938.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4890858938.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784890858934.jpg|https://books.google.com/books/content?vid=ISBN9784890858934&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784890858934.jpg|https://www.gakusan.com/bookimage_s/9784890858934.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">ナガセ（東進ブックス）</span></div>
-            <b>東進 共通テスト実戦問題集 化学基礎</b>
-          </div>
-        </div>
-        <p>東進のオリジナル予想問題を本番形式で解く化学基礎の実戦問題集（ナガセ）。共通テスト総合問題集 化学基礎 (河合・黒本)と違い模試の過去問ではな…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 3／42〜58</span></div>
-      </a>
-      <a class="bcard" href="/science/books/obunsha-honban-moshi-kagakukiso/" style="--bc:#2F6E4F">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#2F6E4F"><span class="rt-cov__ph"><b>本番模試 化学基礎</b><em>旺文社</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4010354240.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4010354240.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4010354240.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4010354240.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4010354240.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4010354240.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784010354247.jpg|https://books.google.com/books/content?vid=ISBN9784010354247&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784010354247.jpg|https://www.gakusan.com/bookimage_s/9784010354247.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">旺文社</span></div>
-            <b>本番模試 化学基礎</b>
-          </div>
-        </div>
-        <p>オリジナル模試2回分で構成する化学基礎の実戦問題集（旺文社）。約6回分の共通テスト総合問題集 化学基礎 (河合・黒本)より量が少なく、アプリの…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 3／42〜58</span></div>
-      </a>
+      <div class="brow" id="toshin-jissen-kagakukiso" style="--bc:#2F6E4F">
+        <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">ナガセ（東進ブックス）</span></div>
+        <b>東進 共通テスト実戦問題集 化学基礎</b>
+        <p>東進のオリジナル予想問題を本番形式で解く化学基礎の実戦問題集（ナガセ）。</p>
+        <div class="bcard__foot"><span>難易度 3 / 10</span><span>ISBN 9784890858934</span></div>
+      </div>
+      <div class="brow" id="obunsha-honban-moshi-kagakukiso" style="--bc:#2F6E4F">
+        <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">旺文社</span></div>
+        <b>本番模試 化学基礎</b>
+        <p>オリジナル模試2回分で構成する化学基礎の実戦問題集（旺文社）。</p>
+        <div class="bcard__foot"><span>難易度 3 / 10</span><span>ISBN 9784010354247</span></div>
+      </div>
       <a class="bcard" href="/science/books/mark-kiso-yuki/" style="--bc:#2F6E4F">
         <div class="bcard__head">
           <span class="rt-cov" style="--cc:#2F6E4F"><span class="rt-cov__ph"><b>マーク式基礎問題集 化学［有機］</b><em>河合出版</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4777227405.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4777227405.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4777227405.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4777227405.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4777227405.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4777227405.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784777227402.jpg|https://books.google.com/books/content?vid=ISBN9784777227402&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784777227402.jpg|https://www.gakusan.com/bookimage_s/9784777227402.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
@@ -3981,17 +3856,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
       </div>
       <h3 class="grp">生物<span>28冊</span></h3>
       <div class="bcards">
-      <a class="bcard" href="/science/books/highscore-seibutsu-kiso/" style="--bc:#2F6E4F">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#2F6E4F"><span class="rt-cov__ph"><b>ハイスコア!共通テスト攻略 生物基礎</b><em>Z会ソリューションズ</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4865315799.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4865315799.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4865315799.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4865315799.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4865315799.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4865315799.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784865315790.jpg|https://books.google.com/books/content?vid=ISBN9784865315790&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784865315790.jpg|https://www.gakusan.com/bookimage_s/9784865315790.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">Z会ソリューションズ</span></div>
-            <b>ハイスコア!共通テスト攻略 生物基礎</b>
-          </div>
-        </div>
-        <p>要点整理と共通テスト形式の演習を1冊にまとめた生物基礎の対策書で全176ページ。講義が中心のきめる!共通テスト生物基礎より要点整理が簡潔で、往…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 3／42〜58</span></div>
-      </a>
+      <div class="brow" id="highscore-seibutsu-kiso" style="--bc:#2F6E4F">
+        <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">Z会ソリューションズ</span></div>
+        <b>ハイスコア!共通テスト攻略 生物基礎</b>
+        <p>要点整理と共通テスト形式の演習を1冊にまとめた生物基礎の対策書で全176ページ。</p>
+        <div class="bcard__foot"><span>難易度 3 / 10</span><span>ISBN 9784865315790</span></div>
+      </div>
       <a class="bcard" href="/science/books/mark-kiso-seibutsu-kiso/" style="--bc:#2F6E4F">
         <div class="bcard__head">
           <span class="rt-cov" style="--cc:#2F6E4F"><span class="rt-cov__ph"><b>マーク式基礎問題集 生物基礎</b><em>河合出版</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4777227324.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4777227324.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4777227324.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4777227324.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4777227324.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4777227324.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784777227327.jpg|https://books.google.com/books/content?vid=ISBN9784777227327&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784777227327.jpg|https://www.gakusan.com/bookimage_s/9784777227327.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
@@ -4179,17 +4049,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>共通テストの本試験・追試験と試作問題を収録した教学社の過去問集。模試問題を集めた共通テスト総合問題集 生物(河合)と違い、実際の出題そのものを…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 5／45〜70</span></div>
       </a>
-      <a class="bcard" href="/science/books/kyogakusha-shinkatei-koryaku-seibutsu/" style="--bc:#2F6E4F">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#2F6E4F"><span class="rt-cov__ph"><b>共通テスト新課程攻略問題集 生物（共通テスト赤本プラス）</b><em>教学社</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4325254579.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4325254579.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4325254579.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4325254579.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4325254579.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4325254579.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784325254577.jpg|https://books.google.com/books/content?vid=ISBN9784325254577&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784325254577.jpg|https://www.gakusan.com/bookimage_s/9784325254577.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">教学社</span></div>
-            <b>共通テスト新課程攻略問題集 生物（共通テスト赤本プラス）</b>
-          </div>
-        </div>
-        <p>教学社による共通テスト生物のマーク演習書。分野別の対策と予想問題を1冊に収めており、通し形式が中心の共通テスト総合問題集 生物(河合)より弱点…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 5／48〜62</span></div>
-      </a>
+      <div class="brow" id="kyogakusha-shinkatei-koryaku-seibutsu" style="--bc:#2F6E4F">
+        <div class="bcard__top"><span class="bcard__stage">共テ</span><span class="bcard__pub">教学社</span></div>
+        <b>共通テスト新課程攻略問題集 生物（共通テスト赤本プラス）</b>
+        <p>教学社による共通テスト生物のマーク演習書。</p>
+        <div class="bcard__foot"><span>難易度 5 / 10</span><span>ISBN 9784325254577</span></div>
+      </div>
       <a class="bcard" href="/science/books/kyotest-jissen-yozemi-seibutsu/" style="--bc:#2F6E4F">
         <div class="bcard__head">
           <span class="rt-cov" style="--cc:#2F6E4F"><span class="rt-cov__ph"><b>共通テスト実戦問題集 生物(代ゼミ)</b><em>代々木ライブラリー</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4863469381.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4863469381.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4863469381.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4863469381.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4863469381.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4863469381.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784863469389.jpg|https://books.google.com/books/content?vid=ISBN9784863469389&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784863469389.jpg|https://www.gakusan.com/bookimage_s/9784863469389.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
@@ -4482,17 +4347,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>共通テストの本試験・追試験を年度別に収めた過去問集（河合出版）。共通テスト過去問研究 化学 (赤本)と収録範囲が近いが、解説が長く思考力型の設…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 5／48〜62</span></div>
       </a>
-      <a class="bcard" href="/science/books/zenkoku-seikai/" style="--bc:#3D4657">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#3D4657"><span class="rt-cov__ph"><b>全国大学入試問題正解 化学</b><em>旺文社</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4010367717.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4010367717.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4010367717.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4010367717.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4010367717.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4010367717.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784010367711.jpg|https://books.google.com/books/content?vid=ISBN9784010367711&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784010367711.jpg|https://www.gakusan.com/bookimage_s/9784010367711.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">過去問</span><span class="bcard__pub">旺文社</span></div>
-            <b>全国大学入試問題正解 化学</b>
-          </div>
-        </div>
-        <p>全国の主要大学の前年度入試問題と解答を集めた年刊の過去問集（旺文社）。東大の化学25カ年のような1大学の縦の演習と違い、同レベルの他大学へ横に…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span>難易度 7／55〜75</span></div>
-      </a>
+      <div class="brow" id="zenkoku-seikai" style="--bc:#3D4657">
+        <div class="bcard__top"><span class="bcard__stage">過去問</span><span class="bcard__pub">旺文社</span></div>
+        <b>全国大学入試問題正解 化学</b>
+        <p>全国の主要大学の前年度入試問題と解答を集めた年刊の過去問集（旺文社）。</p>
+        <div class="bcard__foot"><span>難易度 7 / 10</span><span>ISBN 9784010367711</span></div>
+      </div>
       <a class="bcard" href="/science/books/hokudai-15/" style="--bc:#3D4657">
         <div class="bcard__head">
           <span class="rt-cov" style="--cc:#3D4657"><span class="rt-cov__ph"><b>北大の化学15カ年</b><em>教学社</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4325266747.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4325266747.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4325266747.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4325266747.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4325266747.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4325266747.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784325266747.jpg|https://books.google.com/books/content?vid=ISBN9784325266747&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784325266747.jpg|https://www.gakusan.com/bookimage_s/9784325266747.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
@@ -4603,17 +4463,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>東大化学25年分を分野別に収めた難関校過去問シリーズ（教学社）。年度別の東大入試詳解25年 化学と違い、分野ごとにまとめて解けるため傾向を掴み…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span>難易度 10／70〜80</span></div>
       </a>
-      <a class="bcard" href="/science/books/todai-shokai-25/" style="--bc:#3D4657">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#3D4657"><span class="rt-cov__ph"><b>東大入試詳解25年 化学</b><em>駿台文庫</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4796124446.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4796124446.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4796124446.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4796124446.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4796124446.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4796124446.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784796124447.jpg|https://books.google.com/books/content?vid=ISBN9784796124447&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784796124447.jpg|https://www.gakusan.com/bookimage_s/9784796124447.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">過去問</span><span class="bcard__pub">駿台文庫</span></div>
-            <b>東大入試詳解25年 化学</b>
-          </div>
-        </div>
-        <p>東大化学25年分を年度別に収めた過去問集（駿台文庫）。分野別の東大の化学25カ年と違い、1年分をまとめて解く本番形式のセット演習に向く。分野別…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span>難易度 10／70〜80</span></div>
-      </a>
+      <div class="brow" id="todai-shokai-25" style="--bc:#3D4657">
+        <div class="bcard__top"><span class="bcard__stage">過去問</span><span class="bcard__pub">駿台文庫</span></div>
+        <b>東大入試詳解25年 化学</b>
+        <p>東大化学25年分を年度別に収めた過去問集（駿台文庫）。</p>
+        <div class="bcard__foot"><span>難易度 10 / 10</span><span>ISBN 9784796124447</span></div>
+      </div>
       </div>
       <h3 class="grp">物理<span>14冊</span></h3>
       <div class="bcards">
@@ -4716,17 +4571,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>岡西利尚による旧東工大（現・東京科学大）の物理20年分を分野別に収録した過去問集（教学社、2025年）。計算量が多く微積的な発想が効く問題が多…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span>難易度 9／68〜78</span></div>
       </a>
-      <a class="bcard" href="/science/books/kyodai-nyushi-shokai-butsuri-25/" style="--bc:#3D4657">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#3D4657"><span class="rt-cov__ph"><b>京大入試詳解25年 物理〈第3版〉</b><em>駿台文庫</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4796124276.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4796124276.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4796124276.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4796124276.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4796124276.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4796124276.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784796124270.jpg|https://books.google.com/books/content?vid=ISBN9784796124270&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784796124270.jpg|https://www.gakusan.com/bookimage_s/9784796124270.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">過去問</span><span class="bcard__pub">駿台文庫</span></div>
-            <b>京大入試詳解25年 物理〈第3版〉</b>
-          </div>
-        </div>
-        <p>京大物理25年分を1冊668頁に収めた駿台の過去問集、第3版（2024年）。京大の物理25カ年（教学社）と収録範囲が重なるが、1冊に集約してい…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span>難易度 10／65〜80</span></div>
-      </a>
+      <div class="brow" id="kyodai-nyushi-shokai-butsuri-25" style="--bc:#3D4657">
+        <div class="bcard__top"><span class="bcard__stage">過去問</span><span class="bcard__pub">駿台文庫</span></div>
+        <b>京大入試詳解25年 物理〈第3版〉</b>
+        <p>京大物理25年分を1冊668頁に収めた駿台の過去問集、第3版（2024年）。</p>
+        <div class="bcard__foot"><span>難易度 10 / 10</span><span>ISBN 9784796124270</span></div>
+      </div>
       <a class="bcard" href="/science/books/todai-nyushi-shokai-butsuri/" style="--bc:#3D4657">
         <div class="bcard__head">
           <span class="rt-cov" style="--cc:#3D4657"><span class="rt-cov__ph"><b>東大入試詳解 物理（上・下）</b><em>駿台文庫</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4796124160.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4796124160.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4796124160.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4796124160.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4796124160.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4796124160.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784796124164.jpg|https://books.google.com/books/content?vid=ISBN9784796124164&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784796124164.jpg|https://www.gakusan.com/bookimage_s/9784796124164.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
@@ -4738,17 +4588,12 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
         <p>東大物理44年分（1980〜2023年度）を上下巻に全問収録した駿台の過去問集（2024年）。東大の物理25カ年と収録が重なるが、年数が長く出…</p>
         <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span>難易度 10／65〜80</span></div>
       </a>
-      <a class="bcard" href="/science/books/tetsuryokukai-todai-butsuri/" style="--bc:#3D4657">
-        <div class="bcard__head">
-          <span class="rt-cov" style="--cc:#3D4657"><span class="rt-cov__ph"><b>鉄緑会東大物理問題集 資料・問題篇/解答篇</b><em>KADOKAWA</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4043300786.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4043300786.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4043300786.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4043300786.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4043300786.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4043300786.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784043300785.jpg|https://books.google.com/books/content?vid=ISBN9784043300785&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784043300785.jpg|https://www.gakusan.com/bookimage_s/9784043300785.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
-          <div class="bcard__meta">
-            <div class="bcard__top"><span class="bcard__stage">過去問</span><span class="bcard__pub">KADOKAWA</span></div>
-            <b>鉄緑会東大物理問題集 資料・問題篇/解答篇</b>
-          </div>
-        </div>
-        <p>鉄緑会が編む東大物理の過去問集で、10年分（2017〜2026年度）にテーマ別の特別講義を付ける（KADOKAWA）。東大の物理25カ年・東大…</p>
-        <div class="bcard__foot"><span class="bcard__diff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span>難易度 10／68〜82</span></div>
-      </a>
+      <div class="brow" id="tetsuryokukai-todai-butsuri" style="--bc:#3D4657">
+        <div class="bcard__top"><span class="bcard__stage">過去問</span><span class="bcard__pub">KADOKAWA</span></div>
+        <b>鉄緑会東大物理問題集 資料・問題篇/解答篇</b>
+        <p>鉄緑会が編む東大物理の過去問集で、10年分（2017〜2026年度）にテーマ別の特別講義を付ける（KADOKAWA）。</p>
+        <div class="bcard__foot"><span>難易度 10 / 10</span><span>ISBN 9784043300785</span></div>
+      </div>
       <a class="bcard" href="/science/books/kyodai-butsuri-25/" style="--bc:#3D4657">
         <div class="bcard__head">
           <span class="rt-cov" style="--cc:#3D4657"><span class="rt-cov__ph"><b>京大の物理25カ年</b><em>教学社</em></span><img src="https://images-fe.ssl-images-amazon.com/images/P/4325266690.09.LZZZZZZZ.jpg" alt="" width="50" height="70" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-srcs="https://images-fe.ssl-images-amazon.com/images/P/4325266690.09.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4325266690.09.LZZZZZZZ.jpg|https://m.media-amazon.com/images/P/4325266690.09.LZZZZZZZ.jpg|https://images-fe.ssl-images-amazon.com/images/P/4325266690.01.LZZZZZZZ.jpg|https://images-na.ssl-images-amazon.com/images/P/4325266690.01.LZZZZZZZ.jpg|https://www.gakusan.com/bookimage/9784325266693.jpg|https://books.google.com/books/content?vid=ISBN9784325266693&amp;printsec=frontcover&amp;img=1&amp;zoom=1|https://cover.openbd.jp/9784325266693.jpg|https://www.gakusan.com/bookimage_s/9784325266693.jpg" data-s="0" onload="if(this.naturalWidth&lt;=1)this.onerror()" onerror="var s=this.dataset.srcs.split('|'),n=+this.dataset.s+1;if(s.length&gt;n){this.dataset.s=n;this.src=s[n]}else{this.remove()}"></span>
@@ -5698,13 +5543,13 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
      "@type": "ListItem",
      "position": 124,
      "name": "亀田和久の化学［理論・無機］が面白いほどわかる本",
-     "url": "https://route-taizen.com/science/books/kameda-rironmuki/"
+     "url": "https://route-taizen.com/science/books/#kameda-rironmuki"
     },
     {
      "@type": "ListItem",
      "position": 125,
      "name": "亀田和久の化学［有機］が面白いほどわかる本",
-     "url": "https://route-taizen.com/science/books/kameda-yuki/"
+     "url": "https://route-taizen.com/science/books/#kameda-yuki"
     },
     {
      "@type": "ListItem",
@@ -6232,13 +6077,13 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
      "@type": "ListItem",
      "position": 213,
      "name": "東大入試詳解25年 化学",
-     "url": "https://route-taizen.com/science/books/todai-shokai-25/"
+     "url": "https://route-taizen.com/science/books/#todai-shokai-25"
     },
     {
      "@type": "ListItem",
      "position": 214,
      "name": "全国大学入試問題正解 化学",
-     "url": "https://route-taizen.com/science/books/zenkoku-seikai/"
+     "url": "https://route-taizen.com/science/books/#zenkoku-seikai"
     },
     {
      "@type": "ListItem",
@@ -6298,7 +6143,7 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
      "@type": "ListItem",
      "position": 224,
      "name": "鈴川のとにかく伝えたい生物テーマ200",
-     "url": "https://route-taizen.com/science/books/suzukawa-theme200/"
+     "url": "https://route-taizen.com/science/books/#suzukawa-theme200"
     },
     {
      "@type": "ListItem",
@@ -6544,7 +6389,7 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
      "@type": "ListItem",
      "position": 265,
      "name": "看護系受験問題集 生物基礎+生物",
-     "url": "https://route-taizen.com/science/books/kango-mondaishu/"
+     "url": "https://route-taizen.com/science/books/#kango-mondaishu"
     },
     {
      "@type": "ListItem",
@@ -6580,7 +6425,7 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
      "@type": "ListItem",
      "position": 271,
      "name": "生物総合40題",
-     "url": "https://route-taizen.com/science/books/seibutsu-sogo-40/"
+     "url": "https://route-taizen.com/science/books/#seibutsu-sogo-40"
     },
     {
      "@type": "ListItem",
@@ -6874,7 +6719,7 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
      "@type": "ListItem",
      "position": 320,
      "name": "リードα地学基礎",
-     "url": "https://route-taizen.com/science/books/lead-alpha-chigaku-kiso/"
+     "url": "https://route-taizen.com/science/books/#lead-alpha-chigaku-kiso"
     },
     {
      "@type": "ListItem",
@@ -6964,7 +6809,7 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
      "@type": "ListItem",
      "position": 335,
      "name": "くわしくてわかりやすい地学基礎問題集",
-     "url": "https://route-taizen.com/science/books/kuwashikute-chigaku-kiso/"
+     "url": "https://route-taizen.com/science/books/#kuwashikute-chigaku-kiso"
     },
     {
      "@type": "ListItem",
@@ -7042,19 +6887,19 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
      "@type": "ListItem",
      "position": 348,
      "name": "らくらくマスター物理基礎・物理",
-     "url": "https://route-taizen.com/science/books/rakumasu-butsuri/"
+     "url": "https://route-taizen.com/science/books/#rakumasu-butsuri"
     },
     {
      "@type": "ListItem",
      "position": 349,
      "name": "為近の物理基礎&物理 物理問題集 All in ONE",
-     "url": "https://route-taizen.com/science/books/tamechika-all-in-one/"
+     "url": "https://route-taizen.com/science/books/#tamechika-all-in-one"
     },
     {
      "@type": "ListItem",
      "position": 350,
      "name": "物理の良問問題集 物理基礎・物理",
-     "url": "https://route-taizen.com/science/books/ryomon-butsuri-kiso/"
+     "url": "https://route-taizen.com/science/books/#ryomon-butsuri-kiso"
     },
     {
      "@type": "ListItem",
@@ -7102,13 +6947,13 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
      "@type": "ListItem",
      "position": 358,
      "name": "京大入試詳解25年 物理〈第3版〉",
-     "url": "https://route-taizen.com/science/books/kyodai-nyushi-shokai-butsuri-25/"
+     "url": "https://route-taizen.com/science/books/#kyodai-nyushi-shokai-butsuri-25"
     },
     {
      "@type": "ListItem",
      "position": 359,
      "name": "鉄緑会東大物理問題集 資料・問題篇/解答篇",
-     "url": "https://route-taizen.com/science/books/tetsuryokukai-todai-butsuri/"
+     "url": "https://route-taizen.com/science/books/#tetsuryokukai-todai-butsuri"
     },
     {
      "@type": "ListItem",
@@ -7132,13 +6977,13 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
      "@type": "ListItem",
      "position": 363,
      "name": "東進 共通テスト実戦問題集 化学基礎",
-     "url": "https://route-taizen.com/science/books/toshin-jissen-kagakukiso/"
+     "url": "https://route-taizen.com/science/books/#toshin-jissen-kagakukiso"
     },
     {
      "@type": "ListItem",
      "position": 364,
      "name": "本番模試 化学基礎",
-     "url": "https://route-taizen.com/science/books/obunsha-honban-moshi-kagakukiso/"
+     "url": "https://route-taizen.com/science/books/#obunsha-honban-moshi-kagakukiso"
     },
     {
      "@type": "ListItem",
@@ -7174,13 +7019,13 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
      "@type": "ListItem",
      "position": 370,
      "name": "ハイスコア!共通テスト攻略 生物基礎",
-     "url": "https://route-taizen.com/science/books/highscore-seibutsu-kiso/"
+     "url": "https://route-taizen.com/science/books/#highscore-seibutsu-kiso"
     },
     {
      "@type": "ListItem",
      "position": 371,
      "name": "共通テスト新課程攻略問題集 生物（共通テスト赤本プラス）",
-     "url": "https://route-taizen.com/science/books/kyogakusha-shinkatei-koryaku-seibutsu/"
+     "url": "https://route-taizen.com/science/books/#kyogakusha-shinkatei-koryaku-seibutsu"
     },
     {
      "@type": "ListItem",
@@ -7198,61 +7043,61 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
      "@type": "ListItem",
      "position": 374,
      "name": "節田の絶対つまずかない理論化学",
-     "url": "https://route-taizen.com/science/books/setsuda-riron/"
+     "url": "https://route-taizen.com/science/books/#setsuda-riron"
     },
     {
      "@type": "ListItem",
      "position": 375,
      "name": "節田の絶対つまずかない無機化学",
-     "url": "https://route-taizen.com/science/books/setsuda-muki/"
+     "url": "https://route-taizen.com/science/books/#setsuda-muki"
     },
     {
      "@type": "ListItem",
      "position": 376,
      "name": "節田の絶対つまずかない有機化学",
-     "url": "https://route-taizen.com/science/books/setsuda-yuki/"
+     "url": "https://route-taizen.com/science/books/#setsuda-yuki"
     },
     {
      "@type": "ListItem",
      "position": 377,
      "name": "為近の解法を見抜く物理 力学・波動",
-     "url": "https://route-taizen.com/science/books/tamechika-miyaburu-rikigaku-hadou/"
+     "url": "https://route-taizen.com/science/books/#tamechika-miyaburu-rikigaku-hadou"
     },
     {
      "@type": "ListItem",
      "position": 378,
      "name": "為近の解法を見抜く物理 電磁気・熱・原子",
-     "url": "https://route-taizen.com/science/books/tamechika-miyaburu-denjiki/"
+     "url": "https://route-taizen.com/science/books/#tamechika-miyaburu-denjiki"
     },
     {
      "@type": "ListItem",
      "position": 379,
      "name": "良問の風 化学 理論",
-     "url": "https://route-taizen.com/science/books/ryomon-kaze-kagaku-riron/"
+     "url": "https://route-taizen.com/science/books/#ryomon-kaze-kagaku-riron"
     },
     {
      "@type": "ListItem",
      "position": 380,
      "name": "良問の風 化学 無機・有機",
-     "url": "https://route-taizen.com/science/books/ryomon-kaze-kagaku-muki-yuki/"
+     "url": "https://route-taizen.com/science/books/#ryomon-kaze-kagaku-muki-yuki"
     },
     {
      "@type": "ListItem",
      "position": 381,
      "name": "物理 鉄板の100題",
-     "url": "https://route-taizen.com/science/books/teppan100-butsuri/"
+     "url": "https://route-taizen.com/science/books/#teppan100-butsuri"
     },
     {
      "@type": "ListItem",
      "position": 382,
      "name": "鉄緑会 物理問題集 登竜門 波動・電磁気・原子篇",
-     "url": "https://route-taizen.com/science/books/tetsuryokukai-toryumon-hado/"
+     "url": "https://route-taizen.com/science/books/#tetsuryokukai-toryumon-hado"
     },
     {
      "@type": "ListItem",
      "position": 383,
      "name": "レベル0からはじめる生物 Part 1",
-     "url": "https://route-taizen.com/science/books/level0-seibutsu-1/"
+     "url": "https://route-taizen.com/science/books/#level0-seibutsu-1"
     },
     {
      "@type": "ListItem",
@@ -7264,7 +7109,7 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
      "@type": "ListItem",
      "position": 385,
      "name": "鉄緑会 物理問題集 登竜門 力学・熱力学篇",
-     "url": "https://route-taizen.com/science/books/tetsuryokukai-toryumon-rikigaku/"
+     "url": "https://route-taizen.com/science/books/#tetsuryokukai-toryumon-rikigaku"
     },
     {
      "@type": "ListItem",
@@ -7282,7 +7127,7 @@ h3.grp span{font-family:var(--mono);font-size:10.5px;color:var(--muted-2);font-w
      "@type": "ListItem",
      "position": 388,
      "name": "導出物理基礎 第6版",
-     "url": "https://route-taizen.com/science/books/doshutsu-butsuri-kiso-6/"
+     "url": "https://route-taizen.com/science/books/#doshutsu-butsuri-kiso-6"
     },
     {
      "@type": "ListItem",

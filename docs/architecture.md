@@ -8,13 +8,15 @@
 |---|---|---|
 | `index.html` | ポータル。7 科目への入口・FAQ・法定表記 | 手で編集 |
 | `<科目>/index.html` | 科目トップの markup。図鑑・志望レベル一覧・講師ルート・学習ガイドの見出し・利用上の注記・フッターのリンクは `build/` が書き込む | markup は手で編集（書き込み区間は触らない） |
-| `<科目>/books/index.html` | 参考書一覧（役割別・難易度順） | 生成 |
+| `<科目>/books/index.html` | 参考書一覧（役割別・難易度順）。個別ページの無い本も、書誌だけの行（`id="<本の id>"` のアンカー付き・リンクなし）で全冊を載せる | 生成 |
 | `<科目>/osusume/index.html` | 参考書おすすめ（ルート採用回数順） | 生成 |
-| `<科目>/books/<id>/index.html` | 参考書 1 冊の詳細ページ | 生成 |
+| `<科目>/books/<id>/index.html` | 参考書 1 冊の詳細ページ。**個別ページを作るのは `build/lib/book-page.mjs` の `hasBookPage()` が真の本だけ**（2026-12-30〜）。作らない本（評価準備中・`build/data/book-page-consolidation.json` に載せた本）の古い URL には、一覧の行 `/<科目>/books/#<id>` へ送る転送だけのページ（`build/lib/redirect-stub.mjs`）を置く | 生成 |
 | `<科目>/routes/index.html` | 志望レベル一覧 | 生成 |
 | `<科目>/routes/<tier>/index.html` | 志望レベル別ルート | 生成 |
 | `<科目>/guides/index.html` | その科目の記事一覧（ジャンルで区切る） | 生成 |
 | `<科目>/guides/<slug>/index.html` | 解説記事 | 生成 |
+| `<科目>/guides/basics/index.html` | 科目トップの学習ガイドを 1 ページにまとめた読みもの。目次から各節（`#g01`〜）へ飛べる（2026-12-30〜。それまでは 1 本 1 ページ） | 生成（`generate-guides-static.mjs`） |
+| `<科目>/guides/basics/<nn>/index.html` | 古い学習ガイドの URL。統合ページの該当の節 `#g<nn>` へ送る転送だけのページ | 同上 |
 | `guides/index.html` | ジャンルの入口 | 生成 |
 | `guides/<ジャンル>/index.html` | ジャンル別の記事一覧（科目をまたぐ） | 生成 |
 | `guides/<slug>/index.html` | 科目に属さない解説記事 | 生成 |
@@ -25,7 +27,7 @@
 | `privacy/index.html` | プライバシーポリシー | 同上 |
 | `disclaimer/index.html` | 免責事項 | 同上 |
 | `ads/index.html` | 広告について | 同上 |
-| `changelog/index.html` | 更新履歴（git のコミット履歴から自動集計） | 同上 |
+| `changelog/index.html` | 更新履歴（`build/data/changelog.json` に受験生に影響する変更だけを手で書く。git の履歴からは作らない） | 同上 |
 | `404.html` | 404 ページ | 手で編集 |
 | `assets/site.css` | 生成ページ共通のスタイル | 手で編集 |
 | `assets/js/share.js` | 3分診断の結果共有と、ルート画面の共有（端末には何も保存しない）。診断を持つ 5 科目の科目トップから読み込む | 手で編集 |
@@ -50,6 +52,10 @@
 | `build/` | 生成スクリプト | 手で編集 |
 | `build/lib/ads.mjs` | Google AdSense の ID・広告枠。広告の出力はここ 1 か所で決まる | `apply-adsense.mjs` が書き換える |
 | `build/lib/flow.mjs` | 役割どうしの接続表。「次に進む本」の生成はここが正本 | 手で編集 |
+| `build/lib/book-page.mjs` | **書籍の個別ページを作るかの判定の正本**（`bookPageStatus`・`hasBookPage`・`bookHref`）。評価準備中の本と、集約の一覧に載せた本は作らない。集約の一覧の本でも、記事・志望校別ルート・大学別ページの本文から参照されていれば残す（評価準備中の本は残さない）。サイト内の本へのリンクはすべて `bookHref` を通し、ブラウザ側へは配信データの印で渡す | 手で編集 |
+| `build/lib/redirect-stub.mjs` | 古い URL に置く転送だけの HTML（meta refresh 0 秒＋canonical・本文 1 行のリンク・計測なし）と、その判別（`isRedirectStub`）。GitHub Pages が 301 を返せないための代わり。sitemap には入れず、検査は意図した転送だけを許す | 手で編集 |
+| `build/lib/about-stats.mjs` | `/about/` に出す件数（難易度を付けた冊数・書誌の照合の件数・大学の出典の件数）を収録データから数える。`generate-legal.mjs` と `apply-count.mjs`（冊数の検査で正しい値として認める）の両方が使う | 手で編集 |
+| `build/data/book-page-consolidation.json` | 個別ページを作らず一覧にまとめる本（理由・計測期間・取得日つき）と、記事の自動の表から参照されているので残す本（`keep`）。行を消せば次のビルドで個別ページが戻る | 手で編集 |
 | `build/lib/route-hours.mjs` | ルート 1 本ぶんの冊数と想定学習時間の集計。記事の表はここから作る | 手で編集 |
 | `build/lib/compare-note.mjs` | 関連書カードに出す「そのページの本との差分」。相手の概要文を複製しないための節 | 手で編集 |
 | `build/lib/pace.mjs` | 想定学習時間を日数に割った「1 周にかかる期間」。総時間として読める本だけが対象 | 手で編集 |
@@ -222,7 +228,7 @@ node build/generate-books.mjs math ao
 | `build/lib/pace.mjs` | 「1 周にかかる期間の目安」。`hours` が `"N〜Nh"` の本だけに出す（「随時参照」「通年並行」には出さない） |
 | `build/lib/scale.mjs` | 難易度 10 段階の定義と表示。数字の意味はここ 1 か所で決まる |
 | `build/lib/series.mjs` | 複数の巻を 1 レコードで扱っている本の判定 |
-| `build/lib/updated.mjs` | 最終更新日。git のコミット日と、レコード単位のハッシュ台帳 |
+| `build/lib/updated.mjs` | 最終更新日。中身のハッシュを台帳（`build/data/record-dates.json`）に控え、読者に見える中身が変わった日を出す（git の日付は使わない） |
 | `build/content/articles.mjs` | 解説記事の本文 |
 | `build/content/article-categories.mjs` | 解説記事のジャンル（`/guides/<ジャンル>/` の正本） |
 | `build/content/legal.mjs` | 信頼性ページの本文 |
@@ -349,7 +355,7 @@ node build/generate-books.mjs math ao
 |---|---|
 | 科目ごとの目標偏差値の表 | `universities.json` の `h`（科目ごとに値が違う） |
 | 科目ごとの出題形式 | 同 `no`。**このページの主役** |
-| ルートで最初に使う本（科目あたり 5 冊まで） | `routes.json` の該当 tier から、トラックを持ち回りで拾う |
+| その大学の出題に噛み合う本（科目あたり `MAX_BOOKS_PER_SUBJECT` 冊、トラックを分けるときは `MAX_BOOKS_PER_TRACK` 冊ずつ。`build/lib/uni-book-picks.mjs`） | `routes.json` の該当 tier から、出題の特徴・`BOOKS[].unis` のタグ・目標偏差値で選ぶ |
 | 過去問 | 大学名を検索語に入れた Amazon / 楽天の検索結果 |
 | 同じ志望レベルの大学 | 台帳（内部リンク） |
 
@@ -357,9 +363,10 @@ node build/generate-books.mjs math ao
 
 - **5 科目すべてのデータが揃っている大学だけをページにする。** 理科だけの 21 校
   （九州工業大学など）は固有テキストが 140 字前後しかない。台帳に入れると生成が落ちる
-- **参考書のリストを 5 冊より増やさない。** 増やすと、志望レベルが同じ大学どうしで
+- **参考書のリストを上の上限より増やさない。** 増やすと、志望レベルが同じ大学どうしで
   ページの大半が一致する。固有テキスト（`no` の 5 科目合計）は 160 校すべてで 400 字以上
   あるので、比率を保つ
+- **160 枚に同じ文の説明を置かない**（2026-12-30〜）。入試区分の一般論・節のリード・医学科の一般論・出題の特徴ごとの対策の説明文など、大学によらない文は外すか 1 回の短い文にし、事実（科目・配点・出題構成・出典）だけを大学ごとに出す。「課されます。」だけのような中身の無い行は、データから中身を足せないなら出さない。戻っていないことは `test/uni-pages.test.mjs` が見る
 - **`build/data/university-slugs.json` の `slug` を公開後に変えない。** 変えると
   公開済みの URL が 404 になる。エイリアスから正規表現で導出しないのはこのため
 
@@ -441,14 +448,14 @@ print(sorted(set(bad)) or 'リンク切れなし')
 
 | 対象 | 求め方 |
 |---|---|
-| 1 ページ = 1 ファイル（解説記事・信頼性ページ） | git の最終コミット日（`build/lib/updated.mjs` の `fileDate()`） |
+| 1 ページ = 1 ファイル（信頼性ページなど） | ファイルの中身（HTML は `<main>` の文字）のハッシュを台帳に控え、中身が変わった日を使う（`build/lib/updated.mjs` の `fileDate()`。git の日付は使わない） |
 | 1 ファイルに多数のレコード（書籍 1 冊・科目トップ） | レコードのハッシュを `build/data/record-dates.json` に控え、**中身が変わった日**を使う |
 
 科目 HTML を 1 文字直しただけで 252 冊ぜんぶの更新日が動かないよう、後者は git の日付を使わない。台帳は増えるだけで消さないので、生成を科目単位・1 冊単位で流しても実行しなかった本の日付は残る。
 
 日付は画面の `<time datetime>` と JSON-LD の `dateModified`、`sitemap.xml` の `lastmod` の 3 つに同じ値が出る。`sitemap.xml` は各ページの `<time datetime>` を読んで作るので、**`generate-sitemap.mjs` は必ず最後に流す**。
 
-`/changelog/` は git のコミット履歴のうちデータ・生成物に触ったものを日付ごとにまとめて出す。自動コミット（冊数そろえ）と作業中の保存は落とす。手書きの changelog は作らない。
+`/changelog/` は `build/data/changelog.json` を日付ごとに並べて出す。受験生に影響する追加・訂正・年度更新だけを受験生の言葉で手で書き、git のコミット履歴からは作らない（開発の作業記録は受験生にとっての更新履歴ではないため）。
 
 ## 科目トップの静的化
 

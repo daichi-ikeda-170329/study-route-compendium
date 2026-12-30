@@ -107,7 +107,8 @@
   function cells(x) {
     var b = x.book, d = x.d, cfg = d.config;
     var st = d.stages[b.stage] || {};
-    var href = '/' + x.key.dir + '/books/' + b.id + '/';
+    /* 個別ページの無い本（配信データの noPage。判定は build/lib/book-page.mjs）は一覧の行へ張る */
+    var href = b.noPage ? '/' + x.key.dir + '/books/#' + b.id : '/' + x.key.dir + '/books/' + b.id + '/';
     var rel = cfg.amazonTag ? 'nofollow sponsored noopener noreferrer' : 'nofollow noopener noreferrer';
     var rk = rakutenURL(b, cfg);
     return {

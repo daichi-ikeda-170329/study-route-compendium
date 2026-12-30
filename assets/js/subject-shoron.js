@@ -215,7 +215,8 @@ function openModal(id){
   }).join("");
   const az = amazonURL(b), rk = rakutenURL(b);
   const ext = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M14 4h6v6M20 4 10 14M9 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`;
-  const detail = `<div class="mb-block"><h6>この参考書をもっと詳しく</h6>
+  /* 個別ページの無い本（配信データの noPage。判定は build/lib/book-page.mjs）には詳細ページへのボタンを出さない */
+  const detail = b.noPage ? "" : `<div class="mb-block"><h6>この参考書をもっと詳しく</h6>
     <a class="detail-btn" href="/shoron/books/${b.id}/">
       <span>「${bookName(b)}」の詳細ページ<small>${isProv(b) ? "書誌情報と役割（評価は準備中）" : "レベル・向いている人・同じレベルの他の選択肢・次に進む本"}</small></span>
       <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
