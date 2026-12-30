@@ -37,6 +37,7 @@ import { loadSubjectData } from './lib/load-subject-data.mjs';
 import { tally } from './lib/tally.mjs';
 import { searchName, withAuthor } from './lib/booktitle.mjs';
 import { isProvisional } from './lib/newbooks.mjs';
+import { aboutStats } from './lib/about-stats.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const STATE_FILE = path.join(ROOT, 'build', 'data', 'count-state.json');
@@ -111,6 +112,7 @@ function truth() {
     authors, authorless: total - authors,
     latestYear, latestYearBooks: latestYear ? yearCount.get(latestYear) : 0,
     latestYearBooksBy: Object.fromEntries(SUBJECTS.map(s => [s.dir, latestYear ? (yearCountBy[s.dir]?.get(latestYear) || 0) : 0])),
+    about: aboutStats(ROOT, Object.fromEntries(SUBJECTS.map(s => [s.dir, loadSubjectData(ROOT, s.dir)]))),
   };
 }
 
@@ -355,7 +357,7 @@ function applySubjectTops(t, write) {
   return { hits, missing };
 }
 
-// changelog/ は git のコミットメッセージをそのまま並べたページ。当時の冊数が
+// changelog/ は build/data/changelog.json の記録を日付ごとに並べたページ。当時の冊数が
 // 出てくるのは正しい記録なので、実データと照合しない
 const SWEEP_SKIP_DIRS = new Set(['.git', 'node_modules', 'docs', 'changelog',
   // dist/ は公開用の写し。ここを直しても元が古いままなので、元だけを見る
@@ -391,6 +393,10 @@ function sweep(t) {
     // 評価待ち（新刊・評価準備中）の冊数。/new/ の「難易度を付ける前の新刊」の節が書く
     t.total - t.evaluated,
   ]);
+  /* /about/ の「データの確かめ方」が書く件数（build/lib/about-stats.mjs。生成時にデータから数える）。
+     冊数ではない照合の件数も含むので、/about/ のページでだけ正しい値として認める */
+  const aboutOk = new Set([t.about.rated, t.about.verified, t.about.partial, t.about.unverified, t.about.notApplicable]);
+  const ABOUT_FILE = path.join('about', 'index.html');
   for (const s of SUBJECTS) {
     ok.add(t.subjects[s.dir]);
     ok.add(t.evaluatedBy[s.dir]);
@@ -410,7 +416,7 @@ function sweep(t) {
     fs.readFileSync(abs, 'utf8').split('\n').forEach((line, i) => {
       for (const m of line.matchAll(/([0-9][0-9,，]*)[ 　]?冊/g)) {
         const n = Number(m[1].replace(/[,，]/g, ''));
-        if (n < 100 || ok.has(n) || ignored(rel, n)) continue;
+        if (n < 100 || ok.has(n) || (rel === ABOUT_FILE && aboutOk.has(n)) || ignored(rel, n)) continue;
         const at = m.index;
         found.push({ file: rel, line: i + 1, value: n, ctx: line.slice(Math.max(0, at - 40), at + 20).replace(/\s+/g, ' ').trim() });
       }

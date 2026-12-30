@@ -75,3 +75,5 @@ GitHub の設定なので `npm run build` では直らない。冊数を書か�
 - [x] 2026-09-21 に運営者の判断で決めた。連絡先ページ `/contact/` を置き、**窓口は X（@route_taizen）の
       返信または DM だけ**（メールアドレスは公開しない。`docs/growth-plan-2026-09-18.md` の 7.3）。
       セキュリティ上の報告は GitHub Security Advisory へ案内している（`SECURITY.md`）
+- [x] 2026-12-30 に運営者の判断で変えた。**主な窓口は Google フォーム**（`build/content/legal.mjs` の `/contact/`。外部リンクで、埋め込まない）、X は従の窓口として残す。
+      フォームで受け取る内容（用件・本文・任意の対象ページまたは参考書名・任意のメールアドレス）と使い道は `/privacy/` に書いてある

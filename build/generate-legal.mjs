@@ -6,7 +6,7 @@
  *   /privacy/     プライバシーポリシー
  *   /disclaimer/  免責事項
  *   /ads/         広告について
- *   /changelog/   更新履歴（git のコミット履歴から自動集計）
+ *   /changelog/   更新履歴（build/data/changelog.json に手で書く。git の履歴からは作らない）
  *
  * これまでこの内容は科目トップの JS モーダルにしか無く、クローラー・AdSense の
  * 審査・JS を切った環境からは存在しないのと同じだった。静的ページを正本にする。
@@ -24,6 +24,7 @@ import { ADSENSE, ADSENSE_SERVING, adUnit } from './lib/ads.mjs';
 import { degreeTable } from './lib/scale.mjs';
 import { PAGES } from './content/legal.mjs';
 import { fileDate, saveDates } from './lib/updated.mjs';
+import { aboutStats } from './lib/about-stats.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -65,10 +66,9 @@ ${bl.table.rows.map(r => `            <tr>${r.map((c, i) => (i ? `<td>${inline(c
 }
 
 /* ============================================================
-   更新履歴（git のコミット履歴から）
+   更新履歴（build/data/changelog.json）
    ============================================================ */
 
-/** データ・生成物に触ったコミットだけを拾う。docs/ や README だけの変更は載せない */
 /**
  * 更新履歴。**git のコミット履歴からは作らない。**
  *
@@ -183,7 +183,7 @@ function renderChangelog(ctx) {
   const base = '/changelog/';
   const url = `${ORIGIN}${base}`;
   const title = '更新履歴 - ルート大全';
-  const desc = 'ルート大全の参考書データ・ページの更新履歴です。git のコミット履歴から自動で作っています。';
+  const desc = 'ルート大全の参考書データ・ページの更新履歴です。受験生に影響する追加・訂正・年度の更新を記録しています。';
   const crumbItems = [
     { name: 'ルート大全', url: '/', absUrl: `${ORIGIN}/` },
     { name: '更新履歴', url: base, absUrl: url },
@@ -240,7 +240,7 @@ ${portalHeader()}
       <div class="eyebrow">Changelog</div>
       <h1 class="art-h1">更新履歴</h1>
       <p class="page-updated">最終更新: <time datetime="${entries[0]?.date || ctx.updated}">${entries[0]?.date || ctx.updated}</time></p>
-      <p class="art-lead">参考書データとページの更新履歴です。リポジトリのコミット履歴から自動で作っているので、手で書き足すことはありません。各ページの最終更新日は、そのページのデータが実際に変わった日を表示しています。</p>
+      <p class="art-lead">参考書データとページの更新履歴です。受験生に影響する追加・訂正・年度の更新を、公開した日ごとに記録しています。各ページの最終更新日は、そのページのデータが実際に変わった日を表示しています。</p>
     </div>
 
     <section class="block">
@@ -268,10 +268,12 @@ ${jsonLd(ld)}
    実行
    ============================================================ */
 const counts = {};
+const subjectData = {};
 let total = 0;
 const uniNames = new Set();
 for (const s of SUBJECTS) {
   const d = loadSubjectData(ROOT, s.dir);
+  subjectData[s.dir] = d;
   counts[s.dir] = d.books.length;
   total += d.books.length;
   d.unis.forEach(u => uniNames.add(u.n));
@@ -286,6 +288,7 @@ const ctxBase = {
   ga: GA_ID, xHandle: X_HANDLE,
   // Amazon アソシエイトの登録名がリポジトリから分からないので、サイト名を使う
   amazonName: 'ルート大全',
+  stats: aboutStats(ROOT, subjectData),
 };
 
 const pages = PAGES(ctxBase);
