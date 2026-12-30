@@ -29,34 +29,36 @@
   var MOBILE = '(max-width: 639px)';
 
   var STYLE = [
-    '.rc-fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(var(--rc-bottom,0px) + 16px + env(safe-area-inset-bottom));z-index:85;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 20px 0 16px;border:0;border-radius:999px;background:#1C2E55;color:#fff;font:700 14.5px/1 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;letter-spacing:.04em;box-shadow:0 8px 24px rgba(16,24,40,.22),0 2px 6px rgba(16,24,40,.12);cursor:pointer;transition:transform .15s,box-shadow .15s}',
-    '.rc-fab:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(16,24,40,.26)}',
+    '.rc-fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(var(--rc-bottom,0px) + 16px + env(safe-area-inset-bottom));z-index:85;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 20px 0 17px;border:0;border-radius:8px;background:#1C2E55;color:#fff;font-family:var(--jp,"Hiragino Sans","Noto Sans JP",sans-serif);font-size:14.5px;font-weight:600;line-height:1;letter-spacing:.03em;box-shadow:0 6px 18px rgba(18,31,61,.2);cursor:pointer;transition:background .15s}',
+    '.rc-fab:hover{background:#121F3D}',
     '.rc-fab:focus-visible{outline:3px solid #9DB7E8;outline-offset:3px}',
     '.rc-fab svg{flex:none}',
     '.rc-fab[hidden]{display:none}',
-    '@media(max-width:639px){.rc-fab{min-height:48px;padding:0 16px 0 13px;font-size:13.5px}}',
-    '.rc{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(var(--rc-bottom,0px) + 16px + env(safe-area-inset-bottom));z-index:95;width:min(420px,calc(100vw - 32px));height:min(660px,calc(100dvh - var(--rc-bottom,0px) - 32px));display:flex;flex-direction:column;background:#fff;color:#1d2433;border:1px solid #d9dde6;border-radius:16px;box-shadow:0 24px 60px rgba(16,24,40,.24),0 4px 12px rgba(16,24,40,.08);overflow:hidden;font:15px/1.7 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}',
+    '@media(max-width:639px){.rc-fab{min-height:46px;padding:0 16px 0 13px;gap:8px;font-size:13.5px}}',
+    '.rc{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(var(--rc-bottom,0px) + 16px + env(safe-area-inset-bottom));z-index:95;width:min(408px,calc(100vw - 32px));height:min(660px,calc(100dvh - var(--rc-bottom,0px) - 32px));display:flex;flex-direction:column;background:#fff;color:#171A21;border:1px solid #DFE2E8;border-radius:10px;box-shadow:0 16px 48px rgba(18,31,61,.2);overflow:hidden;font-family:var(--jp,"Hiragino Sans","Noto Sans JP",sans-serif);font-size:14.5px;line-height:1.75}',
     '.rc[hidden]{display:none}',
+    /* ボタンと入力欄は書体を継がない。font の一括指定に inherit は混ぜられず、宣言ごと無効になる */
+    '.rc button,.rc input{font-family:inherit;letter-spacing:inherit}',
     '@media(max-width:639px){.rc{inset:0;width:auto;height:100dvh;border-radius:0;border:0;z-index:1001}}',
-    '.rc__head{display:flex;align-items:center;gap:10px;padding:12px 10px 12px 16px;background:#1C2E55;color:#fff;flex:none}',
-    '.rc__title{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}',
-    '.rc__title b{font-size:15px;letter-spacing:.04em}',
-    '.rc__title span{font-size:11.5px;color:#c9d6ef}',
-    '.rc__hbtn{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 10px;border:0;border-radius:10px;background:transparent;color:#fff;font:600 12.5px/1 inherit;cursor:pointer}',
-    '.rc__hbtn:hover{background:rgba(255,255,255,.12)}',
-    '.rc__hbtn:focus-visible{outline:2px solid #9DB7E8;outline-offset:-2px}',
-    '.rc__log{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:16px 14px 8px;background:#f6f7fa;display:flex;flex-direction:column;gap:10px}',
-    '.rc-m{max-width:92%;padding:10px 13px;border-radius:14px;background:#fff;border:1px solid #e3e6ee;font-size:14px;line-height:1.75;word-break:break-word;overflow-wrap:anywhere}',
-    '.rc-m--me{align-self:flex-end;background:#1C2E55;color:#fff;border-color:#1C2E55;border-bottom-right-radius:4px}',
-    '.rc-m--bot{align-self:flex-start;border-bottom-left-radius:4px}',
+    '.rc__head{display:flex;align-items:center;gap:2px;min-height:60px;padding:6px 6px 6px 18px;border-bottom:1px solid #DFE2E8;background:#fff;flex:none}',
+    '.rc__title{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;line-height:1.3}',
+    '.rc__title b{font-size:15.5px;font-weight:700;color:#1C2E55}',
+    '.rc__title span{font-size:11.5px;color:#5C616C;white-space:nowrap}',
+    '.rc__hbtn{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 8px;border:0;border-radius:6px;background:transparent;color:#3A3F4B;font-size:12.5px;font-weight:600;line-height:1;white-space:nowrap;cursor:pointer}',
+    '.rc__hbtn:hover{background:#EDF0F6;color:#1C2E55}',
+    '.rc__hbtn:focus-visible{outline:2px solid #1C2E55;outline-offset:-2px}',
+    '.rc__log{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:18px 18px 20px;background:#fff;display:flex;flex-direction:column;gap:12px}',
+    '.rc-m{font-size:14.5px;line-height:1.8;word-break:break-word;overflow-wrap:anywhere;line-break:strict}',
+    '.rc-m--me{align-self:flex-end;max-width:82%;margin:10px 0;padding:8px 14px;border-radius:14px 14px 4px 14px;background:#E3E9F5;color:#1C2E55;font-weight:600;line-height:1.6}',
+    '.rc-m--bot{align-self:stretch}',
     '.rc-m p{margin:0}.rc-m p+p,.rc-m p+ul,.rc-m ul+p,.rc-m .rc-card+p,.rc-m p+.rc-card,.rc-m .rc-card+.rc-card,.rc-m ol+p,.rc-m .rc-card+ol,.rc-m p+ol,.rc-m .rc-tbl+p,.rc-m p+.rc-tbl{margin-top:8px}',
     '.rc-m a{color:#24427C;text-decoration:underline;text-underline-offset:2px;text-decoration-color:#9DB7E8}',
-    '.rc-m--me a{color:#fff}',
+    '.rc-m--me a{color:inherit}',
     '.rc-h{font-weight:700;color:#1C2E55}',
     '.rc-note{font-size:13px;color:#4a5263}',
     '.rc-list{margin:4px 0 0;padding-left:1.2em}.rc-list li{margin:2px 0}',
-    '.rc-card{border:1px solid #dfe4ef;border-radius:10px;padding:10px 12px;background:#fafbfd}',
-    '.rc-card__lead{font-size:11.5px;font-weight:700;color:#B5432A;letter-spacing:.04em}',
+    '.rc-card{border:1px solid #DFE2E8;border-radius:6px;padding:12px 14px;background:#fff}',
+    '.rc-card__lead{font-size:12px;font-weight:700;color:#1C2E55}',
     '.rc-card__t{font-weight:700;font-size:14.5px}',
     '.rc-card__m{font-size:12px;color:#5b6475;margin-top:2px}',
     '.rc-card__f{font-size:12.5px;margin-top:4px}',
@@ -73,41 +75,47 @@
     '.rc-sum{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-top:1px solid #e3e6ee;font-size:13px}',
     '.rc-sum b{font-size:14px;color:#1C2E55}',
     '.rc-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}',
-    '.rc-act{min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:0 14px;border-radius:10px;border:1px solid #c9d1e0;background:#fff;color:#1C2E55;font:700 13px/1 inherit;cursor:pointer;text-decoration:none}',
+    '.rc-act{min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:0 16px;border-radius:6px;border:1px solid #B7BCC7;background:#fff;color:#1C2E55;font-size:13px;font-weight:600;line-height:1;cursor:pointer;text-decoration:none}',
     '.rc-m a.rc-act{text-decoration:none;color:#1C2E55}',
     '.rc-m a.rc-act--line,.rc-act--line{background:#06C755;border-color:#06C755;color:#fff}',
-    '.rc__choices{flex:none;display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px;max-height:38%;overflow-y:auto;border-top:1px solid #e3e6ee;background:#fff}',
+    '.rc__choices{flex:none;display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px 4px;max-height:42%;overflow-y:auto;border-top:1px solid #ECEEF2;background:#fff}',
     '.rc__choices:empty{display:none}',
-    '.rc-c{min-height:44px;display:inline-flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:7px 14px;border:1px solid #c9d1e0;border-radius:12px;background:#fff;color:#1C2E55;font:700 13.5px/1.35 inherit;text-align:left;cursor:pointer;max-width:100%}',
-    '.rc-c span{font-weight:500;font-size:11.5px;color:#5b6475;margin-top:2px}',
-    '.rc-c:hover{border-color:#1C2E55;background:#f3f6fc}',
-    '.rc-c:focus-visible,.rc-act:focus-visible,.rc__send:focus-visible,.rc__in:focus-visible{outline:3px solid #9DB7E8;outline-offset:1px}',
-    '.rc__form{flex:none;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #e3e6ee;background:#fff}',
-    '.rc__in{flex:1;min-width:0;min-height:44px;padding:0 12px;border:1px solid #c9d1e0;border-radius:10px;font:16px/1.4 inherit;color:#1d2433;background:#fff}',
-    '.rc__send{min-width:64px;min-height:44px;border:0;border-radius:10px;background:#1C2E55;color:#fff;font:700 14px/1 inherit;cursor:pointer}',
+    /* 補足つきの選択肢は幅をそろえて並べる。補足が長いものは 1 列 */
+    '.rc__choices--grid,.rc__choices--rows{grid-auto-rows:max-content}.rc__choices--grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.rc__choices--rows{display:grid;grid-template-columns:minmax(0,1fr)}',
+    '.rc-c{flex:1 0 auto;min-height:44px;display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;padding:7px 14px;border:1px solid #CBD0DA;border-radius:6px;background:#fff;color:#1C2E55;font-size:13.5px;font-weight:600;line-height:1.4;text-align:center;cursor:pointer;max-width:100%}.rc__choices--grid .rc-c,.rc__choices--rows .rc-c{align-items:flex-start;text-align:left;padding:8px 12px}',
+    '.rc-c span{font-weight:400;font-size:11.5px;color:#5C616C}',
+    '.rc-c:hover{border-color:#1C2E55;background:#EDF0F6}',
+    '.rc-c:focus-visible,.rc-act:focus-visible,.rc__send:focus-visible{outline:2px solid #1C2E55;outline-offset:2px}',
+    '.rc__form{flex:none;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:#fff}',
+    '.rc__box{display:flex;align-items:center;gap:4px;padding:3px;border:1px solid #B7BCC7;border-radius:8px;background:#fff}',
+    '.rc__box:focus-within{border-color:#1C2E55;box-shadow:0 0 0 1px #1C2E55}',
+    /* 16px 未満だと iPhone で押したときに画面が拡大される */
+    '.rc__in{flex:1;min-width:0;min-height:44px;padding:0 6px 0 11px;border:0;outline:0;font-size:16px;line-height:1.4;color:#171A21;background:transparent}.rc .rc__in:focus,.rc .rc__in:focus-visible{outline:0;box-shadow:none}.rc__in::placeholder{color:#666B76;font-size:14.5px;opacity:1}',
+    '.rc__send{flex:none;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:6px;background:#1C2E55;color:#fff;cursor:pointer}.rc__send:hover{background:#121F3D}',
     '.rc__send:disabled{opacity:.5;cursor:default}',
-    '.rc__busy{align-self:flex-start;display:inline-flex;gap:5px;padding:12px 14px;border-radius:14px;border-bottom-left-radius:4px;background:#fff;border:1px solid #e3e6ee}',
-    '.rc__busy i{width:7px;height:7px;border-radius:50%;background:#9aa3b5;animation:rcDot 1s infinite ease-in-out}',
+    '.rc__busy{align-self:flex-start;display:inline-flex;gap:5px;padding:9px 0}',
+    '.rc__busy i{width:6px;height:6px;border-radius:50%;background:#8790A3;animation:rcDot 1s infinite ease-in-out}',
     '.rc__busy i:nth-child(2){animation-delay:.15s}.rc__busy i:nth-child(3){animation-delay:.3s}',
     '@keyframes rcDot{0%,80%,100%{opacity:.35;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}',
     '.rc-route__h{font-size:11.5px;color:#5b6475;margin-left:6px;white-space:nowrap}',
     '.rc__sugg{flex:none;margin:0;padding:4px 0;list-style:none;max-height:min(232px,34%);overflow-y:auto;border-top:1px solid #e3e6ee;background:#fff}',
     '.rc__sugg[hidden]{display:none}',
-    '.rc-s{min-height:44px;display:flex;flex-direction:column;justify-content:center;padding:6px 14px;cursor:pointer;font-size:14px;line-height:1.35;color:#1d2433}',
+    '.rc-s{min-height:48px;display:flex;flex-direction:column;justify-content:center;padding:6px 18px;cursor:pointer;font-size:14px;line-height:1.4;color:#171A21}',
     '.rc-s small{font-size:11.5px;color:#5b6475}',
-    '.rc-s[aria-selected="true"],.rc-s:hover{background:#eef2fa}',
+    '.rc-s[aria-selected="true"],.rc-s:hover{background:#EDF0F6}',
     '.rc-spacer{height:0}',
     '@media(max-width:639px){.rc-spacer{height:84px}}',
-    '@media(max-width:419px){.rc__title span{display:none}}',
+    '@media(max-width:359px){.rc__title span{display:none}}',
     '@media(max-width:359px){.rc__hbtn{padding:0 7px}}',
-    '@media(max-width:639px){.rc__choices{max-height:32%}}',
+    '@media(max-width:639px){.rc__choices{max-height:38%}}',
     '.rc--typing .rc__choices{display:none}',
     '.rc__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}',
     '@media print{.rc,.rc-fab{display:none!important}}',
     '@media(prefers-reduced-motion:reduce){.rc-fab{transition:none}.rc__busy i{animation:none}}',
   ].join('\n');
 
-  var ICON = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>';
+  var ICON = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 4h13a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2H12L7.5 20v-3.5h-2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M8 8.6h8M8 12h5"/></svg>';
+  var SEND_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
 
   /* ---------- 状態（sessionStorage だけ） ---------- */
 
@@ -182,7 +190,7 @@
     panel.setAttribute('role', 'dialog');
     panel.setAttribute('aria-labelledby', 'rcTitle');
     panel.innerHTML =
-      '<div class="rc__head"><div class="rc__title"><b id="rcTitle">ルート相談</b><span>サイトのデータで回答（AI ではありません）</span></div>' +
+      '<div class="rc__head"><div class="rc__title"><b id="rcTitle">ルート相談</b><span>AI ではなく、サイトのデータで回答</span></div>' +
       '<button type="button" class="rc__hbtn" data-rc="summary">まとめ</button>' +
       '<button type="button" class="rc__hbtn" data-rc="restart">最初から</button>' +
       '<button type="button" class="rc__hbtn" data-rc="close" aria-label="相談を閉じる"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>' +
@@ -190,8 +198,8 @@
       '<div class="rc__choices" role="group" aria-label="選択肢"></div>' +
       '<ul class="rc__sugg" id="rcSugg" role="listbox" aria-label="入力の候補" hidden></ul>' +
       '<form class="rc__form" autocomplete="off"><label class="rc__sr" for="rcIn">相談したいことを入力</label>' +
-      '<input class="rc__in" id="rcIn" type="text" enterkeyhint="send" maxlength="200" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="rcSugg" placeholder="例: 明治の英語、偏差値50">' +
-      '<button class="rc__send" type="submit">送信</button></form>' +
+      '<div class="rc__box"><input class="rc__in" id="rcIn" type="text" enterkeyhint="send" maxlength="200" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="rcSugg" placeholder="例: 明治の英語、偏差値50">' +
+      '<button class="rc__send" type="submit" aria-label="送信">' + SEND_ICON + '</button></div></form>' +
       '<div class="rc__sr" aria-live="assertive"></div>';
     log = panel.querySelector('.rc__log');
     choicesEl = panel.querySelector('.rc__choices');
@@ -394,7 +402,11 @@
 
   function renderChoices() {
     choicesEl.innerHTML = '';
-    (store.choices || []).forEach(function (c) {
+    var list = store.choices || [];
+    var hasSub = list.some(function (c) { return c.sub; });
+    var longSub = list.some(function (c) { return c.sub && c.sub.length > 16; });
+    choicesEl.className = 'rc__choices' + (longSub ? ' rc__choices--rows' : hasSub ? ' rc__choices--grid' : '');
+    list.forEach(function (c) {
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'rc-c';

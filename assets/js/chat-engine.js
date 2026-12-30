@@ -1924,7 +1924,10 @@
     Object.keys(f).forEach(function (x) { if (st[x] === undefined) st[x] = f[x]; });
     var out;
     if (!input || (input.choice == null && input.text == null)) {
-      out = askSubject(kb, st, 'こんにちは。ルート大全の相談窓口です。科目・志望校・今の学力・残り時間を順に聞いて、あなたに合う参考書ルートと最初の 1 冊を出します。「明治の英語、偏差値50」「シス単とターゲットどっち？」「日本史の一問一答のおすすめ」のように、そのまま入力しても答えます。');
+      out = askSubject(kb, st);
+      out.messages = [msg('<p>科目・志望校・今の学力・残り時間を順に聞いて、あなたに合う参考書ルートと最初の 1 冊を出します。</p>' +
+        '<p class="rc-note">科目を選ぶか、次のように入力してください。</p>' +
+        '<ul class="rc-list rc-note"><li>明治の英語、偏差値50</li><li>シス単とターゲットどっち？</li><li>日本史の一問一答のおすすめ</li></ul>')];
     } else if (input.choice != null) {
       out = route(kb, st, String(input.choice));
     } else {
