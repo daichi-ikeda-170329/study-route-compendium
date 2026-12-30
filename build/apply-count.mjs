@@ -261,28 +261,57 @@ function subjectTopRules(total, picks, unis) {
  *
  * 生成ページのフッターは build/lib/parts.mjs の footer() が唯一の生成元なので、
  * ずれるのは手書きの 8 枚だけのはずだが、生成し忘れも同じ形で出るので全 HTML を見る。
+ *
+ * **単位が「BOOKS」の形も拾う。**（2026-12-30〜）科目トップ 5 枚の下部の科目カードは
+ * 「263 BOOKS」の英字表記のまま残っていて、正規表現が「冊」しか見ていなかったので
+ * 公開当初の冊数で凍っていた（実数 301 冊）。単位が BOOKS なら数字が合っていても
+ * 「冊」へ直す対象にし、--check では落とす。
  */
+const FOOTER_BOOKS_RE = /(<b>([^<]*?)ルート大全<\/b><span>)([\d,]+)(冊| ?BOOKS)(<\/span>)/g;
+
+/**
+ * HTML 1 枚の科目カードの冊数をそろえる。テストから同じ処理を呼べるように切り出してある。
+ * @param {string} src HTML
+ * @param {Map<string, number>} byJa 科目名（「英語」など）→ 実際の冊数
+ * @returns {{ out: string, seen: number, bad: number, unknown: string[] }}
+ */
+export function fixFooterBooks(src, byJa) {
+  let seen = 0, bad = 0;
+  const unknown = [];
+  const out = src.replace(FOOTER_BOOKS_RE, (m, pre, ja, num, unit, close) => {
+    seen++;
+    const want = byJa.get(ja);
+    if (want === undefined) {
+      unknown.push(ja);
+      return m;
+    }
+    if (unit === '冊' && String(want) === num.replace(/,/g, '')) return m;
+    bad++;
+    return `${pre}${want}冊${close}`;
+  });
+  return { out, seen, bad, unknown };
+}
+
 function applyFooterBooks(t, write) {
   const byJa = new Map(SUBJECTS.map(s => [s.ja, t.subjects[s.dir]]));
-  const re = /(<b>([^<]*?)ルート大全<\/b><span>)([\d,]+)(冊<\/span>)/g;
   const missing = [];
   let hits = 0, files = 0, seen = 0;
 
   for (const file of sweepFiles()) {
     if (!/\.html$/.test(file)) continue;
     const src = fs.readFileSync(file, 'utf8');
-    let bad = 0;
-    const out = src.replace(re, (m, pre, ja, num, post) => {
-      seen++;
-      const want = byJa.get(ja);
-      if (want === undefined) {
-        missing.push(`${path.relative(ROOT, file)}: フッターに未知の科目「${ja}」がある`);
-        return m;
-      }
-      if (String(want) === num.replace(/,/g, '')) return m;
-      bad++; hits++;
-      return `${pre}${want}${post}`;
-    });
+    const r = fixFooterBooks(src, byJa);
+    seen += r.seen;
+    hits += r.bad;
+    for (const ja of r.unknown) missing.push(`${path.relative(ROOT, file)}: フッターに未知の科目「${ja}」がある`);
+    /* カードの置き場があるページでは、7 科目ぶんがちょうど当たるはず。書き方が正規表現から
+       外れると 0 件になり「ずれ 0 件」として素通りする（2026-12 の「263 BOOKS」がこれ）。
+       /joho/・/shoron/ は空の置き場に JS が直書きの冊数で描いていて、静的 HTML には 1 件も
+       無かった。どちらもここで落とす */
+    if (/class="foot-subjects__list"/.test(src) && r.seen !== SUBJECTS.length) {
+      missing.push(`${path.relative(ROOT, file)}: 科目カードの冊数が ${r.seen} 件しか当たらない（${SUBJECTS.length} 件のはず。書き方を変えたなら正規表現も直す。JS で描く空の置き場にしない）`);
+    }
+    const { out, bad } = r;
     if (bad) {
       files++;
       console.log(`  ${path.relative(ROOT, file)}: フッターの科目別冊数を ${bad} 件そろえた`);
@@ -359,6 +388,8 @@ function sweep(t) {
     // 評価済み（新刊・評価準備中を除く）の冊数。難易度・学習時間を持つ本だけを数える
     // 記事（難易度分布・ルートの総学習時間）は収録総数ではなくこちらを書く
     t.evaluated,
+    // 評価待ち（新刊・評価準備中）の冊数。/new/ の「難易度を付ける前の新刊」の節が書く
+    t.total - t.evaluated,
   ]);
   for (const s of SUBJECTS) {
     ok.add(t.subjects[s.dir]);

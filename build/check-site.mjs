@@ -27,6 +27,7 @@ import { isProvisional } from './lib/newbooks.mjs';
 import { bookIndexable } from './lib/indexing.mjs';
 import { BANNED_WORDS, BANNED_PHRASES, BANNED_ALLOW } from './lib/words.mjs';
 import { displayName } from './lib/booktitle.mjs';
+import { findEscapedTags } from './lib/escaped-tags.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const WARN_OK = process.argv.includes('--warn-ok');
@@ -449,6 +450,11 @@ function checkHtml(files) {
         err(at, `og:image がこの本の OGP を指していない（${want} のはず）`);
       }
     }
+
+    // 本文に文字として出たタグ（&lt;b&gt; など）。原稿にタグを書いて描画側でエスケープされると、
+    // 読者には壊れたページに見える（2026-12-30 まで /methodology/ に出ていた。build/lib/escaped-tags.mjs）
+    const escapedTags = findEscapedTags(markup);
+    if (escapedTags.length) err(at, `タグが文字のまま出ている: ${[...new Set(escapedTags)].slice(0, 3).join(' ')}`);
 
     // 画像の alt
     for (const m of markup.matchAll(/<img\b[^>]*>/g)) {

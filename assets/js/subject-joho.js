@@ -37,7 +37,7 @@ const { go, applyHash } = RTCommon.createNav({
 /* HTML のインライン属性（onclick="go('catalog')" など）から呼ばれる名前を window へ載せ直す。
    function 宣言は巻き上げ済みなので本体より先に載せられる。本体の途中で例外が出ても
    画面の操作が死なないよう、あえてここで載せる。以下は自動生成。 */
-window.go = go; window.covLoad = covLoad; window.covErr = covErr; window.buildFilters = buildFilters; window.setFilter = setFilter; window.bookCardHTML = bookCardHTML; window.renderCatalog = renderCatalog; window.findConnections = findConnections; window.openModal = openModal; window.closeModal = closeModal; window.renderFootSubjects = renderFootSubjects;
+window.go = go; window.covLoad = covLoad; window.covErr = covErr; window.buildFilters = buildFilters; window.setFilter = setFilter; window.bookCardHTML = bookCardHTML; window.renderCatalog = renderCatalog; window.findConnections = findConnections; window.openModal = openModal; window.closeModal = closeModal;
 
 
 /* 設定（CONFIG）は data/subjects/joho/config.json が正本。
@@ -269,65 +269,6 @@ function closeModal(){
 /* ============================================================
    FOOTER / LEGAL
    ============================================================ */
-/* 他科目へのリンク。冊数は各科目の実数に合わせて手で直す */
-const OTHER_SUBJECTS = [
-  {
-    "dir": "english",
-    "mark": "英",
-    "full": "英語ルート大全",
-    "color": "#B5432A",
-    "n": 252
-  },
-  {
-    "dir": "japanese",
-    "mark": "国",
-    "full": "国語ルート大全",
-    "color": "#8A6D2F",
-    "n": 192
-  },
-  {
-    "dir": "math",
-    "mark": "数",
-    "full": "数学ルート大全",
-    "color": "#24427C",
-    "n": 162
-  },
-  {
-    "dir": "science",
-    "mark": "理",
-    "full": "理科ルート大全",
-    "color": "#2F6E4F",
-    "n": 375
-  },
-  {
-    "dir": "social",
-    "mark": "社",
-    "full": "社会ルート大全",
-    "color": "#5B4E9E",
-    "n": 293
-  },
-  {
-    "dir": "joho",
-    "mark": "情",
-    "full": "情報ルート大全",
-    "color": "#1F6E7A",
-    "n": 29
-  },
-  {
-    "dir": "shoron",
-    "mark": "論",
-    "full": "小論文ルート大全",
-    "color": "#8E3B5E",
-    "n": 89
-  }
-];
-function renderFootSubjects(){
-  document.getElementById("footSubjects").innerHTML = OTHER_SUBJECTS.map(o=>
-    `<a href="/${o.dir}/" style="--fsc:${o.color}"${o.dir==="joho"?' aria-current="page"':''}>
-      <span class="fs-mark">${o.mark}</span>
-      <span class="fs-txt"><b>${o.full}</b><span>${o.n} BOOKS</span></span>
-    </a>`).join("");
-}
 
 /* ============================================================
    INIT
@@ -356,7 +297,6 @@ document.addEventListener("keydown",e=>{
 
 buildFilters();
 renderCatalog();
-renderFootSubjects();
 
 /* ハッシュ付きで開かれていれば、その画面から始める */
 applyHash();
@@ -366,5 +306,4 @@ NAV_BOOTED = true;
 
 /* 状態を持つ束縛は本体のあとで載せる（const / let は巻き上げの対象外のため）。自動生成 */
   try { window.S = S; } catch (e) { /* まだ宣言に達していない名前は飛ばす */ }
-  try { window.OTHER_SUBJECTS = OTHER_SUBJECTS; } catch (e) { /* まだ宣言に達していない名前は飛ばす */ }
 };
