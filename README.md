@@ -6,7 +6,7 @@
 
 - **公開 URL**: https://route-taizen.com/
 - **対象と範囲**: 英語・国語・数学・理科・社会の 5 科目で「参考書図鑑」と「参考書ルート」を提供し、情報・小論文の 2 科目で参考書図鑑と書籍詳細ページを提供する
-- **2 層構造**: 科目トップ（`<科目>/index.html`）は 1 枚の HTML + 事前描画と配信 JSON で図鑑・ルート・診断・学習ガイドを切り替え、書籍・志望校別ルート・大学別・記事などの生成ページは `data/subjects/<科目>/` から `build/` が自動出力する
+- **2 層構造**: 科目トップ（`<科目>/index.html`）は 1 枚の HTML で、事前描画と配信 JSON を使って図鑑・ルート・診断・学習ガイドを切り替える。書籍・志望校別ルート・大学別・記事などの生成ページは、`data/subjects/<科目>/` から `build/` が自動出力する
 - **収益・ライセンス**: 書籍リンク（Amazon・楽天）と Google AdSense で運営する。コードとマークアップは MIT（[`LICENSE`](LICENSE)）、文章と評価データは著作権を留保する（[`data/LICENSE.md`](data/LICENSE.md)）
 
 ### 収録数（合計 1,618 冊）
@@ -26,10 +26,10 @@
 
 ## 主な機能
 
-- **参考書図鑑・詳細ページ**: 市販の参考書を難易度・役割・接続関係で整理し、1 冊ごとの解説と関連書籍を表示。評価準備中の本と、ルートに載らず検索からも読まれていない本は個別ページを作らず、図鑑の一覧（`<科目>/books/`）に書誌をまとめる（判定は `build/lib/book-page.mjs`、一覧は `build/data/book-page-consolidation.json`）
+- **参考書図鑑・詳細ページ**: 市販の参考書を難易度・役割・接続関係で整理し、1 冊ごとの解説と関連書籍を表示。評価準備中の本と、ルートに載らず検索経由でも読まれていない本は個別ページを作らず、図鑑の一覧（`<科目>/books/`）に書誌をまとめる（判定は `build/lib/book-page.mjs`、まとめる対象の本の一覧は `build/data/book-page-consolidation.json`）
 - **志望校別参考書ルート・3 分診断**: 志望校と現在地から逆算した学習ルートを提示し、URL で共有可能
 - **横断検索・比較・大学別ページ**: 科目横断の書籍検索、書籍比較、大学別対策ページ、新刊・学習ガイドを提供
-- **静的ビルドと品質検査**: `data/subjects/<科目>/` を単一正本（`loadSubjectData`）とし、データ検証・HTML 生成・冊数整合・E2E / アクセシビリティ検査を一貫して実行
+- **静的ビルドと品質検査**: データの正本は `data/subjects/<科目>/` だけとし（`loadSubjectData` で読み込む）、データ検証・HTML 生成・冊数整合・E2E / アクセシビリティ検査を一貫して実行
 
 ## 構成
 
@@ -76,7 +76,7 @@ npm run test:e2e           # E2E とアクセシビリティ（UI 変更時）
 - [配信ランブック（反映・切り分け・切り戻し）](docs/deployment-runbook.md)
 - [文章スタイルガイド](docs/style-guide.md)
 - [データ品質レポート（生成物）](docs/data-quality.md)
-- [運営者の残作業と改修の守りごと](docs/remediation-progress.md)
+- [運営者の残作業と改修時に守ること](docs/remediation-progress.md)
 - [運営者が行う手動設定（Search Console・GA4・AdSense・ライセンス等）](docs/owner-manual-setup.md)
 - [変更の進め方](CONTRIBUTING.md)
 - [セキュリティ報告](SECURITY.md)
