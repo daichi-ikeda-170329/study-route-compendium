@@ -340,6 +340,9 @@ export function amazonDisclosure() {
     : '';
 }
 
+/** 著作権表示の年。実行日で生成物が変わらないように、公開開始年のまま固定する */
+export const COPYRIGHT_YEAR = 2026;
+
 /** フッター。counts は {dir: 冊数} */
 export function footer(curDir, counts) {
   const items = SUBJECTS.map(s =>
@@ -371,7 +374,7 @@ ${FOOTER_LINKS.legal.map(l => `      ${footerLink(l)}`).join('\n')}
       <b>ルート大全</b> — 大学受験 参考書ルート&amp;図鑑<br>
       掲載している難易度・到達偏差値・想定学習時間は<a href="/methodology/">編集部の推定値</a>であり、学習成果を保証するものではありません。講師名を冠したルートは当サイトが独自に構成したもので、講師本人・所属予備校・出版社の推奨や監修ではありません。書影は Amazon 等が提供する商品画像 URL を参照して表示しています。<br>
       ${AFF ? '当サイトはアフィリエイト広告を利用しています。' : ''}${amazonDisclosure()}<br>
-      &copy; ${new Date().getFullYear()} ルート大全
+      &copy; ${COPYRIGHT_YEAR} ルート大全
     </div>
   </div>
 </footer>`;
